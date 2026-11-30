@@ -1,4 +1,636 @@
 {
+  "fully-diluted-valuation-crypto": {
+    "text": "Independent Market NotesTokenomics / Investigative analysisFully Diluted Valuation in Crypto: The Supply Behind the PriceMarket cap values the circulating supply. FDV reveals a broader valuation, but the unlock calendar, token economics and market liquidity determine what that gap really means.Educational analysis, not investment, legal or tax advice. Crypto assets can lose their entire value. Illustrative calculations are not price forecasts. DefinitionCalculatorRatiosUnlocksEvidenceChecklistFAQ Imagine a token trading for fifty cents. Its market cap is $50 million. It looks small enough to have plenty of room to grow. Then another number appears on the same screen: fully diluted valuation, $500 million. Nothing about the token price has changed. The difference is supply. Only one tenth of the stated maximum is circulating, and the market's current marginal price has been applied to all of it. That is where I think the useful investigation begins. A low unit price is not evidence of cheapness, and a large fully diluted valuation is not proof that a token is overpriced. The gap tells me where to look next: how much supply remains outside circulation, when it might become available, who controls it, and whether there is a credible economic reason for buyers to absorb it. What is fully diluted valuation (FDV) in crypto?Fully diluted valuation is the current token price multiplied by a broader supply figure, commonly maximum supply or total supply depending on the asset and data provider. Market capitalization instead uses circulating supply.Market cap = current token price × circulating supplyMaximum-supply FDV = current token price × maximum supplyTotal-supply FDV = current token price × total supplyThink of a startup with outstanding shares and additional shares reserved for employees and investors. A fully diluted share valuation includes those potential shares at an assumed price. Crypto has a similar supply calculation, but a token is not necessarily equity: it may confer no claim to profits, assets or legal ownership of a business. And the current price need not survive the expansion of supply. What counts as circulating supply?Circulating supply is an estimate of tokens available for public circulation, not simply the number recorded on a blockchain. Total supply generally counts issued tokens net of permanent burns. Maximum supply is a finite issuance ceiling under the relevant supply rules, where one exists.Token categoryTypical treatmentPublic holdingsIncluded in circulating supply.Locked team and investor allocationsExcluded from circulation; included in total supply if already minted.Unlocked treasury or insider reservesMay still be excluded based on classification and intended use.Publicly owned staked tokensMay remain circulating; restrictions and provider rules matter.Permanent burnsRemoved from usable supply; the effect on the supply cap depends on whether replacement issuance is permitted.Unminted tokensExcluded from circulating and total supply.For a practical starting point, compare the published CoinMarketCap supply methodology and CoinGecko supply methodology. Supply classifications can differ even for the same contract. Why FDV numbers do not always matchCoinMarketCap's general supply framework distinguishes maximum-supply valuation from minted supply valuation. CoinGecko's Outstanding Token Value methodology explicitly describes FDV using total supply. Its own explanation also discusses maximum theoretical valuation, so verify the actual supply fields rather than assuming identical conventions. DefiLlama is another useful dashboard, but its FDV should not be assumed to be an independently calculated estimate without confirming the upstream source. These are reasons to inspect the metric definition and the actual asset fields before comparing platforms, not to assume every endpoint uses one universal rule.Suppose a token trades at $1, with 100 million circulating, 400 million issued and a maximum of one billion. Its market cap is $100 million; total-supply valuation is $400 million; maximum-supply FDV is $1 billion. The latter is 150% higher than the former. No price movement is required.Differences can also reflect price aggregation, update times, burns, migrations and disputed circulation. Compare like with like; agreement between two dashboards sharing an upstream data source is not independent corroboration. How to calculate FDV: a worked exampleAt $0.50 per token, with 100 million circulating and a one-billion-token cap, the market cap is $50 million and FDV is $500 million. The FDV multiple is 10×; 10% of the maximum supply is circulating. One price, two valuationsOne hundred million circulating tokens are ten percent of a one billion maximum supply. At fifty cents each the market cap is fifty million dollars and FDV is five hundred million dollars.10% circulating90% outside circulationMarket capMaximum-supply FDV$50M$500MIllustrative supply breakdown, not observed market data. The full bar represents one billion potential tokens. FDV and dilution calculatorAll quantities are in millions of tokens; price is USD per token. Future circulating additions are assumed to enter circulation in full. The future market cap change is a user-selected scenario, not a forecast. For capped assets the assumed cap remains fixed.Supply basisFixed maximum supplyCurrent total supply (uncapped)Current token price (USD)Circulating supply (millions)Maximum supply (millions)New circulating tokens (millions)Assumed market cap change (%)Calculate scenarioMarket cap$50MMaximum-supply FDV$500MFDV / market cap10×Circulating share10%Circulating supply growth50%Scenario token price$0.333333Scenario price change−33.33%Market cap growth needed to maintain price50%Maximum-supply FDV includes the stated unissued supply.JavaScript is disabled. The values above show the default worked example; use the formulas below to calculate other scenarios.Scenario price = current market cap × (1 + assumed market cap change) ÷ future circulating supply. Market cap growth is not equivalent to capital inflows. No fees, burns or other supply changes are modeled. What is a good FDV-to-market-cap ratio?With the same positive price in both calculations, the price cancels. The multiple is simply the FDV supply basis divided by circulating supply. This is an exact supply relationship, not a statistical risk model.FDV multiple = FDV ÷ market cap = stated supply basis ÷ circulating supplyPotential supply increase = (FDV multiple − 1) × 100%Calculated supply exposure if all remaining stated supply enters circulation.FDV / market capCirculating sharePotential increase1×100%0%1.5×66.7%50%2×50%100%5×20%400%10×10%900%20×5%1,900%I would use 2× as an easy-to-understand screening boundary: above it, less than half of the stated supply is circulating. A 5× multiple represents a much larger overhang. But those are mathematical descriptions and editorial screening choices, not validated buy or sell thresholds. Even 1.5× allows a 50% increase in circulation.Imagine one token at 1.4× with all remaining supply due within a year, and another at 5× with only 5% projected circulating growth during that year. The first has eight times the near-term supply expansion despite the smaller lifetime gap. The ratio tells me the size of the reservoir; the schedule tells me how fast it may drain. What happens when there is no maximum supply?A lifetime maximum-supply FDV has no finite value for an uncapped asset. A provider may instead use today's total supply, which does not count coins that have yet to be issued. Bitcoin's finite 21-million supply ceiling and Dogecoin's ongoing mining issuance illustrate why a similar displayed ratio can mean very different things. At an assumed reward of 10,000 DOGE per block and one block per minute, the annual issuance arithmetic is 5.256 billion DOGE; actual block intervals vary. Ethereum also has no fixed maximum; its net supply depends on issuance and burns.For uncapped assets I would replace the lifetime comparison with a defined horizon: projected new issuance minus burns, divided by starting supply. A 100% market cap-to-FDV ratio does not establish that future dilution is zero.Buybacks also deserve care. A purchase changes ownership, not total supply, unless the purchased tokens are permanently burned. A burn of non-circulating tokens can increase the circulation ratio without improving demand; a burn of circulating tokens can reduce it. The ratio has no automatic bullish or bearish direction. How token unlocks affect dilution riskVesting controls when an allocation becomes available. A cliff is an initial waiting period followed by a release; linear vesting releases tokens at a predetermined rate over time. A schedule can combine both. A cliff need not release the entire allocation.Three illustrative vesting schedulesA single cliff releases all 120 million tokens at month six. Linear vesting releases ten million per month. A hybrid schedule releases 30 million at month three and the rest linearly by month twelve.030M60M90M120M036912Months since launchHypothetical cumulative releases: rust = single cliff at month six; teal = linear; dashed blue = cliff at month three followed by linear releases. All schedules end at 120 million tokens.Start with Tokenomist or DefiLlama Unlocks. Then compare the schedule with official project tokenomics, governance amendments and identifiable vesting contracts. The classification of daily versus discrete releases may vary between calendars.Relative unlock size = tokens scheduled to unlock ÷ current circulating supply × 100%Consider 50 million tokens scheduled to unlock against 100 million circulating and a one-billion cap. That release is just 5% of the cap but 50% of today's circulating supply. If the entire amount enters circulation and market cap remains $50 million, the example token's price falls mathematically from $0.50 to about $0.3333, a 33.3% change—not 50%. Actual market cap is not fixed, and an unlock is not a sell order.An unlock, entry into circulation and a market sale are three separate events.Recipients matter. Team members, early investors, ecosystem programs and network operators have different incentives and restrictions. A treasury distribution might remain held for a long period; a validator may need to sell rewards to cover operating costs. None of those behaviors can be inferred from the allocation label alone. What historical unlock research does—and does not—showThe 2024 low-float launch cycle is a useful warning without requiring a verdict on any individual project. Binance Research's May 2024 report documented the prevalence of low circulating supply paired with high implied valuations. A subsequent fall in valuation cannot by itself identify the cause: launch hype, market conditions, demand and supply expectations all move together.Industry event studies offer evidence of possible unlock-related pressure. 6th Man Ventures reported an analysis of more than 5,000 unlocks across 20 protocols and an adverse association for larger releases. Keyrock's December 2024 study covered more than 16,000 releases and reported that pressure frequently appeared before the event. Neither observation means that an announced unlock mechanically causes a loss.Tokenomist’s 2026 analysis reports a one-month median of −16.02% for newly listed tokens relative to matched non-unlocking peers, versus −2.57% for established tokens (the latter was not statistically significant, p = 0.42). The overall tracked sample was 236 events. That is a reason to pay attention to token age, not proof that a high FDV independently predicts losses.The comparison group is the difficult part. Young altcoins can underperform in ordinary periods as well as around unlocks. BullpenBrief's 2026 study reported 5,664 cliff releases across 186 projects and compared them with ordinary periods. Its reported median 30-day Bitcoin-relative returns were −9.5% after unlocks and −7.5% during controls, a difference of two percentage points. Its seven-day difference was much smaller and the reported bootstrap interval included zero. These are reported results, not an independent replication.BullpenBrief, 2018–July 2026 sample; reported median Bitcoin-relative returns.WindowUnlockControlDifference7 days−2.8%−2.5%−0.3 pp30 days−9.5%−7.5%−2.0 ppFor a reader, the relevant point is that the headline return following an unlock is not the same as an unlock-specific effect. The studies above are industry research, their underlying data and specifications have not been independently reproduced here, and their windows, benchmarks and samples are not interchangeable. A credible test of the high-FDV launch hypothesis would need historical point-in-time float, first-unlock dates, delisted tokens, matched peers, liquidity and market-regime controls, and an untouched validation sample. Without that, I would not assign a price forecast to any FDV threshold. Is a high FDV always bad?No. Emissions can pay for useful network security or infrastructure. A long distribution schedule may limit near-term expansion. Service payments, required collateral, fee-funded buybacks and burns may create economic demand or offset issuance. But the mechanism needs to matter in scale, and network activity must translate into value for the token itself.Two tokens can both have a $1 billion FDV and a $100 million market cap, yet one might triple its circulating supply over the next year while the other expands by only 10%. The first has twenty times the projected growth; neither is automatically fairly or unfairly valued.Staking yields are worth the same skepticism. If a holder retains 15% more tokens over a year while total supply grows 20%, their proportional share changes by (1.15 ÷ 1.20) − 1, or −4.17%. This is not a dollar return, and it excludes fees, taxes and slashing.Inflation-adjusted staking exampleAnnual percentages, assuming all rewards are retained. Measures change in share of total token supply, not purchasing power or investment return.Annual token rewards (%)Annual total supply growth (%)Calculate share change−4.17%Default example shown. Divide one plus reward rate by one plus total supply growth rate, then subtract one. How I would use FDV before buying a tokenI would start with the ratio, not finish with it. The following checks turn the headline number into a due diligence process.CheckWhat to look forSupply basisIs FDV based on maximum or total supply? Can governance change the cap?30-, 90-, 365-day circulation growth(Projected circulation − current circulation) ÷ current circulation. Count net additions, not overlapping release categories.Next cliff and recipientsSize relative to current float, destination allocation and schedule amendments.FDV / annual protocol revenueUse a documented annual period and comparable protocols; distinguish fees from protocol revenue and token-holder revenue.Holder concentrationTop-holder balances divided by a declared supply basis. Separate exchange, bridge and staking custody from beneficial ownership where possible.LiquidityBid depth, spread and slippage for plausible size. Unlock value ÷ average daily spot volume is only a screen, not a measure of exit capacity.Real demandOrganic usage, sustained fees, actual buybacks or burns and token value accrual.For example, a $1 billion FDV and $20 million annual protocol revenue imply a 50× multiple. That is not equivalent to a stock earnings multiple if token holders receive none of the revenue. A $10 million scheduled unlock against $2 million average daily reported spot volume gives a 5× ratio, not a five-day liquidation forecast. Reported volume can be inflated or fragmented, and orders can disappear.For live examples I would use Bitcoin as a capped, predominantly issued asset; a vesting-heavy token such as LayerZero as a schedule case; and Dogecoin as an uncapped contrast. The contrast is between finite issuance, scheduled distribution and ongoing issuance. A current valuation or upcoming release requires a fresh, timestamped snapshot and a verified schedule.The thesis would weaken for a particular token if a verified distribution schedule showed little near-term float growth, ownership were broadly distributed, and economically meaningful demand and resilient liquidity were demonstrated. It would strengthen with concentrated near-term releases, weak value accrual, opaque supply controls or shallow bids. Even then, these are risk considerations rather than a proven trading edge. Frequently asked questionsCan market cap exceed FDV?Not under consistent definitions with the same positive price and a valid broader supply basis. Investigate stale prices, classification differences or supply errors if it appears to do so.Can FDV equal market cap?Yes, when the circulating supply equals the FDV supply basis. For an uncapped token using current total supply, this does not imply zero future issuance.Does FDV predict price?No. It applies the current price to a stated supply figure. Future demand, liquidity and distribution can change both price and market cap.Does a low FDV mean a token is cheap?No. It may indicate a smaller implied valuation, but says nothing conclusive about the token's economic value or market quality.Is FDV money invested in the token?No. It is a multiplication of a marginal market price and a supply estimate, not the sum of historical investment or the amount of cash that could be withdrawn.Do unlocks always cause a price decline?No. Some studies report negative associations, while controlled comparisons suggest smaller effects in some samples. Timing, expectations, recipients and demand matter. The number I would not ignoreFDV is not a prophecy, and it is not a verdict. It is a way to stop mistaking the price of the small slice that trades today for the valuation of the whole potential supply.The number becomes useful when it leads to better questions. Who controls the rest? When can they move it? What does the network actually produce? How much buying interest exists beyond the headline turnover?Those questions matter even when the ratio is one. A token's valuation is a snapshot. Its supply is a process. Sources and scopeThe worked examples, graphics and calculator outputs are hypothetical unless expressly attributed to a dated study. Historical study results are reported from the cited publications, not independently reproduced. Provider conventions and unlock calendars can change; check current definitions and original project records before relying on them. No live valuation snapshot is claimed.CoinMarketCap — Supply methodology.CoinGecko — Supply methodology.Binance Research — Low Float & High FDV (May 2024).6th Man Ventures — Token unlock research (2023).Keyrock — From Locked to Liquidity (December 2024).BullpenBrief — Analysis of 5,664 token unlocks (2026).Tokenomist — Unlock price impact (2026).CoinGecko — Outstanding Token Value methodology.Tokenomist and DefiLlama Unlocks — schedule discovery; DefiLlama Fees — economic activity research.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Fully Diluted Valuation in Crypto: The Supply Behind the Price"
+      },
+      {
+        "tag": "h2",
+        "text": "What is fully diluted valuation (FDV) in crypto?"
+      },
+      {
+        "tag": "h3",
+        "text": "What counts as circulating supply?"
+      },
+      {
+        "tag": "h3",
+        "text": "Why FDV numbers do not always match"
+      },
+      {
+        "tag": "h2",
+        "text": "How to calculate FDV: a worked example"
+      },
+      {
+        "tag": "h3",
+        "text": "FDV and dilution calculator"
+      },
+      {
+        "tag": "h2",
+        "text": "What is a good FDV-to-market-cap ratio?"
+      },
+      {
+        "tag": "h3",
+        "text": "What happens when there is no maximum supply?"
+      },
+      {
+        "tag": "h2",
+        "text": "How token unlocks affect dilution risk"
+      },
+      {
+        "tag": "h2",
+        "text": "What historical unlock research does—and does not—show"
+      },
+      {
+        "tag": "h2",
+        "text": "Is a high FDV always bad?"
+      },
+      {
+        "tag": "h3",
+        "text": "Inflation-adjusted staking example"
+      },
+      {
+        "tag": "h2",
+        "text": "How I would use FDV before buying a token"
+      },
+      {
+        "tag": "h2",
+        "text": "Frequently asked questions"
+      },
+      {
+        "tag": "h3",
+        "text": "Can market cap exceed FDV?"
+      },
+      {
+        "tag": "h3",
+        "text": "Can FDV equal market cap?"
+      },
+      {
+        "tag": "h3",
+        "text": "Does FDV predict price?"
+      },
+      {
+        "tag": "h3",
+        "text": "Does a low FDV mean a token is cheap?"
+      },
+      {
+        "tag": "h3",
+        "text": "Is FDV money invested in the token?"
+      },
+      {
+        "tag": "h3",
+        "text": "Do unlocks always cause a price decline?"
+      },
+      {
+        "tag": "h2",
+        "text": "The number I would not ignore"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources and scope"
+      }
+    ],
+    "links": [
+      {
+        "href": "#definition",
+        "text": "Definition"
+      },
+      {
+        "href": "#calculator",
+        "text": "Calculator"
+      },
+      {
+        "href": "#ratio",
+        "text": "Ratios"
+      },
+      {
+        "href": "#unlocks",
+        "text": "Unlocks"
+      },
+      {
+        "href": "#evidence",
+        "text": "Evidence"
+      },
+      {
+        "href": "#checklist",
+        "text": "Checklist"
+      },
+      {
+        "href": "#faq",
+        "text": "FAQ"
+      },
+      {
+        "href": "https://support.coinmarketcap.com/hc/en-us/articles/360043396252-Supply-Circulating-Total-Max",
+        "text": "CoinMarketCap supply methodology"
+      },
+      {
+        "href": "https://support.coingecko.com/articles/6758974979-Coingecko-supply-methodology",
+        "text": "CoinGecko supply methodology"
+      },
+      {
+        "href": "https://support.coingecko.com/articles/5050659658-introducing-Coingecko-s-outstanding-token-value-otv-metric",
+        "text": "Outstanding Token Value methodology"
+      },
+      {
+        "href": "https://tokenomist.ai/",
+        "text": "Tokenomist"
+      },
+      {
+        "href": "https://defillama.com/unlocks",
+        "text": "DefiLlama Unlocks"
+      },
+      {
+        "href": "https://www.binance.com/en/research/projects/low-float-and-high-fdv-how-did-we-get-here",
+        "text": "Binance Research's May 2024 report"
+      },
+      {
+        "href": "https://6thman.ventures/writing/token-unlocks",
+        "text": "6th Man Ventures"
+      },
+      {
+        "href": "https://keyrock.com/from-locked-to-liquidity-what-16000-token-unlocks-teach-us/",
+        "text": "Keyrock's December 2024 study"
+      },
+      {
+        "href": "https://tokenomist.ai/learn/glossary-term/unlock-price-impact",
+        "text": "Tokenomist’s 2026 analysis"
+      },
+      {
+        "href": "https://bullpenbrief.com/we-tested-5664-token-unlocks-the-dump-is-mostly-a-myth/",
+        "text": "BullpenBrief's 2026 study"
+      },
+      {
+        "href": "https://support.coinmarketcap.com/hc/en-us/articles/360043396252-Supply-Circulating-Total-Max",
+        "text": "CoinMarketCap — Supply methodology"
+      },
+      {
+        "href": "https://support.coingecko.com/articles/6758974979-Coingecko-supply-methodology",
+        "text": "CoinGecko — Supply methodology"
+      },
+      {
+        "href": "https://www.binance.com/en/research/projects/low-float-and-high-fdv-how-did-we-get-here",
+        "text": "Binance Research — Low Float & High FDV (May 2024)"
+      },
+      {
+        "href": "https://6thman.ventures/writing/token-unlocks",
+        "text": "6th Man Ventures — Token unlock research (2023)"
+      },
+      {
+        "href": "https://keyrock.com/from-locked-to-liquidity-what-16000-token-unlocks-teach-us/",
+        "text": "Keyrock — From Locked to Liquidity (December 2024)"
+      },
+      {
+        "href": "https://bullpenbrief.com/we-tested-5664-token-unlocks-the-dump-is-mostly-a-myth/",
+        "text": "BullpenBrief — Analysis of 5,664 token unlocks (2026)"
+      },
+      {
+        "href": "https://tokenomist.ai/learn/glossary-term/unlock-price-impact",
+        "text": "Tokenomist — Unlock price impact (2026)"
+      },
+      {
+        "href": "https://support.coingecko.com/articles/5050659658-introducing-Coingecko-s-outstanding-token-value-otv-metric",
+        "text": "CoinGecko — Outstanding Token Value methodology"
+      },
+      {
+        "href": "https://tokenomist.ai/",
+        "text": "Tokenomist"
+      },
+      {
+        "href": "https://defillama.com/unlocks",
+        "text": "DefiLlama Unlocks"
+      },
+      {
+        "href": "https://defillama.com/fees",
+        "text": "DefiLlama Fees"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Market cap values the circulating supply. FDV reveals a broader valuation, but the unlock calendar, token economics and market liquidity determine what that gap really means."
+      },
+      {
+        "tag": "p",
+        "text": "Educational analysis, not investment, legal or tax advice. Crypto assets can lose their entire value. Illustrative calculations are not price forecasts."
+      },
+      {
+        "tag": "p",
+        "text": "Imagine a token trading for fifty cents. Its market cap is $50 million. It looks small enough to have plenty of room to grow. Then another number appears on the same screen: fully diluted valuation, $500 million."
+      },
+      {
+        "tag": "p",
+        "text": "Nothing about the token price has changed. The difference is supply. Only one tenth of the stated maximum is circulating, and the market's current marginal price has been applied to all of it."
+      },
+      {
+        "tag": "p",
+        "text": "That is where I think the useful investigation begins. A low unit price is not evidence of cheapness, and a large fully diluted valuation is not proof that a token is overpriced. The gap tells me where to look next: how much supply remains outside circulation, when it might become available, who controls it, and whether there is a credible economic reason for buyers to absorb it."
+      },
+      {
+        "tag": "p",
+        "text": "Fully diluted valuation is the current token price multiplied by a broader supply figure, commonly maximum supply or total supply depending on the asset and data provider. Market capitalization instead uses circulating supply."
+      },
+      {
+        "tag": "p",
+        "text": "Market cap = current token price × circulating supply"
+      },
+      {
+        "tag": "p",
+        "text": "Maximum-supply FDV = current token price × maximum supply"
+      },
+      {
+        "tag": "p",
+        "text": "Total-supply FDV = current token price × total supply"
+      },
+      {
+        "tag": "p",
+        "text": "Think of a startup with outstanding shares and additional shares reserved for employees and investors. A fully diluted share valuation includes those potential shares at an assumed price. Crypto has a similar supply calculation, but a token is not necessarily equity: it may confer no claim to profits, assets or legal ownership of a business. And the current price need not survive the expansion of supply."
+      },
+      {
+        "tag": "p",
+        "text": "Circulating supply is an estimate of tokens available for public circulation, not simply the number recorded on a blockchain. Total supply generally counts issued tokens net of permanent burns. Maximum supply is a finite issuance ceiling under the relevant supply rules, where one exists."
+      },
+      {
+        "tag": "p",
+        "text": "For a practical starting point, compare the published CoinMarketCap supply methodology and CoinGecko supply methodology. Supply classifications can differ even for the same contract."
+      },
+      {
+        "tag": "p",
+        "text": "CoinMarketCap's general supply framework distinguishes maximum-supply valuation from minted supply valuation. CoinGecko's Outstanding Token Value methodology explicitly describes FDV using total supply. Its own explanation also discusses maximum theoretical valuation, so verify the actual supply fields rather than assuming identical conventions. DefiLlama is another useful dashboard, but its FDV should not be assumed to be an independently calculated estimate without confirming the upstream source. These are reasons to inspect the metric definition and the actual asset fields before comparing platforms, not to assume every endpoint uses one universal rule."
+      },
+      {
+        "tag": "p",
+        "text": "Suppose a token trades at $1, with 100 million circulating, 400 million issued and a maximum of one billion. Its market cap is $100 million; total-supply valuation is $400 million; maximum-supply FDV is $1 billion. The latter is 150% higher than the former. No price movement is required."
+      },
+      {
+        "tag": "p",
+        "text": "Differences can also reflect price aggregation, update times, burns, migrations and disputed circulation. Compare like with like; agreement between two dashboards sharing an upstream data source is not independent corroboration."
+      },
+      {
+        "tag": "p",
+        "text": "At $0.50 per token, with 100 million circulating and a one-billion-token cap, the market cap is $50 million and FDV is $500 million. The FDV multiple is 10×; 10% of the maximum supply is circulating."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Illustrative supply breakdown, not observed market data. The full bar represents one billion potential tokens."
+      },
+      {
+        "tag": "p",
+        "text": "All quantities are in millions of tokens; price is USD per token. Future circulating additions are assumed to enter circulation in full. The future market cap change is a user-selected scenario, not a forecast. For capped assets the assumed cap remains fixed."
+      },
+      {
+        "tag": "p",
+        "text": "Maximum-supply FDV includes the stated unissued supply."
+      },
+      {
+        "tag": "p",
+        "text": "JavaScript is disabled. The values above show the default worked example; use the formulas below to calculate other scenarios."
+      },
+      {
+        "tag": "p",
+        "text": "Scenario price = current market cap × (1 + assumed market cap change) ÷ future circulating supply. Market cap growth is not equivalent to capital inflows. No fees, burns or other supply changes are modeled."
+      },
+      {
+        "tag": "p",
+        "text": "With the same positive price in both calculations, the price cancels. The multiple is simply the FDV supply basis divided by circulating supply. This is an exact supply relationship, not a statistical risk model."
+      },
+      {
+        "tag": "p",
+        "text": "FDV multiple = FDV ÷ market cap = stated supply basis ÷ circulating supply"
+      },
+      {
+        "tag": "p",
+        "text": "Potential supply increase = (FDV multiple − 1) × 100%"
+      },
+      {
+        "tag": "caption",
+        "text": "Calculated supply exposure if all remaining stated supply enters circulation."
+      },
+      {
+        "tag": "p",
+        "text": "I would use 2× as an easy-to-understand screening boundary: above it, less than half of the stated supply is circulating. A 5× multiple represents a much larger overhang. But those are mathematical descriptions and editorial screening choices, not validated buy or sell thresholds. Even 1.5× allows a 50% increase in circulation."
+      },
+      {
+        "tag": "p",
+        "text": "Imagine one token at 1.4× with all remaining supply due within a year, and another at 5× with only 5% projected circulating growth during that year. The first has eight times the near-term supply expansion despite the smaller lifetime gap. The ratio tells me the size of the reservoir; the schedule tells me how fast it may drain."
+      },
+      {
+        "tag": "p",
+        "text": "A lifetime maximum-supply FDV has no finite value for an uncapped asset. A provider may instead use today's total supply, which does not count coins that have yet to be issued. Bitcoin's finite 21-million supply ceiling and Dogecoin's ongoing mining issuance illustrate why a similar displayed ratio can mean very different things. At an assumed reward of 10,000 DOGE per block and one block per minute, the annual issuance arithmetic is 5.256 billion DOGE; actual block intervals vary. Ethereum also has no fixed maximum; its net supply depends on issuance and burns."
+      },
+      {
+        "tag": "p",
+        "text": "For uncapped assets I would replace the lifetime comparison with a defined horizon: projected new issuance minus burns, divided by starting supply. A 100% market cap-to-FDV ratio does not establish that future dilution is zero."
+      },
+      {
+        "tag": "p",
+        "text": "Buybacks also deserve care. A purchase changes ownership, not total supply, unless the purchased tokens are permanently burned. A burn of non-circulating tokens can increase the circulation ratio without improving demand; a burn of circulating tokens can reduce it. The ratio has no automatic bullish or bearish direction."
+      },
+      {
+        "tag": "p",
+        "text": "Vesting controls when an allocation becomes available. A cliff is an initial waiting period followed by a release; linear vesting releases tokens at a predetermined rate over time. A schedule can combine both. A cliff need not release the entire allocation."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Hypothetical cumulative releases: rust = single cliff at month six; teal = linear; dashed blue = cliff at month three followed by linear releases. All schedules end at 120 million tokens."
+      },
+      {
+        "tag": "p",
+        "text": "Start with Tokenomist or DefiLlama Unlocks. Then compare the schedule with official project tokenomics, governance amendments and identifiable vesting contracts. The classification of daily versus discrete releases may vary between calendars."
+      },
+      {
+        "tag": "p",
+        "text": "Relative unlock size = tokens scheduled to unlock ÷ current circulating supply × 100%"
+      },
+      {
+        "tag": "p",
+        "text": "Consider 50 million tokens scheduled to unlock against 100 million circulating and a one-billion cap. That release is just 5% of the cap but 50% of today's circulating supply. If the entire amount enters circulation and market cap remains $50 million, the example token's price falls mathematically from $0.50 to about $0.3333, a 33.3% change—not 50%. Actual market cap is not fixed, and an unlock is not a sell order."
+      },
+      {
+        "tag": "p",
+        "text": "An unlock, entry into circulation and a market sale are three separate events."
+      },
+      {
+        "tag": "p",
+        "text": "Recipients matter. Team members, early investors, ecosystem programs and network operators have different incentives and restrictions. A treasury distribution might remain held for a long period; a validator may need to sell rewards to cover operating costs. None of those behaviors can be inferred from the allocation label alone."
+      },
+      {
+        "tag": "p",
+        "text": "The 2024 low-float launch cycle is a useful warning without requiring a verdict on any individual project. Binance Research's May 2024 report documented the prevalence of low circulating supply paired with high implied valuations. A subsequent fall in valuation cannot by itself identify the cause: launch hype, market conditions, demand and supply expectations all move together."
+      },
+      {
+        "tag": "p",
+        "text": "Industry event studies offer evidence of possible unlock-related pressure. 6th Man Ventures reported an analysis of more than 5,000 unlocks across 20 protocols and an adverse association for larger releases. Keyrock's December 2024 study covered more than 16,000 releases and reported that pressure frequently appeared before the event. Neither observation means that an announced unlock mechanically causes a loss."
+      },
+      {
+        "tag": "p",
+        "text": "Tokenomist’s 2026 analysis reports a one-month median of −16.02% for newly listed tokens relative to matched non-unlocking peers, versus −2.57% for established tokens (the latter was not statistically significant, p = 0.42). The overall tracked sample was 236 events. That is a reason to pay attention to token age, not proof that a high FDV independently predicts losses."
+      },
+      {
+        "tag": "p",
+        "text": "The comparison group is the difficult part. Young altcoins can underperform in ordinary periods as well as around unlocks. BullpenBrief's 2026 study reported 5,664 cliff releases across 186 projects and compared them with ordinary periods. Its reported median 30-day Bitcoin-relative returns were −9.5% after unlocks and −7.5% during controls, a difference of two percentage points. Its seven-day difference was much smaller and the reported bootstrap interval included zero. These are reported results, not an independent replication."
+      },
+      {
+        "tag": "caption",
+        "text": "BullpenBrief, 2018–July 2026 sample; reported median Bitcoin-relative returns."
+      },
+      {
+        "tag": "p",
+        "text": "For a reader, the relevant point is that the headline return following an unlock is not the same as an unlock-specific effect. The studies above are industry research, their underlying data and specifications have not been independently reproduced here, and their windows, benchmarks and samples are not interchangeable. A credible test of the high-FDV launch hypothesis would need historical point-in-time float, first-unlock dates, delisted tokens, matched peers, liquidity and market-regime controls, and an untouched validation sample. Without that, I would not assign a price forecast to any FDV threshold."
+      },
+      {
+        "tag": "p",
+        "text": "No. Emissions can pay for useful network security or infrastructure. A long distribution schedule may limit near-term expansion. Service payments, required collateral, fee-funded buybacks and burns may create economic demand or offset issuance. But the mechanism needs to matter in scale, and network activity must translate into value for the token itself."
+      },
+      {
+        "tag": "p",
+        "text": "Two tokens can both have a $1 billion FDV and a $100 million market cap, yet one might triple its circulating supply over the next year while the other expands by only 10%. The first has twenty times the projected growth; neither is automatically fairly or unfairly valued."
+      },
+      {
+        "tag": "p",
+        "text": "Staking yields are worth the same skepticism. If a holder retains 15% more tokens over a year while total supply grows 20%, their proportional share changes by (1.15 ÷ 1.20) − 1, or −4.17%. This is not a dollar return, and it excludes fees, taxes and slashing."
+      },
+      {
+        "tag": "p",
+        "text": "Annual percentages, assuming all rewards are retained. Measures change in share of total token supply, not purchasing power or investment return."
+      },
+      {
+        "tag": "p",
+        "text": "−4.17%"
+      },
+      {
+        "tag": "p",
+        "text": "Default example shown. Divide one plus reward rate by one plus total supply growth rate, then subtract one."
+      },
+      {
+        "tag": "p",
+        "text": "I would start with the ratio, not finish with it. The following checks turn the headline number into a due diligence process."
+      },
+      {
+        "tag": "p",
+        "text": "For example, a $1 billion FDV and $20 million annual protocol revenue imply a 50× multiple. That is not equivalent to a stock earnings multiple if token holders receive none of the revenue. A $10 million scheduled unlock against $2 million average daily reported spot volume gives a 5× ratio, not a five-day liquidation forecast. Reported volume can be inflated or fragmented, and orders can disappear."
+      },
+      {
+        "tag": "p",
+        "text": "For live examples I would use Bitcoin as a capped, predominantly issued asset; a vesting-heavy token such as LayerZero as a schedule case; and Dogecoin as an uncapped contrast. The contrast is between finite issuance, scheduled distribution and ongoing issuance. A current valuation or upcoming release requires a fresh, timestamped snapshot and a verified schedule."
+      },
+      {
+        "tag": "p",
+        "text": "The thesis would weaken for a particular token if a verified distribution schedule showed little near-term float growth, ownership were broadly distributed, and economically meaningful demand and resilient liquidity were demonstrated. It would strengthen with concentrated near-term releases, weak value accrual, opaque supply controls or shallow bids. Even then, these are risk considerations rather than a proven trading edge."
+      },
+      {
+        "tag": "p",
+        "text": "Not under consistent definitions with the same positive price and a valid broader supply basis. Investigate stale prices, classification differences or supply errors if it appears to do so."
+      },
+      {
+        "tag": "p",
+        "text": "Yes, when the circulating supply equals the FDV supply basis. For an uncapped token using current total supply, this does not imply zero future issuance."
+      },
+      {
+        "tag": "p",
+        "text": "No. It applies the current price to a stated supply figure. Future demand, liquidity and distribution can change both price and market cap."
+      },
+      {
+        "tag": "p",
+        "text": "No. It may indicate a smaller implied valuation, but says nothing conclusive about the token's economic value or market quality."
+      },
+      {
+        "tag": "p",
+        "text": "No. It is a multiplication of a marginal market price and a supply estimate, not the sum of historical investment or the amount of cash that could be withdrawn."
+      },
+      {
+        "tag": "p",
+        "text": "No. Some studies report negative associations, while controlled comparisons suggest smaller effects in some samples. Timing, expectations, recipients and demand matter."
+      },
+      {
+        "tag": "p",
+        "text": "FDV is not a prophecy, and it is not a verdict. It is a way to stop mistaking the price of the small slice that trades today for the valuation of the whole potential supply."
+      },
+      {
+        "tag": "p",
+        "text": "The number becomes useful when it leads to better questions. Who controls the rest? When can they move it? What does the network actually produce? How much buying interest exists beyond the headline turnover?"
+      },
+      {
+        "tag": "p",
+        "text": "Those questions matter even when the ratio is one. A token's valuation is a snapshot. Its supply is a process."
+      },
+      {
+        "tag": "p",
+        "text": "The worked examples, graphics and calculator outputs are hypothetical unless expressly attributed to a dated study. Historical study results are reported from the cited publications, not independently reproduced. Provider conventions and unlock calendars can change; check current definitions and original project records before relying on them. No live valuation snapshot is claimed."
+      },
+      {
+        "tag": "li",
+        "text": "CoinMarketCap — Supply methodology."
+      },
+      {
+        "tag": "li",
+        "text": "CoinGecko — Supply methodology."
+      },
+      {
+        "tag": "li",
+        "text": "Binance Research — Low Float & High FDV (May 2024)."
+      },
+      {
+        "tag": "li",
+        "text": "6th Man Ventures — Token unlock research (2023)."
+      },
+      {
+        "tag": "li",
+        "text": "Keyrock — From Locked to Liquidity (December 2024)."
+      },
+      {
+        "tag": "li",
+        "text": "BullpenBrief — Analysis of 5,664 token unlocks (2026)."
+      },
+      {
+        "tag": "li",
+        "text": "Tokenomist — Unlock price impact (2026)."
+      },
+      {
+        "tag": "li",
+        "text": "CoinGecko — Outstanding Token Value methodology."
+      },
+      {
+        "tag": "li",
+        "text": "Tokenomist and DefiLlama Unlocks — schedule discovery; DefiLlama Fees — economic activity research."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Token category",
+          "Typical treatment"
+        ],
+        [
+          "Public holdings",
+          "Included in circulating supply."
+        ],
+        [
+          "Locked team and investor allocations",
+          "Excluded from circulation; included in total supply if already minted."
+        ],
+        [
+          "Unlocked treasury or insider reserves",
+          "May still be excluded based on classification and intended use."
+        ],
+        [
+          "Publicly owned staked tokens",
+          "May remain circulating; restrictions and provider rules matter."
+        ],
+        [
+          "Permanent burns",
+          "Removed from usable supply; the effect on the supply cap depends on whether replacement issuance is permitted."
+        ],
+        [
+          "Unminted tokens",
+          "Excluded from circulating and total supply."
+        ]
+      ],
+      [
+        [
+          "FDV / market cap",
+          "Circulating share",
+          "Potential increase"
+        ],
+        [
+          "1×",
+          "100%",
+          "0%"
+        ],
+        [
+          "1.5×",
+          "66.7%",
+          "50%"
+        ],
+        [
+          "2×",
+          "50%",
+          "100%"
+        ],
+        [
+          "5×",
+          "20%",
+          "400%"
+        ],
+        [
+          "10×",
+          "10%",
+          "900%"
+        ],
+        [
+          "20×",
+          "5%",
+          "1,900%"
+        ]
+      ],
+      [
+        [
+          "Window",
+          "Unlock",
+          "Control",
+          "Difference"
+        ],
+        [
+          "7 days",
+          "−2.8%",
+          "−2.5%",
+          "−0.3 pp"
+        ],
+        [
+          "30 days",
+          "−9.5%",
+          "−7.5%",
+          "−2.0 pp"
+        ]
+      ],
+      [
+        [
+          "Check",
+          "What to look for"
+        ],
+        [
+          "Supply basis",
+          "Is FDV based on maximum or total supply? Can governance change the cap?"
+        ],
+        [
+          "30-, 90-, 365-day circulation growth",
+          "(Projected circulation − current circulation) ÷ current circulation. Count net additions, not overlapping release categories."
+        ],
+        [
+          "Next cliff and recipients",
+          "Size relative to current float, destination allocation and schedule amendments."
+        ],
+        [
+          "FDV / annual protocol revenue",
+          "Use a documented annual period and comparable protocols; distinguish fees from protocol revenue and token-holder revenue."
+        ],
+        [
+          "Holder concentration",
+          "Top-holder balances divided by a declared supply basis. Separate exchange, bridge and staking custody from beneficial ownership where possible."
+        ],
+        [
+          "Liquidity",
+          "Bid depth, spread and slippage for plausible size. Unlock value ÷ average daily spot volume is only a screen, not a measure of exit capacity."
+        ],
+        [
+          "Real demand",
+          "Organic usage, sustained fees, actual buybacks or burns and token value accrual."
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 2,
+    "svgSha256": [
+      "3b9f0684a7680aa0e0be4b24fb65d6f8227f64efd467ee0bdb57ea91c80abc3a",
+      "4235c900cdb68b064e3c7c1272de38a64225e25a5d9ddc9ce6780dd46d90525c"
+    ],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 1,
+    "scriptSha256": [
+      "4eff1b46924ed024050690f48c93fb26123460b4e87e96a7d4b6eec2dc587806"
+    ]
+  },
   "bitcoin-exhaustion-test": {
     "text": "Independent Market Notes / Market structureBitcoin’s Exhaustion Test: A Bottom or Another Liquidation Trap?Bitcoin is testing former monthly support as institutional redemptions, fragile leverage and expensive downside insurance collide. The real question is whether the market can absorb the next shock.November 30, 2026 · Market investigation · BTC · All observations are dated snapshots; times are UTC unless noted. The most seductive argument for a Bitcoin bottom is that the sellers have already done their worst. Extreme fear, a sharp reduction in open interest and a market that has stopped falling at the same pace all make that argument sound reasonable. Yet a market can run out of forced sellers temporarily without finding a durable source of demand. That distinction is what interests me about the final day of November. Bitcoin is near $59,000 after trading above $81,000 earlier in the month. Some short-term holders appear to be realizing fewer losses, while institutional redemptions continue. Perpetual funding is mildly positive, but downside insurance remains expensive. Altcoins have beaten Bitcoin in relative terms even as most of them have lost money. Taken together, these observations describe a market under stress, not a market that has conclusively turned. My thesis is narrower than a call for another crash: the conditions for stabilization are emerging, but the evidence for lasting absorption is incomplete. The next adverse event may reveal whether November’s decline has transferred risk to stronger hands or merely left a new set of leveraged buyers exposed. Capitulation is a process, not a price On November 29, a CoinGlass-derived short-term-holder snapshot put the cohort’s realized price at $71,783 and its spent-output profit ratio (SOPR) at 0.98717. At a roughly $60,000 spot reference, Bitcoin was about 16% below that cost basis. SOPR below one means that the outputs being spent were, in aggregate under that metric’s definition, moving at a loss. It does not identify the beneficial owners or establish that every transfer was a market sale. The more interesting observation is the change in the rate of loss-taking. A Black Almanak series using Bitstamp price references reported a large decline in net short-term-holder losses late in the week. Losses on November 29 were approximately 79% smaller than on November 25, despite price remaining near the lows. The intervening November 27 deterioration matters: this is not a monotonic recovery, and the weekend may partly explain lower activity. Short-term-holder net realized losses23406.25M24516.38M25707.87M2629.19M27539.45M28199.8M29151.99MUSD millions, daily net losses expressed as positive magnitudes, November 23–29, 2026. Reported by Black Almanak; November 30 update at 07:30. Net losses are not interchangeable with gross realized losses.Date (Nov.)Net P&L ($M)BTC price ($)23−406.2561,209.3224−516.3859,743.5025−707.8760,382.1126−29.1960,492.3727−539.4559,871.5028−199.8059,317.9929−151.9959,942.10 What would persuade me is a comparable retest that generates less gross realized loss, fewer loss-taking exchange inflows and better spot absorption. A sustained return of SOPR above one would add evidence that sellers can transact profitably; a reclaim of the short-term-holder cost basis would be stronger still. A break-even rejection would suggest that underwater holders are using rallies to escape. For a more robust comparison, I would normalize gross cohort losses by realized capitalization and examine the resulting series against its trailing distribution, rather than rely on raw dollars alone. The absence of fresh selling is not the same thing as the presence of fresh demand. The institutional seller has no name tag The distinction is particularly important in the ETF market. Farside and related fund-flow aggregations put Thanksgiving-week net outflows from IBIT at $1.342 billion, compared with $1.643 billion across US spot Bitcoin ETFs and roughly $1.930 billion across Bitcoin and Ethereum funds combined. The widely discussed $1.9 billion figure should therefore not be assigned to IBIT alone for that week. November redemptions through November 27IBIT4.83BOther BTC ETFs0.95BUSD billions, reported November month-to-date net outflows. IBIT: $4.83B; other US spot BTC ETFs combined: $0.95B; total: $5.78B. IBIT accounted for approximately 81.6% of Thanksgiving-week Bitcoin ETF net withdrawals. Who is behind those withdrawals matters more than the headline number. BitGo’s November 24 review of third-quarter filings identified substantial hedge-fund buying, concentrated among large multi-strategy managers, as well as a significant increase in Wells Fargo’s reported IBIT holdings. But September holdings cannot identify November sellers. Much of the ETF market sits outside the disclosed 13F universe, and even a disclosed reduction in holdings would not reveal the accompanying hedge. A market-neutral fund that owns an ETF and shorts futures can exit both legs when the carry no longer compensates for financing and capital costs. That selling has a natural endpoint. Year-end balance-sheet contraction and tax-loss harvesting may persist through December. A reduction in advisers’ target allocations is a different phenomenon: it could continue through multiple reporting periods. Routine fixed-weight rebalancing, by contrast, would ordinarily require buying an asset that has underperformed the rest of the portfolio. Visible CME leveraged-fund positioningTime series025005000750010000Oct 27Nov 3Nov 10Nov 17Red: gross shorts · Blue: gross longs2026 report dateGross shortsGross longsNet shortsOct 279,8665,8873,979Nov 37,7055,1142,591Nov 107,5826,3391,243Nov 177,4756,2641,211CFTC Traders in Financial Futures, standard five-BTC contracts, futures only. Selected earlier counts reconstructed from weekly changes. Gross shorts fell 24.2%; net shorts fell 69.6%, partly because longs increased. At a constant illustrative price of $60,000, the gross short contraction of 2,391 contracts represents $717.3 million of BTC-equivalent notional. It is not a matched transaction record. The time window differs from the ETF withdrawal window, and the calculation omits micro futures, offshore derivatives and swaps. Bitfinex also reported an approximately 12% decline in CME BTC-equivalent open interest between November 16 and 25. November futures expiry on the 27th complicates the interpretation: contracts may have expired before replacement positions were opened. I regard hedge unwinds as a plausible contributor, not a sufficient explanation. The useful test is the first post-expiry week. If redemptions persist while gross futures shorts stabilize, directional withdrawal becomes a more credible interpretation. If both stabilize together, the finite-supply explanation gains weight. In-kind ETF redemptions also need not generate immediate market sales; the transfer mechanism and ultimate economic seller are separate questions. Basis-trade economicsIllustrative annualized carry, not current CME or financing quotes.Gross basis (%)Financing (%)Other carrying costs (%)Net carry: 0.50% annualized. Positive funding can be a false confession One tempting explanation for renewed positive perpetual funding during extreme fear is that dip-buyers are opening fresh longs into resistance. Another is that shorts are closing. Neither follows from funding alone: every open contract has a long and a short, and funding includes formulaic interest and premium adjustments. A five-contract public snapshot at 13:12 on November 30 produced an open-interest-weighted funding estimate of +0.00272% per eight hours. Hyperliquid supplied approximately 58% of the net positive reading in that sample despite accounting for roughly 16% of its open interest. Bybit was negative. Earlier cross-venue snapshots had shown Hyperliquid negative too; timing and provider definitions prevent a clean inference about the cause of the change. A five-contract funding blendContractOI ($B)Funding / 8h (%)Weighted contribution (percentage points)Binance BTCUSDT5.96+0.0023+0.000951Bybit BTCUSDT4.15−0.0019−0.000547Hyperliquid BTC2.27+0.0100+0.001575OKX BTCUSDT1.92+0.0051+0.000679Coinbase BTCUSD0.11419+0.0080+0.000063AlertaChart, November 30, 13:12. Rounded inputs; contributions sum to approximately +0.00272%. Not a complete global index. Dated futures do not pay perpetual funding. OKX provides the clearest counterexample to the simple long-crowding story. At 13:55–13:56, both the USDT-margined and inverse BTC perpetuals had positive indicative eight-hour funding while their reported premium indices were negative. OKX BTC perpetuals, November 30, 13:55–13:56MetricUSDT-marginedCoin-marginedOI$1.900B$676.0MIndicative funding / 8h+0.00450%+0.00728%Prior settled funding+0.00566%+0.00815%Premium index−0.03983%−0.03566%Interest component+0.0100%+0.0100% The calculated two-contract weighted rate was +0.00523%. This is mild positive funding, not proof of an aggressive long premium. The formula allows a positive payment even while the premium measure is negative. More useful evidence would be rising contract-denominated OI and aggressive perpetual buying without corresponding spot buying or price appreciation. Rising price with falling OI would instead be consistent with short covering. Both can happen on different venues at the same time. The first sweep and the larger cascade may point in opposite directions At 14:26:55, the OKX spot midpoint was $59,009.95. In a sample of the first 35 price levels per side, the displayed asks within one basis point of the linear BTC perpetual midpoint were considerably thinner than bids. The inverse perpetual showed the opposite configuration. Immediate displayed depthOKX instrumentBids ($)Asks ($)BTC-USDT perpetual1,082,348390,618BTC-USDT spot78,86531,470BTC-USD inverse perpetual9,84069,280Linear bids1,082,348Linear asks390,618Spot bids78,865Spot asks31,470Inverse bids9,840Inverse asks69,280November 30, 14:26:54–55. USD-equivalent notional, within one basis point of each midpoint; sampled levels only. Displayed depth is not guaranteed executable liquidity. No inference about full-path cost is justified from this narrow band. That suggests that the initial upward displacement may be easier on the sampled spot and linear books. But the next meaningful liquidation zones are hundreds of dollars away, not six dollars away. A projected liquidation is also not a resting order. Coinperps’ Binance model identified major concentrations around $60,756 above and $57,854 below, with total modeled long liquidation exposure of $271.8 million versus $248.6 million for shorts. On Hyperliquid, Liqwall’s 14:12 snapshot reported $31.9 million of long liquidation exposure within 2% of the reference price against only $2.7 million of shorts. Blockmetric’s 13:52 snapshot also showed downside asymmetry within 5%, although the providers cover the same underlying venue and cannot be summed. Conditional Hyperliquid liquidation concentrations$61,400 / short+1.5M$61,300 / short+2.7M$61,200 / short+2.4M$60,300 / short+1.7M$60,200 / short+1.3M$57,100 / long15.8M$57,000 / long11.2M$56,900 / long6.7M$56,800 / long7.5M$56,300 / long15.8M$55,200 / long56.2MLiqwall, November 30, 14:12; reference $58,980. Selected strike-area buckets, USD millions. Position margin, closures and liquidation execution can alter these estimates.Price ($)SideExposure ($M)61,400Short1.561,300Short2.761,200Short2.460,300Short1.760,200Short1.357,100Long15.857,000Long11.256,900Long6.756,800Long7.556,300Long15.855,200Long56.2 My preferred liquidity diagnostic would compare projected liquidation exposure within a given distance with cumulative opposing displayed depth over the same path, on the same venue and at the same time. No such synchronized full-path observation is established here. Rising turnover, even if the reported 30% day-over-day increase is accurate, does not necessarily imply better liquidity. A book can become thinner precisely because aggressive orders are consuming it faster than market makers replenish it. The options market is pricing fear, not necessarily enough variance The options surface offers a different kind of evidence. Spot tells us where trades clear; options tell us what market participants are willing to pay to transfer uncertain future outcomes. On November 30, the Deribit-derived 25-delta risk reversal was negative at every sampled maturity. Using call implied volatility minus put implied volatility, the one-day reading was −9.38 volatility points, compared with −7.91 for one week and −5.21 for one year. Downside skew across maturities1D-9.38 pts1W-7.91 pts1M-8.09 pts2M-7.53 pts3M-7.29 pts6M-5.77 pts1Y-5.21 ptsGEX Monitor, November 30, 08:13. Call-minus-put 25-delta risk reversal, volatility points. Negative values indicate richer put implied volatility. December quarterly options presented a particularly revealing smile: a reported 55.3% implied volatility at the 25-delta put, 50.0% at the money and 47.6% at the 25-delta call. Investors are paying more for downside protection than comparable upside participation. Yet the quarter’s reported outstanding call notional exceeds its put notional, a reminder that legacy positions and current marginal pricing are different things. Volatility is expected to cool after the immediate stressTime series4045505560Dec 2Dec 25Jan 29Mar 26Jun 25Sep 24ATM IV (%)ExpiryATM IV (%)Event windowDec 258.1Immediate stressDec 356.3Early-week dataDec 455.3ISM Services, before payrollsDec 1154.0Payrolls and FOMCDec 1851.4Post-FOMC adjustmentDec 2549.1Quarterly and BOJJan 29, 202746.2Post-year-endFeb 2645.8—Mar 2646.1—Jun 2546.0—Sep 2446.4—f1ow / Deribit, November 30, 11:07. Annualized at-the-money implied volatility. Date spacing is chronological. The December 4 contract expires at 08:00 UTC, before that day’s US employment release. The curve is inverted. Using the approximate variance-time relationship between ATM expirations, the implied volatility for the interval from December 11 to December 25 is around 45%, and around 44% from Christmas expiry to January 29. Those are indicative forward-volatility estimates, not tradable variance-swap quotes. What stands out to me is the assumption of normalization. Several of the unresolved risks in this market are unlikely to respect an options expiration calendar. To put the pricing in context, completed OKX spot candles through the November 29 16:00 close yield the following historical volatilities. The estimator is the sample standard deviation of daily log returns, annualized by multiplying by the square root of 365. The short-horizon estimates are naturally noisy. Implied volatility against trailing realized volatility7d IV53.2%7d RV60.25%25d IV49.1%25d RV49.12%30d ATM IV48.2%30d RV47.88%30d DVOL53.87%Horizon / measureIV (%)RV (%)IV − RV (points)Approx. 7 days53.2060.25−7.05December quarterly (~25 days)49.1049.12−0.0230-day ATM48.2047.88+0.3230-day DVOL53.8747.88+5.99IV observations from Maza, f1ow and GEX Monitor, November 30; RV derived from OKX daily closes. The 30-day DVOL index is not an ATM quote. Snapshots and pricing constructs differ. Realized volatility was 52.15% over 14 days and 41.25% over 60 days, compared with 60.25% over seven days. Using an annualized root-mean-square return estimator rather than demeaned sample volatility gives 55.93%, 53.04% and 49.85% for seven, 25 and 30 days respectively. The short-dated discount survives that change; the quarterly assessment moves from roughly flat to modestly discounted. Implied volatility can therefore be historically elevated and still inexpensive relative to the most recent movement. The key word is recent. A buyer of volatility is purchasing the future, not the last seven days. Without a forecast of future realized variance and executable option and hedge costs, this is a relative valuation observation rather than a proven trading edge. December expiry: approximate implied moveSymmetric, square-root-of-time approximation; ignores skew, jumps, forward basis and fat tails. Not a calibrated probability interval.BTC reference price ($)Annualized IV (%)Days to expiryImplied move: ±12.77%; approximate range $51,498–$66,522. Negative gamma is an amplifier, not a direction GEX Monitor’s November 30 model estimated negative gamma across several nearby strikes, with the largest negative reading at $58,000. Its aggregate estimate was −$78.25 million under the provider’s convention. Two estimates placed the gamma flip around $61,500; Maza’s whole-book model placed it nearer $63,917. These are not independent observations of actual dealer books. Public open interest does not establish who owns the options, who is short them, or how dealers hedge across venues. Deribit’s public OI reporting was also subject to an eight-hour delay under its November 10 release changes. Selected modeled gamma concentrations$65,000+1.32M$64,000+1.28M$62,000-4.22M$60,000-22.97M$58,000-34.39M$55,000-9.9M$50,000-7.65MGEX Monitor, November 30, 08:13. USD millions under the provider’s exposure convention; selected strikes across expirations, not the December quarterly alone. Dealer signs are modeled, not directly observed. If the dealer community is net short gamma and actively delta-hedging, falling spot can induce additional hedge sales and rising spot can induce hedge purchases. Either direction can accelerate. The area around $58,000 is important because it overlaps the earlier perpetual liquidation model and former monthly support. But an upside squeeze could also intensify before price reaches the estimated gamma-transition region. I would not turn a modeled gamma flip into a precise trading barrier. Two macro clocks: the yen and the American rate curve The danger of the current structure is that the catalyst need not come from crypto. A November 30 Reuters snapshot put USD/JPY at 159.64, close to the psychologically important 160 level. A break above 160 is not automatically bearish for Bitcoin. A disorderly reversal, whether from official intervention or a repricing of Japanese monetary policy, is the more consequential risk. Japan’s Ministry of Finance authorizes currency intervention and the Bank of Japan executes it; changing the policy rate is a separate mechanism. The size of the current carry trade cannot be read from a single futures series. The Bank for International Settlements estimated roughly ¥40 trillion ($250 billion) of exposure ahead of the August 2024 episode, with incomplete coverage. That historical estimate is not a current position count. More recent CFTC-derived figures show net leveraged-fund yen shorts falling from 102,188 standard contracts on September 1 to 23,790 on November 17, a 76.7% reduction. On November 17 gross shorts were 116,898 and gross longs 93,108. At the November 30 exchange-rate reference, the gross shorts correspond to about $9.15 billion of currency notional, not necessarily carry positions. The contraction argues against assuming an automatic replay of 2024, while opaque financing through swaps, forwards and borrowing remains a concern. A position financed in yen and invested in an unhedged dollar asset can lose years of carry within hours if the yen appreciates. Nasdaq futures and Bitcoin can reprice almost immediately, with later margin and portfolio adjustments amplifying the initial move. Bitcoin trades continuously; it need not wait for US cash equities to open. The observed positive Nasdaq futures reading earlier on November 30 is counterevidence to a synchronized unwind already being in progress. Yen carry stress testHypothetical fixed yen liabilities, starting USD/JPY 160; no hedging, fees or accrued financing. Exposure is gross asset value divided by equity.USD/JPY after shockGross exposure / equityUSD asset return (%)Annual net carry (%)FX-only loss: −3.13%; combined equity P&L: −30.16%; FX loss equivalent to 1.25 years of assumed carry. In August 2024, disappointing US economic data and leveraged position unwinds reinforced each other. The Nasdaq Composite fell 3.43% on August 5 while the Nikkei fell 12.4%. BTC/JPY was also reported down roughly 15%, although that return includes yen appreciation and is not the same as BTC/USD. The episode illustrates the mechanism rather than providing a forecast of a repeat. Cross-asset stress scenarioIllustrative sensitivity, not estimated beta or a forecast. BTC return = assumed Nasdaq sensitivity × Nasdaq return − additional crypto stress.Nasdaq return (%)Assumed BTC sensitivityAdditional crypto stress (%)Modeled BTC return: −8.00%; price from $59,010: $54,289. Rates can dominate a modest liquidity impulse At the same time, a four-week net-liquidity proxy was reported to have expanded by approximately $84 billion, while the Federal Reserve’s H.4.1 release for the week ending November 25 showed average reserve balances declining by nearly $16 billion. Average Treasury General Account balances fell $14.58 billion and Reserve Bank credit fell $12.05 billion. These figures measure different windows and concepts. The familiar proxy of Fed assets minus Treasury cash minus overnight reverse repos is not identical to commercial bank reserves or market-making capacity. My interpretation is that rates are the faster clock this week. A hawkish surprise can change two-year yields, the dollar and Nasdaq futures before any slow liquidity impulse becomes meaningful. The key exception is a growth scare: weaker employment may lower yields while also hurting risky assets. A benign slowdown is the more constructive scenario. Scheduled US catalysts, week of November 30, 2026 (Eastern time)ReleaseScheduled timeWhy it mattersISM Manufacturing / JOLTSDec 1, 10 a.m.Demand, prices and employmentADPDec 2, 8:15 a.m.Labor-market contextJobless claimsDec 3, 8:30 a.m.Employment deteriorationISM ServicesDec 3, 10 a.m.Services inflation and activityFed H.4.1Dec 3, 4:30 p.m.Balance-sheet confirmationNonfarm payrollsDec 4, 8:30 a.m.Policy repricing and growthFOMC decisionDec 9Policy outcomeBOJ meetingDec 17–18Yen funding expectations The scheduled Fed communications blackout makes a routine Fed speech a less likely decisive event than the data itself. Thursday’s ISM Services prices-paid component is an important precursor; Friday’s payrolls, wage growth and revisions are the principal scheduled US test. The published November 30 consensus was around 90,000 jobs, 4.1% unemployment and 0.3% monthly wage growth. Consensus can change before release. What happened in the first hour after recent releases?ISM manufacturing-0.64%ISM services+1.23%Payrolls-0.53%November eventActual vs. expectedBefore ($)+60m ($)ReturnNov 2 manufacturing ISM55.5 vs. 54.677,897.0077,399.97−0.64%Nov 4 services ISM54.5 vs. 54.879,236.5980,214.23+1.23%Nov 6 payrolls165K vs. 65K75,917.0575,510.94−0.53%Massive BTC/USD one-minute spot aggregates; 61 returned bars per event including the pre-release reference bar. Return is the 60th post-release minute close divided by the final pre-release minute close minus one. Actual/consensus figures from published economic calendars. Three selected events, not a representative backtest. All three observations fit the rates-dominant interpretation: stronger-than-expected activity or employment coincided with BTC weakness; weaker services data coincided with a rise. But three observations cannot establish a predictive relationship. The concurrent Treasury and Nasdaq changes are not isolated here. A separate published event tracker reported a median absolute first-hour payrolls move of 0.44% across 118 releases; roughly a quarter exceeded 0.82%. The initial direction sometimes reversed by four hours. Separate FOMC research reported greater mean absolute moves and volume; neither that result nor a statement-day study can be substituted for a Fed-speaker event study. Payrolls scenario classifierIllustrative decision rules against the November 30 consensus, not fitted estimates or a return forecast. Excludes revisions and other concurrent releases.Jobs added (thousands)Monthly wage growth (%)Unemployment (%)Payroll surprise: 0K. Mixed / near expectations. In practice, I would read the first hour in stages: the policy curve, two-year yield and dollar first; then Nasdaq futures and USD/JPY; then BTC’s spot/perpetual flow divergence, OI and liquidation response. If yields rise and Bitcoin refuses to break support, that resilience tells me more than an ordinary rally on favorable news. Altcoin season in a market where most coins are losing money Another apparent contradiction is the altcoin season reading near 58 while a sentiment index was reported at nine. The indices answer different questions. Equal-weighted relative breadth over 90 days counts an asset that declines 15% while Bitcoin declines 25% as a winner. It says nothing about capital entering the asset class, and an extreme return in one coin only contributes one vote. The provider matters. A November 29 top-50 measure stood at 58; November 30 readings included 56 from mcap.gg, 57.6 from Koryu’s liquidity-screened universe and 46 from a Coinperps top-100 measure. A reading in the high fifties is below the usual 75 threshold for altcoin season in standard breadth definitions. What the 50-asset breadth statistic concealsPositive USD return+8Negative, beat BTC20Underperformed BTC22mcap.gg published 90-day returns, November 30. BTC −23.0%. Of 50 eligible assets, 28 beat BTC, but 20 of those winners still had negative USD returns; only eight assets gained in USD. The other 22 underperformed BTC. Seven in ten relative winners still lost money. ETH, SOL and XRP all underperformed Bitcoin. Selected individual winners were spectacular, but large-cap leadership was absent. Selected 90-day returnsPIEVERSE+272.5%NIGHT+178.5%QNT+113.9%NEAR+59.5%VVV+55%JST+54.6%BTC-23%SOL-28.3%XRP-30.2%ETH-31.2%mcap.gg, November 30, USD percentage returns. Selected leaders and major assets, not the complete 50-asset universe. Filtering out thin markets does not eliminate the phenomenon. Koryu’s 34-asset liquid Binance spot universe, with a minimum 30-day median daily volume of $5 million, reported 57.6% relative outperformance. Yet its median 30-day absolute return was −28.1%, and none of the sampled assets were above their 50-day moving averages. Sector median losses ranged from −25.3% for AI to −35.0% for DeFi. This is a real relative effect with very weak absolute participation. Liquid sector medians, 30 daysAI-25.3%L1-26.2%RWA-28.6%Memes-29.8%DeFi-35%Koryu, completed November 29 daily observations. USD returns; AI (3 assets), L1 (14), RWA (5), memes (3), DeFi (5). Selected sectors only. That makes broad long-alt/short-BTC exposure a poor expression of the index alone. A dollar-neutral spread need not be beta-neutral. A high-beta altcoin can deliver positive asset-specific performance and still lose ground against Bitcoin in a broad sell-off. Conversely, if BTC-specific ETF pressure abates, Bitcoin could outperform without any deterioration in the altcoin basket itself. Relative-value stress testHypothetical linear factor model. P&L as a percentage of long-leg notional, before funding, fees and hedge costs.Altcoin BTC betaBTC return (%)Alt-specific return (%)Alt return: −6.00%; equal-dollar spread: −1.00%; idealized beta-adjusted spread: +2.00%. Rather than indiscriminately fade the strongest names or follow broad altcoin breadth, I would separate seven-, 14-, 30- and 90-day relative performance, estimate rolling BTC beta, and compare residual continuation and reversal on a point-in-time liquid universe. The test must include changing membership, borrow and funding costs, execution, turnover and a no-position baseline. A durable edge has not been demonstrated. For the current regime, genuine spot-led relative strength is a more credible starting point than leveraged pumps or trailing breadth alone. The monthly close is a structural test, not a verdict November’s provisional OKX BTC-USDT monthly candle opened at $77,558.30, reached $81,200 and fell as low as $55,134. At the November 30 14:41:45 spot observation of $59,267.80, the decline from the monthly open was about 23.6%. The candle had recovered from its low, but it remained an exceptionally large negative month. The support November has already breached intramonthBTC monthly OHLC50K60K70K80K90KAprMayJunJulAugSepOctNov*2026 monthOpen ($)High ($)Low ($)Close / reference ($)April66,733.179,48865,701.776,465.7May76,465.782,84272,50873,651.9June73,651.974,210.958,11058,384July58,384.166,95557,809.462,725August62,725.181,499.962,268.578,588.5September78,588.587,39974,955.584,134.4October84,137.687,238.376,265.277,558.2November (provisional)77,558.381,20055,13459,267.8OKX spot, UTC+8 monthly session convention. November uses a contemporaneous ticker as provisional reference, not a completed close. The standard UTC month ends December 1 at 00:00 UTC (November 30, 7 p.m. ET); the two session boundaries should not be mixed in a formal signal test. June’s monthly close at $58,384 and its $58,110 low, together with July’s $57,809 low, define the structural region I care about. November has already traded below it. The question is whether buyers can reclaim it on a closing basis. The August low near $62,269 and July close around $62,725 form the next meaningful recovery zone. Monthly close interpretationDiscretionary analytical thresholds, not a fitted prediction model or a probability of recovery.Hypothetical monthly close ($)Defensive / tentative stabilization. Former monthly support reclaimed, recovery unconfirmed. I give a completed higher-timeframe candle considerably more weight than a routine intraday sweep. In a discretionary evidence budget, monthly structure might account for 30%, macro and cross-asset conditions 25%, spot and ETF demand 20%, derivatives and options 15%, and routine intraday action 10%. These are analytical priorities, not statistically optimized weights. New information arriving intraday can supersede them immediately. A close above $58,500 keeps stabilization alive. Above $60,000 the recovery becomes more credible; sustained acceptance above $62,269–$62,725 changes the structure materially. A close below $57,809 would reinforce bearish continuation; below $55,134 the immediate bottom thesis would fail. Crucially, a last-minute futures-driven rally that reverses the next morning is not the same as genuine acceptance. December’s first 24–48 hours are the real test. A thesis should have an expiry date, too The strongest objection to a defensive view is that it may be arriving late. Bitcoin has already endured a substantial decline, visible leverage has contracted, some realized losses have diminished, and institutional hedge unwinds may be approaching an endpoint. Negative gamma can amplify a relief rally as readily as a decline. A dovish surprise and shrinking ETF outflows could combine to produce a disproportionately sharp recovery. For that reason, a bearish view should be framed in terms of a bounded research scenario, not a presumption that a crash is inevitable. A hypothetical December 11 vertical put spread, for example, illustrates how downside exposure can be capped while reducing some of the cost of rich put skew. A lower-strike short put limits the maximum payoff; net gamma and vega vary with spot. A real spread requires executable quotes, contract specifications, collateral and settlement details. The following is a generic USD-linear payoff illustration, not an order, position or personal allocation. Defined-risk vertical spread illustrationGeneric model, December 11 event window. Default strikes refer to public market levels; premium is hypothetical. No execution or margin assumptions beyond USD-linear expiry payoff.Higher put strike ($)Lower put strike ($)Net debit per BTC equivalent ($)Hypothetical expiry price ($)Maximum loss $850; maximum profit $2,150; breakeven $57,150; expiry P&L +$1,150.A premium approaching one-third of the strike width caps theoretical reward-to-risk at about 2:1 before costs. A maximum-payoff ratio is not an expected-return estimate. Actual inverse BTC-settled contracts have different currency exposure. Generic defined-risk sizing arithmeticEnter an abstract maximum dollar-loss budget and per-unit maximum loss. No portfolio size, allocation or personal financial information is required or retained.Illustrative loss budget ($)Maximum loss per unit ($)Maximum theoretical size: 0.1176 units, before costs and minimum contract increments. The important point is not the particular structure. In a market where exposures that appear independent can converge during stress, maximum loss must be the sizing constraint; increasing a losing exposure simply because the thesis sounds more compelling is not risk control. A defined-loss structure can still lose its full premium, and a quoted theoretical spread may be economically unattractive. Wednesday, December 2, is a useful review deadline. A spot-led reclaim of $60,000–$61,000 without disproportionate OI rebuilding would weaken the immediate bearish case. Sustained acceptance above the $62,269–$62,725 structural zone would invalidate it directionally. Even without that price recovery, if Bitcoin holds $58,500 through adverse macro and institutional selling, I would reassess the timing of the downside thesis rather than simply wait for a later expiration. Likewise, narrowing put skew and declining implied volatility during a support retest, shrinking realized losses and decelerating IBIT redemptions would make the seller-exhaustion interpretation more credible. A failed support retest accompanied by rising OI before the break, falling bids and long liquidations would favor the competing interpretation. These are falsifiable observations, not guarantees. What the next shock will tell us I do not think the market has earned a bullish conviction simply because fear is extreme. Nor do I think a collapse is inevitable because leverage and derivatives hedging remain fragile. The strongest evidence in this investigation is the mismatch between indicators that measure distress and indicators that measure durable demand. They are not the same. The decisive development may be a negative headline that Bitcoin fails to respond to. A market that absorbs a hawkish rates surprise, persistent ETF withdrawals or a sharp yen rally without revisiting its lows has demonstrated something an oversold oscillator cannot. Until then, stabilization is a credible hypothesis, but exhaustion remains conditional. I care less about whether Bitcoin can rally on good news than whether it can stop falling on bad news. Evidence and source notesAll quantitative observations refer to the November 30, 2026 investigation or the historical periods stated in the text. Published vendor snapshots are attributed by name and time where available. Provider definitions, public reporting delays, coverage differences and overlapping positions prevent some measures from being combined. The selected announcement observations are descriptive, not causal estimates. Hypothetical models are clearly separated from observed market data. Source links below are publisher or official reference pages, not representations of archived snapshots; exact historical page URLs are not asserted where they are not established.On-chain metrics: CoinGlass; Black Almanak / Bitstamp daily short-term-holder net realized P&L, November 23–29; Glassnode market context.ETF flows: Farside Investors, November 23–27 and month-to-date; BitGo third-quarter 13F review, November 24; SEC EDGAR trust disclosures and institutional filings.Futures: CFTC Commitments of Traders, financial futures reports; CME Group contract and expiration references; Bitfinex November 25 market research.Perpetuals and liquidity: OKX spot and derivatives observations; AlertaChart 13:12 funding sample; Coinperps Binance heatmap; Liqwall 14:12 and Blockmetric 13:52 Hyperliquid snapshots. The underlying venue overlaps between the latter two.Options: Deribit market context; GEX Monitor 08:13, f1ow 11:07, OptimistFi 08:00, FOCSAL and Maza November 30 surface and gamma estimates. Exact model definitions are not harmonized.Macro: Reuters November 30 FX and rates coverage; Bank for International Settlements August 2024 carry-trade research; Japan Ministry of Finance; Bank of Japan; Federal Reserve H.4.1; FOMC calendar; BLS release calendar; ISM.Macro event windows: Massive BTC/USD minute aggregates; Macro Rumble’s Kraken-based historical event study; published Finance Research Letters FOMC research. Specific paper bibliographic details are not asserted.Relative breadth: mcap.gg 50-asset return table; Koryu liquidity-screened universe; Coinperps; CoinMarketCap index methodology; BlockchainCenter.Independent market commentary for research and education. Scenario calculations are illustrative and exclude transaction costs unless stated; they are not personalized financial advice.",
     "headings": [
