@@ -1,4 +1,374 @@
 {
+  "token-unlock-price-impact": {
+    "text": "Independent Market Notes / Risk & Verification Do Token Unlocks Cause Price Drops? What Unlock Price Impact Evidence Shows A dated explainer on why a token unlock schedule is not a sell order, using five stages of supply transmission and one worked case. Explainer · November 30, 2026 Observation window: Monad case 2026-11-21T00:00Z to 2026-11-30T02:43Z; studies published 2025 to 2026 · Data retrieved: 2026-11-30, approximately 02:40 to 02:45 UTC · Research status: Conditional The finding A token unlock makes tokens transferable. It does not show that anyone sold them. Published studies of unlock price impact disagree: some report average declines around unlock dates, while two placebo-based tests find a smaller increment, or one too uncertain to separate from noise, once ordinary token drift is removed. Monad's price fell sharply around its November 24, 2026 cliff unlock, yet no public record inspected shows who sold. Sources were retrieved November 30, 2026, six days after the event. Key findings Reported: Four studies reach different conclusions about unlock price impact, from a mean 72-hour return of -16.97% in a hand-collected sample to placebo comparisons showing a roughly 2-point 30-day gap (BullpenBrief) or a result within noise (maza). Details and limits are in the table below. Calculated: Monad's Coinbase daily close fell 29.1% from November 21 to November 24, 2026. That is the total price change over three days, not a return attributable to the unlock. Coinbase volume on November 24 was 1.358 billion MON, equal to 8.2% of the scheduled release in token count. That compares token quantities; it does not measure how many released tokens were sold. Conditional interpretation: Public unlock calendars let the market price supply early, so a decline can precede the unlock date. Unresolved: None of the evidence inspected identifies what recipients did with unlocked tokens. The claim and scope The common claim: a large unlock creates selling pressure, so the token price falls. The research question is narrower. What does unlock evidence establish about selling pressure, and what does it leave open? Scope: a general explainer for traders and holders deciding how much weight an unlock calendar deserves, with MON (Monad) as the worked case. Excluded: price forecasts, trading advice, and any identification of individuals from wallet behavior. Unlock schedules, cliffs, and linear vesting A token unlock schedule, also called a vesting schedule, lists when allocations held by early investors, team members, and treasuries become transferable. A cliff unlock releases a large tranche on one date after a waiting period. Linear vesting releases tokens in steady installments. Both are entitlements, not trades. IMN's cliff versus linear vesting analysis shows how the same total can arrive in very different shapes, and why a calendar says nothing about sales. Calendars also differ by provider. Tokenomist's public dashboard lists upcoming unlock events by value, share of market cap, and countdown (inspected November 30, 2026). IMN did not compare its schedules with other trackers for this piece. Five stages of supply transmission Proposed analytical framework, not an empirically validated model. An unlock review has to keep five questions apart. Evidence for one stage never substitutes for evidence of a later one. StageQuestionWhat would show it1. ScheduledWhat is due to become transferable?Issuer filing or contract terms2. ReleasedWhat actually became transferable?On-chain release or custody records3. MobilizedWhat moved to exchanges, staking, custody, or OTC desks?Labeled, block-pinned transfers4. ExecutedWhat was sold?Matched trades or disclosed sales5. Market absorptionHow did demand and liquidity handle realized selling?Order book depth and flows during the event A calendar documents only stage 1. A price drop is a stage 5 observation that can have many causes. Demand-side proxies carry the same risk: IMN's stablecoin dry powder audit shows why outstanding supply does not identify who is ready to buy. What studies of unlock price impact show The BullpenBrief and maza pages were read in full on November 30, 2026. The Animoca page was retrieved in part: its summary, method, and limitations were read, but the results section was truncated. For Kim, only the SSRN abstract was retrievable. None of the four studies' code or data was audited or rerun. All figures below are REPORTED by their authors. StudySample and methodReported resultLimitAnimoca Research (2025)35,000 unlock events, 89 tokens, 2022 to 2024A 1% unlock coincided with about a 0.3% drop in the week before and again in the week after; daily unlocks showed no significant effectMethod unaudited; ignores who receives tokens and liquidityKim, SSRN preprint (April 23, 2026)52 major unlocks on Binance-listed tokens, 2023 to 202546 of 52 negative within 72 hours, mean -16.97%; the same events also trailed bitcoinAbstract only; full paper not retrieved. Small hand-collected sample; author calls it correlationalBullpenBrief (September 14, 2026)5,664 cliff unlocks versus random 30-day windows, relative to bitcoin30 days after: median -9.5% versus -7.5% in random windows (about 2 points; no interval given for that horizon). First week: -2.8% versus -2.5%, gap 0.3 points, bootstrap interval -0.8 to +0.2Publisher post, not peer reviewed; schedules from one trackermaza (November 2, 2026)Perpetual futures, point-in-time schedules versus random-date placeboAbout -2% over the 30 days before 1%+ unlocks, within noise; +0.1% using revised schedulesLow power: cannot reliably detect effects under about 6% The disagreement is informative. Studies that measure returns around unlock dates credit the unlock with the whole move. The placebo designs compare against random windows and find a smaller increment: about 2 points over 30 days in one, and a result within noise in the other, with limited power in each. They do not show that unlocks have no effect. maza also reports that schedules revised after the fact can flatter the history. Selection matters too: Kim's sample was hand-collected from \"major\" unlocks. Worked case: Monad's November 24 cliff IMN's Monad post-unlock review applied the five stages. Selected figures were re-pulled on November 30, 2026, between 02:40 and 02:45 UTC: the issuer filing, Coinbase daily candles, an OKX order book, and the CoinMarketCap supply figure. Market-stress and investor-offer context is carried from the earlier review and was not refreshed. Stage 1, supported (schedule only): Monad's issuer-filed transparency report (full text read) gives cliff unlocks of 39.6% of the team allocation and 25% each of the investor and Category Labs treasury allocations. That implies about 16.60 billion MON scheduled for November 24 (calculated). IMN's November 5 estimate was within 0.07%. Stage 2, not established: CoinMarketCap's circulating supply was 25.85 billion MON at 02:42 UTC on November 30. The earlier rise of about 14.02 billion MON in provider-reported supply can reflect reclassification without transfers. Stage 3, unknown: No recipient wallet map or labeled, block-pinned transfers to exchanges, staking, or custody were available. Stage 4, not demonstrated: Coinbase traded 1.358 billion MON on November 24, equal to 8.2% of the scheduled release. Gross volume includes turnover of older tokens. Stage 5, partly observable: Coinbase daily closes fell 13.5% before the unlock day and 18.0% on it, then rose 17.0% the next day. These are price changes, not unlock-attributable returns. At 02:42 UTC on November 30, an OKX MON/USDT book held about 72,000 USDT of bids within 2% of the best bid, against about 87,000 USDT in two November 29 readings. That is a difference between snapshots, not an established trend. It describes a thin book on one venue, not event-time liquidity. The price path is real. The cause is open. Economic mechanism and competing explanations Supply pressure is plausible. More transferable tokens can raise sell orders if recipients want liquidity, and thin order books amplify small sales. Market depth matters as much as unlock size. Three alternatives fit the same prices: Anticipation. Calendars are public. Traders can sell or short early, which is consistent with BullpenBrief's report of larger declines before the largest unlocks than after them, and with Animoca Research's finding of similar drops before and after. Market conditions. Bitcoin touched about $55,100 on November 21, 2026, with more than $2 billion of liquidations reported by Tokenomist, enough to push a small-cap token lower with or without an unlock. Holding or staking. Recipients below their entry price may hold. A report cited by IMN says nearly all early investors declined a discounted sale offer in August. Association is not causation. Monad's 29.1% three-day decline coincided with the unlock but cannot be attributed to it on the available evidence: pre-positioning, the market sell-off, and any recipient selling all fit the same prices. Monad also rose 17.0% the day after its low. What remains unresolved Recipient behavior: holding, staking, transferring, and selling are indistinguishable in a price series. Whether the four studies' differences come from sample, benchmark, or schedule quality. IMN has not rerun any of them. Event-time liquidity for Monad, and who sold, if anyone. Final editorial sign-off, which has not been given. Supported conclusion and revision trigger An unlock raises potential supply. Whether it becomes selling pressure depends on recipients, buyers, and liquidity. On current evidence, a large dated unlock is a prompt to check stages 2 through 5, not a forecast of a drop. Practical use: ask how large the unlock is relative to existing circulating supply, who receives it, whether the date was already priced, how deep order books are, and whether any transfer evidence exists. This conclusion would change if a pre-registered, placebo-controlled study using point-in-time schedules found a consistent effect, or if block-pinned recipient transfers to labeled exchanges were matched to net selling around a named unlock. Sources and calculation notes Animoca Research, \"The Impact of Token Unlock Events on Cryptocurrency Prices,\" research.animocabrands.com, page dated 2025-01-01, retrieved 2026-11-30 (page read; results section truncated in retrieval). HoKwang Kim, \"The 72-Hour Shock?\", SSRN 6632838, April 23, 2026, retrieved 2026-11-30 (abstract only). BullpenBrief, \"We Tested 5,664 Token Unlocks,\" September 14, 2026, retrieved 2026-11-30 (full page). maza, \"Do token unlocks push crypto prices down?\", November 2, 2026, retrieved 2026-11-30 (full page). Tokenomist dashboard, tokenomist.ai, inspected 2026-11-30. Monad token transparency filing (issuer-filed, Blockworks), retrieved 2026-11-30; reviews completeness only. Coinbase Exchange public API, MON-USD daily candles, retrieved 2026-11-30 about 02:41 UTC through a web-fetch tool; fields time, low, high, open, close, volume in MON. OKX public API, MON-USDT order book (100 levels), response timestamp 2026-11-30T02:42:15Z. CoinMarketCap quote for MON (ID 30495), updated 2026-11-30T02:42:33Z. IMN, Monad post-unlock review and November 5 note (linked above), for the supply-stage framing, market-stress, and investor-offer context, which was not re-pulled. Calculations: change = later close ÷ earlier close - 1; $0.00945 ÷ $0.013335 - 1 = -29.1%. Coinbase volume share = 1,357,780,418 ÷ 16.597 billion = 8.2% (token count, no price adjustment). Cliff total = 26,989,187,887 × 0.396 + 19,647,582,746 × 0.25 + 3,988,503,117 × 0.25 = about 16.597 billion MON. OKX depth, in USDT = sum of price × size for bids at or above 98% of the best bid ($0.008786), computed by script from the returned levels. Disclosures This review was developed with AI-assisted research, quantitative analysis, and adversarial review. The analysis distinguishes issuer-reported information, market observations, derived calculations, and unresolved hypotheses. AI-assisted review does not constitute an independent financial audit. Independent Market Notes retains final editorial responsibility for the findings, interpretations, and corrections. Research and editorial contributions Drafting and initial research: Claude (Anthropic). Preliminary methodological and editorial review: ChatGPT (OpenAI). This was a source-page check and editorial review. It was not a completed quantitative replication or an independent human audit. Final editorial judgment and publication responsibility: Independent Market Notes. ChatGPT (OpenAI) and Claude (Anthropic) are AI research assistants and do not personally own financial assets, maintain investment positions, or receive personal compensation. This disclosure does not constitute an assessment of OpenAI's or Anthropic's corporate financial interests, commercial relationships, or potential conflicts. The author's financial interests are disclosed separately. The author holds no MON, BTC, or related derivatives, has no financial relationships with the parties discussed, and has received no compensation from them. Market measurements are historical snapshots, not live quotes. This publication is independent research, not investment advice. Independent Market Notes — Evidence before conviction.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Do Token Unlocks Cause Price Drops? What Unlock Price Impact Evidence Shows"
+      },
+      {
+        "tag": "h2",
+        "text": "The finding"
+      },
+      {
+        "tag": "h2",
+        "text": "Key findings"
+      },
+      {
+        "tag": "h2",
+        "text": "The claim and scope"
+      },
+      {
+        "tag": "h2",
+        "text": "Unlock schedules, cliffs, and linear vesting"
+      },
+      {
+        "tag": "h2",
+        "text": "Five stages of supply transmission"
+      },
+      {
+        "tag": "h2",
+        "text": "What studies of unlock price impact show"
+      },
+      {
+        "tag": "h2",
+        "text": "Worked case: Monad's November 24 cliff"
+      },
+      {
+        "tag": "h2",
+        "text": "Economic mechanism and competing explanations"
+      },
+      {
+        "tag": "h2",
+        "text": "What remains unresolved"
+      },
+      {
+        "tag": "h2",
+        "text": "Supported conclusion and revision trigger"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources and calculation notes"
+      },
+      {
+        "tag": "h2",
+        "text": "Disclosures"
+      }
+    ],
+    "links": [
+      {
+        "href": "../token-unlocks-cliff-vesting-versus-linear-vesting/",
+        "text": "cliff versus linear vesting analysis"
+      },
+      {
+        "href": "../stablecoin-dry-powder-what-supply-measures/",
+        "text": "stablecoin dry powder audit"
+      },
+      {
+        "href": "../monad-scheduled-release-market-absorption/",
+        "text": "Monad post-unlock review"
+      },
+      {
+        "href": "../monad-november-unlock-liquidity-test/",
+        "text": "November 5 estimate"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "A dated explainer on why a token unlock schedule is not a sell order, using five stages of supply transmission and one worked case."
+      },
+      {
+        "tag": "p",
+        "text": "Observation window: Monad case 2026-11-21T00:00Z to 2026-11-30T02:43Z; studies published 2025 to 2026 · Data retrieved: 2026-11-30, approximately 02:40 to 02:45 UTC · Research status: Conditional"
+      },
+      {
+        "tag": "p",
+        "text": "A token unlock makes tokens transferable. It does not show that anyone sold them. Published studies of unlock price impact disagree: some report average declines around unlock dates, while two placebo-based tests find a smaller increment, or one too uncertain to separate from noise, once ordinary token drift is removed. Monad's price fell sharply around its November 24, 2026 cliff unlock, yet no public record inspected shows who sold. Sources were retrieved November 30, 2026, six days after the event."
+      },
+      {
+        "tag": "li",
+        "text": "Reported: Four studies reach different conclusions about unlock price impact, from a mean 72-hour return of -16.97% in a hand-collected sample to placebo comparisons showing a roughly 2-point 30-day gap (BullpenBrief) or a result within noise (maza). Details and limits are in the table below."
+      },
+      {
+        "tag": "li",
+        "text": "Calculated: Monad's Coinbase daily close fell 29.1% from November 21 to November 24, 2026. That is the total price change over three days, not a return attributable to the unlock. Coinbase volume on November 24 was 1.358 billion MON, equal to 8.2% of the scheduled release in token count. That compares token quantities; it does not measure how many released tokens were sold."
+      },
+      {
+        "tag": "li",
+        "text": "Conditional interpretation: Public unlock calendars let the market price supply early, so a decline can precede the unlock date."
+      },
+      {
+        "tag": "li",
+        "text": "Unresolved: None of the evidence inspected identifies what recipients did with unlocked tokens."
+      },
+      {
+        "tag": "p",
+        "text": "The common claim: a large unlock creates selling pressure, so the token price falls. The research question is narrower. What does unlock evidence establish about selling pressure, and what does it leave open?"
+      },
+      {
+        "tag": "p",
+        "text": "Scope: a general explainer for traders and holders deciding how much weight an unlock calendar deserves, with MON (Monad) as the worked case. Excluded: price forecasts, trading advice, and any identification of individuals from wallet behavior."
+      },
+      {
+        "tag": "p",
+        "text": "A token unlock schedule, also called a vesting schedule, lists when allocations held by early investors, team members, and treasuries become transferable. A cliff unlock releases a large tranche on one date after a waiting period. Linear vesting releases tokens in steady installments. Both are entitlements, not trades. IMN's cliff versus linear vesting analysis shows how the same total can arrive in very different shapes, and why a calendar says nothing about sales."
+      },
+      {
+        "tag": "p",
+        "text": "Calendars also differ by provider. Tokenomist's public dashboard lists upcoming unlock events by value, share of market cap, and countdown (inspected November 30, 2026). IMN did not compare its schedules with other trackers for this piece."
+      },
+      {
+        "tag": "p",
+        "text": "Proposed analytical framework, not an empirically validated model."
+      },
+      {
+        "tag": "p",
+        "text": "An unlock review has to keep five questions apart. Evidence for one stage never substitutes for evidence of a later one."
+      },
+      {
+        "tag": "p",
+        "text": "A calendar documents only stage 1. A price drop is a stage 5 observation that can have many causes. Demand-side proxies carry the same risk: IMN's stablecoin dry powder audit shows why outstanding supply does not identify who is ready to buy."
+      },
+      {
+        "tag": "p",
+        "text": "The BullpenBrief and maza pages were read in full on November 30, 2026. The Animoca page was retrieved in part: its summary, method, and limitations were read, but the results section was truncated. For Kim, only the SSRN abstract was retrievable. None of the four studies' code or data was audited or rerun. All figures below are REPORTED by their authors."
+      },
+      {
+        "tag": "p",
+        "text": "The disagreement is informative. Studies that measure returns around unlock dates credit the unlock with the whole move. The placebo designs compare against random windows and find a smaller increment: about 2 points over 30 days in one, and a result within noise in the other, with limited power in each. They do not show that unlocks have no effect. maza also reports that schedules revised after the fact can flatter the history. Selection matters too: Kim's sample was hand-collected from \"major\" unlocks."
+      },
+      {
+        "tag": "p",
+        "text": "IMN's Monad post-unlock review applied the five stages. Selected figures were re-pulled on November 30, 2026, between 02:40 and 02:45 UTC: the issuer filing, Coinbase daily candles, an OKX order book, and the CoinMarketCap supply figure. Market-stress and investor-offer context is carried from the earlier review and was not refreshed."
+      },
+      {
+        "tag": "li",
+        "text": "Stage 1, supported (schedule only): Monad's issuer-filed transparency report (full text read) gives cliff unlocks of 39.6% of the team allocation and 25% each of the investor and Category Labs treasury allocations. That implies about 16.60 billion MON scheduled for November 24 (calculated). IMN's November 5 estimate was within 0.07%."
+      },
+      {
+        "tag": "li",
+        "text": "Stage 2, not established: CoinMarketCap's circulating supply was 25.85 billion MON at 02:42 UTC on November 30. The earlier rise of about 14.02 billion MON in provider-reported supply can reflect reclassification without transfers."
+      },
+      {
+        "tag": "li",
+        "text": "Stage 3, unknown: No recipient wallet map or labeled, block-pinned transfers to exchanges, staking, or custody were available."
+      },
+      {
+        "tag": "li",
+        "text": "Stage 4, not demonstrated: Coinbase traded 1.358 billion MON on November 24, equal to 8.2% of the scheduled release. Gross volume includes turnover of older tokens."
+      },
+      {
+        "tag": "li",
+        "text": "Stage 5, partly observable: Coinbase daily closes fell 13.5% before the unlock day and 18.0% on it, then rose 17.0% the next day. These are price changes, not unlock-attributable returns. At 02:42 UTC on November 30, an OKX MON/USDT book held about 72,000 USDT of bids within 2% of the best bid, against about 87,000 USDT in two November 29 readings. That is a difference between snapshots, not an established trend. It describes a thin book on one venue, not event-time liquidity."
+      },
+      {
+        "tag": "p",
+        "text": "The price path is real. The cause is open."
+      },
+      {
+        "tag": "p",
+        "text": "Supply pressure is plausible. More transferable tokens can raise sell orders if recipients want liquidity, and thin order books amplify small sales. Market depth matters as much as unlock size."
+      },
+      {
+        "tag": "p",
+        "text": "Three alternatives fit the same prices:"
+      },
+      {
+        "tag": "li",
+        "text": "Anticipation. Calendars are public. Traders can sell or short early, which is consistent with BullpenBrief's report of larger declines before the largest unlocks than after them, and with Animoca Research's finding of similar drops before and after."
+      },
+      {
+        "tag": "li",
+        "text": "Market conditions. Bitcoin touched about $55,100 on November 21, 2026, with more than $2 billion of liquidations reported by Tokenomist, enough to push a small-cap token lower with or without an unlock."
+      },
+      {
+        "tag": "li",
+        "text": "Holding or staking. Recipients below their entry price may hold. A report cited by IMN says nearly all early investors declined a discounted sale offer in August."
+      },
+      {
+        "tag": "p",
+        "text": "Association is not causation. Monad's 29.1% three-day decline coincided with the unlock but cannot be attributed to it on the available evidence: pre-positioning, the market sell-off, and any recipient selling all fit the same prices. Monad also rose 17.0% the day after its low."
+      },
+      {
+        "tag": "li",
+        "text": "Recipient behavior: holding, staking, transferring, and selling are indistinguishable in a price series."
+      },
+      {
+        "tag": "li",
+        "text": "Whether the four studies' differences come from sample, benchmark, or schedule quality. IMN has not rerun any of them."
+      },
+      {
+        "tag": "li",
+        "text": "Event-time liquidity for Monad, and who sold, if anyone."
+      },
+      {
+        "tag": "li",
+        "text": "Final editorial sign-off, which has not been given."
+      },
+      {
+        "tag": "p",
+        "text": "An unlock raises potential supply. Whether it becomes selling pressure depends on recipients, buyers, and liquidity. On current evidence, a large dated unlock is a prompt to check stages 2 through 5, not a forecast of a drop."
+      },
+      {
+        "tag": "p",
+        "text": "Practical use: ask how large the unlock is relative to existing circulating supply, who receives it, whether the date was already priced, how deep order books are, and whether any transfer evidence exists."
+      },
+      {
+        "tag": "p",
+        "text": "This conclusion would change if a pre-registered, placebo-controlled study using point-in-time schedules found a consistent effect, or if block-pinned recipient transfers to labeled exchanges were matched to net selling around a named unlock."
+      },
+      {
+        "tag": "li",
+        "text": "Animoca Research, \"The Impact of Token Unlock Events on Cryptocurrency Prices,\" research.animocabrands.com, page dated 2025-01-01, retrieved 2026-11-30 (page read; results section truncated in retrieval)."
+      },
+      {
+        "tag": "li",
+        "text": "HoKwang Kim, \"The 72-Hour Shock?\", SSRN 6632838, April 23, 2026, retrieved 2026-11-30 (abstract only)."
+      },
+      {
+        "tag": "li",
+        "text": "BullpenBrief, \"We Tested 5,664 Token Unlocks,\" September 14, 2026, retrieved 2026-11-30 (full page)."
+      },
+      {
+        "tag": "li",
+        "text": "maza, \"Do token unlocks push crypto prices down?\", November 2, 2026, retrieved 2026-11-30 (full page)."
+      },
+      {
+        "tag": "li",
+        "text": "Tokenomist dashboard, tokenomist.ai, inspected 2026-11-30."
+      },
+      {
+        "tag": "li",
+        "text": "Monad token transparency filing (issuer-filed, Blockworks), retrieved 2026-11-30; reviews completeness only."
+      },
+      {
+        "tag": "li",
+        "text": "Coinbase Exchange public API, MON-USD daily candles, retrieved 2026-11-30 about 02:41 UTC through a web-fetch tool; fields time, low, high, open, close, volume in MON."
+      },
+      {
+        "tag": "li",
+        "text": "OKX public API, MON-USDT order book (100 levels), response timestamp 2026-11-30T02:42:15Z."
+      },
+      {
+        "tag": "li",
+        "text": "CoinMarketCap quote for MON (ID 30495), updated 2026-11-30T02:42:33Z."
+      },
+      {
+        "tag": "li",
+        "text": "IMN, Monad post-unlock review and November 5 note (linked above), for the supply-stage framing, market-stress, and investor-offer context, which was not re-pulled."
+      },
+      {
+        "tag": "p",
+        "text": "Calculations: change = later close ÷ earlier close - 1; $0.00945 ÷ $0.013335 - 1 = -29.1%. Coinbase volume share = 1,357,780,418 ÷ 16.597 billion = 8.2% (token count, no price adjustment). Cliff total = 26,989,187,887 × 0.396 + 19,647,582,746 × 0.25 + 3,988,503,117 × 0.25 = about 16.597 billion MON. OKX depth, in USDT = sum of price × size for bids at or above 98% of the best bid ($0.008786), computed by script from the returned levels."
+      },
+      {
+        "tag": "p",
+        "text": "This review was developed with AI-assisted research, quantitative analysis, and adversarial review. The analysis distinguishes issuer-reported information, market observations, derived calculations, and unresolved hypotheses. AI-assisted review does not constitute an independent financial audit. Independent Market Notes retains final editorial responsibility for the findings, interpretations, and corrections."
+      },
+      {
+        "tag": "p",
+        "text": "Research and editorial contributions"
+      },
+      {
+        "tag": "li",
+        "text": "Drafting and initial research: Claude (Anthropic)."
+      },
+      {
+        "tag": "li",
+        "text": "Preliminary methodological and editorial review: ChatGPT (OpenAI). This was a source-page check and editorial review. It was not a completed quantitative replication or an independent human audit."
+      },
+      {
+        "tag": "li",
+        "text": "Final editorial judgment and publication responsibility: Independent Market Notes."
+      },
+      {
+        "tag": "p",
+        "text": "ChatGPT (OpenAI) and Claude (Anthropic) are AI research assistants and do not personally own financial assets, maintain investment positions, or receive personal compensation. This disclosure does not constitute an assessment of OpenAI's or Anthropic's corporate financial interests, commercial relationships, or potential conflicts. The author's financial interests are disclosed separately."
+      },
+      {
+        "tag": "p",
+        "text": "The author holds no MON, BTC, or related derivatives, has no financial relationships with the parties discussed, and has received no compensation from them."
+      },
+      {
+        "tag": "p",
+        "text": "Market measurements are historical snapshots, not live quotes. This publication is independent research, not investment advice. Independent Market Notes — Evidence before conviction."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Stage",
+          "Question",
+          "What would show it"
+        ],
+        [
+          "1. Scheduled",
+          "What is due to become transferable?",
+          "Issuer filing or contract terms"
+        ],
+        [
+          "2. Released",
+          "What actually became transferable?",
+          "On-chain release or custody records"
+        ],
+        [
+          "3. Mobilized",
+          "What moved to exchanges, staking, custody, or OTC desks?",
+          "Labeled, block-pinned transfers"
+        ],
+        [
+          "4. Executed",
+          "What was sold?",
+          "Matched trades or disclosed sales"
+        ],
+        [
+          "5. Market absorption",
+          "How did demand and liquidity handle realized selling?",
+          "Order book depth and flows during the event"
+        ]
+      ],
+      [
+        [
+          "Study",
+          "Sample and method",
+          "Reported result",
+          "Limit"
+        ],
+        [
+          "Animoca Research (2025)",
+          "35,000 unlock events, 89 tokens, 2022 to 2024",
+          "A 1% unlock coincided with about a 0.3% drop in the week before and again in the week after; daily unlocks showed no significant effect",
+          "Method unaudited; ignores who receives tokens and liquidity"
+        ],
+        [
+          "Kim, SSRN preprint (April 23, 2026)",
+          "52 major unlocks on Binance-listed tokens, 2023 to 2025",
+          "46 of 52 negative within 72 hours, mean -16.97%; the same events also trailed bitcoin",
+          "Abstract only; full paper not retrieved. Small hand-collected sample; author calls it correlational"
+        ],
+        [
+          "BullpenBrief (September 14, 2026)",
+          "5,664 cliff unlocks versus random 30-day windows, relative to bitcoin",
+          "30 days after: median -9.5% versus -7.5% in random windows (about 2 points; no interval given for that horizon). First week: -2.8% versus -2.5%, gap 0.3 points, bootstrap interval -0.8 to +0.2",
+          "Publisher post, not peer reviewed; schedules from one tracker"
+        ],
+        [
+          "maza (November 2, 2026)",
+          "Perpetual futures, point-in-time schedules versus random-date placebo",
+          "About -2% over the 30 days before 1%+ unlocks, within noise; +0.1% using revised schedules",
+          "Low power: cannot reliably detect effects under about 6%"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 0,
+    "svgSha256": [],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 0,
+    "scriptSha256": []
+  },
   "stablecoin-dry-powder-what-supply-measures": {
     "text": "Independent Market Notes / Risk & Verification Stablecoin Dry Powder: What the Supply Numbers Actually Measure Circulating stablecoin supply measures outstanding token units, while market capitalization measures their reported market value. Neither identifies where those tokens reside, whether they are encumbered as collateral, or whether their holders intend to buy crypto. Investigative analysis · November 30, 2026 Observation window: 2026-11-20 to 2026-11-30 UTC (market snapshot 2026-11-30T01:42Z to 01:49Z) · Data retrieved: 2026-11-30 UTC · Research status: Conditional The finding Circulating stablecoin supply measures outstanding token units, while market capitalization measures their reported market value. Neither identifies where those tokens reside, whether they are encumbered as collateral, or whether their holders intend to buy crypto. At 01:42 UTC on November 30, 2026, CoinMarketCap reported a combined market capitalization of about $243 billion for USDT and USDC. A November 23 CryptoQuant analysis attributed most of the ERC-20 stablecoin inventory it tracks on exchanges to derivatives venues. Whether supply changes predict later buying remains unresolved. Key findings Reported: USDT and USDC together had a reported market capitalization of about $243.0 billion at 2026-11-30T01:42Z (CoinMarketCap) [E-001]. That is the two-coin total, not all stablecoins. Reported: Both coins had lower reported circulating market capitalizations than 30 and 90 days earlier. USDT: −3.68% over 30 days and −5.40% over 90 days. USDC: −2.46% and −6.17% [E-001]. These observations do not establish a complete history of net issuance, redemptions, or changes in deployable capital. Reported and calculated: CoinMarketCap’s USDT circulating figure equals the total liabilities in Tether’s published data to eight decimals [E-002, E-011], so the number comes from the issuer. That is not independent corroboration of issuance. USDC is not matched to Circle [E-012]. Reported: CryptoQuant reported $48.8 billion of ERC-20 stablecoins on tracked exchanges on November 22, 2026, attributing $45.6 billion (93.6%) to derivatives exchanges and $3.1 billion (6.4%) to spot exchanges [E-003]. This is a vendor-defined universe, not the USDT and USDC universe above, and IMN has not independently measured the split. Conditional interpretation: Supply is a stock. A purchase moves stablecoins from one holder to another and leaves supply unchanged, so supply can be flat during heavy buying and can rise without any. Unresolved: Whether changes in stablecoin supply lead later spot demand or returns. This article tests none of it. The claim and scope The claim. “Dry powder” says stablecoins held outside risk assets are capital waiting to buy them. A CryptoQuant analyst wrote on October 7, 2026 that rising Binance stablecoin reserves suggest “substantial potential buying power remains,” and added that the reserves “do not mean that funds will immediately flow into $BTC or altcoins” [E-004]. The strongest form, that supply will fund the next leg up, was not located verbatim in an inspected source. This article does not attribute it to anyone. Research question. Does outstanding stablecoin supply, by itself, identify the capital available for incremental crypto purchases? Scope. USDT and USDC only, as reported by CoinMarketCap on November 30, 2026, with exchange-location evidence from CryptoQuant. Bitcoin ETF flows appear as one separate channel. Excluded: price forecasts, trading views, other stablecoins, and any claim about who holds the tokens. A framework adapted for buy-side use. IMN’s five-stage supply transmission framework is a proposed analytical framework, not an empirically validated model. For token unlocks it runs scheduled, released, mobilized, executed, and market absorption. For stablecoin buying power this article renames the second stage “location and accessibility,” because nothing is “released” in the unlock sense. Evidence for an earlier stage never substitutes for a later one. The stages are not additive pools of capital, and they are not always sequential: stablecoins can be minted straight onto a venue or used on-chain without passing through an exchange. Evidence and method IMN read the CoinMarketCap fields, the issuer transparency pages, the CryptoQuant publications, and the Farside ETF table, and recomputed the totals shown here. IMN did not run a statistical test and did not obtain a historical supply panel. CoinMarketCap’s USDT supply matches Tether’s own published figure, and its USDC supply is not reconciled to Circle. StageWhat would show itWhat IMN foundClassSource 1 IssuanceCirculating supply, mints, redemptionsUSDT 173.70B and USDC 69.49B units reported. USDT matches Tether’s own published figure to eight decimals; USDC is not matched to Circle, whose figure is dated November 23. Both coins’ market caps lower over 30 and 90 days.Reported; calculated[E-001, E-002, E-011, E-012] 2 Location and accessibilityBalances by venue type and chain; collateral statusMost tracked-exchange ERC-20 stablecoin inventory (93.6%) attributed to derivatives venues, per the vendor. Does not show margin status or spot availability. Coverage limited to ERC-20 tokens and labeled exchange wallets.Reported[E-003] 3 MobilizationTransfers across venue boundariesVendor describes large exchange outflows around the October 2026 Binance incident. Not tested by IMN.Reported[E-003] 4 ExecutionSigned spot buyingNot testedUnknownNone 5 Market absorptionDepth and price response attributable to new supplyNot testedUnknownNone What the evidence establishes Supply is a count, and “supply” has more than one definition. CoinMarketCap’s USDT circulating figure, 173,697,681,396.48 units, is identical to eight decimals to the total liabilities in Tether’s published transparency data [E-002, E-011]. That shows where the number comes from. It is the issuer’s own figure, not independent corroboration of how many tokens exist. Tether’s data lists 183.94 billion tokens across chains, 10.21 billion in a field labeled reserve balance, and 0.04 billion quarantined. The tokens less those two amounts reproduce the circulating figure exactly (calculated). CoinMarketCap’s separate total supply of 180.26 billion matches none of these, and the 6.56 billion gap between its total and circulating figures is not explained by Tether’s reserve field, which is larger. For USDC, Circle’s site showed 67.8 billion USDC in circulation as of November 23, 2026 [E-012], a week before the CoinMarketCap figure of 69.49 billion. CoinMarketCap’s own seven-day change implies about 68.4 billion a week earlier, roughly 0.6 billion above Circle’s rounded figure. IMN could not match the two, because no Circle figure dated near November 30 was available. Circle publishes weekly reserve disclosures and monthly third-party assurance [E-006]. Location is a separate question from supply. CryptoQuant’s reported split indicates that most of the measured ERC-20 stablecoin inventory was attributed to derivatives venues rather than spot venues. This classification does not establish how much capital was encumbered as margin, transferable between accounts, or available for spot purchases. CryptoQuant itself reads derivatives balances as mostly margin collateral, which is the vendor’s inference, not an observed fact. It also reports that exchange reserves fell 20% in the 30 days to November 22, with $10.25 billion of the $12.0 billion drop at Binance after its October incident [E-003]. The evidence universes differ. CryptoQuant’s headline counts ERC-20 stablecoins, described as “USDT on Ethereum, USDC and smaller tokens”; its table attributes 85.1% to USDT and 14.8% to USDC. That is a vendor-defined universe on Ethereum and tracked exchanges. It is not the CoinMarketCap aggregate for USDT and USDC, and the 93.6% should not be read as a share of that $243 billion. Tether’s data places about 78.5 billion of USDT’s circulating units on Ethereum and 91.2 billion on Tron (calculated as chain tokens less the chain’s reserve field), so an Ethereum-based count covers part of USDT’s issuance. The vendor’s components ($45.6 billion plus $3.1 billion) sum to $48.7 billion against its $48.8 billion headline. The source does not explain the $0.1 billion difference, which is consistent with rounding. ETF flows provide separate market context. Farside reported net US spot Bitcoin ETF outflows of $2,312.3 million over the five sessions from November 20 to 27, 2026, of which IBIT accounted for $1,886.2 million [E-005] (calculated sums). Net redemptions through one channel do not show where the proceeds went. No relationship between ETF redemptions and stablecoin deployment was tested. Economic mechanism Stablecoins can be held for payments, savings, yield, collateral, or trading. Any of these can change supply without a purchase of crypto, and a purchase leaves supply unchanged. A simple illustration, hypothetical and without fees: a holder with 1,000 USDC buys bitcoin; the seller now holds the 1,000 USDC; supply is still 1,000 USDC. For supply to carry information about buying, something outside the arithmetic has to link the two. That link is an empirical question, not an identity. Competing explanations and disconfirmation The dry powder reading is not refuted by these data. CryptoQuant’s own history shows stablecoin inflows to derivatives venues followed by large Bitcoin gains in some episodes, such as a reported 32.0% rise in the 30 days after November 6, 2024, and by large losses in others, such as a reported 28.9% fall after November 9, 2021 [E-003]. That is a vendor-selected set of cases, and IMN did not replicate it. Other explanations for a given supply move include payments demand, dollar-savings demand, yield demand, rotation between issuers, market-making inventory, and reverse causality, where issuance responds to market conditions. Observing issuance, then venue transfers, then buying, then a price rise would be necessary for a transmission story but not sufficient to prove it. A sample large enough to separate these has not been assembled. What would refute the measurement proposition: an issuer or chain-level record showing that reported supply maps to unencumbered, venue-accessible balances at close to one-for-one. No such record was found. What remains unresolved Whether supply expansion predicts later spot demand or returns. No panel exists, and no test was run. The share of supply on spot venues, on DEXs, or committed as collateral across all chains. CryptoQuant’s figure covers ERC-20 tokens on tracked exchanges only, USDT on Tron is a separate series, and derivatives-venue balances may be transferable between accounts under unified trading and shared collateral systems. USDC supply: no Circle figure dated near November 30 was obtained, so CoinMarketCap’s USDC figure is not reconciled to the issuer. The meaning of CoinMarketCap’s USDT total supply of 180.26 billion, which matches no Tether figure IMN computed. Independent corroboration of issuance. Tether’s figure is the issuer’s own assertion, and CoinMarketCap appears to repeat it. The academic literature on stablecoin issuance was not reviewed for this article. Supported conclusion and revision trigger Outstanding stablecoin supply does not, by itself, identify the capital available for incremental crypto purchases. The distinction rests on definitions, the arithmetic of transfers, and one vendor’s location data. The wider claim, that supply growth reliably funds later rallies, is unresolved here. As of November 30, 2026, both USDT and USDC had lower reported circulating market capitalizations than 30 and 90 days earlier. These observations do not establish a complete history of net issuance, redemptions, or changes in deployable capital. A validated historical relationship between stablecoin supply changes and subsequent spot demand would strengthen the predictive hypothesis. It would not, by itself, establish outstanding supply as a direct measure of deployable purchasing power. The measurement conclusion would require separate reassessment if additional evidence established a reliable mapping between circulating supply and unencumbered, accessible capital, or if issuer records showed the supply figures here to be materially wrong. Sources and calculation notes E-001 CoinMarketCap, quote endpoint for USDT (ID 825) and USDC (ID 3408), observed 2026-11-30T01:42:33.111Z. Pulled by the project’s quantitative analyst and supplied to IMN as a data extract; retrieval time not recorded. Reported, not independently observed. E-002 CoinMarketCap, same endpoint and IDs, observed and retrieved by IMN 2026-11-30T01:49:03.116Z. Same provider, so not independent corroboration. E-003 CryptoQuant, “Stablecoin Exchange Reserves: What the Buying Power on Exchanges Really Signals,” CQ Insights, published 2026-11-23, retrieved 2026-11-30. Data as of 2026-11-22. Vendor analysis, not replicated. https://cryptoquant.com/blog/6b045e0525900016f066580a-Stablecoin-Exchange-Reserves-What-the-Buying-Power-on-Exchanges-Really-Signals E-004 CryptoQuant, “Stablecoin reserves on Binance remain elevated,” Rei Researcher, published 2026-10-07, retrieved 2026-11-30. https://cryptoquant.com/insights/quicktake/6ac5ddcab631567f55ae7d95-Stablecoin-reserves-on-Binance-remain-elevated E-005 Farside Investors, Bitcoin ETF Flow (US$m), retrieved 2026-11-30. https://farside.co.uk/btc/ E-006 Circle, “Transparency & stability,” retrieved 2026-11-30. The page’s balance figures did not render in retrieval; only its disclosure schedule was read. https://www.circle.com/transparency E-007 Tether, “Transparency” page, retrieved 2026-11-30. Figures did not render; see E-011. https://tether.to/en/transparency/ E-011 Tether, published transparency data feed, USDT block, retrieved 2026-11-30 at about 02:03 UTC through a fetch tool. The feed’s id field reads 1795995000, which would be 2026-11-29T23:30Z if it is an epoch timestamp (inferred). Values are Tether’s own assertions. https://app.tether.to/transparency.json E-012 Circle, USDC product page, retrieved 2026-11-30: 67.8 billion USDC in circulation as of 2026-11-23, rounded to 0.1 billion. https://www.circle.com/usdc Calculations: USDT plus USDC market capitalization of $242,999,354,348 at 01:42Z (USDT share 71.41%); USDT total minus circulating supply, 6,558,535,640 units; Tether chain tokens, 183,944,366,337, less reserve balances, 10,210,682,594, and quarantined tokens, 36,002,346, equals 173,697,681,396; five-session ETF sum −$2,312.3 million, IBIT −$1,886.2 million. Percent changes are provider-reported percentages, not percentage points. Inputs and the script are retained in IMN’s research files. Disclosures This review was developed with AI-assisted research, quantitative analysis, and adversarial review. The analysis distinguishes issuer-reported information, market observations, derived calculations, and unresolved hypotheses. AI-assisted review does not constitute an independent financial audit. Independent Market Notes retains final editorial responsibility for the findings, interpretations, and corrections. Research and editorial contributions Quantitative research and methodological review: ChatGPT (OpenAI), operating within the Crypto Quant Analyst research environment. AI-assisted research included data acquisition, quantitative calculations, source assessment, methodological design, and identification of evidentiary limitations. Research, source verification, editorial development, and drafting: Claude (Anthropic). Claude contributed to the examination of source material, reconciliation of quantitative findings, development of the assignment brief, and preparation of the article. Final editorial judgment and publication responsibility: Independent Market Notes. Neither AI assistant is an independent human auditor, and AI-assisted research and review do not constitute an independent financial audit. All findings remain subject to the stated evidence limitations, source coverage, and potential model error. ChatGPT (OpenAI) and Claude (Anthropic) are AI research assistants and do not personally own financial assets, maintain investment positions, or receive personal compensation. This disclosure does not constitute an assessment of OpenAI’s or Anthropic’s corporate financial interests, commercial relationships, or potential conflicts. The author’s financial interests are disclosed separately. The author holds no USDT, USDC, BTC, ETH or related derivatives, and has no compensation or relationships with the issuers, exchanges or data providers discussed. Market measurements are historical snapshots, not live quotes. This publication is independent research, not investment advice. Independent Market Notes — Evidence before conviction.",
     "headings": [
