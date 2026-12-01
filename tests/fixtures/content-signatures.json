@@ -1,4 +1,824 @@
 {
+  "wlfi-collateral-problem": {
+    "text": "Skip to article Independent Market NotesInvestigative analysis / Risk & verification World Liberty Financial · WLFI / USD1 WLFI’s Collateral Problem: When Every Layer of Protection Depends on the Same Token A collapsing token price is only the beginning. The harder questions concern affiliated proceeds, corporate balance sheets and whether creditors can actually recover the assets they were promised. Research cut-off · December 1, 2026 A token price tells me what someone is willing to pay for the next unit. It tells me almost nothing about who has already been paid, who still owes money, or what a creditor can recover when the market stops cooperating. That distinction matters in the case of World Liberty Financial. The collapse in WLFI's market value is the visible part of a much more complicated financial structure. Behind it sit revenue rights for affiliated entities, a public company with a concentrated token treasury, loans supported by those tokens, and a custodial collateral arrangement in which the value on a screen may not be the value a lender can realize. I am less interested in attaching a criminal label to that structure than in testing its economics. Did the people who received the proceeds retain the same kind of risk as the people who supplied the capital? And when the token weakened, did the apparent layers of protection still provide independent financial support? Evidence boundary. This analysis uses a dated documentary and transaction research record assembled through December 1. The financial filing figures are reported transcriptions, the on-chain sample is bounded, and several wallet attributions and source records still require authentication. The arithmetic below is reproducible from the stated inputs; that does not verify the inputs themselves. I do not treat any of these findings as a completed forensic audit. In this investigationWho was paid before the price fell?How token risk reached a public company's balance sheetWhen the collateral is also the guarantor’s wealthA collateral receipt is not the same thing as a liquid tokenThe November 5 coincidence that deserves a closer lookWhat the treasury transactions actually tell usThe exchange-transfer lead is not a sales ledgerWhat would change my assessment?Sources and evidence limits Who was paid before the price fell? The first place I would look is not the price chart but the contract that governs the money coming in. The original World Liberty Financial Gold Paper is cited as assigning DT Marks DEFI LLC 75% of defined net protocol revenue after specified deductions. That is a contractual entitlement, not a record of actual payments, and subsequent agreements could have changed the terms. What matters is that ordinary governance-token ownership did not automatically carry an equivalent claim on the issuer's revenue. [1] A much more concrete lead comes from the 2025 income entries in Donald Trump's financial disclosure, certified in June 2026. The transcribed entries attributed to DT Marks DEFI total approximately $526.81 million in token-sale proceeds. A separately reported $65.625 million equity-sale entry would bring the candidate subtotal to $592.44 million, if those entries are mutually exclusive. [2] The proceeds are not all dollars in a bank account 2025 income entries, reported USD amounts · token-sale subtotal $526.81M Net token-sale entry$236.25M Ethereum$150.61M USDC$56.04M USD$42.25M Bitcoin$33.46M Other digital assets$8.20M Calculated from ten reported disclosure entries (Schedule 1, 124.3–124.12). Bars show share of the candidate token-sale subtotal, not bank balances, separate sales or verified nonoverlapping receipts. The equity-sale entry is excluded from this figure. Source locator and scope. Digital assets are not fiat cash. An amount reported as income is not necessarily a cash distribution to a particular individual. Some of the entries could overlap in economic recognition, and neither independently funded cost basis nor subsequent reinvestment has been reconciled. The larger affiliated-proceeds estimate of more than $1.6 billion reported by Reuters on November 30 belongs in a separate accounting category until its relationship to the disclosure is understood. [3] There is also retained exposure. The disclosure is reported to show DT Marks DEFI holding a 38.25% interest in WLF Holdco and DTTM Operations separately holding 15.75 billion WLFI governance tokens. Those interests may have lost substantial marked value, but I cannot equate a decline in an allocation's market value with the loss of cash that someone independently invested to acquire it. Compare a price decline with previously reported proceeds Illustrative price sensitivity using the separately reported 15.75B WLFI holding, assuming it is unchanged, and a hypothetical purchaser’s acquisition price. The candidate $592.44M historical proceeds subtotal is a different accounting category. Price assumptionsWLFI price (USD)Illustrative acquisition price (USD)Reset assumptions Hypothetical retained holding mark$218.77MHypothetical buyer price return−93.06% Holding mark = 15.75B × price. Buyer return = (price ÷ assumed acquisition price − 1) × 100. No actual sale, current holding, cost basis, funded capital or personal profit is inferred. No fees or distributions included.JavaScript is disabled; the default scenario and formulas are shown above. That is the first asymmetry. The same token can produce a deeply negative return for one holder and coexist with substantial historical proceeds for another. Without the capital contributions and distribution ledger, I cannot calculate anyone's net enrichment. The distinction is economic, not a conclusion about intent. How token risk reached a public company's balance sheet In August 2025, ALT5 Sigma, subsequently AI Financial Corporation, announced a financing valued at $1.5 billion. The cited SEC disclosure separates approximately $750 million in cash-funded financing from approximately $750 million in noncash token consideration. The two components are not equivalent to $1.5 billion of fresh liquid capital. [4] By September 26, 2026, the company's reported holdings amounted to roughly 7.284 billion WLFI. The acquisition reference of $0.20 per token implies about $1.457 billion in acquisition value, compared with reported fair value of $417.441 million at quarter-end. That change is a mark-to-market deterioration, not a cash payment to an affiliate or an independently verified sale loss. From acquisition reference to quarter-end valuation AI Financial's reported WLFI holdings · USD millions Acquisition reference$1,456.72M September 26 reported fair value$417.44M Illustrative value at $0.01389$101.17M The last bar applies an illustrative historical price reference to unchanged holdings; it is not a December 1 corporate balance, executable sale value or live quote. The first two bars reflect the reported financing/filing inputs. Quarterly filing locator. The company's balance sheet is more revealing than the token price alone. The September filing figures put assets at $698.206 million, liabilities at $40.560 million, and implied book equity at about $657.65 million. On those numbers the company appeared asset-rich. Yet most of the assets consisted of just two categories: WLFI and deferred tax assets. [5] 92.6% of reported assets in two categories September 26, 2026 · Total reported assets $698.206M Reported balance-sheet asset composition WLFI accounts for 59.79 percent, deferred tax assets 32.81 percent, and all other assets 7.40 percent. 59.8%32.8% Reported assetUSD millionsShareWLFI417.44159.8%Deferred tax assets229.06332.8%Other assets51.7027.4%Total698.206100.0% Calculated shares from the reported Form 10-Q balance sheet. Deferred tax assets are accounting assets whose realization is conditional; they are not cash available for immediate creditor payment. Rounding may affect percentages. AI Financial’s historical liquidity snapshot · September 26, 2026MeasureReported or derivedCurrent assets$7.271MCurrent liabilities$20.892MCash and equivalents$2.558MWorking capital−$13.621MCurrent ratio0.348Cash ratio0.122 Liquidity and solvency are not the same condition. A company can have positive book equity and still struggle to meet obligations as they mature. I would not infer December insolvency from a September balance sheet, particularly when the reported subsequent-event notes describe some debt repayments and extensions. But a current ratio below 0.35 and a negative $13.62 million working-capital balance put immediate payment capacity at the center of the analysis. When the collateral is also the guarantor’s wealth The financing structure becomes more complex once the treasury tokens are pledged. A January 2026 SEC disclosure describes a $15 million secured, nonrecourse loan from World Liberty Financial to ALT5 Digital Holdings. Separate quarterly disclosures describe the Concrete arrangement, including a $3 million USDC advance and an estimated $28.2 million of specified portfolio-loss exposure. The same disclosures describe related-party relationships involving WLFI management, Concrete and AI Financial. [6] [5] The two contractual provisions are not interchangeable. The advance is already recognized in reported liabilities, while the portfolio-loss amount is contingent. Neither establishes a direct, unconditional guarantee to Dolomite's independent lenders. Under the Concrete arrangement, AI Financial reportedly retained legal and beneficial ownership while granting rights to deploy or repledge assets. Permission to repledge is not evidence of unauthorized double pledging. One asset, several channels of exposure External capital and token financingOutside token purchasers and corporate securities investors obtain different rights and take different risks. Concentrated corporate treasuryAI Financial holds WLFI; falling token prices reduce its marked asset value. Collateral and related-party obligationsSome holdings are pledged or subject to custody restrictions. Contractual losses may create additional payment demands. Creditor recovery and liquidityLenders depend on repayment, collateral realization and any enforceable recourse to obligors. Those protections can deteriorate together. Conceptual economic risk path derived from the reported arrangements, not a verified money-flow graph or legal priority waterfall. Each link has its own ownership, settlement and enforcement conditions. This is where wrong-way risk enters the story. A guarantee is most useful when the underlying borrower is in distress. If the guarantor's capacity to pay depends on the same asset that triggered that distress, its protection can weaken at exactly the wrong moment. The September figures put cash-only coverage of the $28.2 million specified loss exposure at approximately 9.1%. That is a comparison, not a finding that the obligation has been triggered or that no other resources are available. It illustrates why I would not give a guarantee full credit without identifying the independent, unencumbered assets supporting it. Stress test: how much WLFI would a hypothetical payment require? This assumes the specified $28.2M loss exposure becomes a payment obligation and the September reported cash is fully available. It is not a statement that either condition holds. Assumed payment and available resourcesTriggered payment (USD millions)Available cash (USD millions)WLFI price (USD)Execution haircut (%)Reset assumptions Hypothetical cash funding gap$25.64MEffective modeled sale price$0.006945Theoretical WLFI needed3.692B WLFI Gap = max(0, payment − available cash). Tokens required = gap ÷ [price × (1 − haircut)], when effective price is positive. Assumes no other funding, no additional obligations, and saleable tokens. Not a liquidity quote, liquidation forecast or evidence of a triggered claim.JavaScript is disabled; the default scenario and formulas are shown above. Stress test: a balance sheet exposed to the same token Hypothetical reconstruction of the September 26 figures: 7,283,585,650 WLFI, $229.063M deferred tax assets, $2.558M cash, $49.144M other noncash assets and $40.560M reported liabilities. Adjust the assumptions WLFI price (USD) WLFI recovery haircut (%) Deferred tax asset recovery (%) Other noncash asset recovery (%) Additional contingent obligation (USD millions) Reset assumptions Marked WLFI holdings$101.17MModeled asset recovery$77.71MModeled obligations$68.76MAggregate recovery surplus / deficit+$8.95M Recovery = WLFI quantity × price × (1 − haircut) + recoverable tax assets + cash + recoverable other noncash assets. Obligations = reported liabilities + assumed contingent trigger. The difference is an aggregate scenario, not a legal insolvency test or creditor-priority allocation. JavaScript is disabled; the default scenario and formulas are shown above. At the displayed assumptions, the model produces a modest positive aggregate recovery balance. A lower token price, weaker asset realization or a different liability treatment can eliminate that margin. It assumes the September holdings are unchanged and does not give specific creditors access to assets already encumbered. Adding the reported Dolomite position's debt to the corporate liabilities without resolving the relationship would also risk double counting. The exercise tests sensitivity, not the company's actual solvency. A collateral receipt is not the same thing as a liquid token Dolomite's Concrete Assets documentation describes a settlement mechanism involving custodial asset representations, Concrete-managed operations, and asynchronous off-chain redemption. The receipt token WLFIcx is therefore economically distinct from ordinary WLFI, even if its oracle price references the same underlying token. The documentation cited in the research describes the intended forced-settlement process; the underlying agreements and successful settlement transactions are still needed to establish who can compel recovery. [7] A liquidator receiving ordinary WLFI can at least attempt to sell it on a market. A liquidator receiving a custodial claim may first need a redemption process, an eligible counterparty, custody release and settlement. That additional chain of dependencies has economic value. An accurate WLFI price feed does not measure those delays, restrictions or recovery costs. Two possible routes from collateral to cash Recovery stepMarket-traded WLFICustodial WLFIcxCollateral receivedUnderlying tokenReceipt or settlement claimAccess to underlyingNo separate custodial redemption inherently requiredSubject to custody and redemption proceduresSaleAttempt execution at available market pricesObtain underlying asset or off-chain proceeds before settlementRecovery uncertaintyLiquidity, fees, price impactThose risks plus custody, eligibility and settlement dependencies Conceptual comparison based on the reported protocol documentation. It is not a demonstration that either route has successfully recovered the large position at issue. A provisional Dune reconstruction of a possible AI Financial-associated account on November 30 reports marked collateral of about $71.78 million against $28.41 million of USD1 debt. The account attribution and balance are unresolved, so this is a scenario baseline, not an authenticated loan statement. [8] The ratio by itself would appear comfortable. But a combined recovery discount of roughly 60.4% would remove the apparent excess. Stress test: what if marked collateral cannot be fully recovered? Provisional November 30 account values: $71,779,856.41 marked collateral and $28,407,313.22 reported debt. These quantities depend on unreconciled indexed balances and attribution. Adjust the recovery haircutsMarket execution haircut (%)Custody and settlement haircut (%)Reset assumptions Combined effective haircut64.00%Modeled recovery$25.84MDebt coverage90.97%Potential uncovered debt$2.57M Recovery = marked collateral × (1 − market haircut) × (1 − custody haircut). Uncovered debt = max(0, debt − recovery). The two discounts combine multiplicatively. This model excludes additional collateral, guarantees, legal costs and interest accrual.JavaScript is disabled; the default scenario and formulas are shown above. Forty percent off the market value and a further forty percent off recoverable proceeds leave only 36% of the original marked value. The example creates a potential $2.57 million uncovered balance. Those discounts are hypothetical. There is no empirical order-book or legal-enforcement estimate in the evidence to justify assigning either percentage to the actual position. The November 5 coincidence that deserves a closer look The most interesting administrative lead is a specific event rather than a general suspicion about governance. Vitrine's November 6 risk research reports that Dolomite's WLFIcx supply cap was increased twice on November 5, first to 350 million and then to 2.35 billion tokens. A subsequent SEC filing reports that AI Financial faced a margin call under the Concrete arrangement and transferred 343.4 million underlying WLFI on that same date. The two reported WLFIcx deposits that followed total 343.4001 million. [9] [5] November 5, 2026 · Reported UTC chronologyTimeReported event14:01Queue entry 389: proposed supply cap 350M WLFIcx14:38Queue entry 390: proposed supply cap 2.35B WLFIcx19:1433.4001M WLFIcx reported deposited19:31310M WLFIcx reported depositedLater filing343.4M underlying WLFI margin-call transfer disclosed Source: Vitrine administrative research and reported SEC subsequent-event disclosure. The administrative instructions were reported executed, but the times shown are submission times, not authenticated execution timestamps. The quantity difference is just 100 tokens, relative to hundreds of millions. That is a useful trail for a forensic accountant to follow. It is not proof that the wrapper deposits correspond to the underlying transfer one-for-one or that the administrator intended to favor an affiliate. The connection still requires execution receipts, underlying custody transfers, wrapper issuance and credited account records. There is an important counterargument. The same risk research reports that the Ethereum lending markets had been closed to new borrowing in late October and that instructions to reopen certain markets were not executed. If those restrictions held throughout November 5, accepting additional collateral might have reduced the danger of an existing loan without creating new credit. That is economically different from granting an affiliate new funds on unusually favorable terms. Another problem is that the November 6 reported market-wide cap of 2.35 billion WLFIcx is smaller than the 5.536 billion tokens later attributed to one account on November 30. Bitquery reports substantial late-November collateral additions, which make an increase plausible, but they do not reconcile the cap enforcement or historical market supply. The two observations differ in date and accounting scope; I cannot call this a cap violation. Until the later administrative state and balances are authenticated, the account estimate remains provisional. [10] What the treasury transactions actually tell us The strongest counterevidence to an exclusively adverse interpretation comes from a bounded Ethereum transfer sample dated November 30. The indexed records describe a treasury-attributed Safe receiving USDC from Dolomite, converting it into USD1 and returning funds through the lending protocol's router. The most revealing part is the sequence, not the gross transaction volume. A reported $4.41 million stablecoin recycling sequence Ethereum mainnet · November 30, 2026 · UTC 18:07:23 — Protocol receipt4.41M USDC credited to the treasury-attributed Safe; the same transaction moved 13.948M USD1 into Dolomite through an intermediary. Transaction locator. 18:15:11 — Asset conversion4.41M USDC exchanged for approximately 4.4106M USD1. Transaction locator. 18:20:35 — Protocol redeployment4.41M USD1 routed back into the lending contract. Transaction locator. Reported indexed events and matching amounts; full historical account states and canonical receipts have not been authenticated. Fungible balances make this a plausible settlement sequence, not proof that identical units moved through every step. Across four selected protocol transactions, the reported Safe sent 19,627,281.96 USD1 and received 4,710,000.71 USDC. At nominal parity that is a net outflow of 14,917,281.25 stablecoin-equivalent units, after excluding duplicate router legs. Three further reported WETH conversions disposed of approximately 1,044 WETH for 1.724 million USD1. Neither is evidence of new personal income: sales substitute assets, and loan or deposit movements alter the relationship between assets and liabilities. [11] I regard these observations as consistent with an effort to restructure and reduce the treasury's financial exposure. That does not settle the terms on which the earlier borrowing occurred, or prove that every recent transaction was legitimate. It does make the immediate-personal-diversion hypothesis less convincing for the inspected sample. Bitquery's December 1 update reports that substantial lender balances remained affected by withdrawal restrictions, around 84 million USD1. Restricted withdrawals are not necessarily bad debt: a depositor may have an enforceable claim yet lack immediate liquidity. The historical BitGo reserve examination reportedly showed USD1 reserve coverage of approximately 100.74% at October 31. That is evidence against assuming the stablecoin itself was unbacked at that date, not proof of current reserves or the liquidity of a third-party lending pool. [10] [12] The exchange-transfer lead is not a sales ledger There is another material lead outside the November crisis. Bitquery reports that a WLFI-associated Safe transferred a total of approximately 1.96 billion WLFI to a Binance-attributed deposit address between January and October 2026. I cannot treat that quantity as tokens actually sold. An exchange deposit can be custody, inventory, collateral or preparation for execution; it says nothing conclusive about the account owner, fill price or ultimate destination of proceeds. [10] Sensitivity: scale of the reported exchange-transfer leadReported historical deposit quantity: 1.96B WLFI. Sale fraction and price are hypothetical.Hypothetical execution assumptionsProportion sold (%)Average sale price (USD)Reset assumptionsHypothetical quantity sold1.960B WLFIHypothetical gross consideration$98.00MQuantity × fraction × price. Excludes acquisition cost, taxes, expenses and liabilities; no actual executions or beneficiary distributions established.JavaScript is disabled; the default scenario and formulas are shown above. That is the evidence I would need before moving this lead into the monetization ledger: actual fills, settlement receipts, beneficial ownership and withdrawals. The 2026 transfers cannot be added to the 2025 financial disclosure or the separate Reuters estimate without first reconciling the reporting periods and economic flows. What would change my assessment? The most favorable explanation is a legitimate but poorly diversified financial structure that was aggressively deleveraged as the token fell. The observed sample of asset conversions and funds returned to the lending protocol is consistent with that explanation. The reported nonrecourse loan, corporate obligations and proposed founder vesting restrictions also indicate that some affiliated parties retained meaningful exposure. [13] The less favorable explanation is that early monetization, related-party credit and discretionary collateral accommodations left outside capital providers with an unusually fragile form of protection. The reported concentration, custody dependencies and margin-call chronology give that hypothesis a serious evidentiary basis. But it requires stronger tests than timing correlations or a comparison between borrowers using different collateral instruments. I would change the risk assessment if updated financial statements demonstrated independently available assets sufficient to support obligations; executed agreements established clear, enforceable security and redemption rights; historical contract-state records reconciled the collateral balances and caps; and completed recovery transactions demonstrated that lenders could realize collateral without special assistance. To assess whether insiders received disproportionate value, I would need the actual nonoverlapping proceeds, funded contributions and beneficiary-level distributions. Proof of intentional harm or market manipulation would require still more specific evidence. For now, I classify the structure as a critical financial-risk concern, conditional on the reported evidence. I would not rely on its apparent collateral coverage as a sufficient reason to accept the risk. The question is not whether a token exists, or whether its price can be put into an oracle. It is what remains of the protection when everyone needs to use it at the same time. The investigation does not establish fraud, unfair administrative preference, current insolvency or permanent lender losses. It establishes why those are not the only conditions worth worrying about. Sources and evidence limits These are the identifiable source locators in the research record. Original filings, linked pages and raw chain receipts were not freshly authenticated for this article; the financial inputs and event descriptions are therefore reported rather than independently certified. Mirrors of the same disclosure are not independent corroboration. Dates refer to the reported document or observation, not live values. World Liberty Financial, Gold Paper — original revenue and governance terms; version and subsequent modifications not reconciled. Annual financial disclosure, OGE Form 278e, reported certified June 30, 2026, covering 2025 income; Schedule 1, pages 8–9, entries 124.2–124.12. Document mirror, PDF page 855. Reported token-sale entries in dollars: 236,250,000; 42,250,000; 56,036,445; 150,606,931; 33,462,160; 2,754,611; 2,608,773; 1,930,440; 810,716; 100,245. Separate reported equity-sale entry: 65,625,000. Entry overlap and ultimate receipt remain unresolved. Reuters, November 30, 2026 — reported affiliated-proceeds estimate; not a reconciled personal profit figure. ALT5 Sigma Form 8-K, August 2025 — reported cash and noncash financing terms. AI Financial Form 10-Q, September 26, 2026 period — reported consolidated balance sheet, related-party arrangements, debt notes and subsequent events. Earlier quarterly Concrete disclosure. Subsequent amendments have not been reconciled. ALT5 January 2026 secured loan disclosure — reported $15M facility, collateral and nonrecourse terms. Dolomite, Concrete Assets documentation — intended custody, oracle and settlement mechanics. The existence and enforceability of a completed forced settlement are unverified. Dune, WLFI-backed loans on Dolomite query — provisional November 30 indexed account snapshot. Account attribution and cap accounting unresolved; the query was not rerun. Vitrine, Dolomite risk assessment, November 6, 2026 — reported queue entries 389/390, supply cap and borrowing restrictions; canonical execution receipts unavailable. Bitquery, USD1/Dolomite investigation, December 1, 2026 update — reported collateral top-ups, liquidations, lender restrictions and historical exchange transfers. Wallet ownership and complete settlement flows not authenticated. Blockscout, treasury-attributed Safe — reported November 30, 2026, 16:19:47–23:59:47 UTC indexed transfer sample. Selected additional transaction locators: USD1 outflow, USDC receipt, WETH conversion 1, conversion 2, conversion 3. Bounded, incomplete sample; not full treasury history. BitGo, October 2026 USD1 reserve examination — reported October 31 historical reserve backing; not a lending-pool liquidity assessment. WLFI governance proposal, April 15, 2026 — reported early-supporter and founder vesting proposals; implementation not independently verified. Independent Market Notes · Historical financial research and hypothetical risk analysis, not investment, legal or accounting advice.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "WLFI’s Collateral Problem: When Every Layer of Protection Depends on the Same Token"
+      },
+      {
+        "tag": "h2",
+        "text": "In this investigation"
+      },
+      {
+        "tag": "h2",
+        "text": "Who was paid before the price fell?"
+      },
+      {
+        "tag": "h3",
+        "text": "The proceeds are not all dollars in a bank account"
+      },
+      {
+        "tag": "h3",
+        "text": "Compare a price decline with previously reported proceeds"
+      },
+      {
+        "tag": "h2",
+        "text": "How token risk reached a public company's balance sheet"
+      },
+      {
+        "tag": "h3",
+        "text": "From acquisition reference to quarter-end valuation"
+      },
+      {
+        "tag": "h3",
+        "text": "92.6% of reported assets in two categories"
+      },
+      {
+        "tag": "h2",
+        "text": "When the collateral is also the guarantor’s wealth"
+      },
+      {
+        "tag": "h3",
+        "text": "One asset, several channels of exposure"
+      },
+      {
+        "tag": "h3",
+        "text": "Stress test: how much WLFI would a hypothetical payment require?"
+      },
+      {
+        "tag": "h3",
+        "text": "Stress test: a balance sheet exposed to the same token"
+      },
+      {
+        "tag": "h2",
+        "text": "A collateral receipt is not the same thing as a liquid token"
+      },
+      {
+        "tag": "h3",
+        "text": "Two possible routes from collateral to cash"
+      },
+      {
+        "tag": "h3",
+        "text": "Stress test: what if marked collateral cannot be fully recovered?"
+      },
+      {
+        "tag": "h2",
+        "text": "The November 5 coincidence that deserves a closer look"
+      },
+      {
+        "tag": "h2",
+        "text": "What the treasury transactions actually tell us"
+      },
+      {
+        "tag": "h3",
+        "text": "A reported $4.41 million stablecoin recycling sequence"
+      },
+      {
+        "tag": "h2",
+        "text": "The exchange-transfer lead is not a sales ledger"
+      },
+      {
+        "tag": "h3",
+        "text": "Sensitivity: scale of the reported exchange-transfer lead"
+      },
+      {
+        "tag": "h2",
+        "text": "What would change my assessment?"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources and evidence limits"
+      }
+    ],
+    "links": [
+      {
+        "href": "#main",
+        "text": "Skip to article"
+      },
+      {
+        "href": "#who-was-paid",
+        "text": "Who was paid before the price fell?"
+      },
+      {
+        "href": "#public-company",
+        "text": "How token risk reached a public company's balance sheet"
+      },
+      {
+        "href": "#credit-structure",
+        "text": "When the collateral is also the guarantor’s wealth"
+      },
+      {
+        "href": "#collateral-recovery",
+        "text": "A collateral receipt is not the same thing as a liquid token"
+      },
+      {
+        "href": "#cap-change",
+        "text": "The November 5 coincidence that deserves a closer look"
+      },
+      {
+        "href": "#liquidity",
+        "text": "What the treasury transactions actually tell us"
+      },
+      {
+        "href": "#exchange-lead",
+        "text": "The exchange-transfer lead is not a sales ledger"
+      },
+      {
+        "href": "#verdict",
+        "text": "What would change my assessment?"
+      },
+      {
+        "href": "#sources",
+        "text": "Sources and evidence limits"
+      },
+      {
+        "href": "#ref-gold",
+        "text": "[1]"
+      },
+      {
+        "href": "#ref-oge",
+        "text": "[2]"
+      },
+      {
+        "href": "#ref-oge",
+        "text": "Source locator and scope."
+      },
+      {
+        "href": "#ref-reuters",
+        "text": "[3]"
+      },
+      {
+        "href": "#ref-finance",
+        "text": "[4]"
+      },
+      {
+        "href": "#ref-quarterly",
+        "text": "Quarterly filing locator."
+      },
+      {
+        "href": "#ref-quarterly",
+        "text": "[5]"
+      },
+      {
+        "href": "#ref-loan",
+        "text": "[6]"
+      },
+      {
+        "href": "#ref-quarterly",
+        "text": "[5]"
+      },
+      {
+        "href": "#ref-dolomite",
+        "text": "[7]"
+      },
+      {
+        "href": "#ref-dune",
+        "text": "[8]"
+      },
+      {
+        "href": "#ref-vitrine",
+        "text": "[9]"
+      },
+      {
+        "href": "#ref-quarterly",
+        "text": "[5]"
+      },
+      {
+        "href": "#ref-bitquery",
+        "text": "[10]"
+      },
+      {
+        "href": "https://etherscan.io/tx/0xcbe4e266008817bd70f8a71e432795f9c1cd2731b5fbcdaeea041946e654bee0",
+        "text": "Transaction locator"
+      },
+      {
+        "href": "https://etherscan.io/tx/0x28fb4b5b69a6ea1ab18029e73e9713809eec8c1617992a3daca0db8c03101d40",
+        "text": "Transaction locator"
+      },
+      {
+        "href": "https://etherscan.io/tx/0xe1b9f14e70b2ba7e331ee34520665f0b4b852a333c971088fb1ecf132a0cb82e",
+        "text": "Transaction locator"
+      },
+      {
+        "href": "#ref-blockchain",
+        "text": "[11]"
+      },
+      {
+        "href": "#ref-bitquery",
+        "text": "[10]"
+      },
+      {
+        "href": "#ref-reserve",
+        "text": "[12]"
+      },
+      {
+        "href": "#ref-bitquery",
+        "text": "[10]"
+      },
+      {
+        "href": "#ref-governance",
+        "text": "[13]"
+      },
+      {
+        "href": "https://static.worldlibertyfinancial.com/docs/us/gold-paper.pdf",
+        "text": "World Liberty Financial, Gold Paper"
+      },
+      {
+        "href": "https://oge.box.com/shared/static/zycb5i2ny8kssm51uzqm8ygyq2zkpkqq.pdf",
+        "text": "Annual financial disclosure, OGE Form 278e"
+      },
+      {
+        "href": "https://upload.wikimedia.org/wikipedia/commons/6/60/Donald_Trump_OGE_Form_278e_financial_disclosure_form%2C_2026.pdf#page=855",
+        "text": "Document mirror, PDF page 855"
+      },
+      {
+        "href": "https://www.reuters.com/business/finance/trump-linked-crypto-token-plummets-investor-losses-hit-18-billion-2026-11-30/",
+        "text": "Reuters, November 30, 2026"
+      },
+      {
+        "href": "https://www.sec.gov/Archives/edgar/data/862861/000164117225022905/form8-k.htm",
+        "text": "ALT5 Sigma Form 8-K, August 2025"
+      },
+      {
+        "href": "https://www.sec.gov/Archives/edgar/data/862861/000149315226051057/form10-q.htm",
+        "text": "AI Financial Form 10-Q, September 26, 2026 period"
+      },
+      {
+        "href": "https://www.sec.gov/Archives/edgar/data/862861/000149315226038732/R29.htm",
+        "text": "Earlier quarterly Concrete disclosure"
+      },
+      {
+        "href": "https://www.sec.gov/Archives/edgar/data/862861/000149315226004616/form8-k.htm",
+        "text": "ALT5 January 2026 secured loan disclosure"
+      },
+      {
+        "href": "https://docs.dolomite.io/integrations/concrete-assets",
+        "text": "Dolomite, Concrete Assets documentation"
+      },
+      {
+        "href": "https://dune.com/queries/9218798",
+        "text": "Dune, WLFI-backed loans on Dolomite query"
+      },
+      {
+        "href": "https://10k.nyxshcon.org/risk/dolomite",
+        "text": "Vitrine, Dolomite risk assessment, November 6, 2026"
+      },
+      {
+        "href": "https://bitquery.io/investigations/usd1-dolomite-pool-stuck-lenders",
+        "text": "Bitquery, USD1/Dolomite investigation, December 1, 2026 update"
+      },
+      {
+        "href": "https://eth.blockscout.com/address/0x5be9a4959308a0d0c7bc0870e319314d8d957dbb",
+        "text": "Blockscout, treasury-attributed Safe"
+      },
+      {
+        "href": "https://etherscan.io/tx/0xdf006cfd1a5e3a24e97f48a7f3eef150c737fd1ff681e43014e9f502d0948c23",
+        "text": "USD1 outflow"
+      },
+      {
+        "href": "https://etherscan.io/tx/0x2e403f7b67c0bbfec414fcebd846f3c29313f9e2458b584868782b809d52c94b",
+        "text": "USDC receipt"
+      },
+      {
+        "href": "https://etherscan.io/tx/0xb6b78c6a6014fde988f6b8d89b0f002b19ce58512bdad0a18a5a9d8cd24c78ed",
+        "text": "WETH conversion 1"
+      },
+      {
+        "href": "https://etherscan.io/tx/0x62e6d02a53776d4ba32d1aabaf28fbca4378609b950824a6ee4b9cdb7ba6dc27",
+        "text": "conversion 2"
+      },
+      {
+        "href": "https://etherscan.io/tx/0x6979c8f7fe7a820da0315bb1edfac98796ffc7a9797b8f811f7c82304ebfe931",
+        "text": "conversion 3"
+      },
+      {
+        "href": "https://landing.bitgo.com/rs/552-OGK-141/images/USD1_Reserve_Attestation_Report_October_2026.pdf",
+        "text": "BitGo, October 2026 USD1 reserve examination"
+      },
+      {
+        "href": "https://governance.worldlibertyfinancial.com/t/proposal-early-supporter-founder-team-partner-token-unlock/53266",
+        "text": "WLFI governance proposal, April 15, 2026"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "World Liberty Financial · WLFI / USD1"
+      },
+      {
+        "tag": "p",
+        "text": "A collapsing token price is only the beginning. The harder questions concern affiliated proceeds, corporate balance sheets and whether creditors can actually recover the assets they were promised."
+      },
+      {
+        "tag": "p",
+        "text": "Research cut-off · December 1, 2026"
+      },
+      {
+        "tag": "p",
+        "text": "A token price tells me what someone is willing to pay for the next unit. It tells me almost nothing about who has already been paid, who still owes money, or what a creditor can recover when the market stops cooperating."
+      },
+      {
+        "tag": "p",
+        "text": "That distinction matters in the case of World Liberty Financial. The collapse in WLFI's market value is the visible part of a much more complicated financial structure. Behind it sit revenue rights for affiliated entities, a public company with a concentrated token treasury, loans supported by those tokens, and a custodial collateral arrangement in which the value on a screen may not be the value a lender can realize."
+      },
+      {
+        "tag": "p",
+        "text": "I am less interested in attaching a criminal label to that structure than in testing its economics. Did the people who received the proceeds retain the same kind of risk as the people who supplied the capital? And when the token weakened, did the apparent layers of protection still provide independent financial support?"
+      },
+      {
+        "tag": "p",
+        "text": "Evidence boundary. This analysis uses a dated documentary and transaction research record assembled through December 1. The financial filing figures are reported transcriptions, the on-chain sample is bounded, and several wallet attributions and source records still require authentication. The arithmetic below is reproducible from the stated inputs; that does not verify the inputs themselves. I do not treat any of these findings as a completed forensic audit."
+      },
+      {
+        "tag": "li",
+        "text": "Who was paid before the price fell?"
+      },
+      {
+        "tag": "li",
+        "text": "How token risk reached a public company's balance sheet"
+      },
+      {
+        "tag": "li",
+        "text": "When the collateral is also the guarantor’s wealth"
+      },
+      {
+        "tag": "li",
+        "text": "A collateral receipt is not the same thing as a liquid token"
+      },
+      {
+        "tag": "li",
+        "text": "The November 5 coincidence that deserves a closer look"
+      },
+      {
+        "tag": "li",
+        "text": "What the treasury transactions actually tell us"
+      },
+      {
+        "tag": "li",
+        "text": "The exchange-transfer lead is not a sales ledger"
+      },
+      {
+        "tag": "li",
+        "text": "What would change my assessment?"
+      },
+      {
+        "tag": "li",
+        "text": "Sources and evidence limits"
+      },
+      {
+        "tag": "p",
+        "text": "The first place I would look is not the price chart but the contract that governs the money coming in. The original World Liberty Financial Gold Paper is cited as assigning DT Marks DEFI LLC 75% of defined net protocol revenue after specified deductions. That is a contractual entitlement, not a record of actual payments, and subsequent agreements could have changed the terms. What matters is that ordinary governance-token ownership did not automatically carry an equivalent claim on the issuer's revenue. [1]"
+      },
+      {
+        "tag": "p",
+        "text": "A much more concrete lead comes from the 2025 income entries in Donald Trump's financial disclosure, certified in June 2026. The transcribed entries attributed to DT Marks DEFI total approximately $526.81 million in token-sale proceeds. A separately reported $65.625 million equity-sale entry would bring the candidate subtotal to $592.44 million, if those entries are mutually exclusive. [2]"
+      },
+      {
+        "tag": "p",
+        "text": "2025 income entries, reported USD amounts · token-sale subtotal $526.81M"
+      },
+      {
+        "tag": "figcaption",
+        "text": "Calculated from ten reported disclosure entries (Schedule 1, 124.3–124.12). Bars show share of the candidate token-sale subtotal, not bank balances, separate sales or verified nonoverlapping receipts. The equity-sale entry is excluded from this figure. Source locator and scope."
+      },
+      {
+        "tag": "p",
+        "text": "Digital assets are not fiat cash. An amount reported as income is not necessarily a cash distribution to a particular individual. Some of the entries could overlap in economic recognition, and neither independently funded cost basis nor subsequent reinvestment has been reconciled. The larger affiliated-proceeds estimate of more than $1.6 billion reported by Reuters on November 30 belongs in a separate accounting category until its relationship to the disclosure is understood. [3]"
+      },
+      {
+        "tag": "p",
+        "text": "There is also retained exposure. The disclosure is reported to show DT Marks DEFI holding a 38.25% interest in WLF Holdco and DTTM Operations separately holding 15.75 billion WLFI governance tokens. Those interests may have lost substantial marked value, but I cannot equate a decline in an allocation's market value with the loss of cash that someone independently invested to acquire it."
+      },
+      {
+        "tag": "p",
+        "text": "Illustrative price sensitivity using the separately reported 15.75B WLFI holding, assuming it is unchanged, and a hypothetical purchaser’s acquisition price. The candidate $592.44M historical proceeds subtotal is a different accounting category."
+      },
+      {
+        "tag": "p",
+        "text": "Holding mark = 15.75B × price. Buyer return = (price ÷ assumed acquisition price − 1) × 100. No actual sale, current holding, cost basis, funded capital or personal profit is inferred. No fees or distributions included."
+      },
+      {
+        "tag": "p",
+        "text": "JavaScript is disabled; the default scenario and formulas are shown above."
+      },
+      {
+        "tag": "p",
+        "text": "That is the first asymmetry. The same token can produce a deeply negative return for one holder and coexist with substantial historical proceeds for another. Without the capital contributions and distribution ledger, I cannot calculate anyone's net enrichment. The distinction is economic, not a conclusion about intent."
+      },
+      {
+        "tag": "p",
+        "text": "In August 2025, ALT5 Sigma, subsequently AI Financial Corporation, announced a financing valued at $1.5 billion. The cited SEC disclosure separates approximately $750 million in cash-funded financing from approximately $750 million in noncash token consideration. The two components are not equivalent to $1.5 billion of fresh liquid capital. [4]"
+      },
+      {
+        "tag": "p",
+        "text": "By September 26, 2026, the company's reported holdings amounted to roughly 7.284 billion WLFI. The acquisition reference of $0.20 per token implies about $1.457 billion in acquisition value, compared with reported fair value of $417.441 million at quarter-end. That change is a mark-to-market deterioration, not a cash payment to an affiliate or an independently verified sale loss."
+      },
+      {
+        "tag": "p",
+        "text": "AI Financial's reported WLFI holdings · USD millions"
+      },
+      {
+        "tag": "figcaption",
+        "text": "The last bar applies an illustrative historical price reference to unchanged holdings; it is not a December 1 corporate balance, executable sale value or live quote. The first two bars reflect the reported financing/filing inputs. Quarterly filing locator."
+      },
+      {
+        "tag": "p",
+        "text": "The company's balance sheet is more revealing than the token price alone. The September filing figures put assets at $698.206 million, liabilities at $40.560 million, and implied book equity at about $657.65 million. On those numbers the company appeared asset-rich. Yet most of the assets consisted of just two categories: WLFI and deferred tax assets. [5]"
+      },
+      {
+        "tag": "p",
+        "text": "September 26, 2026 · Total reported assets $698.206M"
+      },
+      {
+        "tag": "figcaption",
+        "text": "Calculated shares from the reported Form 10-Q balance sheet. Deferred tax assets are accounting assets whose realization is conditional; they are not cash available for immediate creditor payment. Rounding may affect percentages."
+      },
+      {
+        "tag": "caption",
+        "text": "AI Financial’s historical liquidity snapshot · September 26, 2026"
+      },
+      {
+        "tag": "p",
+        "text": "Liquidity and solvency are not the same condition. A company can have positive book equity and still struggle to meet obligations as they mature. I would not infer December insolvency from a September balance sheet, particularly when the reported subsequent-event notes describe some debt repayments and extensions. But a current ratio below 0.35 and a negative $13.62 million working-capital balance put immediate payment capacity at the center of the analysis."
+      },
+      {
+        "tag": "p",
+        "text": "The financing structure becomes more complex once the treasury tokens are pledged. A January 2026 SEC disclosure describes a $15 million secured, nonrecourse loan from World Liberty Financial to ALT5 Digital Holdings. Separate quarterly disclosures describe the Concrete arrangement, including a $3 million USDC advance and an estimated $28.2 million of specified portfolio-loss exposure. The same disclosures describe related-party relationships involving WLFI management, Concrete and AI Financial. [6] [5]"
+      },
+      {
+        "tag": "p",
+        "text": "The two contractual provisions are not interchangeable. The advance is already recognized in reported liabilities, while the portfolio-loss amount is contingent. Neither establishes a direct, unconditional guarantee to Dolomite's independent lenders. Under the Concrete arrangement, AI Financial reportedly retained legal and beneficial ownership while granting rights to deploy or repledge assets. Permission to repledge is not evidence of unauthorized double pledging."
+      },
+      {
+        "tag": "li",
+        "text": "External capital and token financingOutside token purchasers and corporate securities investors obtain different rights and take different risks."
+      },
+      {
+        "tag": "li",
+        "text": "Concentrated corporate treasuryAI Financial holds WLFI; falling token prices reduce its marked asset value."
+      },
+      {
+        "tag": "li",
+        "text": "Collateral and related-party obligationsSome holdings are pledged or subject to custody restrictions. Contractual losses may create additional payment demands."
+      },
+      {
+        "tag": "li",
+        "text": "Creditor recovery and liquidityLenders depend on repayment, collateral realization and any enforceable recourse to obligors. Those protections can deteriorate together."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Conceptual economic risk path derived from the reported arrangements, not a verified money-flow graph or legal priority waterfall. Each link has its own ownership, settlement and enforcement conditions."
+      },
+      {
+        "tag": "p",
+        "text": "This is where wrong-way risk enters the story. A guarantee is most useful when the underlying borrower is in distress. If the guarantor's capacity to pay depends on the same asset that triggered that distress, its protection can weaken at exactly the wrong moment."
+      },
+      {
+        "tag": "p",
+        "text": "The September figures put cash-only coverage of the $28.2 million specified loss exposure at approximately 9.1%. That is a comparison, not a finding that the obligation has been triggered or that no other resources are available. It illustrates why I would not give a guarantee full credit without identifying the independent, unencumbered assets supporting it."
+      },
+      {
+        "tag": "p",
+        "text": "This assumes the specified $28.2M loss exposure becomes a payment obligation and the September reported cash is fully available. It is not a statement that either condition holds."
+      },
+      {
+        "tag": "p",
+        "text": "Gap = max(0, payment − available cash). Tokens required = gap ÷ [price × (1 − haircut)], when effective price is positive. Assumes no other funding, no additional obligations, and saleable tokens. Not a liquidity quote, liquidation forecast or evidence of a triggered claim."
+      },
+      {
+        "tag": "p",
+        "text": "JavaScript is disabled; the default scenario and formulas are shown above."
+      },
+      {
+        "tag": "p",
+        "text": "Hypothetical reconstruction of the September 26 figures: 7,283,585,650 WLFI, $229.063M deferred tax assets, $2.558M cash, $49.144M other noncash assets and $40.560M reported liabilities."
+      },
+      {
+        "tag": "p",
+        "text": "Recovery = WLFI quantity × price × (1 − haircut) + recoverable tax assets + cash + recoverable other noncash assets. Obligations = reported liabilities + assumed contingent trigger. The difference is an aggregate scenario, not a legal insolvency test or creditor-priority allocation."
+      },
+      {
+        "tag": "p",
+        "text": "JavaScript is disabled; the default scenario and formulas are shown above."
+      },
+      {
+        "tag": "p",
+        "text": "At the displayed assumptions, the model produces a modest positive aggregate recovery balance. A lower token price, weaker asset realization or a different liability treatment can eliminate that margin. It assumes the September holdings are unchanged and does not give specific creditors access to assets already encumbered. Adding the reported Dolomite position's debt to the corporate liabilities without resolving the relationship would also risk double counting. The exercise tests sensitivity, not the company's actual solvency."
+      },
+      {
+        "tag": "p",
+        "text": "Dolomite's Concrete Assets documentation describes a settlement mechanism involving custodial asset representations, Concrete-managed operations, and asynchronous off-chain redemption. The receipt token WLFIcx is therefore economically distinct from ordinary WLFI, even if its oracle price references the same underlying token. The documentation cited in the research describes the intended forced-settlement process; the underlying agreements and successful settlement transactions are still needed to establish who can compel recovery. [7]"
+      },
+      {
+        "tag": "p",
+        "text": "A liquidator receiving ordinary WLFI can at least attempt to sell it on a market. A liquidator receiving a custodial claim may first need a redemption process, an eligible counterparty, custody release and settlement. That additional chain of dependencies has economic value. An accurate WLFI price feed does not measure those delays, restrictions or recovery costs."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Conceptual comparison based on the reported protocol documentation. It is not a demonstration that either route has successfully recovered the large position at issue."
+      },
+      {
+        "tag": "p",
+        "text": "A provisional Dune reconstruction of a possible AI Financial-associated account on November 30 reports marked collateral of about $71.78 million against $28.41 million of USD1 debt. The account attribution and balance are unresolved, so this is a scenario baseline, not an authenticated loan statement. [8] The ratio by itself would appear comfortable. But a combined recovery discount of roughly 60.4% would remove the apparent excess."
+      },
+      {
+        "tag": "p",
+        "text": "Provisional November 30 account values: $71,779,856.41 marked collateral and $28,407,313.22 reported debt. These quantities depend on unreconciled indexed balances and attribution."
+      },
+      {
+        "tag": "p",
+        "text": "Recovery = marked collateral × (1 − market haircut) × (1 − custody haircut). Uncovered debt = max(0, debt − recovery). The two discounts combine multiplicatively. This model excludes additional collateral, guarantees, legal costs and interest accrual."
+      },
+      {
+        "tag": "p",
+        "text": "JavaScript is disabled; the default scenario and formulas are shown above."
+      },
+      {
+        "tag": "p",
+        "text": "Forty percent off the market value and a further forty percent off recoverable proceeds leave only 36% of the original marked value. The example creates a potential $2.57 million uncovered balance. Those discounts are hypothetical. There is no empirical order-book or legal-enforcement estimate in the evidence to justify assigning either percentage to the actual position."
+      },
+      {
+        "tag": "p",
+        "text": "The most interesting administrative lead is a specific event rather than a general suspicion about governance. Vitrine's November 6 risk research reports that Dolomite's WLFIcx supply cap was increased twice on November 5, first to 350 million and then to 2.35 billion tokens. A subsequent SEC filing reports that AI Financial faced a margin call under the Concrete arrangement and transferred 343.4 million underlying WLFI on that same date. The two reported WLFIcx deposits that followed total 343.4001 million. [9] [5]"
+      },
+      {
+        "tag": "caption",
+        "text": "November 5, 2026 · Reported UTC chronology"
+      },
+      {
+        "tag": "p",
+        "text": "Source: Vitrine administrative research and reported SEC subsequent-event disclosure. The administrative instructions were reported executed, but the times shown are submission times, not authenticated execution timestamps."
+      },
+      {
+        "tag": "p",
+        "text": "The quantity difference is just 100 tokens, relative to hundreds of millions. That is a useful trail for a forensic accountant to follow. It is not proof that the wrapper deposits correspond to the underlying transfer one-for-one or that the administrator intended to favor an affiliate. The connection still requires execution receipts, underlying custody transfers, wrapper issuance and credited account records."
+      },
+      {
+        "tag": "p",
+        "text": "There is an important counterargument. The same risk research reports that the Ethereum lending markets had been closed to new borrowing in late October and that instructions to reopen certain markets were not executed. If those restrictions held throughout November 5, accepting additional collateral might have reduced the danger of an existing loan without creating new credit. That is economically different from granting an affiliate new funds on unusually favorable terms."
+      },
+      {
+        "tag": "p",
+        "text": "Another problem is that the November 6 reported market-wide cap of 2.35 billion WLFIcx is smaller than the 5.536 billion tokens later attributed to one account on November 30. Bitquery reports substantial late-November collateral additions, which make an increase plausible, but they do not reconcile the cap enforcement or historical market supply. The two observations differ in date and accounting scope; I cannot call this a cap violation. Until the later administrative state and balances are authenticated, the account estimate remains provisional. [10]"
+      },
+      {
+        "tag": "p",
+        "text": "The strongest counterevidence to an exclusively adverse interpretation comes from a bounded Ethereum transfer sample dated November 30. The indexed records describe a treasury-attributed Safe receiving USDC from Dolomite, converting it into USD1 and returning funds through the lending protocol's router. The most revealing part is the sequence, not the gross transaction volume."
+      },
+      {
+        "tag": "p",
+        "text": "Ethereum mainnet · November 30, 2026 · UTC"
+      },
+      {
+        "tag": "li",
+        "text": "18:07:23 — Protocol receipt4.41M USDC credited to the treasury-attributed Safe; the same transaction moved 13.948M USD1 into Dolomite through an intermediary. Transaction locator."
+      },
+      {
+        "tag": "li",
+        "text": "18:15:11 — Asset conversion4.41M USDC exchanged for approximately 4.4106M USD1. Transaction locator."
+      },
+      {
+        "tag": "li",
+        "text": "18:20:35 — Protocol redeployment4.41M USD1 routed back into the lending contract. Transaction locator."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Reported indexed events and matching amounts; full historical account states and canonical receipts have not been authenticated. Fungible balances make this a plausible settlement sequence, not proof that identical units moved through every step."
+      },
+      {
+        "tag": "p",
+        "text": "Across four selected protocol transactions, the reported Safe sent 19,627,281.96 USD1 and received 4,710,000.71 USDC. At nominal parity that is a net outflow of 14,917,281.25 stablecoin-equivalent units, after excluding duplicate router legs. Three further reported WETH conversions disposed of approximately 1,044 WETH for 1.724 million USD1. Neither is evidence of new personal income: sales substitute assets, and loan or deposit movements alter the relationship between assets and liabilities. [11]"
+      },
+      {
+        "tag": "p",
+        "text": "I regard these observations as consistent with an effort to restructure and reduce the treasury's financial exposure. That does not settle the terms on which the earlier borrowing occurred, or prove that every recent transaction was legitimate. It does make the immediate-personal-diversion hypothesis less convincing for the inspected sample."
+      },
+      {
+        "tag": "p",
+        "text": "Bitquery's December 1 update reports that substantial lender balances remained affected by withdrawal restrictions, around 84 million USD1. Restricted withdrawals are not necessarily bad debt: a depositor may have an enforceable claim yet lack immediate liquidity. The historical BitGo reserve examination reportedly showed USD1 reserve coverage of approximately 100.74% at October 31. That is evidence against assuming the stablecoin itself was unbacked at that date, not proof of current reserves or the liquidity of a third-party lending pool. [10] [12]"
+      },
+      {
+        "tag": "p",
+        "text": "There is another material lead outside the November crisis. Bitquery reports that a WLFI-associated Safe transferred a total of approximately 1.96 billion WLFI to a Binance-attributed deposit address between January and October 2026. I cannot treat that quantity as tokens actually sold. An exchange deposit can be custody, inventory, collateral or preparation for execution; it says nothing conclusive about the account owner, fill price or ultimate destination of proceeds. [10]"
+      },
+      {
+        "tag": "p",
+        "text": "Reported historical deposit quantity: 1.96B WLFI. Sale fraction and price are hypothetical."
+      },
+      {
+        "tag": "p",
+        "text": "Quantity × fraction × price. Excludes acquisition cost, taxes, expenses and liabilities; no actual executions or beneficiary distributions established."
+      },
+      {
+        "tag": "p",
+        "text": "JavaScript is disabled; the default scenario and formulas are shown above."
+      },
+      {
+        "tag": "p",
+        "text": "That is the evidence I would need before moving this lead into the monetization ledger: actual fills, settlement receipts, beneficial ownership and withdrawals. The 2026 transfers cannot be added to the 2025 financial disclosure or the separate Reuters estimate without first reconciling the reporting periods and economic flows."
+      },
+      {
+        "tag": "p",
+        "text": "The most favorable explanation is a legitimate but poorly diversified financial structure that was aggressively deleveraged as the token fell. The observed sample of asset conversions and funds returned to the lending protocol is consistent with that explanation. The reported nonrecourse loan, corporate obligations and proposed founder vesting restrictions also indicate that some affiliated parties retained meaningful exposure. [13]"
+      },
+      {
+        "tag": "p",
+        "text": "The less favorable explanation is that early monetization, related-party credit and discretionary collateral accommodations left outside capital providers with an unusually fragile form of protection. The reported concentration, custody dependencies and margin-call chronology give that hypothesis a serious evidentiary basis. But it requires stronger tests than timing correlations or a comparison between borrowers using different collateral instruments."
+      },
+      {
+        "tag": "p",
+        "text": "I would change the risk assessment if updated financial statements demonstrated independently available assets sufficient to support obligations; executed agreements established clear, enforceable security and redemption rights; historical contract-state records reconciled the collateral balances and caps; and completed recovery transactions demonstrated that lenders could realize collateral without special assistance. To assess whether insiders received disproportionate value, I would need the actual nonoverlapping proceeds, funded contributions and beneficiary-level distributions. Proof of intentional harm or market manipulation would require still more specific evidence."
+      },
+      {
+        "tag": "p",
+        "text": "For now, I classify the structure as a critical financial-risk concern, conditional on the reported evidence. I would not rely on its apparent collateral coverage as a sufficient reason to accept the risk. The question is not whether a token exists, or whether its price can be put into an oracle. It is what remains of the protection when everyone needs to use it at the same time."
+      },
+      {
+        "tag": "p",
+        "text": "The investigation does not establish fraud, unfair administrative preference, current insolvency or permanent lender losses. It establishes why those are not the only conditions worth worrying about."
+      },
+      {
+        "tag": "p",
+        "text": "These are the identifiable source locators in the research record. Original filings, linked pages and raw chain receipts were not freshly authenticated for this article; the financial inputs and event descriptions are therefore reported rather than independently certified. Mirrors of the same disclosure are not independent corroboration. Dates refer to the reported document or observation, not live values."
+      },
+      {
+        "tag": "li",
+        "text": "World Liberty Financial, Gold Paper — original revenue and governance terms; version and subsequent modifications not reconciled."
+      },
+      {
+        "tag": "li",
+        "text": "Annual financial disclosure, OGE Form 278e, reported certified June 30, 2026, covering 2025 income; Schedule 1, pages 8–9, entries 124.2–124.12. Document mirror, PDF page 855. Reported token-sale entries in dollars: 236,250,000; 42,250,000; 56,036,445; 150,606,931; 33,462,160; 2,754,611; 2,608,773; 1,930,440; 810,716; 100,245. Separate reported equity-sale entry: 65,625,000. Entry overlap and ultimate receipt remain unresolved."
+      },
+      {
+        "tag": "li",
+        "text": "Reuters, November 30, 2026 — reported affiliated-proceeds estimate; not a reconciled personal profit figure."
+      },
+      {
+        "tag": "li",
+        "text": "ALT5 Sigma Form 8-K, August 2025 — reported cash and noncash financing terms."
+      },
+      {
+        "tag": "li",
+        "text": "AI Financial Form 10-Q, September 26, 2026 period — reported consolidated balance sheet, related-party arrangements, debt notes and subsequent events. Earlier quarterly Concrete disclosure. Subsequent amendments have not been reconciled."
+      },
+      {
+        "tag": "li",
+        "text": "ALT5 January 2026 secured loan disclosure — reported $15M facility, collateral and nonrecourse terms."
+      },
+      {
+        "tag": "li",
+        "text": "Dolomite, Concrete Assets documentation — intended custody, oracle and settlement mechanics. The existence and enforceability of a completed forced settlement are unverified."
+      },
+      {
+        "tag": "li",
+        "text": "Dune, WLFI-backed loans on Dolomite query — provisional November 30 indexed account snapshot. Account attribution and cap accounting unresolved; the query was not rerun."
+      },
+      {
+        "tag": "li",
+        "text": "Vitrine, Dolomite risk assessment, November 6, 2026 — reported queue entries 389/390, supply cap and borrowing restrictions; canonical execution receipts unavailable."
+      },
+      {
+        "tag": "li",
+        "text": "Bitquery, USD1/Dolomite investigation, December 1, 2026 update — reported collateral top-ups, liquidations, lender restrictions and historical exchange transfers. Wallet ownership and complete settlement flows not authenticated."
+      },
+      {
+        "tag": "li",
+        "text": "Blockscout, treasury-attributed Safe — reported November 30, 2026, 16:19:47–23:59:47 UTC indexed transfer sample. Selected additional transaction locators: USD1 outflow, USDC receipt, WETH conversion 1, conversion 2, conversion 3. Bounded, incomplete sample; not full treasury history."
+      },
+      {
+        "tag": "li",
+        "text": "BitGo, October 2026 USD1 reserve examination — reported October 31 historical reserve backing; not a lending-pool liquidity assessment."
+      },
+      {
+        "tag": "li",
+        "text": "WLFI governance proposal, April 15, 2026 — reported early-supporter and founder vesting proposals; implementation not independently verified."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Reported asset",
+          "USD millions",
+          "Share"
+        ],
+        [
+          "WLFI",
+          "417.441",
+          "59.8%"
+        ],
+        [
+          "Deferred tax assets",
+          "229.063",
+          "32.8%"
+        ],
+        [
+          "Other assets",
+          "51.702",
+          "7.4%"
+        ],
+        [
+          "Total",
+          "698.206",
+          "100.0%"
+        ]
+      ],
+      [
+        [
+          "Measure",
+          "Reported or derived"
+        ],
+        [
+          "Current assets",
+          "$7.271M"
+        ],
+        [
+          "Current liabilities",
+          "$20.892M"
+        ],
+        [
+          "Cash and equivalents",
+          "$2.558M"
+        ],
+        [
+          "Working capital",
+          "−$13.621M"
+        ],
+        [
+          "Current ratio",
+          "0.348"
+        ],
+        [
+          "Cash ratio",
+          "0.122"
+        ]
+      ],
+      [
+        [
+          "Recovery step",
+          "Market-traded WLFI",
+          "Custodial WLFIcx"
+        ],
+        [
+          "Collateral received",
+          "Underlying token",
+          "Receipt or settlement claim"
+        ],
+        [
+          "Access to underlying",
+          "No separate custodial redemption inherently required",
+          "Subject to custody and redemption procedures"
+        ],
+        [
+          "Sale",
+          "Attempt execution at available market prices",
+          "Obtain underlying asset or off-chain proceeds before settlement"
+        ],
+        [
+          "Recovery uncertainty",
+          "Liquidity, fees, price impact",
+          "Those risks plus custody, eligibility and settlement dependencies"
+        ]
+      ],
+      [
+        [
+          "Time",
+          "Reported event"
+        ],
+        [
+          "14:01",
+          "Queue entry 389: proposed supply cap 350M WLFIcx"
+        ],
+        [
+          "14:38",
+          "Queue entry 390: proposed supply cap 2.35B WLFIcx"
+        ],
+        [
+          "19:14",
+          "33.4001M WLFIcx reported deposited"
+        ],
+        [
+          "19:31",
+          "310M WLFIcx reported deposited"
+        ],
+        [
+          "Later filing",
+          "343.4M underlying WLFI margin-call transfer disclosed"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 1,
+    "svgSha256": [
+      "9f4e3c4aca3691e09d58c6f57e4b57f3862e9efa2066d58a976945623f0003d0"
+    ],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 1,
+    "scriptSha256": [
+      "e43d30be0186f24697019cf179ee63e7147a8dcf83f340020ec99e077c141949"
+    ]
+  },
   "fully-diluted-valuation-crypto": {
     "text": "Independent Market NotesTokenomics / Investigative analysisFully Diluted Valuation in Crypto: The Supply Behind the PriceMarket cap values the circulating supply. FDV reveals a broader valuation, but the unlock calendar, token economics and market liquidity determine what that gap really means.Educational analysis, not investment, legal or tax advice. Crypto assets can lose their entire value. Illustrative calculations are not price forecasts. DefinitionCalculatorRatiosUnlocksEvidenceChecklistFAQ Imagine a token trading for fifty cents. Its market cap is $50 million. It looks small enough to have plenty of room to grow. Then another number appears on the same screen: fully diluted valuation, $500 million. Nothing about the token price has changed. The difference is supply. Only one tenth of the stated maximum is circulating, and the market's current marginal price has been applied to all of it. That is where I think the useful investigation begins. A low unit price is not evidence of cheapness, and a large fully diluted valuation is not proof that a token is overpriced. The gap tells me where to look next: how much supply remains outside circulation, when it might become available, who controls it, and whether there is a credible economic reason for buyers to absorb it. What is fully diluted valuation (FDV) in crypto?Fully diluted valuation is the current token price multiplied by a broader supply figure, commonly maximum supply or total supply depending on the asset and data provider. Market capitalization instead uses circulating supply.Market cap = current token price × circulating supplyMaximum-supply FDV = current token price × maximum supplyTotal-supply FDV = current token price × total supplyThink of a startup with outstanding shares and additional shares reserved for employees and investors. A fully diluted share valuation includes those potential shares at an assumed price. Crypto has a similar supply calculation, but a token is not necessarily equity: it may confer no claim to profits, assets or legal ownership of a business. And the current price need not survive the expansion of supply. What counts as circulating supply?Circulating supply is an estimate of tokens available for public circulation, not simply the number recorded on a blockchain. Total supply generally counts issued tokens net of permanent burns. Maximum supply is a finite issuance ceiling under the relevant supply rules, where one exists.Token categoryTypical treatmentPublic holdingsIncluded in circulating supply.Locked team and investor allocationsExcluded from circulation; included in total supply if already minted.Unlocked treasury or insider reservesMay still be excluded based on classification and intended use.Publicly owned staked tokensMay remain circulating; restrictions and provider rules matter.Permanent burnsRemoved from usable supply; the effect on the supply cap depends on whether replacement issuance is permitted.Unminted tokensExcluded from circulating and total supply.For a practical starting point, compare the published CoinMarketCap supply methodology and CoinGecko supply methodology. Supply classifications can differ even for the same contract. Why FDV numbers do not always matchCoinMarketCap's general supply framework distinguishes maximum-supply valuation from minted supply valuation. CoinGecko's Outstanding Token Value methodology explicitly describes FDV using total supply. Its own explanation also discusses maximum theoretical valuation, so verify the actual supply fields rather than assuming identical conventions. DefiLlama is another useful dashboard, but its FDV should not be assumed to be an independently calculated estimate without confirming the upstream source. These are reasons to inspect the metric definition and the actual asset fields before comparing platforms, not to assume every endpoint uses one universal rule.Suppose a token trades at $1, with 100 million circulating, 400 million issued and a maximum of one billion. Its market cap is $100 million; total-supply valuation is $400 million; maximum-supply FDV is $1 billion. The latter is 150% higher than the former. No price movement is required.Differences can also reflect price aggregation, update times, burns, migrations and disputed circulation. Compare like with like; agreement between two dashboards sharing an upstream data source is not independent corroboration. How to calculate FDV: a worked exampleAt $0.50 per token, with 100 million circulating and a one-billion-token cap, the market cap is $50 million and FDV is $500 million. The FDV multiple is 10×; 10% of the maximum supply is circulating. One price, two valuationsOne hundred million circulating tokens are ten percent of a one billion maximum supply. At fifty cents each the market cap is fifty million dollars and FDV is five hundred million dollars.10% circulating90% outside circulationMarket capMaximum-supply FDV$50M$500MIllustrative supply breakdown, not observed market data. The full bar represents one billion potential tokens. FDV and dilution calculatorAll quantities are in millions of tokens; price is USD per token. Future circulating additions are assumed to enter circulation in full. The future market cap change is a user-selected scenario, not a forecast. For capped assets the assumed cap remains fixed.Supply basisFixed maximum supplyCurrent total supply (uncapped)Current token price (USD)Circulating supply (millions)Maximum supply (millions)New circulating tokens (millions)Assumed market cap change (%)Calculate scenarioMarket cap$50MMaximum-supply FDV$500MFDV / market cap10×Circulating share10%Circulating supply growth50%Scenario token price$0.333333Scenario price change−33.33%Market cap growth needed to maintain price50%Maximum-supply FDV includes the stated unissued supply.JavaScript is disabled. The values above show the default worked example; use the formulas below to calculate other scenarios.Scenario price = current market cap × (1 + assumed market cap change) ÷ future circulating supply. Market cap growth is not equivalent to capital inflows. No fees, burns or other supply changes are modeled. What is a good FDV-to-market-cap ratio?With the same positive price in both calculations, the price cancels. The multiple is simply the FDV supply basis divided by circulating supply. This is an exact supply relationship, not a statistical risk model.FDV multiple = FDV ÷ market cap = stated supply basis ÷ circulating supplyPotential supply increase = (FDV multiple − 1) × 100%Calculated supply exposure if all remaining stated supply enters circulation.FDV / market capCirculating sharePotential increase1×100%0%1.5×66.7%50%2×50%100%5×20%400%10×10%900%20×5%1,900%I would use 2× as an easy-to-understand screening boundary: above it, less than half of the stated supply is circulating. A 5× multiple represents a much larger overhang. But those are mathematical descriptions and editorial screening choices, not validated buy or sell thresholds. Even 1.5× allows a 50% increase in circulation.Imagine one token at 1.4× with all remaining supply due within a year, and another at 5× with only 5% projected circulating growth during that year. The first has eight times the near-term supply expansion despite the smaller lifetime gap. The ratio tells me the size of the reservoir; the schedule tells me how fast it may drain. What happens when there is no maximum supply?A lifetime maximum-supply FDV has no finite value for an uncapped asset. A provider may instead use today's total supply, which does not count coins that have yet to be issued. Bitcoin's finite 21-million supply ceiling and Dogecoin's ongoing mining issuance illustrate why a similar displayed ratio can mean very different things. At an assumed reward of 10,000 DOGE per block and one block per minute, the annual issuance arithmetic is 5.256 billion DOGE; actual block intervals vary. Ethereum also has no fixed maximum; its net supply depends on issuance and burns.For uncapped assets I would replace the lifetime comparison with a defined horizon: projected new issuance minus burns, divided by starting supply. A 100% market cap-to-FDV ratio does not establish that future dilution is zero.Buybacks also deserve care. A purchase changes ownership, not total supply, unless the purchased tokens are permanently burned. A burn of non-circulating tokens can increase the circulation ratio without improving demand; a burn of circulating tokens can reduce it. The ratio has no automatic bullish or bearish direction. How token unlocks affect dilution riskVesting controls when an allocation becomes available. A cliff is an initial waiting period followed by a release; linear vesting releases tokens at a predetermined rate over time. A schedule can combine both. A cliff need not release the entire allocation.Three illustrative vesting schedulesA single cliff releases all 120 million tokens at month six. Linear vesting releases ten million per month. A hybrid schedule releases 30 million at month three and the rest linearly by month twelve.030M60M90M120M036912Months since launchHypothetical cumulative releases: rust = single cliff at month six; teal = linear; dashed blue = cliff at month three followed by linear releases. All schedules end at 120 million tokens.Start with Tokenomist or DefiLlama Unlocks. Then compare the schedule with official project tokenomics, governance amendments and identifiable vesting contracts. The classification of daily versus discrete releases may vary between calendars.Relative unlock size = tokens scheduled to unlock ÷ current circulating supply × 100%Consider 50 million tokens scheduled to unlock against 100 million circulating and a one-billion cap. That release is just 5% of the cap but 50% of today's circulating supply. If the entire amount enters circulation and market cap remains $50 million, the example token's price falls mathematically from $0.50 to about $0.3333, a 33.3% change—not 50%. Actual market cap is not fixed, and an unlock is not a sell order.An unlock, entry into circulation and a market sale are three separate events.Recipients matter. Team members, early investors, ecosystem programs and network operators have different incentives and restrictions. A treasury distribution might remain held for a long period; a validator may need to sell rewards to cover operating costs. None of those behaviors can be inferred from the allocation label alone. What historical unlock research does—and does not—showThe 2024 low-float launch cycle is a useful warning without requiring a verdict on any individual project. Binance Research's May 2024 report documented the prevalence of low circulating supply paired with high implied valuations. A subsequent fall in valuation cannot by itself identify the cause: launch hype, market conditions, demand and supply expectations all move together.Industry event studies offer evidence of possible unlock-related pressure. 6th Man Ventures reported an analysis of more than 5,000 unlocks across 20 protocols and an adverse association for larger releases. Keyrock's December 2024 study covered more than 16,000 releases and reported that pressure frequently appeared before the event. Neither observation means that an announced unlock mechanically causes a loss.Tokenomist’s 2026 analysis reports a one-month median of −16.02% for newly listed tokens relative to matched non-unlocking peers, versus −2.57% for established tokens (the latter was not statistically significant, p = 0.42). The overall tracked sample was 236 events. That is a reason to pay attention to token age, not proof that a high FDV independently predicts losses.The comparison group is the difficult part. Young altcoins can underperform in ordinary periods as well as around unlocks. BullpenBrief's 2026 study reported 5,664 cliff releases across 186 projects and compared them with ordinary periods. Its reported median 30-day Bitcoin-relative returns were −9.5% after unlocks and −7.5% during controls, a difference of two percentage points. Its seven-day difference was much smaller and the reported bootstrap interval included zero. These are reported results, not an independent replication.BullpenBrief, 2018–July 2026 sample; reported median Bitcoin-relative returns.WindowUnlockControlDifference7 days−2.8%−2.5%−0.3 pp30 days−9.5%−7.5%−2.0 ppFor a reader, the relevant point is that the headline return following an unlock is not the same as an unlock-specific effect. The studies above are industry research, their underlying data and specifications have not been independently reproduced here, and their windows, benchmarks and samples are not interchangeable. A credible test of the high-FDV launch hypothesis would need historical point-in-time float, first-unlock dates, delisted tokens, matched peers, liquidity and market-regime controls, and an untouched validation sample. Without that, I would not assign a price forecast to any FDV threshold. Is a high FDV always bad?No. Emissions can pay for useful network security or infrastructure. A long distribution schedule may limit near-term expansion. Service payments, required collateral, fee-funded buybacks and burns may create economic demand or offset issuance. But the mechanism needs to matter in scale, and network activity must translate into value for the token itself.Two tokens can both have a $1 billion FDV and a $100 million market cap, yet one might triple its circulating supply over the next year while the other expands by only 10%. The first has twenty times the projected growth; neither is automatically fairly or unfairly valued.Staking yields are worth the same skepticism. If a holder retains 15% more tokens over a year while total supply grows 20%, their proportional share changes by (1.15 ÷ 1.20) − 1, or −4.17%. This is not a dollar return, and it excludes fees, taxes and slashing.Inflation-adjusted staking exampleAnnual percentages, assuming all rewards are retained. Measures change in share of total token supply, not purchasing power or investment return.Annual token rewards (%)Annual total supply growth (%)Calculate share change−4.17%Default example shown. Divide one plus reward rate by one plus total supply growth rate, then subtract one. How I would use FDV before buying a tokenI would start with the ratio, not finish with it. The following checks turn the headline number into a due diligence process.CheckWhat to look forSupply basisIs FDV based on maximum or total supply? Can governance change the cap?30-, 90-, 365-day circulation growth(Projected circulation − current circulation) ÷ current circulation. Count net additions, not overlapping release categories.Next cliff and recipientsSize relative to current float, destination allocation and schedule amendments.FDV / annual protocol revenueUse a documented annual period and comparable protocols; distinguish fees from protocol revenue and token-holder revenue.Holder concentrationTop-holder balances divided by a declared supply basis. Separate exchange, bridge and staking custody from beneficial ownership where possible.LiquidityBid depth, spread and slippage for plausible size. Unlock value ÷ average daily spot volume is only a screen, not a measure of exit capacity.Real demandOrganic usage, sustained fees, actual buybacks or burns and token value accrual.For example, a $1 billion FDV and $20 million annual protocol revenue imply a 50× multiple. That is not equivalent to a stock earnings multiple if token holders receive none of the revenue. A $10 million scheduled unlock against $2 million average daily reported spot volume gives a 5× ratio, not a five-day liquidation forecast. Reported volume can be inflated or fragmented, and orders can disappear.For live examples I would use Bitcoin as a capped, predominantly issued asset; a vesting-heavy token such as LayerZero as a schedule case; and Dogecoin as an uncapped contrast. The contrast is between finite issuance, scheduled distribution and ongoing issuance. A current valuation or upcoming release requires a fresh, timestamped snapshot and a verified schedule.The thesis would weaken for a particular token if a verified distribution schedule showed little near-term float growth, ownership were broadly distributed, and economically meaningful demand and resilient liquidity were demonstrated. It would strengthen with concentrated near-term releases, weak value accrual, opaque supply controls or shallow bids. Even then, these are risk considerations rather than a proven trading edge. Frequently asked questionsCan market cap exceed FDV?Not under consistent definitions with the same positive price and a valid broader supply basis. Investigate stale prices, classification differences or supply errors if it appears to do so.Can FDV equal market cap?Yes, when the circulating supply equals the FDV supply basis. For an uncapped token using current total supply, this does not imply zero future issuance.Does FDV predict price?No. It applies the current price to a stated supply figure. Future demand, liquidity and distribution can change both price and market cap.Does a low FDV mean a token is cheap?No. It may indicate a smaller implied valuation, but says nothing conclusive about the token's economic value or market quality.Is FDV money invested in the token?No. It is a multiplication of a marginal market price and a supply estimate, not the sum of historical investment or the amount of cash that could be withdrawn.Do unlocks always cause a price decline?No. Some studies report negative associations, while controlled comparisons suggest smaller effects in some samples. Timing, expectations, recipients and demand matter. The number I would not ignoreFDV is not a prophecy, and it is not a verdict. It is a way to stop mistaking the price of the small slice that trades today for the valuation of the whole potential supply.The number becomes useful when it leads to better questions. Who controls the rest? When can they move it? What does the network actually produce? How much buying interest exists beyond the headline turnover?Those questions matter even when the ratio is one. A token's valuation is a snapshot. Its supply is a process. Sources and scopeThe worked examples, graphics and calculator outputs are hypothetical unless expressly attributed to a dated study. Historical study results are reported from the cited publications, not independently reproduced. Provider conventions and unlock calendars can change; check current definitions and original project records before relying on them. No live valuation snapshot is claimed.CoinMarketCap — Supply methodology.CoinGecko — Supply methodology.Binance Research — Low Float & High FDV (May 2024).6th Man Ventures — Token unlock research (2023).Keyrock — From Locked to Liquidity (December 2024).BullpenBrief — Analysis of 5,664 token unlocks (2026).Tokenomist — Unlock price impact (2026).CoinGecko — Outstanding Token Value methodology.Tokenomist and DefiLlama Unlocks — schedule discovery; DefiLlama Fees — economic activity research.",
     "headings": [
