@@ -53,6 +53,9 @@ class MethodologyPageTests(unittest.TestCase):
         """Fails until the owner confirms the independence policy and corrections log."""
         source = (ROOT / "content" / "pages" / "methodology.html").read_text(encoding="utf-8")
         self.assertFalse("OWNER TO CONFIRM" in source, "owner-confirmation placeholders remain in content/pages/methodology.html")
+        # Any stray bracketed note, such as "[Independent Market Notes accepts ...]", is also unresolved.
+        stray = re.findall(r"\[[A-Z][^\]]*\]", source)
+        self.assertEqual(stray, [], "bracketed placeholder text remains in content/pages/methodology.html")
 
 
 if __name__ == "__main__":
