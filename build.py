@@ -1070,7 +1070,7 @@ def render_home(notes: list[dict], site: dict) -> str:
       <p class="empty-state" data-empty-state hidden>No investigations match those filters. Try a broader search.</p>
     </section>
     <section class="method wrap" id="methodology" aria-labelledby="method-title">
-      <div class="method-intro"><p class="section-label">Methodology &amp; editorial standards</p><h2 id="method-title">Evidence first.<br>Conviction second.</h2><p>These independent market notes separate observable data from interpretation, flag uncertainty, and show what would change the thesis. <a href="methodology/">Read the full methodology</a>.</p></div>
+      <div class="method-intro"><p class="section-label">Methodology &amp; editorial standards</p><h2 id="method-title">Evidence before conviction.</h2><p>These independent market notes separate observable data from interpretation, flag uncertainty, and show what would change the thesis. <a href="methodology/">Read the full methodology</a>.</p></div>
       <div class="method-principles">
         <div><span aria-hidden="true">01</span><h3>Follow the evidence</h3><p>Read the linked sources, dated observations, and data notes alongside each investigation.</p></div>
         <div><span aria-hidden="true">02</span><h3>Keep uncertainty visible</h3><p>Distinguish reported facts from interpretations, conditional scenarios, and questions that remain unresolved.</p></div>
