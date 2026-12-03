@@ -1070,7 +1070,7 @@ def render_home(notes: list[dict], site: dict) -> str:
       <p class="empty-state" data-empty-state hidden>No investigations match those filters. Try a broader search.</p>
     </section>
     <section class="method wrap" id="methodology" aria-labelledby="method-title">
-      <div class="method-intro"><p class="section-label">Methodology &amp; editorial standards</p><h2 id="method-title">Evidence first.<br>Conviction second.</h2><p>These independent market notes separate observable data from interpretation, flag uncertainty, and show what would change the thesis.</p></div>
+      <div class="method-intro"><p class="section-label">Methodology &amp; editorial standards</p><h2 id="method-title">Evidence first.<br>Conviction second.</h2><p>These independent market notes separate observable data from interpretation, flag uncertainty, and show what would change the thesis. <a href="methodology/">Read the full methodology</a>.</p></div>
       <div class="method-principles">
         <div><span aria-hidden="true">01</span><h3>Follow the evidence</h3><p>Read the linked sources, dated observations, and data notes alongside each investigation.</p></div>
         <div><span aria-hidden="true">02</span><h3>Keep uncertainty visible</h3><p>Distinguish reported facts from interpretations, conditional scenarios, and questions that remain unresolved.</p></div>
@@ -1201,6 +1201,67 @@ def render_topic_hub(topic: str, notes: list[dict], site: dict) -> str:
     )
 
 
+STATIC_PAGES = {
+    "methodology": {
+        "title": "Methodology and Editorial Standards",
+        "description": "How Independent Market Notes labels evidence, dates its data, words uncertainty, handles corrections, and states its independence policy.",
+        "lede": "How claims are tested, sourced, dated, and corrected.",
+    },
+}
+
+
+def render_static_page(slug: str, site: dict) -> str:
+    """Render a standalone site page from content/pages/<slug>.html (inner main content)."""
+    page = STATIC_PAGES[slug]
+    source = CONTENT / "pages" / f"{slug}.html"
+    if not source.is_file():
+        die(f"missing page source: {source.relative_to(ROOT)}")
+    body = source.read_text(encoding="utf-8")
+    canonical = f"{site['url']}/{slug}/"
+    main = f"""<header class="mast">
+    <div class="wrap">
+      <div class="topline">
+        <a class="publication-mark" href="../">IMN <span>Independent research journal</span></a>
+        <nav class="tools" aria-label="Publication links"><a href="../">Home</a><a href="../#notes">Archive</a></nav>
+      </div>
+      <nav aria-label="Breadcrumb"><a href="../">Home</a> / {escape(page["title"])}</nav>
+      <h1>{escape(page["title"])}</h1>
+      <p class="lede">{escape(page["lede"])}</p>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    {body}
+  </main>"""
+    data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": canonical + "#page",
+                "url": canonical,
+                "name": page["title"],
+                "description": page["description"],
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": site["url"] + "/"},
+                    {"@type": "ListItem", "position": 2, "name": page["title"], "item": canonical},
+                ],
+            },
+        ],
+    }
+    return page_shell(
+        site,
+        document_title=f"{page['title']} \u2014 {site['title']}",
+        description=page["description"],
+        canonical=canonical,
+        main=main,
+        structured_data=data,
+        asset_base="../",
+    )
+
+
 def render_404(site: dict) -> str:
     main = f"""<main id="main-content" class="wrap missing" tabindex="-1">
     <p class="kicker">Missing page</p>
@@ -1268,6 +1329,7 @@ def render_sitemap(notes: list[dict], site: dict) -> str:
         for key in TOPICS
         if topic_notes(key, notes)
     )
+    urls.extend((f"{site['url']}/{slug}/", newest) for slug in STATIC_PAGES)
     urls.extend((f"{site['url']}/{note['slug']}/", lastmod(note)) for note in notes)
     body = "\n".join(
         f"""  <url>
@@ -1474,6 +1536,10 @@ def main() -> None:
             hub_out = DIST / "topics" / key / "index.html"
             hub_out.parent.mkdir(parents=True, exist_ok=True)
             hub_out.write_text(render_topic_hub(key, notes, site), encoding="utf-8")
+    for page_slug in STATIC_PAGES:
+        page_out = DIST / page_slug / "index.html"
+        page_out.parent.mkdir(parents=True, exist_ok=True)
+        page_out.write_text(render_static_page(page_slug, site), encoding="utf-8")
     (DIST / "index.html").write_text(render_home(notes, site), encoding="utf-8")
     (DIST / "404.html").write_text(render_404(site), encoding="utf-8")
     (DIST / "feed.xml").write_text(render_feed(notes, site), encoding="utf-8")
