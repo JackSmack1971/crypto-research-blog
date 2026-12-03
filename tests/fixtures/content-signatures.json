@@ -1,4 +1,705 @@
 {
+  "ai-and-cryptography": {
+    "text": "Independent Market NotesRisk & verification / Investigative analysisAI and Cryptography: What Bitcoin’s Sell-Off Does Not ProveA federal warning, a lattice-cryptography paper and an 11% one-day Bitcoin drop arrived within days. The evidence supports urgency about migration. It does not support the claim that AI has broken Bitcoin.By Bret Tousignant, Lead Quant ResearcherDecember 3, 2026 · Observation window: 2026-11-30T00:00Z to 2026-12-03T18:05Z · Sources read and market quotes retrieved from about 18:00 UTC on December 3; Bitcoin quote at 18:04 UTC · Research status: conditionalEducational analysis, not investment, legal or tax advice. Crypto assets can lose their entire value. See the methodology and independence policy. The finding No public record shows that artificial intelligence has broken the cryptography that secures Bitcoin. The December 2 federal statement says recent advances “do not present an immediate and widespread threat” while urging faster migration. Anthropic’s lattice results concern post-quantum standards that Bitcoin does not use. Bitcoin’s own exposure is its elliptic-curve signatures and a future quantum computer, which Google estimated in March would need fewer than 500,000 physical qubits under stated assumptions. At 18:04 UTC on December 3, Bitcoin traded near $52,700, down 11.4% in 24 hours. The cause of that decline cannot be isolated. Key findings Reported (primary record): The Office of the National Cyber Director, the National Security Agency, and the Cybersecurity and Infrastructure Security Agency said on December 2 that American frontier-model developers “have disclosed discoveries that impact the security of some cryptography currently in use.” The statement names no algorithm, company, or asset. Reported (primary record): The Cryptography Incident Review Group (CIRG) wrote on November 30 that Anthropic’s attack on module lattices “falls far short of compromising the current NIST standards,” and the UK National Cyber Security Centre said on December 1 that its migration advice is unchanged. Reported (primary record): Google Quantum AI estimated in March that a quantum attack on 256-bit elliptic-curve cryptography needs at most 1,200 or 1,450 logical qubits, depending on the circuit, and fewer than 500,000 physical qubits under specified hardware assumptions. It is an estimate. No such machine exists. Observed and calculated (market): CoinMarketCap showed Bitcoin at $52,683.94 at 18:04:27 UTC on December 3, down 11.38% in 24 hours. Press reports put total crypto market capitalization losses near $190 billion at their peak. The same provider’s snapshot implies about $159 billion of net loss at the retrieval time. Unresolved: What Cloudflare’s chief executive was briefed on, how much Bitcoin has an exposed public key, and how much of the decline each cause explains. The claim and scope The claim tested is the shorthand circulating on December 3: that AI has found a way to break cryptography, and that Bitcoin fell for that reason. No single claimant is named here, because the shorthand appears in headlines and commentary rather than in one source. The research question is narrower. What do primary records establish about the AI disclosures, about Bitcoin’s exposure, about the causes of the December 3 decline, and about the state of migration on Bitcoin, Solana, and Ethereum? Excluded scope: price forecasts, the investment merits of security or quantum-computing companies, assets outside Bitcoin, Ethereum, and Solana, and any identification of wallet owners. Wallet movements are described as reported and are not attributed to individuals. Evidence and method Primary records were read first: government statements, the CIRG assessment, the Anthropic paper abstract, the Google whitepaper, the Bitcoin Improvement Proposal (BIP) 360 text, and the Solana and Ethereum Foundation posts. News reports are used for market figures and for what people said, and each is attributed. Market figures come from one provider per figure. Sources are listed at the end. Evidence reviewed for this note. Classes follow the IMN evidence labels. Proposition Class Source Time (UTC) Result Limit Agencies said recent AI advances are not an immediate and widespread threat Reported ONCD, NSA, CISA joint statement 2026-12-02 Quoted above; urges faster migration Names no algorithm; contents of company disclosures not public Anthropic’s attack does not practically break ML-KEM or ML-DSA Reported CIRG statement; NCSC statement 2026-11-30; 2026-12-01 “Galactic” cost; quantum computer required CIRG expects the attack to be improved Bitcoin’s signature curve could fall to a future quantum computer Reported Google Quantum AI whitepaper 2026-03-30 At most 1,200 or 1,450 logical qubits; under 500,000 physical qubits Assumes 10⁻³ physical error rate and planar connectivity; circuits not published Bitcoin has no activated post-quantum defense Observed BIP 360 text Retrieved 2026-12-03 Status “Draft”; no activation date Reads the specification, not developer intentions Bitcoin traded near $52,700 Observed CoinMarketCap 2026-12-03T18:04:27Z $52,683.94; 24-hour change −11.38% Aggregate quote; not an executable price What the government statement does and does not say The joint statement is authentic and was published on the NSA, CISA, and White House sites. It says that the latest generation of frontier models “has demonstrated the capability to solve some of the most complex and previously unsolved problems in the field of mathematics,” that companies “have disclosed discoveries that impact the security of some cryptography currently in use,” and that the current assessment is that these advances “do not present an immediate and widespread threat to that cryptography.” The statement uses the term “SI” for frontier models. It does not mention Bitcoin, elliptic curves, quantum computers, or Anthropic. The separate NSA advisory is addressed to owners and operators of national security systems. It tells them to prioritize the Commercial National Security Algorithm Suite 2.0, inventory quantum-vulnerable dependencies, and plan modernization. It is not a statement about any cryptocurrency. What the public record does not contain is the content of the disclosures. Cloudflare’s chief executive, Matthew Prince, wrote that his company had been briefed on something that is “a big deal” and told readers to “assume anything that uses RSA or Elliptic Curve cryptography,” according to CoinDesk. CoinDesk also reported that Prince said the briefing was separate from the announcement a day earlier. That remains one executive’s description of an undisclosed briefing. What Anthropic’s result is Anthropic published four papers on November 30. The best-documented one gives a quantum algorithm with quasi-polynomial running time for certain problems on module lattices, the mathematical structure behind two NIST standards: ML-KEM for key establishment and ML-DSA for signatures. The abstract describes the algorithms as “galactic,” meaning the running-time bounds are asymptotic and the algorithms are not practical for the parameter sets of those standards. CIRG, a panel of 21 cryptographers that received the results on November 16, agreed. It wrote that the new attack requires “vastly more computation than the best previously known attacks,” which are already far beyond practical reach, and that even 2¹⁰⁰⁰ quantum operations would be far below its cost against the smallest parameter sets. CIRG also wrote that “it is reasonable to expect that the attack will be improved in the near future,” and that the open question is whether improvements would reduce the cost of breaking the standards. Anthropic said the results “lower our long-term confidence in structured lattices,” as reported by MIT Technology Review. Two points follow, and the second is an inference. First, Bitcoin does not use lattice signatures today. It uses ECDSA and Schnorr signatures on the secp256k1 curve. The Anthropic result therefore does not describe an attack on Bitcoin. Second, several of the most discussed replacement signature schemes are lattice-based: ML-DSA and Falcon. A result that lowers confidence in structured lattices does not break Bitcoin, but it narrows the menu of safe destinations for a migration. How Bitcoin could be exposed The credible long-term threat to Bitcoin’s signatures comes from Shor’s algorithm running on a large, error-corrected quantum computer. Google’s whitepaper compiled two circuits for the 256-bit elliptic-curve discrete logarithm problem: one using at most 1,200 logical qubits and 90 million Toffoli gates, and one using at most 1,450 logical qubits and 70 million. It estimated that a superconducting machine with fewer than 500,000 physical qubits could run them in minutes, an approximately 20-fold reduction in physical qubits from earlier estimates. The result has limits that headlines omit. It assumes a 10⁻³ physical error rate, planar connectivity, and a 1-microsecond error-correction cycle. For slower architectures such as neutral atoms and trapped ions, the authors computed that about 2.5 million physical qubits would be needed for magic-state production alone. The authors did not publish the circuits. They published a zero-knowledge proof that verifies the resource counts. A logical qubit is an error-corrected unit built from many physical qubits, so a machine with thousands of physical qubits is not a machine that can run these circuits. Exposure also differs by output type. This is a qualitative classification from protocol design, not a probability, and this note did not measure how much bitcoin sits in each category. Qualitative exposure by Bitcoin output type. This is a protocol-design classification, not an estimate of probability or of the amount of bitcoin in each category. Output type Public key visible on-chain before spending? Note Pay-to-public-key (P2PK), early outputs Yes Key is in the output script Reused hashed-key addresses (P2PKH, P2WPKH) Yes, after any spend Spending reveals the key Taproot (P2TR) Yes Output carries an elliptic-curve key; BIP 360 proposes removing this key path Unspent, never-exposed hashed-key outputs No, until spent The key appears when the owner spends Proposed P2MR outputs (BIP 360) No key-path spend Protects against “long exposure” only; the BIP says short-exposure attacks “may require” post-quantum signatures Spending reveals a key for at least the time a transaction waits for confirmation. Google’s authors estimated that a fast-clock machine, once primed, could derive a key in roughly 9 to 12 minutes, close to Bitcoin’s average 10-minute block interval. CoinDesk and The Block reported on December 3 that long-dormant coins moved, including four wallets that each moved 50 BTC to newer addresses and, separately, an 800 BTC transfer. A transfer is not a sale, and a source quoted by CoinDesk said the amounts are a small fraction of supply. The observation shows that some holders are changing custody, which is consistent with concern about exposed keys. It is not evidence about selling. The December 3 market move Figures reported for the same event differ because they were taken at different times and from different providers. They are not a synchronized snapshot. Market figures for December 3, 2026, with provider and time. Figures reflect different windows and are not a synchronized snapshot. Figure Value Source and time Class Bitcoin price $52,683.94; −11.38% over 24 hours CoinMarketCap, 2026-12-03T18:04:27Z Observed (aggregate quote) Bitcoin intraday low Between about $51,000 and $52,200, depending on source and venue CoinDesk, The Block, Cointelegraph, 2026-12-03 morning US time Reported Ether and Solana, 24 hours −4.20% and −5.97% CoinMarketCap, same time as Bitcoin Observed Total market capitalization lost “About $190 billion” at the peak; “up to $200 billion” Crypto Briefing, 09:31 ET; Cointelegraph, about 07:00 ET Reported Total market capitalization, net change at retrieval About −$159 billion (−7.74% to $1.89 trillion) CoinMarketCap; calculated from displayed values Calculated Derivatives liquidations, 24 hours $1.4 billion, then $1.8 billion, then above $2 billion as the day progressed CoinGlass, as cited by CoinDesk and The Block Reported Share of liquidations that were long positions About 90% CoinGlass, as cited by CoinDesk Reported The $159 billion figure comes from dividing the displayed $1.89 trillion total by one minus the displayed 24-hour change. Both inputs are rounded, so the true value lies within a few billion dollars of it. The calculation is in the retained calculation notes. The $190 billion headline figure was reported by Crypto Briefing; this note could not locate it in the Wall Street Journal pages reviewed, so it is attributed to the outlet that carried it. Competing explanations Several explanations fit the timing, and the record does not separate them. Security news. Coverage by the Wall Street Journal and CoinDesk tied the decline to the NSA warning and to Prince’s posts. CoinDesk’s live coverage said Prince’s overnight post “set off the crypto panic.” Bernstein analysts wrote that bitcoin’s price “has become a prediction market on whether the researchers will implement the post-quantum upgrade before quantum computers become a reality.” Macro conditions. Investing.com cited CME FedWatch as pricing a 96.1% chance of a 25-basis-point Federal Reserve hike next week. CoinDesk reported the 10-year Treasury yield back above 5%. A trader quoted by Cointelegraph said the move had little to do with the security debate and pointed to the dollar and yields. That is an opinion, not a measurement. An existing downtrend. CoinMarketCap shows Bitcoin down 32.1% over 30 days and 38.3% over 60 days at the retrieval time. The decline did not start on December 3. Leverage. About 90% of reported liquidations were long positions. A forced unwind can extend a move that a news event began. Reflexive selling. CoinDesk reported that several prominent Bitcoin figures said they sold part of their holdings. Their statements are reports of their own decisions, not independent evidence of risk. One observation does not match a pure signature-exposure story. Ethereum uses the same secp256k1 curve, and Solana uses Ed25519, an elliptic-curve signature. Yet at the retrieval time Bitcoin had fallen substantially more than either over 24 hours (−11.38%, against −4.20% for Ether and −5.97% for Solana). CoinDesk’s live coverage speculated that other majors held up better because they are seen as further along on migration. That is a plausible reading and is not tested here. Migration: three networks, different stages Public migration plans as of December 3, 2026. Dates are targets announced by each sponsor, not delivery guarantees. Network Plan Dates stated by the sponsor Limits Bitcoin BIP 360 Pay-to-Merkle-Root (P2MR), a proposed soft fork None. Status “Draft,” version 0.12.1 Removes the Taproot key-path spend; does not add post-quantum signatures or move existing coins Solana Pre-registered recovery keys under Falcon-512, ML-DSA-44, or SLH-DSA-128s; “Quantumglow” hash-based consensus Native program Q1 2027; asset security target March 31, 2027; consensus target end of 2027 Foundation’s own targets; a seed-derived-key proof exists, a path for keys imported without a seed “will be detailed soon” Ethereum Hash-based signatures for validators, accounts, and data blobs EF internal deadline 2029 (December 2029 for full resistance across execution, consensus, and data, per its September post); a December 2028 target was proposed at Devcon by a researcher; a timeline review is planned for January 2027 Targets are internal; one research group has proposed 2027 The Solana targets are narrower than some commentary suggests. The March 31, 2027 date covers asset protection, meaning holders can register recovery keys. Post-quantum consensus has a separate target at the end of 2027. The Foundation also reported that a prototype cluster ran post-quantum signatures at 18,500 transactions per second in October. That is a reported experimental result, not sustained mainnet performance. Solana’s statement that assets are “safe today against known attacks” is the Foundation’s own assessment. Ethereum’s plan treats AI as an urgent, separate risk. The Ethereum Foundation wrote that models are “starting to improve on decades-old algorithms,” and that this “does not immediately imply that AI can or will break the hardness assumptions that our cryptography relies on.” It chose hash-based cryptography because “the Ethereum protocol already relies on hashes being secure.” It is the plan most explicitly committed to hash-based schemes, which avoid the structured-lattice question. A roadmap is not a deployed defense. As of December 3, the sources reviewed show no post-quantum signature scheme live on Bitcoin, Solana, or Ethereum mainnets for general asset protection. What migration costs Post-quantum signatures are larger than the signatures they would replace, so migration changes transaction size, bandwidth, and storage. Raw signature and public key sizes. Public key sizes for the post-quantum schemes are from the Solana Foundation post. Scheme Basis Public key Signature Signature relative to 64 B Schnorr (Bitcoin), Ed25519 (Solana) Elliptic curve 32 B 64 B 1.0× Falcon-512 (FN-DSA) Lattice 897 B 666 B 10.4× ML-DSA-44 Lattice 1,312 B 2,420 B 37.8× SLH-DSA-128s Hash 32 B 7,856 B 122.8× Post-quantum sizes are from the Solana Foundation’s December 3 post. The ratios are calculated from raw signature sizes. NIST finalized ML-KEM, ML-DSA, and SLH-DSA in August 2024; Falcon’s standard (FIPS 206) was still in development in the NIST announcement reviewed; its current status was not checked. Solana’s transaction format version 1 allows 4,096 bytes, which fits an ML-DSA-44 signature but not an SLH-DSA-128s signature, according to Unchained. Size alone does not determine verification speed or network throughput. The harder problem The remaining analysis is inference. Coins whose keys are lost cannot opt in to a migration. If a practical attack arrived, those coins could be stolen, and any rule that restricts or freezes vulnerable outputs would also change property rights. Bitcoin’s supply cap would not automatically change, but confidence that ownership is enforceable could. Engineering a new output type is a bounded task. Deciding what happens to coins whose owners cannot act is a governance decision, and this note did not review a settled Bitcoin proposal for one. What the evidence establishes Four things are supported by the records reviewed. The December 2 statement is authentic and says recent AI advances are not an immediate and widespread threat while urging faster migration. Anthropic’s result is a theoretical quantum attack on structured lattices, assessed by outside cryptographers as far from practical. Bitcoin’s signatures are not lattice-based, and no public record shows a practical attack on secp256k1 or Ed25519. And migration plans differ sharply in specificity: dated targets on Solana and Ethereum, and an undated draft proposal on Bitcoin. Economic mechanism The mechanism is an inference. A bitcoin’s value depends partly on an expectation that ownership rules stay enforceable for decades. A credible, undated threat to signature security raises uncertainty about that expectation even if no attack occurs. Uncertainty raises the premium holders may demand, and leveraged long positions amplify the price effect when it arrives quickly. Association with the December 3 decline is observed. Causation is not established, and this note does not estimate a probability of cryptographic failure or a valuation discount. No public evidence supports a defensible number. What remains unresolved The contents of the undisclosed company briefings, and whether they concern elliptic curves, hash functions, or other systems. This limits every statement about what the agencies know. Independent reproduction of the Anthropic results beyond CIRG’s initial assessment, which CIRG itself labels initial. The share of bitcoin held in outputs with exposed public keys. This note did not measure it. The apportionment of the December 3 decline among security news, macro conditions, leverage, and sentiment. Whether Bitcoin developers and holders will agree on a migration path and a rule for unrecoverable coins. Supported conclusion and revision trigger The bounded answer is that the evidence supports urgency about cryptographic migration and does not support the claim that AI has broken Bitcoin’s cryptography. It also does not support attributing the entire December 3 decline to that claim. The more defensible reading is that markets are pricing uncertainty about how quickly Bitcoin can change its signature scheme, which Bernstein’s analysts described in similar terms. Whether that is the dominant driver is unresolved. I would revise this conclusion if any of the following appears in a primary record: a public description of the undisclosed discoveries that names elliptic-curve or hash-function systems; an independent reproduction of a practical attack on secp256k1 or Ed25519; a revision of Google’s estimate or a demonstration of error-corrected logical qubits near the scale it describes; Bitcoin Improvement Proposal 360 or a successor advancing beyond Draft with an activation path; a change in NIST or NSA algorithm recommendations; or Solana missing, or the Ethereum Foundation revising, the dates above at the January 2027 review. Frequently asked questions Can artificial intelligence break Bitcoin today? No public record shows it. The December 2 agency statement says recent advances do not present an immediate and widespread threat. Anthropic’s published result concerns lattice-based post-quantum standards, not the elliptic-curve signatures Bitcoin uses. Would quantum computing destroy Bitcoin? A large, error-corrected quantum computer could derive private keys from exposed public keys, according to Google’s estimates. No such machine exists. The outcome would depend on whether Bitcoin adopts defenses first and how it treats coins whose owners cannot migrate. Is post-quantum cryptography still secure? Independent reviewers found that Anthropic’s attack falls far short of compromising ML-KEM and ML-DSA. They also said the attack is likely to be improved, and Anthropic said its confidence in structured lattices is lower in the long term. Experts continue to recommend migration, higher security levels, and hybrid or diverse schemes. Is Solana more quantum-resistant than Bitcoin? Solana has dated targets and Bitcoin has an undated draft proposal. As of December 3, 2026, neither has deployed general post-quantum asset protection on mainnet according to the sources reviewed. A roadmap is not a deployed defense. What is cryptographic agility? Cryptographic agility is the ability to replace a security algorithm quickly when it weakens. For a blockchain it covers transaction signatures, consensus signatures, ownership proofs, and rules for moving existing assets. CIRG and the UK National Cyber Security Centre both recommend it. Sources and calculation notes ONCD, NSA, and CISA, “Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities,” December 2, 2026: CISA, White House. NSA, “NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems,” December 2, 2026. Cryptography Incident Review Group, “Initial Assessment of Anthropic’s Findings on Lattice Cryptography,” November 30, 2026. UK National Cyber Security Centre, “NCSC statement on recent post-quantum cryptography research,” December 1, 2026. Anthropic, “Galactic quasi-polynomial quantum algorithms for integral and module lattices,” November 2026. MIT Technology Review, “Anthropic’s bombshell cryptography breakthrough is kind of fine, actually,” December 1, 2026, for Anthropic’s statement. Google Quantum AI, “Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations,” March 30, 2026 (arXiv), and the Google Research blog post of March 31, 2026. Bitcoin Improvement Proposal 360, “Pay-to-Merkle-Root (P2MR),” version 0.12.1, status Draft, read December 3, 2026. Solana Foundation, “Solana Is Going Post-Quantum,” December 3, 2026. Unchained, “Solana Puts a Date on Quantum Defense,” December 3, 2026. Ethereum Foundation, “PQAI #0: Preparing Ethereum for a post-quantum, post-AI world,” November 23, 2026, and “EF Protocol: Current and Emerging Priorities,” September 7, 2026. NIST, “Announcing Approval of Three Federal Information Processing Standards (FIPS) for Post-Quantum Cryptography,” August 13, 2024. Market reporting, all December 3, 2026: CoinMarketCap Bitcoin quote and global metrics, retrieved about 18:05 UTC; CoinDesk (market report, live coverage, analysis); The Block; Cointelegraph; Crypto Briefing; Investing.com; the Wall Street Journal’s market coverage. Prices are aggregate quotes, not executable prices. Liquidation figures are CoinGlass data as cited by the outlets. Calculations: each signature ratio is the signature size divided by 64 B. The implied market capitalization loss is the displayed total minus the displayed total divided by one plus the displayed 24-hour change, evaluated at the displayed value and at plus or minus half the displayed rounding. Earlier IMN notes give context on the market before this event: Bitcoin’s Exhaustion Test and Bitcoin’s Leverage Is Rising. Who Is Taking the Other Side?, both published November 30, 2026. Independent Market Notes — Evidence before conviction.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "AI and Cryptography: What Bitcoin’s Sell-Off Does Not Prove"
+      },
+      {
+        "tag": "h2",
+        "text": "The finding"
+      },
+      {
+        "tag": "h2",
+        "text": "Key findings"
+      },
+      {
+        "tag": "h2",
+        "text": "The claim and scope"
+      },
+      {
+        "tag": "h2",
+        "text": "Evidence and method"
+      },
+      {
+        "tag": "h2",
+        "text": "What the government statement does and does not say"
+      },
+      {
+        "tag": "h2",
+        "text": "What Anthropic’s result is"
+      },
+      {
+        "tag": "h2",
+        "text": "How Bitcoin could be exposed"
+      },
+      {
+        "tag": "h2",
+        "text": "The December 3 market move"
+      },
+      {
+        "tag": "h2",
+        "text": "Competing explanations"
+      },
+      {
+        "tag": "h2",
+        "text": "Migration: three networks, different stages"
+      },
+      {
+        "tag": "h3",
+        "text": "What migration costs"
+      },
+      {
+        "tag": "h3",
+        "text": "The harder problem"
+      },
+      {
+        "tag": "h2",
+        "text": "What the evidence establishes"
+      },
+      {
+        "tag": "h2",
+        "text": "Economic mechanism"
+      },
+      {
+        "tag": "h2",
+        "text": "What remains unresolved"
+      },
+      {
+        "tag": "h2",
+        "text": "Supported conclusion and revision trigger"
+      },
+      {
+        "tag": "h2",
+        "text": "Frequently asked questions"
+      },
+      {
+        "tag": "h3",
+        "text": "Can artificial intelligence break Bitcoin today?"
+      },
+      {
+        "tag": "h3",
+        "text": "Would quantum computing destroy Bitcoin?"
+      },
+      {
+        "tag": "h3",
+        "text": "Is post-quantum cryptography still secure?"
+      },
+      {
+        "tag": "h3",
+        "text": "Is Solana more quantum-resistant than Bitcoin?"
+      },
+      {
+        "tag": "h3",
+        "text": "What is cryptographic agility?"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources and calculation notes"
+      }
+    ],
+    "links": [
+      {
+        "href": "../methodology/",
+        "text": "methodology and independence policy"
+      },
+      {
+        "href": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+        "text": "CISA"
+      },
+      {
+        "href": "https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-recent-advances-in-cryptographic-and-cybersecurity-capabilities/",
+        "text": "White House"
+      },
+      {
+        "href": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+        "text": "“NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems,”"
+      },
+      {
+        "href": "https://cirg.org/statements/1/",
+        "text": "“Initial Assessment of Anthropic’s Findings on Lattice Cryptography,”"
+      },
+      {
+        "href": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research",
+        "text": "“NCSC statement on recent post-quantum cryptography research,”"
+      },
+      {
+        "href": "https://raw.githubusercontent.com/anthropics/formal-math/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf",
+        "text": "“Galactic quasi-polynomial quantum algorithms for integral and module lattices,”"
+      },
+      {
+        "href": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/",
+        "text": "“Anthropic’s bombshell cryptography breakthrough is kind of fine, actually,”"
+      },
+      {
+        "href": "https://quantumai.google/static/site-assets/downloads/cryptocurrency-whitepaper.pdf",
+        "text": "“Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations,”"
+      },
+      {
+        "href": "https://arxiv.org/abs/2603.28846",
+        "text": "arXiv"
+      },
+      {
+        "href": "https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/",
+        "text": "Google Research blog post"
+      },
+      {
+        "href": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+        "text": "Bitcoin Improvement Proposal 360, “Pay-to-Merkle-Root (P2MR),”"
+      },
+      {
+        "href": "https://solana.com/news/solana-is-going-post-quantum",
+        "text": "“Solana Is Going Post-Quantum,”"
+      },
+      {
+        "href": "https://unchainedcrypto.com/solana-puts-a-date-on-quantum-defense-aiming-for-recovery-keys-on-mainnet-by-march-2027/",
+        "text": "“Solana Puts a Date on Quantum Defense,”"
+      },
+      {
+        "href": "https://blog.ethereum.org/2026/11/23/pqai-0",
+        "text": "“PQAI #0: Preparing Ethereum for a post-quantum, post-AI world,”"
+      },
+      {
+        "href": "https://blog.ethereum.org/2026/09/07/protocol-priorities",
+        "text": "“EF Protocol: Current and Emerging Priorities,”"
+      },
+      {
+        "href": "https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips",
+        "text": "“Announcing Approval of Three Federal Information Processing Standards (FIPS) for Post-Quantum Cryptography,”"
+      },
+      {
+        "href": "https://coinmarketcap.com/currencies/bitcoin/",
+        "text": "Bitcoin quote"
+      },
+      {
+        "href": "https://www.coindesk.com/markets/2026/12/03/bitcoin-sinks-to-lowest-since-2024-as-nsa-and-cloudflare-warnings-stoke-cryptography-fears",
+        "text": "market report"
+      },
+      {
+        "href": "https://www.coindesk.com/markets/2026/12/03/live-updates-bitcoin-nosedives-below-usd53-000-as-quantum-fears-grip-crypto",
+        "text": "live coverage"
+      },
+      {
+        "href": "https://www.coindesk.com/markets/2026/12/03/u-s-government-urges-faster-move-to-quantum-resistant-encryption-bitcoin-crashes-to-usd52-000",
+        "text": "analysis"
+      },
+      {
+        "href": "https://www.theblock.co/news/markets/2026-12-03-bitcoin-plunges-15-amid-renewed-cryptography-warnings-as-liquidations-top-2-billion-449627",
+        "text": "The Block"
+      },
+      {
+        "href": "https://cointelegraph.com/markets/bitcoin-crashes-28-month-low-52-crypto-diverges-security-risk",
+        "text": "Cointelegraph"
+      },
+      {
+        "href": "https://cryptobriefing.com/crypto-market-loses-190b-encryption-warning/",
+        "text": "Crypto Briefing"
+      },
+      {
+        "href": "https://www.investing.com/news/cryptocurrency-news/bitcoin-slides-to-56k-as-rate-hike-fears-quash-crypto-appetite-5063388",
+        "text": "Investing.com"
+      },
+      {
+        "href": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-03-2026",
+        "text": "market coverage"
+      },
+      {
+        "href": "../bitcoin-exhaustion-test/",
+        "text": "Bitcoin’s Exhaustion Test"
+      },
+      {
+        "href": "../bitcoin-leverage-without-conviction/",
+        "text": "Bitcoin’s Leverage Is Rising. Who Is Taking the Other Side?"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "A federal warning, a lattice-cryptography paper and an 11% one-day Bitcoin drop arrived within days. The evidence supports urgency about migration. It does not support the claim that AI has broken Bitcoin."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher"
+      },
+      {
+        "tag": "p",
+        "text": "December 3, 2026 · Observation window: 2026-11-30T00:00Z to 2026-12-03T18:05Z · Sources read and market quotes retrieved from about 18:00 UTC on December 3; Bitcoin quote at 18:04 UTC · Research status: conditional"
+      },
+      {
+        "tag": "p",
+        "text": "Educational analysis, not investment, legal or tax advice. Crypto assets can lose their entire value. See the methodology and independence policy."
+      },
+      {
+        "tag": "p",
+        "text": "No public record shows that artificial intelligence has broken the cryptography that secures Bitcoin. The December 2 federal statement says recent advances “do not present an immediate and widespread threat” while urging faster migration. Anthropic’s lattice results concern post-quantum standards that Bitcoin does not use. Bitcoin’s own exposure is its elliptic-curve signatures and a future quantum computer, which Google estimated in March would need fewer than 500,000 physical qubits under stated assumptions. At 18:04 UTC on December 3, Bitcoin traded near $52,700, down 11.4% in 24 hours. The cause of that decline cannot be isolated."
+      },
+      {
+        "tag": "li",
+        "text": "Reported (primary record): The Office of the National Cyber Director, the National Security Agency, and the Cybersecurity and Infrastructure Security Agency said on December 2 that American frontier-model developers “have disclosed discoveries that impact the security of some cryptography currently in use.” The statement names no algorithm, company, or asset."
+      },
+      {
+        "tag": "li",
+        "text": "Reported (primary record): The Cryptography Incident Review Group (CIRG) wrote on November 30 that Anthropic’s attack on module lattices “falls far short of compromising the current NIST standards,” and the UK National Cyber Security Centre said on December 1 that its migration advice is unchanged."
+      },
+      {
+        "tag": "li",
+        "text": "Reported (primary record): Google Quantum AI estimated in March that a quantum attack on 256-bit elliptic-curve cryptography needs at most 1,200 or 1,450 logical qubits, depending on the circuit, and fewer than 500,000 physical qubits under specified hardware assumptions. It is an estimate. No such machine exists."
+      },
+      {
+        "tag": "li",
+        "text": "Observed and calculated (market): CoinMarketCap showed Bitcoin at $52,683.94 at 18:04:27 UTC on December 3, down 11.38% in 24 hours. Press reports put total crypto market capitalization losses near $190 billion at their peak. The same provider’s snapshot implies about $159 billion of net loss at the retrieval time."
+      },
+      {
+        "tag": "li",
+        "text": "Unresolved: What Cloudflare’s chief executive was briefed on, how much Bitcoin has an exposed public key, and how much of the decline each cause explains."
+      },
+      {
+        "tag": "p",
+        "text": "The claim tested is the shorthand circulating on December 3: that AI has found a way to break cryptography, and that Bitcoin fell for that reason. No single claimant is named here, because the shorthand appears in headlines and commentary rather than in one source."
+      },
+      {
+        "tag": "p",
+        "text": "The research question is narrower. What do primary records establish about the AI disclosures, about Bitcoin’s exposure, about the causes of the December 3 decline, and about the state of migration on Bitcoin, Solana, and Ethereum?"
+      },
+      {
+        "tag": "p",
+        "text": "Excluded scope: price forecasts, the investment merits of security or quantum-computing companies, assets outside Bitcoin, Ethereum, and Solana, and any identification of wallet owners. Wallet movements are described as reported and are not attributed to individuals."
+      },
+      {
+        "tag": "p",
+        "text": "Primary records were read first: government statements, the CIRG assessment, the Anthropic paper abstract, the Google whitepaper, the Bitcoin Improvement Proposal (BIP) 360 text, and the Solana and Ethereum Foundation posts. News reports are used for market figures and for what people said, and each is attributed. Market figures come from one provider per figure. Sources are listed at the end."
+      },
+      {
+        "tag": "caption",
+        "text": "Evidence reviewed for this note. Classes follow the IMN evidence labels."
+      },
+      {
+        "tag": "p",
+        "text": "The joint statement is authentic and was published on the NSA, CISA, and White House sites. It says that the latest generation of frontier models “has demonstrated the capability to solve some of the most complex and previously unsolved problems in the field of mathematics,” that companies “have disclosed discoveries that impact the security of some cryptography currently in use,” and that the current assessment is that these advances “do not present an immediate and widespread threat to that cryptography.” The statement uses the term “SI” for frontier models. It does not mention Bitcoin, elliptic curves, quantum computers, or Anthropic."
+      },
+      {
+        "tag": "p",
+        "text": "The separate NSA advisory is addressed to owners and operators of national security systems. It tells them to prioritize the Commercial National Security Algorithm Suite 2.0, inventory quantum-vulnerable dependencies, and plan modernization. It is not a statement about any cryptocurrency."
+      },
+      {
+        "tag": "p",
+        "text": "What the public record does not contain is the content of the disclosures. Cloudflare’s chief executive, Matthew Prince, wrote that his company had been briefed on something that is “a big deal” and told readers to “assume anything that uses RSA or Elliptic Curve cryptography,” according to CoinDesk. CoinDesk also reported that Prince said the briefing was separate from the announcement a day earlier. That remains one executive’s description of an undisclosed briefing."
+      },
+      {
+        "tag": "p",
+        "text": "Anthropic published four papers on November 30. The best-documented one gives a quantum algorithm with quasi-polynomial running time for certain problems on module lattices, the mathematical structure behind two NIST standards: ML-KEM for key establishment and ML-DSA for signatures. The abstract describes the algorithms as “galactic,” meaning the running-time bounds are asymptotic and the algorithms are not practical for the parameter sets of those standards."
+      },
+      {
+        "tag": "p",
+        "text": "CIRG, a panel of 21 cryptographers that received the results on November 16, agreed. It wrote that the new attack requires “vastly more computation than the best previously known attacks,” which are already far beyond practical reach, and that even 2¹⁰⁰⁰ quantum operations would be far below its cost against the smallest parameter sets. CIRG also wrote that “it is reasonable to expect that the attack will be improved in the near future,” and that the open question is whether improvements would reduce the cost of breaking the standards. Anthropic said the results “lower our long-term confidence in structured lattices,” as reported by MIT Technology Review."
+      },
+      {
+        "tag": "p",
+        "text": "Two points follow, and the second is an inference. First, Bitcoin does not use lattice signatures today. It uses ECDSA and Schnorr signatures on the secp256k1 curve. The Anthropic result therefore does not describe an attack on Bitcoin. Second, several of the most discussed replacement signature schemes are lattice-based: ML-DSA and Falcon. A result that lowers confidence in structured lattices does not break Bitcoin, but it narrows the menu of safe destinations for a migration."
+      },
+      {
+        "tag": "p",
+        "text": "The credible long-term threat to Bitcoin’s signatures comes from Shor’s algorithm running on a large, error-corrected quantum computer. Google’s whitepaper compiled two circuits for the 256-bit elliptic-curve discrete logarithm problem: one using at most 1,200 logical qubits and 90 million Toffoli gates, and one using at most 1,450 logical qubits and 70 million. It estimated that a superconducting machine with fewer than 500,000 physical qubits could run them in minutes, an approximately 20-fold reduction in physical qubits from earlier estimates."
+      },
+      {
+        "tag": "p",
+        "text": "The result has limits that headlines omit. It assumes a 10⁻³ physical error rate, planar connectivity, and a 1-microsecond error-correction cycle. For slower architectures such as neutral atoms and trapped ions, the authors computed that about 2.5 million physical qubits would be needed for magic-state production alone. The authors did not publish the circuits. They published a zero-knowledge proof that verifies the resource counts. A logical qubit is an error-corrected unit built from many physical qubits, so a machine with thousands of physical qubits is not a machine that can run these circuits."
+      },
+      {
+        "tag": "p",
+        "text": "Exposure also differs by output type. This is a qualitative classification from protocol design, not a probability, and this note did not measure how much bitcoin sits in each category."
+      },
+      {
+        "tag": "caption",
+        "text": "Qualitative exposure by Bitcoin output type. This is a protocol-design classification, not an estimate of probability or of the amount of bitcoin in each category."
+      },
+      {
+        "tag": "p",
+        "text": "Spending reveals a key for at least the time a transaction waits for confirmation. Google’s authors estimated that a fast-clock machine, once primed, could derive a key in roughly 9 to 12 minutes, close to Bitcoin’s average 10-minute block interval."
+      },
+      {
+        "tag": "p",
+        "text": "CoinDesk and The Block reported on December 3 that long-dormant coins moved, including four wallets that each moved 50 BTC to newer addresses and, separately, an 800 BTC transfer. A transfer is not a sale, and a source quoted by CoinDesk said the amounts are a small fraction of supply. The observation shows that some holders are changing custody, which is consistent with concern about exposed keys. It is not evidence about selling."
+      },
+      {
+        "tag": "p",
+        "text": "Figures reported for the same event differ because they were taken at different times and from different providers. They are not a synchronized snapshot."
+      },
+      {
+        "tag": "caption",
+        "text": "Market figures for December 3, 2026, with provider and time. Figures reflect different windows and are not a synchronized snapshot."
+      },
+      {
+        "tag": "p",
+        "text": "The $159 billion figure comes from dividing the displayed $1.89 trillion total by one minus the displayed 24-hour change. Both inputs are rounded, so the true value lies within a few billion dollars of it. The calculation is in the retained calculation notes. The $190 billion headline figure was reported by Crypto Briefing; this note could not locate it in the Wall Street Journal pages reviewed, so it is attributed to the outlet that carried it."
+      },
+      {
+        "tag": "p",
+        "text": "Several explanations fit the timing, and the record does not separate them."
+      },
+      {
+        "tag": "li",
+        "text": "Security news. Coverage by the Wall Street Journal and CoinDesk tied the decline to the NSA warning and to Prince’s posts. CoinDesk’s live coverage said Prince’s overnight post “set off the crypto panic.” Bernstein analysts wrote that bitcoin’s price “has become a prediction market on whether the researchers will implement the post-quantum upgrade before quantum computers become a reality.”"
+      },
+      {
+        "tag": "li",
+        "text": "Macro conditions. Investing.com cited CME FedWatch as pricing a 96.1% chance of a 25-basis-point Federal Reserve hike next week. CoinDesk reported the 10-year Treasury yield back above 5%. A trader quoted by Cointelegraph said the move had little to do with the security debate and pointed to the dollar and yields. That is an opinion, not a measurement."
+      },
+      {
+        "tag": "li",
+        "text": "An existing downtrend. CoinMarketCap shows Bitcoin down 32.1% over 30 days and 38.3% over 60 days at the retrieval time. The decline did not start on December 3."
+      },
+      {
+        "tag": "li",
+        "text": "Leverage. About 90% of reported liquidations were long positions. A forced unwind can extend a move that a news event began."
+      },
+      {
+        "tag": "li",
+        "text": "Reflexive selling. CoinDesk reported that several prominent Bitcoin figures said they sold part of their holdings. Their statements are reports of their own decisions, not independent evidence of risk."
+      },
+      {
+        "tag": "p",
+        "text": "One observation does not match a pure signature-exposure story. Ethereum uses the same secp256k1 curve, and Solana uses Ed25519, an elliptic-curve signature. Yet at the retrieval time Bitcoin had fallen substantially more than either over 24 hours (−11.38%, against −4.20% for Ether and −5.97% for Solana). CoinDesk’s live coverage speculated that other majors held up better because they are seen as further along on migration. That is a plausible reading and is not tested here."
+      },
+      {
+        "tag": "caption",
+        "text": "Public migration plans as of December 3, 2026. Dates are targets announced by each sponsor, not delivery guarantees."
+      },
+      {
+        "tag": "p",
+        "text": "The Solana targets are narrower than some commentary suggests. The March 31, 2027 date covers asset protection, meaning holders can register recovery keys. Post-quantum consensus has a separate target at the end of 2027. The Foundation also reported that a prototype cluster ran post-quantum signatures at 18,500 transactions per second in October. That is a reported experimental result, not sustained mainnet performance. Solana’s statement that assets are “safe today against known attacks” is the Foundation’s own assessment."
+      },
+      {
+        "tag": "p",
+        "text": "Ethereum’s plan treats AI as an urgent, separate risk. The Ethereum Foundation wrote that models are “starting to improve on decades-old algorithms,” and that this “does not immediately imply that AI can or will break the hardness assumptions that our cryptography relies on.” It chose hash-based cryptography because “the Ethereum protocol already relies on hashes being secure.” It is the plan most explicitly committed to hash-based schemes, which avoid the structured-lattice question."
+      },
+      {
+        "tag": "p",
+        "text": "A roadmap is not a deployed defense. As of December 3, the sources reviewed show no post-quantum signature scheme live on Bitcoin, Solana, or Ethereum mainnets for general asset protection."
+      },
+      {
+        "tag": "p",
+        "text": "Post-quantum signatures are larger than the signatures they would replace, so migration changes transaction size, bandwidth, and storage."
+      },
+      {
+        "tag": "caption",
+        "text": "Raw signature and public key sizes. Public key sizes for the post-quantum schemes are from the Solana Foundation post."
+      },
+      {
+        "tag": "p",
+        "text": "Post-quantum sizes are from the Solana Foundation’s December 3 post. The ratios are calculated from raw signature sizes. NIST finalized ML-KEM, ML-DSA, and SLH-DSA in August 2024; Falcon’s standard (FIPS 206) was still in development in the NIST announcement reviewed; its current status was not checked. Solana’s transaction format version 1 allows 4,096 bytes, which fits an ML-DSA-44 signature but not an SLH-DSA-128s signature, according to Unchained. Size alone does not determine verification speed or network throughput."
+      },
+      {
+        "tag": "p",
+        "text": "The remaining analysis is inference. Coins whose keys are lost cannot opt in to a migration. If a practical attack arrived, those coins could be stolen, and any rule that restricts or freezes vulnerable outputs would also change property rights. Bitcoin’s supply cap would not automatically change, but confidence that ownership is enforceable could. Engineering a new output type is a bounded task. Deciding what happens to coins whose owners cannot act is a governance decision, and this note did not review a settled Bitcoin proposal for one."
+      },
+      {
+        "tag": "p",
+        "text": "Four things are supported by the records reviewed. The December 2 statement is authentic and says recent AI advances are not an immediate and widespread threat while urging faster migration. Anthropic’s result is a theoretical quantum attack on structured lattices, assessed by outside cryptographers as far from practical. Bitcoin’s signatures are not lattice-based, and no public record shows a practical attack on secp256k1 or Ed25519. And migration plans differ sharply in specificity: dated targets on Solana and Ethereum, and an undated draft proposal on Bitcoin."
+      },
+      {
+        "tag": "p",
+        "text": "The mechanism is an inference. A bitcoin’s value depends partly on an expectation that ownership rules stay enforceable for decades. A credible, undated threat to signature security raises uncertainty about that expectation even if no attack occurs. Uncertainty raises the premium holders may demand, and leveraged long positions amplify the price effect when it arrives quickly. Association with the December 3 decline is observed. Causation is not established, and this note does not estimate a probability of cryptographic failure or a valuation discount. No public evidence supports a defensible number."
+      },
+      {
+        "tag": "li",
+        "text": "The contents of the undisclosed company briefings, and whether they concern elliptic curves, hash functions, or other systems. This limits every statement about what the agencies know."
+      },
+      {
+        "tag": "li",
+        "text": "Independent reproduction of the Anthropic results beyond CIRG’s initial assessment, which CIRG itself labels initial."
+      },
+      {
+        "tag": "li",
+        "text": "The share of bitcoin held in outputs with exposed public keys. This note did not measure it."
+      },
+      {
+        "tag": "li",
+        "text": "The apportionment of the December 3 decline among security news, macro conditions, leverage, and sentiment."
+      },
+      {
+        "tag": "li",
+        "text": "Whether Bitcoin developers and holders will agree on a migration path and a rule for unrecoverable coins."
+      },
+      {
+        "tag": "p",
+        "text": "The bounded answer is that the evidence supports urgency about cryptographic migration and does not support the claim that AI has broken Bitcoin’s cryptography. It also does not support attributing the entire December 3 decline to that claim. The more defensible reading is that markets are pricing uncertainty about how quickly Bitcoin can change its signature scheme, which Bernstein’s analysts described in similar terms. Whether that is the dominant driver is unresolved."
+      },
+      {
+        "tag": "p",
+        "text": "I would revise this conclusion if any of the following appears in a primary record: a public description of the undisclosed discoveries that names elliptic-curve or hash-function systems; an independent reproduction of a practical attack on secp256k1 or Ed25519; a revision of Google’s estimate or a demonstration of error-corrected logical qubits near the scale it describes; Bitcoin Improvement Proposal 360 or a successor advancing beyond Draft with an activation path; a change in NIST or NSA algorithm recommendations; or Solana missing, or the Ethereum Foundation revising, the dates above at the January 2027 review."
+      },
+      {
+        "tag": "p",
+        "text": "No public record shows it. The December 2 agency statement says recent advances do not present an immediate and widespread threat. Anthropic’s published result concerns lattice-based post-quantum standards, not the elliptic-curve signatures Bitcoin uses."
+      },
+      {
+        "tag": "p",
+        "text": "A large, error-corrected quantum computer could derive private keys from exposed public keys, according to Google’s estimates. No such machine exists. The outcome would depend on whether Bitcoin adopts defenses first and how it treats coins whose owners cannot migrate."
+      },
+      {
+        "tag": "p",
+        "text": "Independent reviewers found that Anthropic’s attack falls far short of compromising ML-KEM and ML-DSA. They also said the attack is likely to be improved, and Anthropic said its confidence in structured lattices is lower in the long term. Experts continue to recommend migration, higher security levels, and hybrid or diverse schemes."
+      },
+      {
+        "tag": "p",
+        "text": "Solana has dated targets and Bitcoin has an undated draft proposal. As of December 3, 2026, neither has deployed general post-quantum asset protection on mainnet according to the sources reviewed. A roadmap is not a deployed defense."
+      },
+      {
+        "tag": "p",
+        "text": "Cryptographic agility is the ability to replace a security algorithm quickly when it weakens. For a blockchain it covers transaction signatures, consensus signatures, ownership proofs, and rules for moving existing assets. CIRG and the UK National Cyber Security Centre both recommend it."
+      },
+      {
+        "tag": "li",
+        "text": "ONCD, NSA, and CISA, “Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities,” December 2, 2026: CISA, White House. NSA, “NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems,” December 2, 2026."
+      },
+      {
+        "tag": "li",
+        "text": "Cryptography Incident Review Group, “Initial Assessment of Anthropic’s Findings on Lattice Cryptography,” November 30, 2026. UK National Cyber Security Centre, “NCSC statement on recent post-quantum cryptography research,” December 1, 2026. Anthropic, “Galactic quasi-polynomial quantum algorithms for integral and module lattices,” November 2026. MIT Technology Review, “Anthropic’s bombshell cryptography breakthrough is kind of fine, actually,” December 1, 2026, for Anthropic’s statement."
+      },
+      {
+        "tag": "li",
+        "text": "Google Quantum AI, “Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations,” March 30, 2026 (arXiv), and the Google Research blog post of March 31, 2026."
+      },
+      {
+        "tag": "li",
+        "text": "Bitcoin Improvement Proposal 360, “Pay-to-Merkle-Root (P2MR),” version 0.12.1, status Draft, read December 3, 2026."
+      },
+      {
+        "tag": "li",
+        "text": "Solana Foundation, “Solana Is Going Post-Quantum,” December 3, 2026. Unchained, “Solana Puts a Date on Quantum Defense,” December 3, 2026."
+      },
+      {
+        "tag": "li",
+        "text": "Ethereum Foundation, “PQAI #0: Preparing Ethereum for a post-quantum, post-AI world,” November 23, 2026, and “EF Protocol: Current and Emerging Priorities,” September 7, 2026."
+      },
+      {
+        "tag": "li",
+        "text": "NIST, “Announcing Approval of Three Federal Information Processing Standards (FIPS) for Post-Quantum Cryptography,” August 13, 2024."
+      },
+      {
+        "tag": "li",
+        "text": "Market reporting, all December 3, 2026: CoinMarketCap Bitcoin quote and global metrics, retrieved about 18:05 UTC; CoinDesk (market report, live coverage, analysis); The Block; Cointelegraph; Crypto Briefing; Investing.com; the Wall Street Journal’s market coverage. Prices are aggregate quotes, not executable prices. Liquidation figures are CoinGlass data as cited by the outlets."
+      },
+      {
+        "tag": "li",
+        "text": "Calculations: each signature ratio is the signature size divided by 64 B. The implied market capitalization loss is the displayed total minus the displayed total divided by one plus the displayed 24-hour change, evaluated at the displayed value and at plus or minus half the displayed rounding."
+      },
+      {
+        "tag": "p",
+        "text": "Earlier IMN notes give context on the market before this event: Bitcoin’s Exhaustion Test and Bitcoin’s Leverage Is Rising. Who Is Taking the Other Side?, both published November 30, 2026."
+      },
+      {
+        "tag": "p",
+        "text": "Independent Market Notes — Evidence before conviction."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Proposition",
+          "Class",
+          "Source",
+          "Time (UTC)",
+          "Result",
+          "Limit"
+        ],
+        [
+          "Agencies said recent AI advances are not an immediate and widespread threat",
+          "Reported",
+          "ONCD, NSA, CISA joint statement",
+          "2026-12-02",
+          "Quoted above; urges faster migration",
+          "Names no algorithm; contents of company disclosures not public"
+        ],
+        [
+          "Anthropic’s attack does not practically break ML-KEM or ML-DSA",
+          "Reported",
+          "CIRG statement; NCSC statement",
+          "2026-11-30; 2026-12-01",
+          "“Galactic” cost; quantum computer required",
+          "CIRG expects the attack to be improved"
+        ],
+        [
+          "Bitcoin’s signature curve could fall to a future quantum computer",
+          "Reported",
+          "Google Quantum AI whitepaper",
+          "2026-03-30",
+          "At most 1,200 or 1,450 logical qubits; under 500,000 physical qubits",
+          "Assumes 10⁻³ physical error rate and planar connectivity; circuits not published"
+        ],
+        [
+          "Bitcoin has no activated post-quantum defense",
+          "Observed",
+          "BIP 360 text",
+          "Retrieved 2026-12-03",
+          "Status “Draft”; no activation date",
+          "Reads the specification, not developer intentions"
+        ],
+        [
+          "Bitcoin traded near $52,700",
+          "Observed",
+          "CoinMarketCap",
+          "2026-12-03T18:04:27Z",
+          "$52,683.94; 24-hour change −11.38%",
+          "Aggregate quote; not an executable price"
+        ]
+      ],
+      [
+        [
+          "Output type",
+          "Public key visible on-chain before spending?",
+          "Note"
+        ],
+        [
+          "Pay-to-public-key (P2PK), early outputs",
+          "Yes",
+          "Key is in the output script"
+        ],
+        [
+          "Reused hashed-key addresses (P2PKH, P2WPKH)",
+          "Yes, after any spend",
+          "Spending reveals the key"
+        ],
+        [
+          "Taproot (P2TR)",
+          "Yes",
+          "Output carries an elliptic-curve key; BIP 360 proposes removing this key path"
+        ],
+        [
+          "Unspent, never-exposed hashed-key outputs",
+          "No, until spent",
+          "The key appears when the owner spends"
+        ],
+        [
+          "Proposed P2MR outputs (BIP 360)",
+          "No key-path spend",
+          "Protects against “long exposure” only; the BIP says short-exposure attacks “may require” post-quantum signatures"
+        ]
+      ],
+      [
+        [
+          "Figure",
+          "Value",
+          "Source and time",
+          "Class"
+        ],
+        [
+          "Bitcoin price",
+          "$52,683.94; −11.38% over 24 hours",
+          "CoinMarketCap, 2026-12-03T18:04:27Z",
+          "Observed (aggregate quote)"
+        ],
+        [
+          "Bitcoin intraday low",
+          "Between about $51,000 and $52,200, depending on source and venue",
+          "CoinDesk, The Block, Cointelegraph, 2026-12-03 morning US time",
+          "Reported"
+        ],
+        [
+          "Ether and Solana, 24 hours",
+          "−4.20% and −5.97%",
+          "CoinMarketCap, same time as Bitcoin",
+          "Observed"
+        ],
+        [
+          "Total market capitalization lost",
+          "“About $190 billion” at the peak; “up to $200 billion”",
+          "Crypto Briefing, 09:31 ET; Cointelegraph, about 07:00 ET",
+          "Reported"
+        ],
+        [
+          "Total market capitalization, net change at retrieval",
+          "About −$159 billion (−7.74% to $1.89 trillion)",
+          "CoinMarketCap; calculated from displayed values",
+          "Calculated"
+        ],
+        [
+          "Derivatives liquidations, 24 hours",
+          "$1.4 billion, then $1.8 billion, then above $2 billion as the day progressed",
+          "CoinGlass, as cited by CoinDesk and The Block",
+          "Reported"
+        ],
+        [
+          "Share of liquidations that were long positions",
+          "About 90%",
+          "CoinGlass, as cited by CoinDesk",
+          "Reported"
+        ]
+      ],
+      [
+        [
+          "Network",
+          "Plan",
+          "Dates stated by the sponsor",
+          "Limits"
+        ],
+        [
+          "Bitcoin",
+          "BIP 360 Pay-to-Merkle-Root (P2MR), a proposed soft fork",
+          "None. Status “Draft,” version 0.12.1",
+          "Removes the Taproot key-path spend; does not add post-quantum signatures or move existing coins"
+        ],
+        [
+          "Solana",
+          "Pre-registered recovery keys under Falcon-512, ML-DSA-44, or SLH-DSA-128s; “Quantumglow” hash-based consensus",
+          "Native program Q1 2027; asset security target March 31, 2027; consensus target end of 2027",
+          "Foundation’s own targets; a seed-derived-key proof exists, a path for keys imported without a seed “will be detailed soon”"
+        ],
+        [
+          "Ethereum",
+          "Hash-based signatures for validators, accounts, and data blobs",
+          "EF internal deadline 2029 (December 2029 for full resistance across execution, consensus, and data, per its September post); a December 2028 target was proposed at Devcon by a researcher; a timeline review is planned for January 2027",
+          "Targets are internal; one research group has proposed 2027"
+        ]
+      ],
+      [
+        [
+          "Scheme",
+          "Basis",
+          "Public key",
+          "Signature",
+          "Signature relative to 64 B"
+        ],
+        [
+          "Schnorr (Bitcoin), Ed25519 (Solana)",
+          "Elliptic curve",
+          "32 B",
+          "64 B",
+          "1.0×"
+        ],
+        [
+          "Falcon-512 (FN-DSA)",
+          "Lattice",
+          "897 B",
+          "666 B",
+          "10.4×"
+        ],
+        [
+          "ML-DSA-44",
+          "Lattice",
+          "1,312 B",
+          "2,420 B",
+          "37.8×"
+        ],
+        [
+          "SLH-DSA-128s",
+          "Hash",
+          "32 B",
+          "7,856 B",
+          "122.8×"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 0,
+    "svgSha256": [],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 0,
+    "scriptSha256": []
+  },
   "wlfi-collateral-problem": {
     "text": "Skip to article Independent Market NotesInvestigative analysis / Risk & verification World Liberty Financial · WLFI / USD1 WLFI’s Collateral Problem: When Every Layer of Protection Depends on the Same Token A collapsing token price is only the beginning. The harder questions concern affiliated proceeds, corporate balance sheets and whether creditors can actually recover the assets they were promised. Research cut-off · December 1, 2026 A token price tells me what someone is willing to pay for the next unit. It tells me almost nothing about who has already been paid, who still owes money, or what a creditor can recover when the market stops cooperating. That distinction matters in the case of World Liberty Financial. The collapse in WLFI's market value is the visible part of a much more complicated financial structure. Behind it sit revenue rights for affiliated entities, a public company with a concentrated token treasury, loans supported by those tokens, and a custodial collateral arrangement in which the value on a screen may not be the value a lender can realize. I am less interested in attaching a criminal label to that structure than in testing its economics. Did the people who received the proceeds retain the same kind of risk as the people who supplied the capital? And when the token weakened, did the apparent layers of protection still provide independent financial support? Evidence boundary. This analysis uses a dated documentary and transaction research record assembled through December 1. The financial filing figures are reported transcriptions, the on-chain sample is bounded, and several wallet attributions and source records still require authentication. The arithmetic below is reproducible from the stated inputs; that does not verify the inputs themselves. I do not treat any of these findings as a completed forensic audit. In this investigationWho was paid before the price fell?How token risk reached a public company's balance sheetWhen the collateral is also the guarantor’s wealthA collateral receipt is not the same thing as a liquid tokenThe November 5 coincidence that deserves a closer lookWhat the treasury transactions actually tell usThe exchange-transfer lead is not a sales ledgerWhat would change my assessment?Sources and evidence limits Who was paid before the price fell? The first place I would look is not the price chart but the contract that governs the money coming in. The original World Liberty Financial Gold Paper is cited as assigning DT Marks DEFI LLC 75% of defined net protocol revenue after specified deductions. That is a contractual entitlement, not a record of actual payments, and subsequent agreements could have changed the terms. What matters is that ordinary governance-token ownership did not automatically carry an equivalent claim on the issuer's revenue. [1] A much more concrete lead comes from the 2025 income entries in Donald Trump's financial disclosure, certified in June 2026. The transcribed entries attributed to DT Marks DEFI total approximately $526.81 million in token-sale proceeds. A separately reported $65.625 million equity-sale entry would bring the candidate subtotal to $592.44 million, if those entries are mutually exclusive. [2] The proceeds are not all dollars in a bank account 2025 income entries, reported USD amounts · token-sale subtotal $526.81M Net token-sale entry$236.25M Ethereum$150.61M USDC$56.04M USD$42.25M Bitcoin$33.46M Other digital assets$8.20M Calculated from ten reported disclosure entries (Schedule 1, 124.3–124.12). Bars show share of the candidate token-sale subtotal, not bank balances, separate sales or verified nonoverlapping receipts. The equity-sale entry is excluded from this figure. Source locator and scope. Digital assets are not fiat cash. An amount reported as income is not necessarily a cash distribution to a particular individual. Some of the entries could overlap in economic recognition, and neither independently funded cost basis nor subsequent reinvestment has been reconciled. The larger affiliated-proceeds estimate of more than $1.6 billion reported by Reuters on November 30 belongs in a separate accounting category until its relationship to the disclosure is understood. [3] There is also retained exposure. The disclosure is reported to show DT Marks DEFI holding a 38.25% interest in WLF Holdco and DTTM Operations separately holding 15.75 billion WLFI governance tokens. Those interests may have lost substantial marked value, but I cannot equate a decline in an allocation's market value with the loss of cash that someone independently invested to acquire it. Compare a price decline with previously reported proceeds Illustrative price sensitivity using the separately reported 15.75B WLFI holding, assuming it is unchanged, and a hypothetical purchaser’s acquisition price. The candidate $592.44M historical proceeds subtotal is a different accounting category. Price assumptionsWLFI price (USD)Illustrative acquisition price (USD)Reset assumptions Hypothetical retained holding mark$218.77MHypothetical buyer price return−93.06% Holding mark = 15.75B × price. Buyer return = (price ÷ assumed acquisition price − 1) × 100. No actual sale, current holding, cost basis, funded capital or personal profit is inferred. No fees or distributions included.JavaScript is disabled; the default scenario and formulas are shown above. That is the first asymmetry. The same token can produce a deeply negative return for one holder and coexist with substantial historical proceeds for another. Without the capital contributions and distribution ledger, I cannot calculate anyone's net enrichment. The distinction is economic, not a conclusion about intent. How token risk reached a public company's balance sheet In August 2025, ALT5 Sigma, subsequently AI Financial Corporation, announced a financing valued at $1.5 billion. The cited SEC disclosure separates approximately $750 million in cash-funded financing from approximately $750 million in noncash token consideration. The two components are not equivalent to $1.5 billion of fresh liquid capital. [4] By September 26, 2026, the company's reported holdings amounted to roughly 7.284 billion WLFI. The acquisition reference of $0.20 per token implies about $1.457 billion in acquisition value, compared with reported fair value of $417.441 million at quarter-end. That change is a mark-to-market deterioration, not a cash payment to an affiliate or an independently verified sale loss. From acquisition reference to quarter-end valuation AI Financial's reported WLFI holdings · USD millions Acquisition reference$1,456.72M September 26 reported fair value$417.44M Illustrative value at $0.01389$101.17M The last bar applies an illustrative historical price reference to unchanged holdings; it is not a December 1 corporate balance, executable sale value or live quote. The first two bars reflect the reported financing/filing inputs. Quarterly filing locator. The company's balance sheet is more revealing than the token price alone. The September filing figures put assets at $698.206 million, liabilities at $40.560 million, and implied book equity at about $657.65 million. On those numbers the company appeared asset-rich. Yet most of the assets consisted of just two categories: WLFI and deferred tax assets. [5] 92.6% of reported assets in two categories September 26, 2026 · Total reported assets $698.206M Reported balance-sheet asset composition WLFI accounts for 59.79 percent, deferred tax assets 32.81 percent, and all other assets 7.40 percent. 59.8%32.8% Reported assetUSD millionsShareWLFI417.44159.8%Deferred tax assets229.06332.8%Other assets51.7027.4%Total698.206100.0% Calculated shares from the reported Form 10-Q balance sheet. Deferred tax assets are accounting assets whose realization is conditional; they are not cash available for immediate creditor payment. Rounding may affect percentages. AI Financial’s historical liquidity snapshot · September 26, 2026MeasureReported or derivedCurrent assets$7.271MCurrent liabilities$20.892MCash and equivalents$2.558MWorking capital−$13.621MCurrent ratio0.348Cash ratio0.122 Liquidity and solvency are not the same condition. A company can have positive book equity and still struggle to meet obligations as they mature. I would not infer December insolvency from a September balance sheet, particularly when the reported subsequent-event notes describe some debt repayments and extensions. But a current ratio below 0.35 and a negative $13.62 million working-capital balance put immediate payment capacity at the center of the analysis. When the collateral is also the guarantor’s wealth The financing structure becomes more complex once the treasury tokens are pledged. A January 2026 SEC disclosure describes a $15 million secured, nonrecourse loan from World Liberty Financial to ALT5 Digital Holdings. Separate quarterly disclosures describe the Concrete arrangement, including a $3 million USDC advance and an estimated $28.2 million of specified portfolio-loss exposure. The same disclosures describe related-party relationships involving WLFI management, Concrete and AI Financial. [6] [5] The two contractual provisions are not interchangeable. The advance is already recognized in reported liabilities, while the portfolio-loss amount is contingent. Neither establishes a direct, unconditional guarantee to Dolomite's independent lenders. Under the Concrete arrangement, AI Financial reportedly retained legal and beneficial ownership while granting rights to deploy or repledge assets. Permission to repledge is not evidence of unauthorized double pledging. One asset, several channels of exposure External capital and token financingOutside token purchasers and corporate securities investors obtain different rights and take different risks. Concentrated corporate treasuryAI Financial holds WLFI; falling token prices reduce its marked asset value. Collateral and related-party obligationsSome holdings are pledged or subject to custody restrictions. Contractual losses may create additional payment demands. Creditor recovery and liquidityLenders depend on repayment, collateral realization and any enforceable recourse to obligors. Those protections can deteriorate together. Conceptual economic risk path derived from the reported arrangements, not a verified money-flow graph or legal priority waterfall. Each link has its own ownership, settlement and enforcement conditions. This is where wrong-way risk enters the story. A guarantee is most useful when the underlying borrower is in distress. If the guarantor's capacity to pay depends on the same asset that triggered that distress, its protection can weaken at exactly the wrong moment. The September figures put cash-only coverage of the $28.2 million specified loss exposure at approximately 9.1%. That is a comparison, not a finding that the obligation has been triggered or that no other resources are available. It illustrates why I would not give a guarantee full credit without identifying the independent, unencumbered assets supporting it. Stress test: how much WLFI would a hypothetical payment require? This assumes the specified $28.2M loss exposure becomes a payment obligation and the September reported cash is fully available. It is not a statement that either condition holds. Assumed payment and available resourcesTriggered payment (USD millions)Available cash (USD millions)WLFI price (USD)Execution haircut (%)Reset assumptions Hypothetical cash funding gap$25.64MEffective modeled sale price$0.006945Theoretical WLFI needed3.692B WLFI Gap = max(0, payment − available cash). Tokens required = gap ÷ [price × (1 − haircut)], when effective price is positive. Assumes no other funding, no additional obligations, and saleable tokens. Not a liquidity quote, liquidation forecast or evidence of a triggered claim.JavaScript is disabled; the default scenario and formulas are shown above. Stress test: a balance sheet exposed to the same token Hypothetical reconstruction of the September 26 figures: 7,283,585,650 WLFI, $229.063M deferred tax assets, $2.558M cash, $49.144M other noncash assets and $40.560M reported liabilities. Adjust the assumptions WLFI price (USD) WLFI recovery haircut (%) Deferred tax asset recovery (%) Other noncash asset recovery (%) Additional contingent obligation (USD millions) Reset assumptions Marked WLFI holdings$101.17MModeled asset recovery$77.71MModeled obligations$68.76MAggregate recovery surplus / deficit+$8.95M Recovery = WLFI quantity × price × (1 − haircut) + recoverable tax assets + cash + recoverable other noncash assets. Obligations = reported liabilities + assumed contingent trigger. The difference is an aggregate scenario, not a legal insolvency test or creditor-priority allocation. JavaScript is disabled; the default scenario and formulas are shown above. At the displayed assumptions, the model produces a modest positive aggregate recovery balance. A lower token price, weaker asset realization or a different liability treatment can eliminate that margin. It assumes the September holdings are unchanged and does not give specific creditors access to assets already encumbered. Adding the reported Dolomite position's debt to the corporate liabilities without resolving the relationship would also risk double counting. The exercise tests sensitivity, not the company's actual solvency. A collateral receipt is not the same thing as a liquid token Dolomite's Concrete Assets documentation describes a settlement mechanism involving custodial asset representations, Concrete-managed operations, and asynchronous off-chain redemption. The receipt token WLFIcx is therefore economically distinct from ordinary WLFI, even if its oracle price references the same underlying token. The documentation cited in the research describes the intended forced-settlement process; the underlying agreements and successful settlement transactions are still needed to establish who can compel recovery. [7] A liquidator receiving ordinary WLFI can at least attempt to sell it on a market. A liquidator receiving a custodial claim may first need a redemption process, an eligible counterparty, custody release and settlement. That additional chain of dependencies has economic value. An accurate WLFI price feed does not measure those delays, restrictions or recovery costs. Two possible routes from collateral to cash Recovery stepMarket-traded WLFICustodial WLFIcxCollateral receivedUnderlying tokenReceipt or settlement claimAccess to underlyingNo separate custodial redemption inherently requiredSubject to custody and redemption proceduresSaleAttempt execution at available market pricesObtain underlying asset or off-chain proceeds before settlementRecovery uncertaintyLiquidity, fees, price impactThose risks plus custody, eligibility and settlement dependencies Conceptual comparison based on the reported protocol documentation. It is not a demonstration that either route has successfully recovered the large position at issue. A provisional Dune reconstruction of a possible AI Financial-associated account on November 30 reports marked collateral of about $71.78 million against $28.41 million of USD1 debt. The account attribution and balance are unresolved, so this is a scenario baseline, not an authenticated loan statement. [8] The ratio by itself would appear comfortable. But a combined recovery discount of roughly 60.4% would remove the apparent excess. Stress test: what if marked collateral cannot be fully recovered? Provisional November 30 account values: $71,779,856.41 marked collateral and $28,407,313.22 reported debt. These quantities depend on unreconciled indexed balances and attribution. Adjust the recovery haircutsMarket execution haircut (%)Custody and settlement haircut (%)Reset assumptions Combined effective haircut64.00%Modeled recovery$25.84MDebt coverage90.97%Potential uncovered debt$2.57M Recovery = marked collateral × (1 − market haircut) × (1 − custody haircut). Uncovered debt = max(0, debt − recovery). The two discounts combine multiplicatively. This model excludes additional collateral, guarantees, legal costs and interest accrual.JavaScript is disabled; the default scenario and formulas are shown above. Forty percent off the market value and a further forty percent off recoverable proceeds leave only 36% of the original marked value. The example creates a potential $2.57 million uncovered balance. Those discounts are hypothetical. There is no empirical order-book or legal-enforcement estimate in the evidence to justify assigning either percentage to the actual position. The November 5 coincidence that deserves a closer look The most interesting administrative lead is a specific event rather than a general suspicion about governance. Vitrine's November 6 risk research reports that Dolomite's WLFIcx supply cap was increased twice on November 5, first to 350 million and then to 2.35 billion tokens. A subsequent SEC filing reports that AI Financial faced a margin call under the Concrete arrangement and transferred 343.4 million underlying WLFI on that same date. The two reported WLFIcx deposits that followed total 343.4001 million. [9] [5] November 5, 2026 · Reported UTC chronologyTimeReported event14:01Queue entry 389: proposed supply cap 350M WLFIcx14:38Queue entry 390: proposed supply cap 2.35B WLFIcx19:1433.4001M WLFIcx reported deposited19:31310M WLFIcx reported depositedLater filing343.4M underlying WLFI margin-call transfer disclosed Source: Vitrine administrative research and reported SEC subsequent-event disclosure. The administrative instructions were reported executed, but the times shown are submission times, not authenticated execution timestamps. The quantity difference is just 100 tokens, relative to hundreds of millions. That is a useful trail for a forensic accountant to follow. It is not proof that the wrapper deposits correspond to the underlying transfer one-for-one or that the administrator intended to favor an affiliate. The connection still requires execution receipts, underlying custody transfers, wrapper issuance and credited account records. There is an important counterargument. The same risk research reports that the Ethereum lending markets had been closed to new borrowing in late October and that instructions to reopen certain markets were not executed. If those restrictions held throughout November 5, accepting additional collateral might have reduced the danger of an existing loan without creating new credit. That is economically different from granting an affiliate new funds on unusually favorable terms. Another problem is that the November 6 reported market-wide cap of 2.35 billion WLFIcx is smaller than the 5.536 billion tokens later attributed to one account on November 30. Bitquery reports substantial late-November collateral additions, which make an increase plausible, but they do not reconcile the cap enforcement or historical market supply. The two observations differ in date and accounting scope; I cannot call this a cap violation. Until the later administrative state and balances are authenticated, the account estimate remains provisional. [10] What the treasury transactions actually tell us The strongest counterevidence to an exclusively adverse interpretation comes from a bounded Ethereum transfer sample dated November 30. The indexed records describe a treasury-attributed Safe receiving USDC from Dolomite, converting it into USD1 and returning funds through the lending protocol's router. The most revealing part is the sequence, not the gross transaction volume. A reported $4.41 million stablecoin recycling sequence Ethereum mainnet · November 30, 2026 · UTC 18:07:23 — Protocol receipt4.41M USDC credited to the treasury-attributed Safe; the same transaction moved 13.948M USD1 into Dolomite through an intermediary. Transaction locator. 18:15:11 — Asset conversion4.41M USDC exchanged for approximately 4.4106M USD1. Transaction locator. 18:20:35 — Protocol redeployment4.41M USD1 routed back into the lending contract. Transaction locator. Reported indexed events and matching amounts; full historical account states and canonical receipts have not been authenticated. Fungible balances make this a plausible settlement sequence, not proof that identical units moved through every step. Across four selected protocol transactions, the reported Safe sent 19,627,281.96 USD1 and received 4,710,000.71 USDC. At nominal parity that is a net outflow of 14,917,281.25 stablecoin-equivalent units, after excluding duplicate router legs. Three further reported WETH conversions disposed of approximately 1,044 WETH for 1.724 million USD1. Neither is evidence of new personal income: sales substitute assets, and loan or deposit movements alter the relationship between assets and liabilities. [11] I regard these observations as consistent with an effort to restructure and reduce the treasury's financial exposure. That does not settle the terms on which the earlier borrowing occurred, or prove that every recent transaction was legitimate. It does make the immediate-personal-diversion hypothesis less convincing for the inspected sample. Bitquery's December 1 update reports that substantial lender balances remained affected by withdrawal restrictions, around 84 million USD1. Restricted withdrawals are not necessarily bad debt: a depositor may have an enforceable claim yet lack immediate liquidity. The historical BitGo reserve examination reportedly showed USD1 reserve coverage of approximately 100.74% at October 31. That is evidence against assuming the stablecoin itself was unbacked at that date, not proof of current reserves or the liquidity of a third-party lending pool. [10] [12] The exchange-transfer lead is not a sales ledger There is another material lead outside the November crisis. Bitquery reports that a WLFI-associated Safe transferred a total of approximately 1.96 billion WLFI to a Binance-attributed deposit address between January and October 2026. I cannot treat that quantity as tokens actually sold. An exchange deposit can be custody, inventory, collateral or preparation for execution; it says nothing conclusive about the account owner, fill price or ultimate destination of proceeds. [10] Sensitivity: scale of the reported exchange-transfer leadReported historical deposit quantity: 1.96B WLFI. Sale fraction and price are hypothetical.Hypothetical execution assumptionsProportion sold (%)Average sale price (USD)Reset assumptionsHypothetical quantity sold1.960B WLFIHypothetical gross consideration$98.00MQuantity × fraction × price. Excludes acquisition cost, taxes, expenses and liabilities; no actual executions or beneficiary distributions established.JavaScript is disabled; the default scenario and formulas are shown above. That is the evidence I would need before moving this lead into the monetization ledger: actual fills, settlement receipts, beneficial ownership and withdrawals. The 2026 transfers cannot be added to the 2025 financial disclosure or the separate Reuters estimate without first reconciling the reporting periods and economic flows. What would change my assessment? The most favorable explanation is a legitimate but poorly diversified financial structure that was aggressively deleveraged as the token fell. The observed sample of asset conversions and funds returned to the lending protocol is consistent with that explanation. The reported nonrecourse loan, corporate obligations and proposed founder vesting restrictions also indicate that some affiliated parties retained meaningful exposure. [13] The less favorable explanation is that early monetization, related-party credit and discretionary collateral accommodations left outside capital providers with an unusually fragile form of protection. The reported concentration, custody dependencies and margin-call chronology give that hypothesis a serious evidentiary basis. But it requires stronger tests than timing correlations or a comparison between borrowers using different collateral instruments. I would change the risk assessment if updated financial statements demonstrated independently available assets sufficient to support obligations; executed agreements established clear, enforceable security and redemption rights; historical contract-state records reconciled the collateral balances and caps; and completed recovery transactions demonstrated that lenders could realize collateral without special assistance. To assess whether insiders received disproportionate value, I would need the actual nonoverlapping proceeds, funded contributions and beneficiary-level distributions. Proof of intentional harm or market manipulation would require still more specific evidence. For now, I classify the structure as a critical financial-risk concern, conditional on the reported evidence. I would not rely on its apparent collateral coverage as a sufficient reason to accept the risk. The question is not whether a token exists, or whether its price can be put into an oracle. It is what remains of the protection when everyone needs to use it at the same time. The investigation does not establish fraud, unfair administrative preference, current insolvency or permanent lender losses. It establishes why those are not the only conditions worth worrying about. Sources and evidence limits These are the identifiable source locators in the research record. Original filings, linked pages and raw chain receipts were not freshly authenticated for this article; the financial inputs and event descriptions are therefore reported rather than independently certified. Mirrors of the same disclosure are not independent corroboration. Dates refer to the reported document or observation, not live values. World Liberty Financial, Gold Paper — original revenue and governance terms; version and subsequent modifications not reconciled. Annual financial disclosure, OGE Form 278e, reported certified June 30, 2026, covering 2025 income; Schedule 1, pages 8–9, entries 124.2–124.12. Document mirror, PDF page 855. Reported token-sale entries in dollars: 236,250,000; 42,250,000; 56,036,445; 150,606,931; 33,462,160; 2,754,611; 2,608,773; 1,930,440; 810,716; 100,245. Separate reported equity-sale entry: 65,625,000. Entry overlap and ultimate receipt remain unresolved. Reuters, November 30, 2026 — reported affiliated-proceeds estimate; not a reconciled personal profit figure. ALT5 Sigma Form 8-K, August 2025 — reported cash and noncash financing terms. AI Financial Form 10-Q, September 26, 2026 period — reported consolidated balance sheet, related-party arrangements, debt notes and subsequent events. Earlier quarterly Concrete disclosure. Subsequent amendments have not been reconciled. ALT5 January 2026 secured loan disclosure — reported $15M facility, collateral and nonrecourse terms. Dolomite, Concrete Assets documentation — intended custody, oracle and settlement mechanics. The existence and enforceability of a completed forced settlement are unverified. Dune, WLFI-backed loans on Dolomite query — provisional November 30 indexed account snapshot. Account attribution and cap accounting unresolved; the query was not rerun. Vitrine, Dolomite risk assessment, November 6, 2026 — reported queue entries 389/390, supply cap and borrowing restrictions; canonical execution receipts unavailable. Bitquery, USD1/Dolomite investigation, December 1, 2026 update — reported collateral top-ups, liquidations, lender restrictions and historical exchange transfers. Wallet ownership and complete settlement flows not authenticated. Blockscout, treasury-attributed Safe — reported November 30, 2026, 16:19:47–23:59:47 UTC indexed transfer sample. Selected additional transaction locators: USD1 outflow, USDC receipt, WETH conversion 1, conversion 2, conversion 3. Bounded, incomplete sample; not full treasury history. BitGo, October 2026 USD1 reserve examination — reported October 31 historical reserve backing; not a lending-pool liquidity assessment. WLFI governance proposal, April 15, 2026 — reported early-supporter and founder vesting proposals; implementation not independently verified. Independent Market Notes · Historical financial research and hypothetical risk analysis, not investment, legal or accounting advice.",
     "headings": [
