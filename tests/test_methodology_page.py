@@ -44,6 +44,11 @@ class MethodologyPageTests(unittest.TestCase):
         self.assertIn(f'<loc>{self.site["url"]}/methodology/</loc>', sitemap)
         self.assertIn('href="methodology/"', build.render_home(self.notes, self.site))
 
+    def test_homepage_tagline(self) -> None:
+        home = build.render_home(self.notes, self.site)
+        self.assertIn("Evidence before conviction.", home)
+        self.assertNotIn("Conviction second", home)
+
     def test_page_is_not_an_article(self) -> None:
         # Static pages stay out of the catalog, archive, feed and search index.
         self.assertNotIn("methodology", [n["slug"] for n in self.notes])
