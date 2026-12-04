@@ -1,4 +1,292 @@
 {
+  "second-unlock-supply-transmission": {
+    "text": "Tokenomics · Unlock analysis · ARB ARB’s 92.6 Million Scheduled Unlock Stops at Stage 1 The December 16 schedule is reproducible, but public evidence cannot yet establish release, mobilization, execution, or market absorption for this ARB installment. By Bret Tousignant, Lead Quant Researcher December 4, 2026 · Data as of December 3, 2026, 04:58 UTC · Pre-event snapshot, not a live quote Bottom line Arbitrum’s records support a scheduled installment of about 92.6 million ARB on December 16. This snapshot was taken before the event, so the public record reaches only the first step of the proposed five-stage supply-transmission ladder: scheduled. The null was not falsified and cannot be supported or rejected from the pre-event record. I read this as a useful boundary, not an empty result. A dated calendar entry can be checked before an event, while release, mobilization, execution, and absorption require different evidence after it. That distinction is the point of this case. For readers using an unlock calendar, the practical result is a stop rule: do not treat a schedule as evidence of later supply movement. The schedule supports stage 1 The Arbitrum Foundation says tokens allocated to the Offchain Labs team, future team, advisors, and investors follow a four-year schedule that began on March 16, 2023. After a 25% cliff on March 16, 2024, the remaining 75% unlocks monthly over 36 months. Applying those terms to the stated allocations gives 92,645,833.333 ARB for the December installment. The Foundation’s schedule supplies the inputs; the arithmetic is reproduced in the method below. Counting monthly anniversaries after the cliff makes December 16, 2026 the thirty-third installment date: April 2024 is the first, December 2024 the ninth, December 2025 the twenty-first, and December 2026 the thirty-third. The remaining three anniversaries end in March 2027. The exact UTC release time remains unknown. This is the first stage of the framework used in the earlier Monad case review: scheduled supply. That framework is proposed, not validated. Evidence that establishes one step cannot be promoted into a later one. The date is less precise than the amount. The Foundation documents a monthly cadence, but the source record does not provide an exact UTC release time for this installment. The frozen test therefore treats December 16 as a full UTC day and reserves December 15–17 as the wider sensitivity window. The denominator does not settle circulating supply The limitation matters because Arbitrum’s own records use conflicting supply constructs. The token-supply page estimates circulation from allocations and vesting. The DAO FAQ says canonical contract supply represents total circulating supply. The Foundation’s first-half report from 2026 describes unlocked supply as including both circulating tokens and the DAO treasury. Those definitions are not economically interchangeable. The earlier stablecoin supply audit made the same broader point: a supply label does not reveal location, encumbrance, or intent. For this ARB event, the economically circulating share remains unknown. Release cannot be observed before the event Stage 2 asks whether scheduled tokens were actually released. At the December 3 cutoff, the selected event was still ahead. A missing release transaction before the event is not evidence of zero release; it is simply too early to run the test. The unlock explainer separates a calendar from what happens afterward. It also explains why “unlock” should not be treated as a synonym for selling. The current case applies that discipline prospectively: establish the schedule now, then test release only after the complete event window is available. Wallet movement would still stop short of execution The mobilized stage requires more than a token becoming transferable. The Foundation publishes a DAO treasury and a vesting-budget address, but the present record does not map this specific installment to a complete set of source and recipient wallets. Even a finalized transfer would show movement between addresses, not beneficial ownership or a sale. That distinction is consistent with the earlier explainer on cliff and linear vesting. Timing can be measured from a schedule; selling pressure cannot be read directly from the schedule itself. The execution stage would require venue evidence linking eligible mobilized tokens to executions. A retrievable public spot-book route existed at the cutoff, but it cannot connect a trade to scheduled ARB. The absorption stage would require attributable executions aligned with executable depth and measured cost. DexPaprika returned pool-level liquidity and volume summaries, not executable quote curves. Reported liquidity, volume, price changes, and total value locked cannot substitute for an absorption measurement. Supply-transmission evidence at the pre-event cutoff. Source: frozen issuer records and the stage-sufficiency register; cutoff at 04:58 UTC on December 3, 2026. StageStatusWhat the record establishesWhat would be needed next ScheduledSupportedIssuer terms reproduce the dated installmentCheck for an issuer correction ReleasedNot testableThe event had not occurredA direct release record in the frozen window MobilizedNot testableNo complete installment-specific wallet mapPrimary-mapped source and recipient transfers ExecutedNot testablePublic market access is not attributionFills linked to eligible mobilized tokens AbsorbedNot testableSummary liquidity is not realized costAttributable fills aligned with executable depth The other side Operational routine. A recurring monthly installment may already be anticipated by recipients and market makers. If so, the scheduled date may add little new information about market behavior. Off-chain incompleteness. Tokens could move through internal or off-chain systems that public chain records cannot identify. The public record could therefore remain incomplete even after the event. Attribution failure. A primary address map and a direct release record could make stages 2 and 3 observable. That would not establish stages 4 or 5, because wallet movement still would not identify an execution or its market cost. What the record does not show The record does not show an exact release time, an economically consistent circulating-supply denominator, a complete recipient map, attributable exchange or decentralized-exchange fills, or realized absorption cost. Proxy administration, derivatives positioning, return response, and beneficial-owner concentration were outside this test. The market observations are a pre-event route check, not an event study. The captured book and recent trades are not a continuous event log, and neither can establish what happens on December 16. What would change my view I would revise the stage-1-only conclusion after a post-event review shows a direct release record in the frozen December 15–17 window. A later stage would require its own evidence: primary-mapped recipients for mobilization, attributable fills for execution, and executable depth plus measured cost for absorption. A Foundation correction to the allocations, cadence, or December 16 date would also change the schedule result. If the release route cannot be tied to this installment, the correct endpoint remains unresolved rather than zero. Sources and method Arbitrum Foundation — Token supply, re-retrieved as exact page bytes December 4, 2026, 01:58 UTC. Allocation and vesting inputs remain reported issuer statements. Arbitrum Foundation — DAO FAQs and deployment addresses, re-retrieved as exact page bytes December 4, 2026, 01:58 UTC. Arbitrum Foundation — 2026 first-half report, retrieved as exact PDF bytes December 4, 2026, 01:58 UTC; used only to compare the issuer’s supply definitions. Blockscout — Arbitrum One contract 0x912CE59144191C1204E64559FE8253a0e49E6548, observed December 3, 2026, 04:24 UTC; used to confirm contract identity, not an economic supply denominator. A later refresh returned an error. Crypto.com Exchange — ARB-USDT public order book and recent trades, observed December 3, 2026, 04:43–04:50 UTC. DexPaprika pool summaries and CoinGecko market context were checked but excluded from later-stage attribution. Method. The scheduled amount is (2.694 billion + 1.753 billion) × 75% ÷ 36. The research froze each ladder stage separately and prohibited a transfer, public trade, price move, reported volume, or pool-liquidity total from standing in for a later stage. Independent Market Notes — Evidence before conviction. Independent Market Notes publishes independent research and historical analysis. It is not investment, legal or tax advice, and nothing here is a recommendation to buy, sell or hold any asset. Figures are dated snapshots, not live quotes. Read the standing independence and conflicts policy.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "ARB’s 92.6 Million Scheduled Unlock Stops at Stage 1"
+      },
+      {
+        "tag": "h2",
+        "text": "Bottom line"
+      },
+      {
+        "tag": "h2",
+        "text": "The schedule supports stage 1"
+      },
+      {
+        "tag": "h2",
+        "text": "The denominator does not settle circulating supply"
+      },
+      {
+        "tag": "h2",
+        "text": "Release cannot be observed before the event"
+      },
+      {
+        "tag": "h2",
+        "text": "Wallet movement would still stop short of execution"
+      },
+      {
+        "tag": "h2",
+        "text": "The other side"
+      },
+      {
+        "tag": "h2",
+        "text": "What the record does not show"
+      },
+      {
+        "tag": "h2",
+        "text": "What would change my view"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources and method"
+      }
+    ],
+    "links": [
+      {
+        "href": "https://docs.arbitrum.foundation/token-supply",
+        "text": "The Foundation’s schedule"
+      },
+      {
+        "href": "../monad-scheduled-release-market-absorption/",
+        "text": "Monad case review"
+      },
+      {
+        "href": "https://docs.arbitrum.foundation/dao-faqs",
+        "text": "DAO FAQ"
+      },
+      {
+        "href": "https://docs.arbitrum.foundation/assets/ArbitrumFoundationBiannualReport2026H1.pdf",
+        "text": "Foundation’s first-half report"
+      },
+      {
+        "href": "../stablecoin-dry-powder-what-supply-measures/",
+        "text": "stablecoin supply audit"
+      },
+      {
+        "href": "../token-unlock-price-impact/",
+        "text": "unlock explainer"
+      },
+      {
+        "href": "../token-unlocks-cliff-vesting-versus-linear-vesting/",
+        "text": "cliff and linear vesting"
+      },
+      {
+        "href": "https://docs.arbitrum.foundation/token-supply",
+        "text": "Arbitrum Foundation — Token supply"
+      },
+      {
+        "href": "https://docs.arbitrum.foundation/dao-faqs",
+        "text": "Arbitrum Foundation — DAO FAQs"
+      },
+      {
+        "href": "https://docs.arbitrum.foundation/deployment-addresses",
+        "text": "deployment addresses"
+      },
+      {
+        "href": "https://docs.arbitrum.foundation/assets/ArbitrumFoundationBiannualReport2026H1.pdf",
+        "text": "Arbitrum Foundation — 2026 first-half report"
+      },
+      {
+        "href": "../methodology/",
+        "text": "Read the standing independence and conflicts policy"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Tokenomics · Unlock analysis · ARB"
+      },
+      {
+        "tag": "p",
+        "text": "The December 16 schedule is reproducible, but public evidence cannot yet establish release, mobilization, execution, or market absorption for this ARB installment."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher"
+      },
+      {
+        "tag": "p",
+        "text": "December 4, 2026 · Data as of December 3, 2026, 04:58 UTC · Pre-event snapshot, not a live quote"
+      },
+      {
+        "tag": "p",
+        "text": "Arbitrum’s records support a scheduled installment of about 92.6 million ARB on December 16. This snapshot was taken before the event, so the public record reaches only the first step of the proposed five-stage supply-transmission ladder: scheduled. The null was not falsified and cannot be supported or rejected from the pre-event record."
+      },
+      {
+        "tag": "p",
+        "text": "I read this as a useful boundary, not an empty result. A dated calendar entry can be checked before an event, while release, mobilization, execution, and absorption require different evidence after it. That distinction is the point of this case."
+      },
+      {
+        "tag": "p",
+        "text": "For readers using an unlock calendar, the practical result is a stop rule: do not treat a schedule as evidence of later supply movement."
+      },
+      {
+        "tag": "p",
+        "text": "The Arbitrum Foundation says tokens allocated to the Offchain Labs team, future team, advisors, and investors follow a four-year schedule that began on March 16, 2023. After a 25% cliff on March 16, 2024, the remaining 75% unlocks monthly over 36 months. Applying those terms to the stated allocations gives 92,645,833.333 ARB for the December installment. The Foundation’s schedule supplies the inputs; the arithmetic is reproduced in the method below."
+      },
+      {
+        "tag": "p",
+        "text": "Counting monthly anniversaries after the cliff makes December 16, 2026 the thirty-third installment date: April 2024 is the first, December 2024 the ninth, December 2025 the twenty-first, and December 2026 the thirty-third. The remaining three anniversaries end in March 2027. The exact UTC release time remains unknown."
+      },
+      {
+        "tag": "p",
+        "text": "This is the first stage of the framework used in the earlier Monad case review: scheduled supply. That framework is proposed, not validated. Evidence that establishes one step cannot be promoted into a later one."
+      },
+      {
+        "tag": "p",
+        "text": "The date is less precise than the amount. The Foundation documents a monthly cadence, but the source record does not provide an exact UTC release time for this installment. The frozen test therefore treats December 16 as a full UTC day and reserves December 15–17 as the wider sensitivity window."
+      },
+      {
+        "tag": "p",
+        "text": "The limitation matters because Arbitrum’s own records use conflicting supply constructs. The token-supply page estimates circulation from allocations and vesting. The DAO FAQ says canonical contract supply represents total circulating supply. The Foundation’s first-half report from 2026 describes unlocked supply as including both circulating tokens and the DAO treasury."
+      },
+      {
+        "tag": "p",
+        "text": "Those definitions are not economically interchangeable. The earlier stablecoin supply audit made the same broader point: a supply label does not reveal location, encumbrance, or intent. For this ARB event, the economically circulating share remains unknown."
+      },
+      {
+        "tag": "p",
+        "text": "Stage 2 asks whether scheduled tokens were actually released. At the December 3 cutoff, the selected event was still ahead. A missing release transaction before the event is not evidence of zero release; it is simply too early to run the test."
+      },
+      {
+        "tag": "p",
+        "text": "The unlock explainer separates a calendar from what happens afterward. It also explains why “unlock” should not be treated as a synonym for selling. The current case applies that discipline prospectively: establish the schedule now, then test release only after the complete event window is available."
+      },
+      {
+        "tag": "p",
+        "text": "The mobilized stage requires more than a token becoming transferable. The Foundation publishes a DAO treasury and a vesting-budget address, but the present record does not map this specific installment to a complete set of source and recipient wallets. Even a finalized transfer would show movement between addresses, not beneficial ownership or a sale."
+      },
+      {
+        "tag": "p",
+        "text": "That distinction is consistent with the earlier explainer on cliff and linear vesting. Timing can be measured from a schedule; selling pressure cannot be read directly from the schedule itself."
+      },
+      {
+        "tag": "p",
+        "text": "The execution stage would require venue evidence linking eligible mobilized tokens to executions. A retrievable public spot-book route existed at the cutoff, but it cannot connect a trade to scheduled ARB."
+      },
+      {
+        "tag": "p",
+        "text": "The absorption stage would require attributable executions aligned with executable depth and measured cost. DexPaprika returned pool-level liquidity and volume summaries, not executable quote curves. Reported liquidity, volume, price changes, and total value locked cannot substitute for an absorption measurement."
+      },
+      {
+        "tag": "caption",
+        "text": "Supply-transmission evidence at the pre-event cutoff. Source: frozen issuer records and the stage-sufficiency register; cutoff at 04:58 UTC on December 3, 2026."
+      },
+      {
+        "tag": "p",
+        "text": "Operational routine. A recurring monthly installment may already be anticipated by recipients and market makers. If so, the scheduled date may add little new information about market behavior."
+      },
+      {
+        "tag": "p",
+        "text": "Off-chain incompleteness. Tokens could move through internal or off-chain systems that public chain records cannot identify. The public record could therefore remain incomplete even after the event."
+      },
+      {
+        "tag": "p",
+        "text": "Attribution failure. A primary address map and a direct release record could make stages 2 and 3 observable. That would not establish stages 4 or 5, because wallet movement still would not identify an execution or its market cost."
+      },
+      {
+        "tag": "p",
+        "text": "The record does not show an exact release time, an economically consistent circulating-supply denominator, a complete recipient map, attributable exchange or decentralized-exchange fills, or realized absorption cost. Proxy administration, derivatives positioning, return response, and beneficial-owner concentration were outside this test."
+      },
+      {
+        "tag": "p",
+        "text": "The market observations are a pre-event route check, not an event study. The captured book and recent trades are not a continuous event log, and neither can establish what happens on December 16."
+      },
+      {
+        "tag": "p",
+        "text": "I would revise the stage-1-only conclusion after a post-event review shows a direct release record in the frozen December 15–17 window. A later stage would require its own evidence: primary-mapped recipients for mobilization, attributable fills for execution, and executable depth plus measured cost for absorption."
+      },
+      {
+        "tag": "p",
+        "text": "A Foundation correction to the allocations, cadence, or December 16 date would also change the schedule result. If the release route cannot be tied to this installment, the correct endpoint remains unresolved rather than zero."
+      },
+      {
+        "tag": "li",
+        "text": "Arbitrum Foundation — Token supply, re-retrieved as exact page bytes December 4, 2026, 01:58 UTC. Allocation and vesting inputs remain reported issuer statements."
+      },
+      {
+        "tag": "li",
+        "text": "Arbitrum Foundation — DAO FAQs and deployment addresses, re-retrieved as exact page bytes December 4, 2026, 01:58 UTC."
+      },
+      {
+        "tag": "li",
+        "text": "Arbitrum Foundation — 2026 first-half report, retrieved as exact PDF bytes December 4, 2026, 01:58 UTC; used only to compare the issuer’s supply definitions."
+      },
+      {
+        "tag": "li",
+        "text": "Blockscout — Arbitrum One contract 0x912CE59144191C1204E64559FE8253a0e49E6548, observed December 3, 2026, 04:24 UTC; used to confirm contract identity, not an economic supply denominator. A later refresh returned an error."
+      },
+      {
+        "tag": "li",
+        "text": "Crypto.com Exchange — ARB-USDT public order book and recent trades, observed December 3, 2026, 04:43–04:50 UTC. DexPaprika pool summaries and CoinGecko market context were checked but excluded from later-stage attribution."
+      },
+      {
+        "tag": "p",
+        "text": "Method. The scheduled amount is (2.694 billion + 1.753 billion) × 75% ÷ 36. The research froze each ladder stage separately and prohibited a transfer, public trade, price move, reported volume, or pool-liquidity total from standing in for a later stage."
+      },
+      {
+        "tag": "p",
+        "text": "Independent Market Notes — Evidence before conviction."
+      },
+      {
+        "tag": "p",
+        "text": "Independent Market Notes publishes independent research and historical analysis. It is not investment, legal or tax advice, and nothing here is a recommendation to buy, sell or hold any asset. Figures are dated snapshots, not live quotes."
+      },
+      {
+        "tag": "p",
+        "text": "Read the standing independence and conflicts policy."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Stage",
+          "Status",
+          "What the record establishes",
+          "What would be needed next"
+        ],
+        [
+          "Scheduled",
+          "Supported",
+          "Issuer terms reproduce the dated installment",
+          "Check for an issuer correction"
+        ],
+        [
+          "Released",
+          "Not testable",
+          "The event had not occurred",
+          "A direct release record in the frozen window"
+        ],
+        [
+          "Mobilized",
+          "Not testable",
+          "No complete installment-specific wallet map",
+          "Primary-mapped source and recipient transfers"
+        ],
+        [
+          "Executed",
+          "Not testable",
+          "Public market access is not attribution",
+          "Fills linked to eligible mobilized tokens"
+        ],
+        [
+          "Absorbed",
+          "Not testable",
+          "Summary liquidity is not realized cost",
+          "Attributable fills aligned with executable depth"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 0,
+    "svgSha256": [],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 0,
+    "scriptSha256": []
+  },
   "ai-and-cryptography": {
     "text": "Independent Market NotesRisk & verification / Investigative analysisAI and Cryptography: What Bitcoin’s Sell-Off Does Not ProveA federal warning, a lattice-cryptography paper and an 11% one-day Bitcoin drop arrived within days. The evidence supports urgency about migration. It does not support the claim that AI has broken Bitcoin.By Bret Tousignant, Lead Quant ResearcherDecember 3, 2026 · Observation window: 2026-11-30T00:00Z to 2026-12-03T18:05Z · Sources read and market quotes retrieved from about 18:00 UTC on December 3; Bitcoin quote at 18:04 UTC · Research status: conditionalEducational analysis, not investment, legal or tax advice. Crypto assets can lose their entire value. See the methodology and independence policy. The finding No public record shows that artificial intelligence has broken the cryptography that secures Bitcoin. The December 2 federal statement says recent advances “do not present an immediate and widespread threat” while urging faster migration. Anthropic’s lattice results concern post-quantum standards that Bitcoin does not use. Bitcoin’s own exposure is its elliptic-curve signatures and a future quantum computer, which Google estimated in March would need fewer than 500,000 physical qubits under stated assumptions. At 18:04 UTC on December 3, Bitcoin traded near $52,700, down 11.4% in 24 hours. The cause of that decline cannot be isolated. Key findings Reported (primary record): The Office of the National Cyber Director, the National Security Agency, and the Cybersecurity and Infrastructure Security Agency said on December 2 that American frontier-model developers “have disclosed discoveries that impact the security of some cryptography currently in use.” The statement names no algorithm, company, or asset. Reported (primary record): The Cryptography Incident Review Group (CIRG) wrote on November 30 that Anthropic’s attack on module lattices “falls far short of compromising the current NIST standards,” and the UK National Cyber Security Centre said on December 1 that its migration advice is unchanged. Reported (primary record): Google Quantum AI estimated in March that a quantum attack on 256-bit elliptic-curve cryptography needs at most 1,200 or 1,450 logical qubits, depending on the circuit, and fewer than 500,000 physical qubits under specified hardware assumptions. It is an estimate. No such machine exists. Observed and calculated (market): CoinMarketCap showed Bitcoin at $52,683.94 at 18:04:27 UTC on December 3, down 11.38% in 24 hours. Press reports put total crypto market capitalization losses near $190 billion at their peak. The same provider’s snapshot implies about $159 billion of net loss at the retrieval time. Unresolved: What Cloudflare’s chief executive was briefed on, how much Bitcoin has an exposed public key, and how much of the decline each cause explains. The claim and scope The claim tested is the shorthand circulating on December 3: that AI has found a way to break cryptography, and that Bitcoin fell for that reason. No single claimant is named here, because the shorthand appears in headlines and commentary rather than in one source. The research question is narrower. What do primary records establish about the AI disclosures, about Bitcoin’s exposure, about the causes of the December 3 decline, and about the state of migration on Bitcoin, Solana, and Ethereum? Excluded scope: price forecasts, the investment merits of security or quantum-computing companies, assets outside Bitcoin, Ethereum, and Solana, and any identification of wallet owners. Wallet movements are described as reported and are not attributed to individuals. Evidence and method Primary records were read first: government statements, the CIRG assessment, the Anthropic paper abstract, the Google whitepaper, the Bitcoin Improvement Proposal (BIP) 360 text, and the Solana and Ethereum Foundation posts. News reports are used for market figures and for what people said, and each is attributed. Market figures come from one provider per figure. Sources are listed at the end. Evidence reviewed for this note. Classes follow the IMN evidence labels. Proposition Class Source Time (UTC) Result Limit Agencies said recent AI advances are not an immediate and widespread threat Reported ONCD, NSA, CISA joint statement 2026-12-02 Quoted above; urges faster migration Names no algorithm; contents of company disclosures not public Anthropic’s attack does not practically break ML-KEM or ML-DSA Reported CIRG statement; NCSC statement 2026-11-30; 2026-12-01 “Galactic” cost; quantum computer required CIRG expects the attack to be improved Bitcoin’s signature curve could fall to a future quantum computer Reported Google Quantum AI whitepaper 2026-03-30 At most 1,200 or 1,450 logical qubits; under 500,000 physical qubits Assumes 10⁻³ physical error rate and planar connectivity; circuits not published Bitcoin has no activated post-quantum defense Observed BIP 360 text Retrieved 2026-12-03 Status “Draft”; no activation date Reads the specification, not developer intentions Bitcoin traded near $52,700 Observed CoinMarketCap 2026-12-03T18:04:27Z $52,683.94; 24-hour change −11.38% Aggregate quote; not an executable price What the government statement does and does not say The joint statement is authentic and was published on the NSA, CISA, and White House sites. It says that the latest generation of frontier models “has demonstrated the capability to solve some of the most complex and previously unsolved problems in the field of mathematics,” that companies “have disclosed discoveries that impact the security of some cryptography currently in use,” and that the current assessment is that these advances “do not present an immediate and widespread threat to that cryptography.” The statement uses the term “SI” for frontier models. It does not mention Bitcoin, elliptic curves, quantum computers, or Anthropic. The separate NSA advisory is addressed to owners and operators of national security systems. It tells them to prioritize the Commercial National Security Algorithm Suite 2.0, inventory quantum-vulnerable dependencies, and plan modernization. It is not a statement about any cryptocurrency. What the public record does not contain is the content of the disclosures. Cloudflare’s chief executive, Matthew Prince, wrote that his company had been briefed on something that is “a big deal” and told readers to “assume anything that uses RSA or Elliptic Curve cryptography,” according to CoinDesk. CoinDesk also reported that Prince said the briefing was separate from the announcement a day earlier. That remains one executive’s description of an undisclosed briefing. What Anthropic’s result is Anthropic published four papers on November 30. The best-documented one gives a quantum algorithm with quasi-polynomial running time for certain problems on module lattices, the mathematical structure behind two NIST standards: ML-KEM for key establishment and ML-DSA for signatures. The abstract describes the algorithms as “galactic,” meaning the running-time bounds are asymptotic and the algorithms are not practical for the parameter sets of those standards. CIRG, a panel of 21 cryptographers that received the results on November 16, agreed. It wrote that the new attack requires “vastly more computation than the best previously known attacks,” which are already far beyond practical reach, and that even 2¹⁰⁰⁰ quantum operations would be far below its cost against the smallest parameter sets. CIRG also wrote that “it is reasonable to expect that the attack will be improved in the near future,” and that the open question is whether improvements would reduce the cost of breaking the standards. Anthropic said the results “lower our long-term confidence in structured lattices,” as reported by MIT Technology Review. Two points follow, and the second is an inference. First, Bitcoin does not use lattice signatures today. It uses ECDSA and Schnorr signatures on the secp256k1 curve. The Anthropic result therefore does not describe an attack on Bitcoin. Second, several of the most discussed replacement signature schemes are lattice-based: ML-DSA and Falcon. A result that lowers confidence in structured lattices does not break Bitcoin, but it narrows the menu of safe destinations for a migration. How Bitcoin could be exposed The credible long-term threat to Bitcoin’s signatures comes from Shor’s algorithm running on a large, error-corrected quantum computer. Google’s whitepaper compiled two circuits for the 256-bit elliptic-curve discrete logarithm problem: one using at most 1,200 logical qubits and 90 million Toffoli gates, and one using at most 1,450 logical qubits and 70 million. It estimated that a superconducting machine with fewer than 500,000 physical qubits could run them in minutes, an approximately 20-fold reduction in physical qubits from earlier estimates. The result has limits that headlines omit. It assumes a 10⁻³ physical error rate, planar connectivity, and a 1-microsecond error-correction cycle. For slower architectures such as neutral atoms and trapped ions, the authors computed that about 2.5 million physical qubits would be needed for magic-state production alone. The authors did not publish the circuits. They published a zero-knowledge proof that verifies the resource counts. A logical qubit is an error-corrected unit built from many physical qubits, so a machine with thousands of physical qubits is not a machine that can run these circuits. Exposure also differs by output type. This is a qualitative classification from protocol design, not a probability, and this note did not measure how much bitcoin sits in each category. Qualitative exposure by Bitcoin output type. This is a protocol-design classification, not an estimate of probability or of the amount of bitcoin in each category. Output type Public key visible on-chain before spending? Note Pay-to-public-key (P2PK), early outputs Yes Key is in the output script Reused hashed-key addresses (P2PKH, P2WPKH) Yes, after any spend Spending reveals the key Taproot (P2TR) Yes Output carries an elliptic-curve key; BIP 360 proposes removing this key path Unspent, never-exposed hashed-key outputs No, until spent The key appears when the owner spends Proposed P2MR outputs (BIP 360) No key-path spend Protects against “long exposure” only; the BIP says short-exposure attacks “may require” post-quantum signatures Spending reveals a key for at least the time a transaction waits for confirmation. Google’s authors estimated that a fast-clock machine, once primed, could derive a key in roughly 9 to 12 minutes, close to Bitcoin’s average 10-minute block interval. CoinDesk and The Block reported on December 3 that long-dormant coins moved, including four wallets that each moved 50 BTC to newer addresses and, separately, an 800 BTC transfer. A transfer is not a sale, and a source quoted by CoinDesk said the amounts are a small fraction of supply. The observation shows that some holders are changing custody, which is consistent with concern about exposed keys. It is not evidence about selling. The December 3 market move Figures reported for the same event differ because they were taken at different times and from different providers. They are not a synchronized snapshot. Market figures for December 3, 2026, with provider and time. Figures reflect different windows and are not a synchronized snapshot. Figure Value Source and time Class Bitcoin price $52,683.94; −11.38% over 24 hours CoinMarketCap, 2026-12-03T18:04:27Z Observed (aggregate quote) Bitcoin intraday low Between about $51,000 and $52,200, depending on source and venue CoinDesk, The Block, Cointelegraph, 2026-12-03 morning US time Reported Ether and Solana, 24 hours −4.20% and −5.97% CoinMarketCap, same time as Bitcoin Observed Total market capitalization lost “About $190 billion” at the peak; “up to $200 billion” Crypto Briefing, 09:31 ET; Cointelegraph, about 07:00 ET Reported Total market capitalization, net change at retrieval About −$159 billion (−7.74% to $1.89 trillion) CoinMarketCap; calculated from displayed values Calculated Derivatives liquidations, 24 hours $1.4 billion, then $1.8 billion, then above $2 billion as the day progressed CoinGlass, as cited by CoinDesk and The Block Reported Share of liquidations that were long positions About 90% CoinGlass, as cited by CoinDesk Reported The $159 billion figure comes from dividing the displayed $1.89 trillion total by one minus the displayed 24-hour change. Both inputs are rounded, so the true value lies within a few billion dollars of it. The calculation is in the retained calculation notes. The $190 billion headline figure was reported by Crypto Briefing; this note could not locate it in the Wall Street Journal pages reviewed, so it is attributed to the outlet that carried it. Competing explanations Several explanations fit the timing, and the record does not separate them. Security news. Coverage by the Wall Street Journal and CoinDesk tied the decline to the NSA warning and to Prince’s posts. CoinDesk’s live coverage said Prince’s overnight post “set off the crypto panic.” Bernstein analysts wrote that bitcoin’s price “has become a prediction market on whether the researchers will implement the post-quantum upgrade before quantum computers become a reality.” Macro conditions. Investing.com cited CME FedWatch as pricing a 96.1% chance of a 25-basis-point Federal Reserve hike next week. CoinDesk reported the 10-year Treasury yield back above 5%. A trader quoted by Cointelegraph said the move had little to do with the security debate and pointed to the dollar and yields. That is an opinion, not a measurement. An existing downtrend. CoinMarketCap shows Bitcoin down 32.1% over 30 days and 38.3% over 60 days at the retrieval time. The decline did not start on December 3. Leverage. About 90% of reported liquidations were long positions. A forced unwind can extend a move that a news event began. Reflexive selling. CoinDesk reported that several prominent Bitcoin figures said they sold part of their holdings. Their statements are reports of their own decisions, not independent evidence of risk. One observation does not match a pure signature-exposure story. Ethereum uses the same secp256k1 curve, and Solana uses Ed25519, an elliptic-curve signature. Yet at the retrieval time Bitcoin had fallen substantially more than either over 24 hours (−11.38%, against −4.20% for Ether and −5.97% for Solana). CoinDesk’s live coverage speculated that other majors held up better because they are seen as further along on migration. That is a plausible reading and is not tested here. Migration: three networks, different stages Public migration plans as of December 3, 2026. Dates are targets announced by each sponsor, not delivery guarantees. Network Plan Dates stated by the sponsor Limits Bitcoin BIP 360 Pay-to-Merkle-Root (P2MR), a proposed soft fork None. Status “Draft,” version 0.12.1 Removes the Taproot key-path spend; does not add post-quantum signatures or move existing coins Solana Pre-registered recovery keys under Falcon-512, ML-DSA-44, or SLH-DSA-128s; “Quantumglow” hash-based consensus Native program Q1 2027; asset security target March 31, 2027; consensus target end of 2027 Foundation’s own targets; a seed-derived-key proof exists, a path for keys imported without a seed “will be detailed soon” Ethereum Hash-based signatures for validators, accounts, and data blobs EF internal deadline 2029 (December 2029 for full resistance across execution, consensus, and data, per its September post); a December 2028 target was proposed at Devcon by a researcher; a timeline review is planned for January 2027 Targets are internal; one research group has proposed 2027 The Solana targets are narrower than some commentary suggests. The March 31, 2027 date covers asset protection, meaning holders can register recovery keys. Post-quantum consensus has a separate target at the end of 2027. The Foundation also reported that a prototype cluster ran post-quantum signatures at 18,500 transactions per second in October. That is a reported experimental result, not sustained mainnet performance. Solana’s statement that assets are “safe today against known attacks” is the Foundation’s own assessment. Ethereum’s plan treats AI as an urgent, separate risk. The Ethereum Foundation wrote that models are “starting to improve on decades-old algorithms,” and that this “does not immediately imply that AI can or will break the hardness assumptions that our cryptography relies on.” It chose hash-based cryptography because “the Ethereum protocol already relies on hashes being secure.” It is the plan most explicitly committed to hash-based schemes, which avoid the structured-lattice question. A roadmap is not a deployed defense. As of December 3, the sources reviewed show no post-quantum signature scheme live on Bitcoin, Solana, or Ethereum mainnets for general asset protection. What migration costs Post-quantum signatures are larger than the signatures they would replace, so migration changes transaction size, bandwidth, and storage. Raw signature and public key sizes. Public key sizes for the post-quantum schemes are from the Solana Foundation post. Scheme Basis Public key Signature Signature relative to 64 B Schnorr (Bitcoin), Ed25519 (Solana) Elliptic curve 32 B 64 B 1.0× Falcon-512 (FN-DSA) Lattice 897 B 666 B 10.4× ML-DSA-44 Lattice 1,312 B 2,420 B 37.8× SLH-DSA-128s Hash 32 B 7,856 B 122.8× Post-quantum sizes are from the Solana Foundation’s December 3 post. The ratios are calculated from raw signature sizes. NIST finalized ML-KEM, ML-DSA, and SLH-DSA in August 2024; Falcon’s standard (FIPS 206) was still in development in the NIST announcement reviewed; its current status was not checked. Solana’s transaction format version 1 allows 4,096 bytes, which fits an ML-DSA-44 signature but not an SLH-DSA-128s signature, according to Unchained. Size alone does not determine verification speed or network throughput. The harder problem The remaining analysis is inference. Coins whose keys are lost cannot opt in to a migration. If a practical attack arrived, those coins could be stolen, and any rule that restricts or freezes vulnerable outputs would also change property rights. Bitcoin’s supply cap would not automatically change, but confidence that ownership is enforceable could. Engineering a new output type is a bounded task. Deciding what happens to coins whose owners cannot act is a governance decision, and this note did not review a settled Bitcoin proposal for one. What the evidence establishes Four things are supported by the records reviewed. The December 2 statement is authentic and says recent AI advances are not an immediate and widespread threat while urging faster migration. Anthropic’s result is a theoretical quantum attack on structured lattices, assessed by outside cryptographers as far from practical. Bitcoin’s signatures are not lattice-based, and no public record shows a practical attack on secp256k1 or Ed25519. And migration plans differ sharply in specificity: dated targets on Solana and Ethereum, and an undated draft proposal on Bitcoin. Economic mechanism The mechanism is an inference. A bitcoin’s value depends partly on an expectation that ownership rules stay enforceable for decades. A credible, undated threat to signature security raises uncertainty about that expectation even if no attack occurs. Uncertainty raises the premium holders may demand, and leveraged long positions amplify the price effect when it arrives quickly. Association with the December 3 decline is observed. Causation is not established, and this note does not estimate a probability of cryptographic failure or a valuation discount. No public evidence supports a defensible number. What remains unresolved The contents of the undisclosed company briefings, and whether they concern elliptic curves, hash functions, or other systems. This limits every statement about what the agencies know. Independent reproduction of the Anthropic results beyond CIRG’s initial assessment, which CIRG itself labels initial. The share of bitcoin held in outputs with exposed public keys. This note did not measure it. The apportionment of the December 3 decline among security news, macro conditions, leverage, and sentiment. Whether Bitcoin developers and holders will agree on a migration path and a rule for unrecoverable coins. Supported conclusion and revision trigger The bounded answer is that the evidence supports urgency about cryptographic migration and does not support the claim that AI has broken Bitcoin’s cryptography. It also does not support attributing the entire December 3 decline to that claim. The more defensible reading is that markets are pricing uncertainty about how quickly Bitcoin can change its signature scheme, which Bernstein’s analysts described in similar terms. Whether that is the dominant driver is unresolved. I would revise this conclusion if any of the following appears in a primary record: a public description of the undisclosed discoveries that names elliptic-curve or hash-function systems; an independent reproduction of a practical attack on secp256k1 or Ed25519; a revision of Google’s estimate or a demonstration of error-corrected logical qubits near the scale it describes; Bitcoin Improvement Proposal 360 or a successor advancing beyond Draft with an activation path; a change in NIST or NSA algorithm recommendations; or Solana missing, or the Ethereum Foundation revising, the dates above at the January 2027 review. Frequently asked questions Can artificial intelligence break Bitcoin today? No public record shows it. The December 2 agency statement says recent advances do not present an immediate and widespread threat. Anthropic’s published result concerns lattice-based post-quantum standards, not the elliptic-curve signatures Bitcoin uses. Would quantum computing destroy Bitcoin? A large, error-corrected quantum computer could derive private keys from exposed public keys, according to Google’s estimates. No such machine exists. The outcome would depend on whether Bitcoin adopts defenses first and how it treats coins whose owners cannot migrate. Is post-quantum cryptography still secure? Independent reviewers found that Anthropic’s attack falls far short of compromising ML-KEM and ML-DSA. They also said the attack is likely to be improved, and Anthropic said its confidence in structured lattices is lower in the long term. Experts continue to recommend migration, higher security levels, and hybrid or diverse schemes. Is Solana more quantum-resistant than Bitcoin? Solana has dated targets and Bitcoin has an undated draft proposal. As of December 3, 2026, neither has deployed general post-quantum asset protection on mainnet according to the sources reviewed. A roadmap is not a deployed defense. What is cryptographic agility? Cryptographic agility is the ability to replace a security algorithm quickly when it weakens. For a blockchain it covers transaction signatures, consensus signatures, ownership proofs, and rules for moving existing assets. CIRG and the UK National Cyber Security Centre both recommend it. Sources and calculation notes ONCD, NSA, and CISA, “Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities,” December 2, 2026: CISA, White House. NSA, “NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems,” December 2, 2026. Cryptography Incident Review Group, “Initial Assessment of Anthropic’s Findings on Lattice Cryptography,” November 30, 2026. UK National Cyber Security Centre, “NCSC statement on recent post-quantum cryptography research,” December 1, 2026. Anthropic, “Galactic quasi-polynomial quantum algorithms for integral and module lattices,” November 2026. MIT Technology Review, “Anthropic’s bombshell cryptography breakthrough is kind of fine, actually,” December 1, 2026, for Anthropic’s statement. Google Quantum AI, “Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations,” March 30, 2026 (arXiv), and the Google Research blog post of March 31, 2026. Bitcoin Improvement Proposal 360, “Pay-to-Merkle-Root (P2MR),” version 0.12.1, status Draft, read December 3, 2026. Solana Foundation, “Solana Is Going Post-Quantum,” December 3, 2026. Unchained, “Solana Puts a Date on Quantum Defense,” December 3, 2026. Ethereum Foundation, “PQAI #0: Preparing Ethereum for a post-quantum, post-AI world,” November 23, 2026, and “EF Protocol: Current and Emerging Priorities,” September 7, 2026. NIST, “Announcing Approval of Three Federal Information Processing Standards (FIPS) for Post-Quantum Cryptography,” August 13, 2024. Market reporting, all December 3, 2026: CoinMarketCap Bitcoin quote and global metrics, retrieved about 18:05 UTC; CoinDesk (market report, live coverage, analysis); The Block; Cointelegraph; Crypto Briefing; Investing.com; the Wall Street Journal’s market coverage. Prices are aggregate quotes, not executable prices. Liquidation figures are CoinGlass data as cited by the outlets. Calculations: each signature ratio is the signature size divided by 64 B. The implied market capitalization loss is the displayed total minus the displayed total divided by one plus the displayed 24-hour change, evaluated at the displayed value and at plus or minus half the displayed rounding. Earlier IMN notes give context on the market before this event: Bitcoin’s Exhaustion Test and Bitcoin’s Leverage Is Rising. Who Is Taking the Other Side?, both published November 30, 2026. Independent Market Notes — Evidence before conviction.",
     "headings": [
