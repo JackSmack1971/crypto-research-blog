@@ -1,4 +1,931 @@
 {
+  "does-hanukkah-move-crypto-markets": {
+    "text": "Market structure / Calendar effectsDoes Hanukkah Move Crypto Markets?By Bret Tousignant, Lead Quant ResearcherThirteen Bitcoin holiday windows reveal a stubborn problem for calendar-based trading: the apparent effect changes when market conditions enter the model.December 5, 2026 · Historical investigation; 2026 outcome pendingConceptual editorial illustration, not a market observation. Bitcoin rose nearly 23% during the eight-day window around Hanukkah in 2020. Two years earlier, it fell more than 15%. Both observations are real features of the historical price series used here. Neither, by itself, tells us whether the holiday matters to the market. Calendar effects appeal to investors because the dates are known in advance. Unlike an earnings surprise or a sudden liquidity shock, a holiday can be placed on a trading calendar years ahead. But that predictability is useful only if the date itself adds information about subsequent returns. Otherwise, a calendar strategy is simply a familiar market exposure dressed up as a seasonal pattern. What stands out to me in this investigation is how quickly the apparent effect becomes unstable. Bitcoin's average Hanukkah return is positive, but ordinary late-year windows have historically done better. Momentum matching can reverse that conclusion. Add the prevailing trend, then ask the resulting model to predict later years, and the case for including Hanukkah becomes weaker still. +1.81%BTC average holiday return, 2013–25−2.10 ppBTC excess versus seasonal controls+8.84%BTC forecast error increase with holiday model First, define what the calendar actually measures Hanukkah follows the Hebrew calendar, so its Gregorian dates move from year to year. The analysis uses the calendar date of the first evening and daily observations at midnight UTC, ending eight days later. That is a consistent market-data convention, not a measurement from actual local sunset. A second specification moves both boundaries forward one day. The earliest Bitcoin history considered in the preliminary investigation began in 2010, but the consistently reconstructed comparison starts in 2013. Some early annual values in the preliminary series differ materially from the later reconstruction; the two series are not interchangeable. I use the later, internally consistent figures throughout this article. Ethereum begins in 2015 for the basic event study. Aggregate cryptocurrency capitalization begins in 2013; it measures changes in reported market value, not returns on a portfolio. Eight-day holiday-window changes by yearCoinGecko historical daily USD observations; author calculations.-25%-12.5%0%12.5%25%13141516171819202122232425BTCETHGlobal cap Annual observations (%) — dash means unavailableYearFirst eveningBTCETHGlobal cap2013Nov 27+8.19—+12.942014Dec 16-1.93—-0.372015Dec 6+12.50+19.22+13.472016Dec 24+11.93+11.66+12.092017Dec 12-1.10+22.90+24.072018Dec 2-15.28-20.84-16.962019Dec 22+3.54+5.72+3.862020Dec 10+22.84+12.13+17.572021Nov 28-9.75+2.69-7.402022Dec 18+0.35+2.72-0.032023Dec 7-1.66+3.70+2.412024Dec 25-4.31-4.00-3.762025Dec 14-1.75-3.56-2.56 Six of Bitcoin's 13 observations were positive. Its median was −1.10%, even as the mean was +1.81%. Ethereum rose in eight of 11 observations, with a +4.76% mean; that is the strongest superficial case for a holiday rally. Yet an average tells us little about what those assets would normally have done in the same season.The comparison that changes the storyRather than compare Hanukkah with zero, the study compares it with other eight-day windows beginning in November or December of the same year. Windows overlapping the holiday are excluded. Each year receives equal weight, regardless of how many candidate windows are available. Some controls extend into January; the restriction is on their start dates. Holiday change versus seasonal baselineCoinGecko historical daily USD observations; author calculations.0%1.25%2.5%3.75%5%BTCETHGlobal capHanukkahSeasonal baseline Seasonal comparison, 2013–2025 (ETH from 2015)MetricBTCETHGlobal capHoliday mean+1.81%+4.76%+4.26%Control mean+3.92%+2.11%+4.45%Excess (pp)−2.10+2.64−0.19Annual N131113Candidate controls599507599Placebo p-value0.60510.49010.9606 Seasonal excess: uncertainty around the mean95% annual-bootstrap intervals, percentage points.-10-5051015BTCETHGlobal cap 95% annual-bootstrap intervals (pp)AssetEstimateLowerUpperBTC−2.10−7.73+3.32ETH+2.64−4.49+9.42Global cap−0.19−4.90+4.26 Bitcoin's positive mean is therefore not a holiday premium. Its matched seasonal excess is negative. Ethereum's positive excess is intriguing, but its uncertainty spans substantial losses and gains. The aggregate market-cap result is almost indistinguishable from the seasonal baseline in point-estimate terms. None of the three placebo comparisons is statistically significant at a conventional 5% threshold.The annual observations, rather than hundreds of overlapping windows, are the meaningful independent units in this small sample. The placebo experiment draws one control per year, and the bootstrap resamples years. Both are exploratory and cannot fully account for persistent cross-year market regimes.A date can be predictable without its return being predictable.Momentum makes the apparent edge change directionThe obvious objection is that late-year windows are not necessarily comparable. A holiday entering a fast-moving bull market will behave differently from one arriving during a liquidation-driven decline. Matching only the time of year does not remove that distinction. Seasonal robustness checks — excess changes (pp)SpecificationBTCETHGlobal capFull sample−2.10+2.64−0.19Same weekday−3.03+1.86−1.26Prior volatility−1.48+1.11+0.092017–25−3.34−1.00−1.312020–25−1.37−0.74−1.62 Bitcoin's seasonal underperformance survived every single-year omission in the initial study: the resulting means ranged from −3.34 to −0.73 percentage points. But the more stringent question is whether that direction survives a change in the economic comparison itself. Nonoverlapping windows, spaced eight days apart, leave the estimate almost unchanged. Matching preceding 14-day returns within ten percentage points does not. Sensitivity to control selectionCoinGecko historical daily USD observations; author calculations.-5 pp-1.25 pp2.5 pp6.25 pp10 ppNonoverlapUTC shiftMomentumBothBTCETHGlobal cap Nonoverlap and momentum sensitivity (pp)SpecificationBTCETHGlobal capNonoverlap−2.06+3.59−0.11Next UTC day−2.01+2.30−0.82Momentum match+0.74+6.82+5.10Momentum + shift+4.05+5.83+4.21 Momentum-matched uncertainty (pp)Asset / boundaryAnnual NExcess95% lower95% upperBTC primary12+0.74−6.51+7.90BTC shifted10+4.05−3.46+12.22ETH primary10+6.82−0.46+13.19ETH shifted8+5.83−0.78+12.82Cap primary12+5.10−0.86+11.61Cap shifted9+4.21−1.34+10.16 This is the most tempting bullish interpretation: Bitcoin's excess becomes +0.74 points after matching momentum, or +4.05 after also moving the UTC boundary. Ethereum and capitalization show larger positive conditional estimates. But matching changes which years qualify, and the tolerance was selected for exploration rather than calibrated prospectively. Some sparse control pools yield nominally tiny placebo p-values while annual-bootstrap intervals still cross zero. I would not treat those p-values as confirmation. The different samples and narrow conditional distributions make that apparent precision misleading.What happens when the market trend enters the model?To separate the holiday from the direction of the market, the next test combines a lagged 14-day momentum sign with the location of the preceding observation relative to its 200-day moving average. A positive momentum reading above the average defines bullish continuation; negative momentum above it defines a bull-market pullback. Below the average, the corresponding states are bear-market recovery and bearish continuation. These are technical classifications, not measured macroeconomic regimes. BTC primary boundary: holiday and pooled control returns (%)StateHoliday meanControl meanHoliday NControl NBull continuation+5.97+5.86541Bull pullback+2.92+5.29310Bear recovery—−3.74010Bear continuation−3.01−2.46522 The bullish-continuation cell is particularly instructive. A +5.97% holiday mean looks appealing until the ordinary windows in that same state average +5.86%. Once controls are matched within the same year as well, the holiday difference becomes −2.00 percentage points. This is a change in weighting and comparison, not evidence that the holiday causes selling. Holiday-window means by state (%)StateBTCETHGlobal capBull continuation+5.97+13.30+12.99Bull pullback+2.92+3.61+2.14Bear recovery—−3.56—Bear continuation−3.01−0.19−3.21 Same-year matched state differences (pp)StateBTCETHGlobal capBull continuation−2.00+2.68+3.87Bull pullback−8.81+7.61−11.83Bear recovery—−6.73—Bear continuation−1.31+2.49−4.05Combined−2.31+2.03−2.05 Regime-matched excess changes95% annual-bootstrap intervals, percentage points.-10-5051015BTCETHGlobal cap Regime-matched annual uncertainty (pp)AssetAnnual NExcessLowerUpperBTC11−2.31−7.56+3.22ETH8+2.03−6.08+9.14Global cap12−2.05−7.75+3.57 Some cells contain only one or two matched years. Bitcoin and global capitalization have no holiday observations in the bear-recovery state. Ethereum's 2015 observation is excluded because the full 200-day lookback is unavailable. These gaps make a fully unrestricted three-way interaction unidentifiable in some states. The estimates that can be calculated remain too uncertain to establish a stable premium.The decisive question is predictive, not descriptiveHistorical averages can be persuasive even when they are useless for forecasting. The stronger test asks whether adding a holiday adjustment improves a model that already knows the market's momentum and trend.Model A predicts the mean of historical nonholiday windows in the same state. Model B adds a holiday-specific adjustment, shrunk toward zero so that a small number of holiday observations cannot dominate the forecast.Model B = Model A + [n / (n + 3)] × (mean holiday return in state − Model A)The parameter three is an exploratory regularization assumption, not an optimized value. After five eligible training years, each model forecasts the next annual event using only earlier years. The exercise is chronological but retrospective: its design was selected with historical evidence already in view. Chronological mean absolute forecast errorCoinGecko historical daily USD observations; author calculations.0 pp3.75 pp7.5 pp11.25 pp15 ppBTCETHGlobal capMarket state onlyWith holiday Forecast errors (pp); relative changes are percentagesMetricModel AModel BChangeBTC MAE9.8210.69+8.84%BTC RMSE11.5712.42+7.40%ETH MAE4.065.37+32.48%ETH RMSE5.036.36+26.41%Cap MAE9.4210.44+10.81%Cap RMSE13.0313.05+0.20% BTC actual and chronological forecast returnsCoinGecko historical daily USD observations; author calculations.-20%-8.75%2.5%13.75%25%1819202122232425ActualModel AModel B BTC annual forecast reconstruction (%)YearActualModel AModel B2018−15.28+2.37+1.292019+3.54−1.96−4.622020+22.84+9.44+9.442021−9.75+9.44+12.792022+0.35−3.26−3.912023−1.66+6.99+7.502024−4.31+5.29+5.792025−1.75−2.71−3.06 The holiday model increased Bitcoin's mean absolute error by 8.84%. It improved absolute accuracy in one of eight years, worsened it in six and tied in one. Ethereum and aggregate capitalization also deteriorated on the primary boundary, although their test samples are small: five and eight years, respectively. The shifted Ethereum specification improves MAE slightly but worsens RMSE. Bitcoin's deterioration persists when the boundary shifts by one day. Next-UTC-day sensitivityAssetExcess (pp)Model A MAEModel B MAEBTC−3.7410.3111.43ETH−0.696.566.40Global cap−2.519.7011.26 That does not establish that every possible holiday model must fail. It does directly contradict the claim that this particular adjustment improved historical Bitcoin forecasts. The distinction matters because the search across specifications creates opportunities for accidental discoveries. Even a model that wins one comparison should earn its place on data not used to choose it.The 2026 test: a forecast that cannot be rewrittenAs of December 5, 2026, Hanukkah has begun and its terminal outcome is unknown. The preceding 14-day changes used for the primary entry classification were −6.52% for Bitcoin, −7.31% for Ethereum and −5.56% for aggregate capitalization. Each preceding observation was below its 200-day average. All three were therefore classified as bearish continuation.The following predictions are fixed under protocol HNK-2026-OOS-v1.0. They are model outputs, not price targets or trading recommendations. The primary window is December 4–12 at 00:00 UTC; the shifted window is December 5–13 at 00:00 UTC. The freeze on December 5 came after the primary event had begun, so this is a locked terminal-outcome evaluation, not a fully pre-event registration. No future tuning is part of the test. Frozen 2026 forecasts (%) — primary and shiftedAsset / boundaryModel AModel BBTC primary−2.4575−2.8051ETH primary−1.7038−0.8366Cap primary−1.6538−2.6274BTC shifted−2.5482−3.4812ETH shifted−1.8288−1.3890Cap shifted−1.2096−3.2905 Score the frozen forecastEnter a hypothetical or subsequently verified eight-day percentage change. Nothing is fetched or stored. The 2026 outcome is not supplied here.Asset and timingBTC — primaryETH — primaryGlobal cap — primaryBTC — shiftedETH — shiftedGlobal cap — shiftedEight-day change (%)No outcome entered.To score manually, subtract each forecast from the observed return and compare the absolute differences.A single new year cannot establish significance, but it can test whether the locked holiday adjustment improves absolute error without the benefit of hindsight. Directional accuracy and squared errors provide additional diagnostics. Assets are correlated and must not be pooled as if they were independent experiments.What the holiday cannot explainA genuine calendar effect could have an economic mechanism: changing participation, thin liquidity, institutional year-end rebalancing or shifts in risk appetite. Those mechanisms deserve direct measurement. A religious observance is not evidence that any community coordinates or controls market outcomes. The price series identify no such behavior, and attributing moves to a group would go well beyond the evidence.There are important unresolved tests. Exact sunset alignment would require intraday prices and a specified geographic reference. A point-in-time investable index with historical constituents would be preferable to aggregate capitalization, which also changes when supply and listings change. Dollar liquidity, equity volatility, interest rates and derivatives positioning have not been controlled here. Nor has a net-of-cost trading strategy been validated. These are meaningful evidentiary boundaries.Recent return comparisons offer limited reassurance about the underlying daily series: for 2024 and 2025, the BTC and ETH eight-day returns differed from Massive's aggregated USD open-to-close observations by roughly 0.04–0.08 percentage points. That is a bounded cross-provider check with slightly different price conventions, not a full historical reconciliation or proof of upstream independence.The calendar is not the catalystMy conclusion is narrower than the claim that holidays never matter. The historical evidence does not establish a reliable Hanukkah rally or sell-off, and the tested holiday adjustment worsens Bitcoin forecasts relative to a market-state baseline. I would give momentum, trend, liquidity and risk conditions priority over the holiday indicator itself.What would change my view is repeatable incremental forecast improvement on genuinely unseen years, with stable estimates across timing conventions and independently corroborated data. A plausible mechanism would make that finding more compelling. A single unusually strong or weak December will not suffice.The calendar tells us when the candles will be lit. It has yet to demonstrate that it can tell us where Bitcoin will trade eight days later. Evidence and measurement notesHistorical data: CoinGecko Bitcoin, Ethereum and global market capitalization, daily USD observations. Holiday dates: Hebcal Hanukkah calendar. Recent cross-check: Massive BTC/USD and ETH/USD daily aggregates for 2024–25. These links identify source providers; the historical numerical results above are derived calculations, not quotations from those pages.Eight-day percentage change = 100 × (value at t+8 / value at t − 1). The initial seasonal study used 599 BTC/global and 507 ETH candidate windows, excluding holiday overlap, with equal annual weighting. Nonoverlapping primary comparisons used 85, 72 and 85 controls respectively. Volatility matching used 14 days of preceding log-return volatility and a 0.67–1.50× band; momentum matching used a ±10 percentage-point band around the preceding 14-day change. The interaction study uses strictly lagged momentum P(t−1)/P(t−15) and the prior 200 daily observations; 96 BTC/global windows and 75 ETH windows qualified. Incomplete windows were excluded. Each bootstrap and placebo specification used 20,000 draws (seeds 123456789 and 987654321 in earlier tests; 321 for the interaction bootstrap). Intervals are percentile annual-bootstrap estimates, exploratory and unadjusted for multiple testing. No finding is represented as statistically confirmed or execution-qualified.Featured artwork: conceptual editorial illustration, not a market observation.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Does Hanukkah Move Crypto Markets?"
+      },
+      {
+        "tag": "h2",
+        "text": "First, define what the calendar actually measures"
+      },
+      {
+        "tag": "h2",
+        "text": "The comparison that changes the story"
+      },
+      {
+        "tag": "h2",
+        "text": "Momentum makes the apparent edge change direction"
+      },
+      {
+        "tag": "h2",
+        "text": "What happens when the market trend enters the model?"
+      },
+      {
+        "tag": "h2",
+        "text": "The decisive question is predictive, not descriptive"
+      },
+      {
+        "tag": "h2",
+        "text": "The 2026 test: a forecast that cannot be rewritten"
+      },
+      {
+        "tag": "h3",
+        "text": "Score the frozen forecast"
+      },
+      {
+        "tag": "h2",
+        "text": "What the holiday cannot explain"
+      },
+      {
+        "tag": "h2",
+        "text": "The calendar is not the catalyst"
+      },
+      {
+        "tag": "h2",
+        "text": "Evidence and measurement notes"
+      }
+    ],
+    "links": [
+      {
+        "href": "https://www.coingecko.com/en/coins/bitcoin",
+        "text": "CoinGecko Bitcoin"
+      },
+      {
+        "href": "https://www.coingecko.com/en/coins/ethereum",
+        "text": "Ethereum"
+      },
+      {
+        "href": "https://www.coingecko.com/en/global-charts",
+        "text": "global market capitalization"
+      },
+      {
+        "href": "https://www.hebcal.com/holidays/chanukah",
+        "text": "Hebcal Hanukkah calendar"
+      },
+      {
+        "href": "https://massive.com/",
+        "text": "Massive"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher"
+      },
+      {
+        "tag": "p",
+        "text": "Thirteen Bitcoin holiday windows reveal a stubborn problem for calendar-based trading: the apparent effect changes when market conditions enter the model."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Conceptual editorial illustration, not a market observation."
+      },
+      {
+        "tag": "p",
+        "text": "Bitcoin rose nearly 23% during the eight-day window around Hanukkah in 2020. Two years earlier, it fell more than 15%. Both observations are real features of the historical price series used here. Neither, by itself, tells us whether the holiday matters to the market."
+      },
+      {
+        "tag": "p",
+        "text": "Calendar effects appeal to investors because the dates are known in advance. Unlike an earnings surprise or a sudden liquidity shock, a holiday can be placed on a trading calendar years ahead. But that predictability is useful only if the date itself adds information about subsequent returns. Otherwise, a calendar strategy is simply a familiar market exposure dressed up as a seasonal pattern."
+      },
+      {
+        "tag": "p",
+        "text": "What stands out to me in this investigation is how quickly the apparent effect becomes unstable. Bitcoin's average Hanukkah return is positive, but ordinary late-year windows have historically done better. Momentum matching can reverse that conclusion. Add the prevailing trend, then ask the resulting model to predict later years, and the case for including Hanukkah becomes weaker still."
+      },
+      {
+        "tag": "p",
+        "text": "Hanukkah follows the Hebrew calendar, so its Gregorian dates move from year to year. The analysis uses the calendar date of the first evening and daily observations at midnight UTC, ending eight days later. That is a consistent market-data convention, not a measurement from actual local sunset. A second specification moves both boundaries forward one day."
+      },
+      {
+        "tag": "p",
+        "text": "The earliest Bitcoin history considered in the preliminary investigation began in 2010, but the consistently reconstructed comparison starts in 2013. Some early annual values in the preliminary series differ materially from the later reconstruction; the two series are not interchangeable. I use the later, internally consistent figures throughout this article. Ethereum begins in 2015 for the basic event study. Aggregate cryptocurrency capitalization begins in 2013; it measures changes in reported market value, not returns on a portfolio."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Eight-day holiday-window changes by yearCoinGecko historical daily USD observations; author calculations."
+      },
+      {
+        "tag": "caption",
+        "text": "Annual observations (%) — dash means unavailable"
+      },
+      {
+        "tag": "p",
+        "text": "Six of Bitcoin's 13 observations were positive. Its median was −1.10%, even as the mean was +1.81%. Ethereum rose in eight of 11 observations, with a +4.76% mean; that is the strongest superficial case for a holiday rally. Yet an average tells us little about what those assets would normally have done in the same season."
+      },
+      {
+        "tag": "p",
+        "text": "Rather than compare Hanukkah with zero, the study compares it with other eight-day windows beginning in November or December of the same year. Windows overlapping the holiday are excluded. Each year receives equal weight, regardless of how many candidate windows are available. Some controls extend into January; the restriction is on their start dates."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Holiday change versus seasonal baselineCoinGecko historical daily USD observations; author calculations."
+      },
+      {
+        "tag": "caption",
+        "text": "Seasonal comparison, 2013–2025 (ETH from 2015)"
+      },
+      {
+        "tag": "figcaption",
+        "text": "Seasonal excess: uncertainty around the mean95% annual-bootstrap intervals, percentage points."
+      },
+      {
+        "tag": "caption",
+        "text": "95% annual-bootstrap intervals (pp)"
+      },
+      {
+        "tag": "p",
+        "text": "Bitcoin's positive mean is therefore not a holiday premium. Its matched seasonal excess is negative. Ethereum's positive excess is intriguing, but its uncertainty spans substantial losses and gains. The aggregate market-cap result is almost indistinguishable from the seasonal baseline in point-estimate terms. None of the three placebo comparisons is statistically significant at a conventional 5% threshold."
+      },
+      {
+        "tag": "p",
+        "text": "The annual observations, rather than hundreds of overlapping windows, are the meaningful independent units in this small sample. The placebo experiment draws one control per year, and the bootstrap resamples years. Both are exploratory and cannot fully account for persistent cross-year market regimes."
+      },
+      {
+        "tag": "blockquote",
+        "text": "A date can be predictable without its return being predictable."
+      },
+      {
+        "tag": "p",
+        "text": "The obvious objection is that late-year windows are not necessarily comparable. A holiday entering a fast-moving bull market will behave differently from one arriving during a liquidation-driven decline. Matching only the time of year does not remove that distinction."
+      },
+      {
+        "tag": "caption",
+        "text": "Seasonal robustness checks — excess changes (pp)"
+      },
+      {
+        "tag": "p",
+        "text": "Bitcoin's seasonal underperformance survived every single-year omission in the initial study: the resulting means ranged from −3.34 to −0.73 percentage points. But the more stringent question is whether that direction survives a change in the economic comparison itself. Nonoverlapping windows, spaced eight days apart, leave the estimate almost unchanged. Matching preceding 14-day returns within ten percentage points does not."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Sensitivity to control selectionCoinGecko historical daily USD observations; author calculations."
+      },
+      {
+        "tag": "caption",
+        "text": "Nonoverlap and momentum sensitivity (pp)"
+      },
+      {
+        "tag": "caption",
+        "text": "Momentum-matched uncertainty (pp)"
+      },
+      {
+        "tag": "p",
+        "text": "This is the most tempting bullish interpretation: Bitcoin's excess becomes +0.74 points after matching momentum, or +4.05 after also moving the UTC boundary. Ethereum and capitalization show larger positive conditional estimates. But matching changes which years qualify, and the tolerance was selected for exploration rather than calibrated prospectively. Some sparse control pools yield nominally tiny placebo p-values while annual-bootstrap intervals still cross zero. I would not treat those p-values as confirmation. The different samples and narrow conditional distributions make that apparent precision misleading."
+      },
+      {
+        "tag": "p",
+        "text": "To separate the holiday from the direction of the market, the next test combines a lagged 14-day momentum sign with the location of the preceding observation relative to its 200-day moving average. A positive momentum reading above the average defines bullish continuation; negative momentum above it defines a bull-market pullback. Below the average, the corresponding states are bear-market recovery and bearish continuation. These are technical classifications, not measured macroeconomic regimes."
+      },
+      {
+        "tag": "caption",
+        "text": "BTC primary boundary: holiday and pooled control returns (%)"
+      },
+      {
+        "tag": "p",
+        "text": "The bullish-continuation cell is particularly instructive. A +5.97% holiday mean looks appealing until the ordinary windows in that same state average +5.86%. Once controls are matched within the same year as well, the holiday difference becomes −2.00 percentage points. This is a change in weighting and comparison, not evidence that the holiday causes selling."
+      },
+      {
+        "tag": "caption",
+        "text": "Holiday-window means by state (%)"
+      },
+      {
+        "tag": "caption",
+        "text": "Same-year matched state differences (pp)"
+      },
+      {
+        "tag": "figcaption",
+        "text": "Regime-matched excess changes95% annual-bootstrap intervals, percentage points."
+      },
+      {
+        "tag": "caption",
+        "text": "Regime-matched annual uncertainty (pp)"
+      },
+      {
+        "tag": "p",
+        "text": "Some cells contain only one or two matched years. Bitcoin and global capitalization have no holiday observations in the bear-recovery state. Ethereum's 2015 observation is excluded because the full 200-day lookback is unavailable. These gaps make a fully unrestricted three-way interaction unidentifiable in some states. The estimates that can be calculated remain too uncertain to establish a stable premium."
+      },
+      {
+        "tag": "p",
+        "text": "Historical averages can be persuasive even when they are useless for forecasting. The stronger test asks whether adding a holiday adjustment improves a model that already knows the market's momentum and trend."
+      },
+      {
+        "tag": "p",
+        "text": "Model A predicts the mean of historical nonholiday windows in the same state. Model B adds a holiday-specific adjustment, shrunk toward zero so that a small number of holiday observations cannot dominate the forecast."
+      },
+      {
+        "tag": "p",
+        "text": "Model B = Model A + [n / (n + 3)] × (mean holiday return in state − Model A)"
+      },
+      {
+        "tag": "p",
+        "text": "The parameter three is an exploratory regularization assumption, not an optimized value. After five eligible training years, each model forecasts the next annual event using only earlier years. The exercise is chronological but retrospective: its design was selected with historical evidence already in view."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Chronological mean absolute forecast errorCoinGecko historical daily USD observations; author calculations."
+      },
+      {
+        "tag": "caption",
+        "text": "Forecast errors (pp); relative changes are percentages"
+      },
+      {
+        "tag": "figcaption",
+        "text": "BTC actual and chronological forecast returnsCoinGecko historical daily USD observations; author calculations."
+      },
+      {
+        "tag": "caption",
+        "text": "BTC annual forecast reconstruction (%)"
+      },
+      {
+        "tag": "p",
+        "text": "The holiday model increased Bitcoin's mean absolute error by 8.84%. It improved absolute accuracy in one of eight years, worsened it in six and tied in one. Ethereum and aggregate capitalization also deteriorated on the primary boundary, although their test samples are small: five and eight years, respectively. The shifted Ethereum specification improves MAE slightly but worsens RMSE. Bitcoin's deterioration persists when the boundary shifts by one day."
+      },
+      {
+        "tag": "caption",
+        "text": "Next-UTC-day sensitivity"
+      },
+      {
+        "tag": "p",
+        "text": "That does not establish that every possible holiday model must fail. It does directly contradict the claim that this particular adjustment improved historical Bitcoin forecasts. The distinction matters because the search across specifications creates opportunities for accidental discoveries. Even a model that wins one comparison should earn its place on data not used to choose it."
+      },
+      {
+        "tag": "p",
+        "text": "As of December 5, 2026, Hanukkah has begun and its terminal outcome is unknown. The preceding 14-day changes used for the primary entry classification were −6.52% for Bitcoin, −7.31% for Ethereum and −5.56% for aggregate capitalization. Each preceding observation was below its 200-day average. All three were therefore classified as bearish continuation."
+      },
+      {
+        "tag": "p",
+        "text": "The following predictions are fixed under protocol HNK-2026-OOS-v1.0. They are model outputs, not price targets or trading recommendations. The primary window is December 4–12 at 00:00 UTC; the shifted window is December 5–13 at 00:00 UTC. The freeze on December 5 came after the primary event had begun, so this is a locked terminal-outcome evaluation, not a fully pre-event registration. No future tuning is part of the test."
+      },
+      {
+        "tag": "caption",
+        "text": "Frozen 2026 forecasts (%) — primary and shifted"
+      },
+      {
+        "tag": "p",
+        "text": "Enter a hypothetical or subsequently verified eight-day percentage change. Nothing is fetched or stored. The 2026 outcome is not supplied here."
+      },
+      {
+        "tag": "p",
+        "text": "To score manually, subtract each forecast from the observed return and compare the absolute differences."
+      },
+      {
+        "tag": "p",
+        "text": "A single new year cannot establish significance, but it can test whether the locked holiday adjustment improves absolute error without the benefit of hindsight. Directional accuracy and squared errors provide additional diagnostics. Assets are correlated and must not be pooled as if they were independent experiments."
+      },
+      {
+        "tag": "p",
+        "text": "A genuine calendar effect could have an economic mechanism: changing participation, thin liquidity, institutional year-end rebalancing or shifts in risk appetite. Those mechanisms deserve direct measurement. A religious observance is not evidence that any community coordinates or controls market outcomes. The price series identify no such behavior, and attributing moves to a group would go well beyond the evidence."
+      },
+      {
+        "tag": "p",
+        "text": "There are important unresolved tests. Exact sunset alignment would require intraday prices and a specified geographic reference. A point-in-time investable index with historical constituents would be preferable to aggregate capitalization, which also changes when supply and listings change. Dollar liquidity, equity volatility, interest rates and derivatives positioning have not been controlled here. Nor has a net-of-cost trading strategy been validated. These are meaningful evidentiary boundaries."
+      },
+      {
+        "tag": "p",
+        "text": "Recent return comparisons offer limited reassurance about the underlying daily series: for 2024 and 2025, the BTC and ETH eight-day returns differed from Massive's aggregated USD open-to-close observations by roughly 0.04–0.08 percentage points. That is a bounded cross-provider check with slightly different price conventions, not a full historical reconciliation or proof of upstream independence."
+      },
+      {
+        "tag": "p",
+        "text": "My conclusion is narrower than the claim that holidays never matter. The historical evidence does not establish a reliable Hanukkah rally or sell-off, and the tested holiday adjustment worsens Bitcoin forecasts relative to a market-state baseline. I would give momentum, trend, liquidity and risk conditions priority over the holiday indicator itself."
+      },
+      {
+        "tag": "p",
+        "text": "What would change my view is repeatable incremental forecast improvement on genuinely unseen years, with stable estimates across timing conventions and independently corroborated data. A plausible mechanism would make that finding more compelling. A single unusually strong or weak December will not suffice."
+      },
+      {
+        "tag": "p",
+        "text": "The calendar tells us when the candles will be lit. It has yet to demonstrate that it can tell us where Bitcoin will trade eight days later."
+      },
+      {
+        "tag": "p",
+        "text": "Historical data: CoinGecko Bitcoin, Ethereum and global market capitalization, daily USD observations. Holiday dates: Hebcal Hanukkah calendar. Recent cross-check: Massive BTC/USD and ETH/USD daily aggregates for 2024–25. These links identify source providers; the historical numerical results above are derived calculations, not quotations from those pages."
+      },
+      {
+        "tag": "p",
+        "text": "Eight-day percentage change = 100 × (value at t+8 / value at t − 1). The initial seasonal study used 599 BTC/global and 507 ETH candidate windows, excluding holiday overlap, with equal annual weighting. Nonoverlapping primary comparisons used 85, 72 and 85 controls respectively. Volatility matching used 14 days of preceding log-return volatility and a 0.67–1.50× band; momentum matching used a ±10 percentage-point band around the preceding 14-day change. The interaction study uses strictly lagged momentum P(t−1)/P(t−15) and the prior 200 daily observations; 96 BTC/global windows and 75 ETH windows qualified. Incomplete windows were excluded. Each bootstrap and placebo specification used 20,000 draws (seeds 123456789 and 987654321 in earlier tests; 321 for the interaction bootstrap). Intervals are percentile annual-bootstrap estimates, exploratory and unadjusted for multiple testing. No finding is represented as statistically confirmed or execution-qualified."
+      },
+      {
+        "tag": "p",
+        "text": "Featured artwork: conceptual editorial illustration, not a market observation."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Year",
+          "First evening",
+          "BTC",
+          "ETH",
+          "Global cap"
+        ],
+        [
+          "2013",
+          "Nov 27",
+          "+8.19",
+          "—",
+          "+12.94"
+        ],
+        [
+          "2014",
+          "Dec 16",
+          "-1.93",
+          "—",
+          "-0.37"
+        ],
+        [
+          "2015",
+          "Dec 6",
+          "+12.50",
+          "+19.22",
+          "+13.47"
+        ],
+        [
+          "2016",
+          "Dec 24",
+          "+11.93",
+          "+11.66",
+          "+12.09"
+        ],
+        [
+          "2017",
+          "Dec 12",
+          "-1.10",
+          "+22.90",
+          "+24.07"
+        ],
+        [
+          "2018",
+          "Dec 2",
+          "-15.28",
+          "-20.84",
+          "-16.96"
+        ],
+        [
+          "2019",
+          "Dec 22",
+          "+3.54",
+          "+5.72",
+          "+3.86"
+        ],
+        [
+          "2020",
+          "Dec 10",
+          "+22.84",
+          "+12.13",
+          "+17.57"
+        ],
+        [
+          "2021",
+          "Nov 28",
+          "-9.75",
+          "+2.69",
+          "-7.40"
+        ],
+        [
+          "2022",
+          "Dec 18",
+          "+0.35",
+          "+2.72",
+          "-0.03"
+        ],
+        [
+          "2023",
+          "Dec 7",
+          "-1.66",
+          "+3.70",
+          "+2.41"
+        ],
+        [
+          "2024",
+          "Dec 25",
+          "-4.31",
+          "-4.00",
+          "-3.76"
+        ],
+        [
+          "2025",
+          "Dec 14",
+          "-1.75",
+          "-3.56",
+          "-2.56"
+        ]
+      ],
+      [
+        [
+          "Metric",
+          "BTC",
+          "ETH",
+          "Global cap"
+        ],
+        [
+          "Holiday mean",
+          "+1.81%",
+          "+4.76%",
+          "+4.26%"
+        ],
+        [
+          "Control mean",
+          "+3.92%",
+          "+2.11%",
+          "+4.45%"
+        ],
+        [
+          "Excess (pp)",
+          "−2.10",
+          "+2.64",
+          "−0.19"
+        ],
+        [
+          "Annual N",
+          "13",
+          "11",
+          "13"
+        ],
+        [
+          "Candidate controls",
+          "599",
+          "507",
+          "599"
+        ],
+        [
+          "Placebo p-value",
+          "0.6051",
+          "0.4901",
+          "0.9606"
+        ]
+      ],
+      [
+        [
+          "Asset",
+          "Estimate",
+          "Lower",
+          "Upper"
+        ],
+        [
+          "BTC",
+          "−2.10",
+          "−7.73",
+          "+3.32"
+        ],
+        [
+          "ETH",
+          "+2.64",
+          "−4.49",
+          "+9.42"
+        ],
+        [
+          "Global cap",
+          "−0.19",
+          "−4.90",
+          "+4.26"
+        ]
+      ],
+      [
+        [
+          "Specification",
+          "BTC",
+          "ETH",
+          "Global cap"
+        ],
+        [
+          "Full sample",
+          "−2.10",
+          "+2.64",
+          "−0.19"
+        ],
+        [
+          "Same weekday",
+          "−3.03",
+          "+1.86",
+          "−1.26"
+        ],
+        [
+          "Prior volatility",
+          "−1.48",
+          "+1.11",
+          "+0.09"
+        ],
+        [
+          "2017–25",
+          "−3.34",
+          "−1.00",
+          "−1.31"
+        ],
+        [
+          "2020–25",
+          "−1.37",
+          "−0.74",
+          "−1.62"
+        ]
+      ],
+      [
+        [
+          "Specification",
+          "BTC",
+          "ETH",
+          "Global cap"
+        ],
+        [
+          "Nonoverlap",
+          "−2.06",
+          "+3.59",
+          "−0.11"
+        ],
+        [
+          "Next UTC day",
+          "−2.01",
+          "+2.30",
+          "−0.82"
+        ],
+        [
+          "Momentum match",
+          "+0.74",
+          "+6.82",
+          "+5.10"
+        ],
+        [
+          "Momentum + shift",
+          "+4.05",
+          "+5.83",
+          "+4.21"
+        ]
+      ],
+      [
+        [
+          "Asset / boundary",
+          "Annual N",
+          "Excess",
+          "95% lower",
+          "95% upper"
+        ],
+        [
+          "BTC primary",
+          "12",
+          "+0.74",
+          "−6.51",
+          "+7.90"
+        ],
+        [
+          "BTC shifted",
+          "10",
+          "+4.05",
+          "−3.46",
+          "+12.22"
+        ],
+        [
+          "ETH primary",
+          "10",
+          "+6.82",
+          "−0.46",
+          "+13.19"
+        ],
+        [
+          "ETH shifted",
+          "8",
+          "+5.83",
+          "−0.78",
+          "+12.82"
+        ],
+        [
+          "Cap primary",
+          "12",
+          "+5.10",
+          "−0.86",
+          "+11.61"
+        ],
+        [
+          "Cap shifted",
+          "9",
+          "+4.21",
+          "−1.34",
+          "+10.16"
+        ]
+      ],
+      [
+        [
+          "State",
+          "Holiday mean",
+          "Control mean",
+          "Holiday N",
+          "Control N"
+        ],
+        [
+          "Bull continuation",
+          "+5.97",
+          "+5.86",
+          "5",
+          "41"
+        ],
+        [
+          "Bull pullback",
+          "+2.92",
+          "+5.29",
+          "3",
+          "10"
+        ],
+        [
+          "Bear recovery",
+          "—",
+          "−3.74",
+          "0",
+          "10"
+        ],
+        [
+          "Bear continuation",
+          "−3.01",
+          "−2.46",
+          "5",
+          "22"
+        ]
+      ],
+      [
+        [
+          "State",
+          "BTC",
+          "ETH",
+          "Global cap"
+        ],
+        [
+          "Bull continuation",
+          "+5.97",
+          "+13.30",
+          "+12.99"
+        ],
+        [
+          "Bull pullback",
+          "+2.92",
+          "+3.61",
+          "+2.14"
+        ],
+        [
+          "Bear recovery",
+          "—",
+          "−3.56",
+          "—"
+        ],
+        [
+          "Bear continuation",
+          "−3.01",
+          "−0.19",
+          "−3.21"
+        ]
+      ],
+      [
+        [
+          "State",
+          "BTC",
+          "ETH",
+          "Global cap"
+        ],
+        [
+          "Bull continuation",
+          "−2.00",
+          "+2.68",
+          "+3.87"
+        ],
+        [
+          "Bull pullback",
+          "−8.81",
+          "+7.61",
+          "−11.83"
+        ],
+        [
+          "Bear recovery",
+          "—",
+          "−6.73",
+          "—"
+        ],
+        [
+          "Bear continuation",
+          "−1.31",
+          "+2.49",
+          "−4.05"
+        ],
+        [
+          "Combined",
+          "−2.31",
+          "+2.03",
+          "−2.05"
+        ]
+      ],
+      [
+        [
+          "Asset",
+          "Annual N",
+          "Excess",
+          "Lower",
+          "Upper"
+        ],
+        [
+          "BTC",
+          "11",
+          "−2.31",
+          "−7.56",
+          "+3.22"
+        ],
+        [
+          "ETH",
+          "8",
+          "+2.03",
+          "−6.08",
+          "+9.14"
+        ],
+        [
+          "Global cap",
+          "12",
+          "−2.05",
+          "−7.75",
+          "+3.57"
+        ]
+      ],
+      [
+        [
+          "Metric",
+          "Model A",
+          "Model B",
+          "Change"
+        ],
+        [
+          "BTC MAE",
+          "9.82",
+          "10.69",
+          "+8.84%"
+        ],
+        [
+          "BTC RMSE",
+          "11.57",
+          "12.42",
+          "+7.40%"
+        ],
+        [
+          "ETH MAE",
+          "4.06",
+          "5.37",
+          "+32.48%"
+        ],
+        [
+          "ETH RMSE",
+          "5.03",
+          "6.36",
+          "+26.41%"
+        ],
+        [
+          "Cap MAE",
+          "9.42",
+          "10.44",
+          "+10.81%"
+        ],
+        [
+          "Cap RMSE",
+          "13.03",
+          "13.05",
+          "+0.20%"
+        ]
+      ],
+      [
+        [
+          "Year",
+          "Actual",
+          "Model A",
+          "Model B"
+        ],
+        [
+          "2018",
+          "−15.28",
+          "+2.37",
+          "+1.29"
+        ],
+        [
+          "2019",
+          "+3.54",
+          "−1.96",
+          "−4.62"
+        ],
+        [
+          "2020",
+          "+22.84",
+          "+9.44",
+          "+9.44"
+        ],
+        [
+          "2021",
+          "−9.75",
+          "+9.44",
+          "+12.79"
+        ],
+        [
+          "2022",
+          "+0.35",
+          "−3.26",
+          "−3.91"
+        ],
+        [
+          "2023",
+          "−1.66",
+          "+6.99",
+          "+7.50"
+        ],
+        [
+          "2024",
+          "−4.31",
+          "+5.29",
+          "+5.79"
+        ],
+        [
+          "2025",
+          "−1.75",
+          "−2.71",
+          "−3.06"
+        ]
+      ],
+      [
+        [
+          "Asset",
+          "Excess (pp)",
+          "Model A MAE",
+          "Model B MAE"
+        ],
+        [
+          "BTC",
+          "−3.74",
+          "10.31",
+          "11.43"
+        ],
+        [
+          "ETH",
+          "−0.69",
+          "6.56",
+          "6.40"
+        ],
+        [
+          "Global cap",
+          "−2.51",
+          "9.70",
+          "11.26"
+        ]
+      ],
+      [
+        [
+          "Asset / boundary",
+          "Model A",
+          "Model B"
+        ],
+        [
+          "BTC primary",
+          "−2.4575",
+          "−2.8051"
+        ],
+        [
+          "ETH primary",
+          "−1.7038",
+          "−0.8366"
+        ],
+        [
+          "Cap primary",
+          "−1.6538",
+          "−2.6274"
+        ],
+        [
+          "BTC shifted",
+          "−2.5482",
+          "−3.4812"
+        ],
+        [
+          "ETH shifted",
+          "−1.8288",
+          "−1.3890"
+        ],
+        [
+          "Cap shifted",
+          "−1.2096",
+          "−3.2905"
+        ]
+      ]
+    ],
+    "alts": [
+      "Nine candles lit on a Hanukkah menorah beside an open notebook, with a winter city skyline outside the window."
+    ],
+    "svgCount": 7,
+    "svgSha256": [
+      "09f7994aae942b6272b7e603e62c0a1c5cf6e009d1dd5c07f31658dce4e238fc",
+      "1d5402ce1d7114a83c9ce12e146bb6c94905b80c22b6eb6c1e629c7221dc4512",
+      "0f99f11d65e52a85dc06694f96b16bc8b846e2f1498869c05c800e92511edd22",
+      "a489e3b6574caa472cab634f12bc6eacf944bdf2a85039dc29b5e94b61d8475d",
+      "87b336aa523290438c7c41f1fab078a2d8d25b0d60ebc03bc9029446046db3f4",
+      "a23ba508248d882d2837e2e6147d9a5e14ee3eebaf1277bf8a7ba4eb9c0ad45c",
+      "a481ba36a644cedbd0d76d16617a411dd5a208cc2a9bcf4e7fc50aeaa807fc16"
+    ],
+    "imageCount": 1,
+    "imageSha256": [
+      "6835669c57de743cc9049a1a2d9e9fb5d62dc42623e1d64c0fa62970909a2bf5"
+    ],
+    "scriptCount": 1,
+    "scriptSha256": [
+      "443449caa09f5b2a62034ad3229fddc6108ccf9d71f942719939f24150c238d2"
+    ]
+  },
   "tokenized-stock-sellable-float": {
     "text": "Tokenomics · Float analysis · Tokenized stocks Tokenized Stock Transfer Volume Is Not Sellable Float RWA.xyz says its transfer volume is not trading volume. Two Nvidia tokens show how far it sits from displayed bid depth, and why one float fraction cannot yet be measured. By Bret Tousignant, Lead Quant Researcher December 5, 2026 · Data as of December 4, 2026, 00:00 UTC for on-chain samples; dashboard figures retrieved December 5, 2026, 02:37–02:52 UTC · Historical snapshot, not a live quote Bottom line RWA.xyz’s tokenized-stock dashboard pairs $3.85 billion of distributed value with $91.70 billion of monthly transfer volume, a ratio of 23.8 [1]. Its own methodology says transfer volume includes issuer treasury wallets and “is not trading volume” [2]. In two Nvidia tokens on Ethereum, netting transfers left 37% to 41% of gross volume, and displayed bid-side depth within 2% was 1.0% to 9.0% of listed value across four readings, or 0.9% to 1.6% once one issuer-linked venue is excluded [4][5]. No public record I reached fixes one sellable-float fraction, so the result is conditional. The distinction is between four things that dashboards place near each other: tokens issued, tokens transferred, tokens redeemable under issuer terms, and tokens that an independent buyer can absorb at a stated price impact. Only the last is float for a seller, and none of the headline figures measure it. The three headline numbers answer different questions RWA.xyz classifies a token as “Distributed” when it can be moved to wallets outside the issuing platform and transferred between wallets, “including those with whitelist or eligibility controls” [3]. That label describes portability. It does not say who may sell, to whom, or at what size. The dashboard’s value figure is built differently from its volume figure. RWA.xyz says site-wide value uses bridged supply multiplied by issuer-reported net asset value (NAV), a basis that “counts only circulating supply” [3]. Transfer volume is “the total USD value of peer-to-peer transfers,” excluding mints and burns but including “transfers to and from issuer treasury wallets” [2]. An adjusted version removes any transfer with a treasury wallet on either side. RWA.xyz states plainly that “Adjusted transfer volume is not trading volume,” because liquidity deposits and withdrawals, multi-hop transfers, and flash-loan loops remain in it [2]. Headline volume is 24 times headline value Distributed value and monthly transfer volume, RWA.xyz pages labeled December 4–5, 2026; read as raw page text on December 5, 2026, at about 02:51 UTC. An earlier read of the first page, minutes before, showed $3.86B and $90.48B. Ratios calculated. ScopeDistributed valueMonthly transfer volumeVolume ÷ value All tokenized stocks$3.85B$91.70B23.8 xStocks$770.25M$18.67B24.2 bStocks$1.42B$11.87B8.4 A ratio near 24 does not mean the supply turned over 23 times through sales. RWA.xyz gives its own example of the gap. For xStocks in October 2026, it reports $14.78 billion of gross transfer volume, of which $5.99 billion had a treasury wallet on at least one side and $5.19 billion moved between two treasury wallets [2]. Those are 40.5% and 35.1% of the gross figure. The dashboard pages I retrieved do not say whether the headline monthly figure is gross or adjusted [1]. The methodology also says treasury classification is uneven: almost all xStocks tokens have classified treasury wallets, while several other issuers have none, so for them adjusted equals gross [2]. The comparison across issuers is therefore not like for like. Netting two Nvidia tokens leaves 37% to 41% of gross volume To see the effect without relying on a dashboard, I took ERC-20 Transfer logs for two Ethereum tokens up to block 26,553,065, the last block before December 4, 2026, 00:00 UTC [5]. One is Ondo’s NVDAon, at 0x2d1f7226bd1f780af6b9a49dcc0ae00e8df4bdee. The other is xStocks’ NVDAx, at 0xc845b2894dbddd03858fd2d643b4ef725fe0849d. Etherscan labels the first “NVIDIA (Ondo Tokenized),” and a second index lists the other as NVIDIA xStock [5]. I did not retrieve the issuers’ own address lists, so contract identity rests on those two indexes and on the NVDAon contract’s documented link to Ondo’s manager contract. “Netted volume” here is half the sum of each address’s absolute net balance change over the window. It is the minimum quantity that had to change hands, so round trips and multi-hop routing drop out. Ethereum Transfer logs; mints and burns are excluded from transfer totals. Tokens are priced at the December 3, 2026 Nvidia close of $150.57 for scale only; that is not an executable token price [9]. Calculated. Token and window (UTC)TransfersGrossNettedNetted ÷ grossMints / burns NVDAon, December 3 00:00 – December 4 00:001,09726,104.1 tokens (about $3.93M)10,651.4 tokens (about $1.60M)40.8%5,250.1 / 5,734.2 tokens NVDAx, November 27 00:00 – December 4 00:0068614,292.5 tokens (about $2.15M)5,262.7 tokens (about $0.79M)36.8%none logged The NVDAon sample also shows the issuer channel at work. All 173 burns that day, totaling 5,734.2 tokens, were sent by Ondo’s Ethereum GMTokenManager, and each followed an inflow to that contract of the same amount in the same transaction. Ondo documents the manager as the contract that performs mints and redemptions of Ondo Stocks [6]. Those inflows are 22.0% of the sample’s gross transfer volume. Reading them as redemptions is my inference from the documented role, not a labeled record. At the reference price, those burns were about $0.86 million in one day, or 4.3% of the 134,418 NVDAon that RWA.xyz lists on Ethereum [4]. That is comparable in scale to displayed bid depth, discussed next, so issuer-side flow is not a footnote. Displayed bid depth is a small slice of listed value Secondary-market data from CoinGecko as relayed by RWA.xyz, read as raw page text on December 5, 2026, at about 02:48 UTC; ratios calculated. Depth is the sum of the page’s ±2% depth across its listed venue rows. MeasureNVDAx (xStocks)NVDAon (Ondo) Data label on pageDecember 2, 2026December 5, 2026 Circulating asset value, RWA.xyz$77.43M$35.27M 24-hour venue volume$15.97M$3.78M −2% depth, sum of venue rows$0.80M$3.18M −2% depth ÷ value1.0%9.0% Share of −2% depth on one issuer-linked venue12.3% (Kraken)81.8% (Ondo Stocks) −2% depth outside that venue ÷ value0.9%1.6% Earlier read of the same pages: −2% depth ÷ value, and outside that venue1.6%; 1.2% (label December 1)3.8%; 1.6% (label December 4) 30-day transfer volume ÷ 30, versus 24-hour venue volume7.7 times1.8 times I read the −2% row as bid-side depth, the amount a seller could sell before moving the price down 2%. I could not verify CoinGecko’s definition, so treat that reading as inferred. The volume comparison sets a 30-day average against one day. The venue labels are my classification, based on Kraken offering xStocks to its clients and Ondo Stocks being Ondo’s own platform [6][7]. The depth figures are unstable, and I would not lean on any single read. An earlier read of the same pages, minutes before, showed Ondo’s own venue at $0.76 million of −2% depth; the later read showed $2.6 million. Depth outside that venue stayed near $0.58 million in both. The later NVDAon page header also did not match the sum of its rows, and some rows show a few hundred dollars on one side and over a million on the other. NVDAon traded near $134 against a NAV near $150, so re-pricing value at the venue price would raise each NVDAon ratio by about an eighth of itself. Issuer terms decide who can leave through the primary channel Redemption is not an open exit. Ondo’s eligibility page prohibits persons in the United States and certain other jurisdictions from “subscribing for, acquiring or redeeming” Ondo Stocks, and restricts several others to qualified categories [6]. Its overview says direct buying and selling requires know-your-customer onboarding, charges 0.05% per redemption, and describes minting and burning as instant [6]. Kraken says xStocks “are not accessible in the US, Canada, UK, or Australia,” and that holders may redeem with Backed for an additional fee or sell on Kraken [7]. Binance says bStocks minting and redemption “are currently not available to Binance FZE clients,” that institutional participants mint or redeem through the issuer, and that addresses may be blacklisted at the smart-contract level [8]. These terms matter for the question asked here. Whether a token is redeemable under issuer terms depends on the holder and the channel, not on the token alone. Public records do not show what share of holders could use that channel. RWA.xyz also labels NVDAon “Transferable within whitelist” and NVDAx “Transferable without restrictions” [4], a difference that the volume figures do not reflect. The other side Primary-channel elasticity. Ondo says its stocks are “designed to be as liquid as the underlying assets,” the NVDAon sample shows real mint and burn flow, and Ondo’s own venue carried most of NVDAon’s displayed depth in the later read [4][6]. If eligible participants can create and redeem at low cost, sellable float may be far larger than displayed depth, and low depth would then say little about exit capacity. Venue structure. A Jupiter Lend collateral assessment dated April 15, 2026, describes xStocks as traded through requests for quotes rather than automated pools and claims more than $100 million of sell-side liquidity per asset [10]. It is an internal document that does not cite the issuer’s own data, so I treat the claim as reported and untested. Order-book depth from CoinGecko would miss it, although the same dashboard lists NVDAx on automated Solana pools as well as exchanges [4]. Routing is not inflation. Multi-hop transfers and market-maker rebalancing are real settlements. They overstate how much independent demand exists, not whether activity occurred. What this does to the thesis. The part that held is narrow: transfer volume, by RWA.xyz’s own definition, is not trading volume and is not float. The part that did not hold is the idea that distributed value is inflated by issuer inventory. For NVDAx, RWA.xyz lists 1,280,358.60 tokens in per-chain supply but values only 507,574.23 circulating tokens, implying about $152.55 each [4]. The gap may reflect treasury holdings, bridging adjustments, or both; the page does not split them. What the record does not show The record does not give a single fraction of supply that was sellable on the cutoff date. It does not cover Solana, which RWA.xyz lists as the largest xStocks network, or BNB Chain, the only network shown for bStocks, the largest issuer by listed value [1][4]. Only two Ethereum tokens were measured, and only for one day and one week. The assignment covered January 1, 2026 through the cutoff. I tested pre-cutoff windows rather than a year-to-date series. Dashboard figures were retrieved after the cutoff and carry their own labels from December 1 to 5, so they are not pinned to it. Holder concentration was not tested. Holder eligibility, redemption capacity, and order-book depth beyond 2% were also outside the evidence. What would change my view I would revise the conditional result if issuer-published address lists and treasury-wallet classifications allowed supply to be split into treasury, venue inventory, pools, and end-user wallets at one block across all chains. I would also revise it if RWA.xyz disclosed whether its headline volume is gross or adjusted, or if redemption capacity and eligible-holder counts became public. A rerun on a fixed window showing netted-to-gross volume far from 37% to 41% in other tokens would change the size of the gap. Conclusion For these two tokens, headline transfer volume is not a measure of independent selling capacity, and displayed bid depth within 2% outside the issuer-linked venue is small, between 0.9% and 1.6% of listed value in these readings. Neither number is sellable float. A defensible float figure needs holder eligibility and redemption capacity that public records do not yet provide, so I am leaving the fraction unresolved. For the related volume-versus-depth distinction, see the liquidity basics note. Sources and method RWA.xyz — Tokenized Stocks, xStocks, and bStocks pages, retrieved December 5, 2026, 02:37–02:52 UTC, first through a summarizing fetch tool and then as raw page text at about 02:51 UTC. The pages are live dashboards whose figures moved between reads, they carry date labels from December 4–5, and they do not define their metrics. RWA.xyz — Metric calculations, retrieved December 5, 2026, about 02:45 UTC. Quoted text read from the raw page. RWA.xyz — Tokenization type and Market cap and total value, retrieved December 5, 2026, about 02:45 UTC. Quoted text read from the raw pages. RWA.xyz — NVDAon and NVDAx asset pages, including secondary-market data from CoinGecko labeled December 1–4, 2026; retrieved December 5, 2026. The pages were read twice: first through a summarizing fetch tool, then as raw page text at about 02:48 UTC. The depth table uses the raw read; supply and value figures matched across both reads. Etherscan API V2, chain ID 1, event logs for the two contracts above, blocks 26,545,881–26,553,065 (NVDAon) and 26,502,817–26,553,065 (NVDAx), retrieved December 5, 2026; Etherscan token page for NVDAon; Portals entry for NVDAx, which listed 110,303.61 tokens at 02:43 UTC on December 5 against 110,180.54 on RWA.xyz. Ondo — Ondo Stocks overview, eligibility, and contract addresses, retrieved December 5, 2026. Kraken — xStocks risk disclosure and FAQ, retrieved December 5, 2026. Binance — Frequently Asked Questions on bStocks, published June 11, 2026; retrieved December 5, 2026. Financial Modeling Prep — NVDA end-of-day closes for December 3, 2026 ($150.57) and December 4, 2026 ($138.81), retrieved December 5, 2026. Jupiter Lend — xStocks collateral asset assessment, April 15, 2026, retrieved December 5, 2026. Internal document, author not stated. Method. Gross transfer volume sums Transfer log values, excluding transfers from or to the zero address. Netted volume is half the sum of absolute per-address net changes. Depth ratios divide the sum of RWA.xyz-relayed ±2% venue depth by its circulating asset value. Percentages are shares, and percentage-point differences are labeled as such. The calculation script and saved log inputs are kept with the research files. The cutoff for on-chain samples is December 4, 2026, 00:00 UTC. Independent Market Notes — Evidence before conviction. Independent Market Notes publishes independent research and historical analysis. It is not investment, legal or tax advice, and nothing here is a recommendation to buy, sell or hold any asset. Figures are dated snapshots, not live quotes. Read the standing independence and conflicts policy.",
     "headings": [
