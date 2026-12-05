@@ -1,4 +1,426 @@
 {
+  "tokenized-stock-sellable-float": {
+    "text": "Tokenomics · Float analysis · Tokenized stocks Tokenized Stock Transfer Volume Is Not Sellable Float RWA.xyz says its transfer volume is not trading volume. Two Nvidia tokens show how far it sits from displayed bid depth, and why one float fraction cannot yet be measured. By Bret Tousignant, Lead Quant Researcher December 5, 2026 · Data as of December 4, 2026, 00:00 UTC for on-chain samples; dashboard figures retrieved December 5, 2026, 02:37–02:52 UTC · Historical snapshot, not a live quote Bottom line RWA.xyz’s tokenized-stock dashboard pairs $3.85 billion of distributed value with $91.70 billion of monthly transfer volume, a ratio of 23.8 [1]. Its own methodology says transfer volume includes issuer treasury wallets and “is not trading volume” [2]. In two Nvidia tokens on Ethereum, netting transfers left 37% to 41% of gross volume, and displayed bid-side depth within 2% was 1.0% to 9.0% of listed value across four readings, or 0.9% to 1.6% once one issuer-linked venue is excluded [4][5]. No public record I reached fixes one sellable-float fraction, so the result is conditional. The distinction is between four things that dashboards place near each other: tokens issued, tokens transferred, tokens redeemable under issuer terms, and tokens that an independent buyer can absorb at a stated price impact. Only the last is float for a seller, and none of the headline figures measure it. The three headline numbers answer different questions RWA.xyz classifies a token as “Distributed” when it can be moved to wallets outside the issuing platform and transferred between wallets, “including those with whitelist or eligibility controls” [3]. That label describes portability. It does not say who may sell, to whom, or at what size. The dashboard’s value figure is built differently from its volume figure. RWA.xyz says site-wide value uses bridged supply multiplied by issuer-reported net asset value (NAV), a basis that “counts only circulating supply” [3]. Transfer volume is “the total USD value of peer-to-peer transfers,” excluding mints and burns but including “transfers to and from issuer treasury wallets” [2]. An adjusted version removes any transfer with a treasury wallet on either side. RWA.xyz states plainly that “Adjusted transfer volume is not trading volume,” because liquidity deposits and withdrawals, multi-hop transfers, and flash-loan loops remain in it [2]. Headline volume is 24 times headline value Distributed value and monthly transfer volume, RWA.xyz pages labeled December 4–5, 2026; read as raw page text on December 5, 2026, at about 02:51 UTC. An earlier read of the first page, minutes before, showed $3.86B and $90.48B. Ratios calculated. ScopeDistributed valueMonthly transfer volumeVolume ÷ value All tokenized stocks$3.85B$91.70B23.8 xStocks$770.25M$18.67B24.2 bStocks$1.42B$11.87B8.4 A ratio near 24 does not mean the supply turned over 23 times through sales. RWA.xyz gives its own example of the gap. For xStocks in October 2026, it reports $14.78 billion of gross transfer volume, of which $5.99 billion had a treasury wallet on at least one side and $5.19 billion moved between two treasury wallets [2]. Those are 40.5% and 35.1% of the gross figure. The dashboard pages I retrieved do not say whether the headline monthly figure is gross or adjusted [1]. The methodology also says treasury classification is uneven: almost all xStocks tokens have classified treasury wallets, while several other issuers have none, so for them adjusted equals gross [2]. The comparison across issuers is therefore not like for like. Netting two Nvidia tokens leaves 37% to 41% of gross volume To see the effect without relying on a dashboard, I took ERC-20 Transfer logs for two Ethereum tokens up to block 26,553,065, the last block before December 4, 2026, 00:00 UTC [5]. One is Ondo’s NVDAon, at 0x2d1f7226bd1f780af6b9a49dcc0ae00e8df4bdee. The other is xStocks’ NVDAx, at 0xc845b2894dbddd03858fd2d643b4ef725fe0849d. Etherscan labels the first “NVIDIA (Ondo Tokenized),” and a second index lists the other as NVIDIA xStock [5]. I did not retrieve the issuers’ own address lists, so contract identity rests on those two indexes and on the NVDAon contract’s documented link to Ondo’s manager contract. “Netted volume” here is half the sum of each address’s absolute net balance change over the window. It is the minimum quantity that had to change hands, so round trips and multi-hop routing drop out. Ethereum Transfer logs; mints and burns are excluded from transfer totals. Tokens are priced at the December 3, 2026 Nvidia close of $150.57 for scale only; that is not an executable token price [9]. Calculated. Token and window (UTC)TransfersGrossNettedNetted ÷ grossMints / burns NVDAon, December 3 00:00 – December 4 00:001,09726,104.1 tokens (about $3.93M)10,651.4 tokens (about $1.60M)40.8%5,250.1 / 5,734.2 tokens NVDAx, November 27 00:00 – December 4 00:0068614,292.5 tokens (about $2.15M)5,262.7 tokens (about $0.79M)36.8%none logged The NVDAon sample also shows the issuer channel at work. All 173 burns that day, totaling 5,734.2 tokens, were sent by Ondo’s Ethereum GMTokenManager, and each followed an inflow to that contract of the same amount in the same transaction. Ondo documents the manager as the contract that performs mints and redemptions of Ondo Stocks [6]. Those inflows are 22.0% of the sample’s gross transfer volume. Reading them as redemptions is my inference from the documented role, not a labeled record. At the reference price, those burns were about $0.86 million in one day, or 4.3% of the 134,418 NVDAon that RWA.xyz lists on Ethereum [4]. That is comparable in scale to displayed bid depth, discussed next, so issuer-side flow is not a footnote. Displayed bid depth is a small slice of listed value Secondary-market data from CoinGecko as relayed by RWA.xyz, read as raw page text on December 5, 2026, at about 02:48 UTC; ratios calculated. Depth is the sum of the page’s ±2% depth across its listed venue rows. MeasureNVDAx (xStocks)NVDAon (Ondo) Data label on pageDecember 2, 2026December 5, 2026 Circulating asset value, RWA.xyz$77.43M$35.27M 24-hour venue volume$15.97M$3.78M −2% depth, sum of venue rows$0.80M$3.18M −2% depth ÷ value1.0%9.0% Share of −2% depth on one issuer-linked venue12.3% (Kraken)81.8% (Ondo Stocks) −2% depth outside that venue ÷ value0.9%1.6% Earlier read of the same pages: −2% depth ÷ value, and outside that venue1.6%; 1.2% (label December 1)3.8%; 1.6% (label December 4) 30-day transfer volume ÷ 30, versus 24-hour venue volume7.7 times1.8 times I read the −2% row as bid-side depth, the amount a seller could sell before moving the price down 2%. I could not verify CoinGecko’s definition, so treat that reading as inferred. The volume comparison sets a 30-day average against one day. The venue labels are my classification, based on Kraken offering xStocks to its clients and Ondo Stocks being Ondo’s own platform [6][7]. The depth figures are unstable, and I would not lean on any single read. An earlier read of the same pages, minutes before, showed Ondo’s own venue at $0.76 million of −2% depth; the later read showed $2.6 million. Depth outside that venue stayed near $0.58 million in both. The later NVDAon page header also did not match the sum of its rows, and some rows show a few hundred dollars on one side and over a million on the other. NVDAon traded near $134 against a NAV near $150, so re-pricing value at the venue price would raise each NVDAon ratio by about an eighth of itself. Issuer terms decide who can leave through the primary channel Redemption is not an open exit. Ondo’s eligibility page prohibits persons in the United States and certain other jurisdictions from “subscribing for, acquiring or redeeming” Ondo Stocks, and restricts several others to qualified categories [6]. Its overview says direct buying and selling requires know-your-customer onboarding, charges 0.05% per redemption, and describes minting and burning as instant [6]. Kraken says xStocks “are not accessible in the US, Canada, UK, or Australia,” and that holders may redeem with Backed for an additional fee or sell on Kraken [7]. Binance says bStocks minting and redemption “are currently not available to Binance FZE clients,” that institutional participants mint or redeem through the issuer, and that addresses may be blacklisted at the smart-contract level [8]. These terms matter for the question asked here. Whether a token is redeemable under issuer terms depends on the holder and the channel, not on the token alone. Public records do not show what share of holders could use that channel. RWA.xyz also labels NVDAon “Transferable within whitelist” and NVDAx “Transferable without restrictions” [4], a difference that the volume figures do not reflect. The other side Primary-channel elasticity. Ondo says its stocks are “designed to be as liquid as the underlying assets,” the NVDAon sample shows real mint and burn flow, and Ondo’s own venue carried most of NVDAon’s displayed depth in the later read [4][6]. If eligible participants can create and redeem at low cost, sellable float may be far larger than displayed depth, and low depth would then say little about exit capacity. Venue structure. A Jupiter Lend collateral assessment dated April 15, 2026, describes xStocks as traded through requests for quotes rather than automated pools and claims more than $100 million of sell-side liquidity per asset [10]. It is an internal document that does not cite the issuer’s own data, so I treat the claim as reported and untested. Order-book depth from CoinGecko would miss it, although the same dashboard lists NVDAx on automated Solana pools as well as exchanges [4]. Routing is not inflation. Multi-hop transfers and market-maker rebalancing are real settlements. They overstate how much independent demand exists, not whether activity occurred. What this does to the thesis. The part that held is narrow: transfer volume, by RWA.xyz’s own definition, is not trading volume and is not float. The part that did not hold is the idea that distributed value is inflated by issuer inventory. For NVDAx, RWA.xyz lists 1,280,358.60 tokens in per-chain supply but values only 507,574.23 circulating tokens, implying about $152.55 each [4]. The gap may reflect treasury holdings, bridging adjustments, or both; the page does not split them. What the record does not show The record does not give a single fraction of supply that was sellable on the cutoff date. It does not cover Solana, which RWA.xyz lists as the largest xStocks network, or BNB Chain, the only network shown for bStocks, the largest issuer by listed value [1][4]. Only two Ethereum tokens were measured, and only for one day and one week. The assignment covered January 1, 2026 through the cutoff. I tested pre-cutoff windows rather than a year-to-date series. Dashboard figures were retrieved after the cutoff and carry their own labels from December 1 to 5, so they are not pinned to it. Holder concentration was not tested. Holder eligibility, redemption capacity, and order-book depth beyond 2% were also outside the evidence. What would change my view I would revise the conditional result if issuer-published address lists and treasury-wallet classifications allowed supply to be split into treasury, venue inventory, pools, and end-user wallets at one block across all chains. I would also revise it if RWA.xyz disclosed whether its headline volume is gross or adjusted, or if redemption capacity and eligible-holder counts became public. A rerun on a fixed window showing netted-to-gross volume far from 37% to 41% in other tokens would change the size of the gap. Conclusion For these two tokens, headline transfer volume is not a measure of independent selling capacity, and displayed bid depth within 2% outside the issuer-linked venue is small, between 0.9% and 1.6% of listed value in these readings. Neither number is sellable float. A defensible float figure needs holder eligibility and redemption capacity that public records do not yet provide, so I am leaving the fraction unresolved. For the related volume-versus-depth distinction, see the liquidity basics note. Sources and method RWA.xyz — Tokenized Stocks, xStocks, and bStocks pages, retrieved December 5, 2026, 02:37–02:52 UTC, first through a summarizing fetch tool and then as raw page text at about 02:51 UTC. The pages are live dashboards whose figures moved between reads, they carry date labels from December 4–5, and they do not define their metrics. RWA.xyz — Metric calculations, retrieved December 5, 2026, about 02:45 UTC. Quoted text read from the raw page. RWA.xyz — Tokenization type and Market cap and total value, retrieved December 5, 2026, about 02:45 UTC. Quoted text read from the raw pages. RWA.xyz — NVDAon and NVDAx asset pages, including secondary-market data from CoinGecko labeled December 1–4, 2026; retrieved December 5, 2026. The pages were read twice: first through a summarizing fetch tool, then as raw page text at about 02:48 UTC. The depth table uses the raw read; supply and value figures matched across both reads. Etherscan API V2, chain ID 1, event logs for the two contracts above, blocks 26,545,881–26,553,065 (NVDAon) and 26,502,817–26,553,065 (NVDAx), retrieved December 5, 2026; Etherscan token page for NVDAon; Portals entry for NVDAx, which listed 110,303.61 tokens at 02:43 UTC on December 5 against 110,180.54 on RWA.xyz. Ondo — Ondo Stocks overview, eligibility, and contract addresses, retrieved December 5, 2026. Kraken — xStocks risk disclosure and FAQ, retrieved December 5, 2026. Binance — Frequently Asked Questions on bStocks, published June 11, 2026; retrieved December 5, 2026. Financial Modeling Prep — NVDA end-of-day closes for December 3, 2026 ($150.57) and December 4, 2026 ($138.81), retrieved December 5, 2026. Jupiter Lend — xStocks collateral asset assessment, April 15, 2026, retrieved December 5, 2026. Internal document, author not stated. Method. Gross transfer volume sums Transfer log values, excluding transfers from or to the zero address. Netted volume is half the sum of absolute per-address net changes. Depth ratios divide the sum of RWA.xyz-relayed ±2% venue depth by its circulating asset value. Percentages are shares, and percentage-point differences are labeled as such. The calculation script and saved log inputs are kept with the research files. The cutoff for on-chain samples is December 4, 2026, 00:00 UTC. Independent Market Notes — Evidence before conviction. Independent Market Notes publishes independent research and historical analysis. It is not investment, legal or tax advice, and nothing here is a recommendation to buy, sell or hold any asset. Figures are dated snapshots, not live quotes. Read the standing independence and conflicts policy.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Tokenized Stock Transfer Volume Is Not Sellable Float"
+      },
+      {
+        "tag": "h2",
+        "text": "Bottom line"
+      },
+      {
+        "tag": "h2",
+        "text": "The three headline numbers answer different questions"
+      },
+      {
+        "tag": "h2",
+        "text": "Headline volume is 24 times headline value"
+      },
+      {
+        "tag": "h2",
+        "text": "Netting two Nvidia tokens leaves 37% to 41% of gross volume"
+      },
+      {
+        "tag": "h2",
+        "text": "Displayed bid depth is a small slice of listed value"
+      },
+      {
+        "tag": "h2",
+        "text": "Issuer terms decide who can leave through the primary channel"
+      },
+      {
+        "tag": "h2",
+        "text": "The other side"
+      },
+      {
+        "tag": "h2",
+        "text": "What the record does not show"
+      },
+      {
+        "tag": "h2",
+        "text": "What would change my view"
+      },
+      {
+        "tag": "h2",
+        "text": "Conclusion"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources and method"
+      }
+    ],
+    "links": [
+      {
+        "href": "../crypto-liquidity-basics-liquidity-versus-daily-volume/",
+        "text": "liquidity basics note"
+      },
+      {
+        "href": "https://app.rwa.xyz/stocks",
+        "text": "Tokenized Stocks"
+      },
+      {
+        "href": "https://app.rwa.xyz/platforms/xstocks",
+        "text": "xStocks"
+      },
+      {
+        "href": "https://app.rwa.xyz/platforms/bstocks",
+        "text": "bStocks"
+      },
+      {
+        "href": "https://docs.rwa.xyz/methodology/metrics",
+        "text": "Metric calculations"
+      },
+      {
+        "href": "https://docs.rwa.xyz/frameworks/tokenization-type",
+        "text": "Tokenization type"
+      },
+      {
+        "href": "https://docs.rwa.xyz/methodology/market-cap-and-total-value",
+        "text": "Market cap and total value"
+      },
+      {
+        "href": "https://app.rwa.xyz/assets/NVDAon",
+        "text": "NVDAon"
+      },
+      {
+        "href": "https://app.rwa.xyz/assets/NVDAx",
+        "text": "NVDAx"
+      },
+      {
+        "href": "https://etherscan.io/token/0x2d1f7226bd1f780af6b9a49dcc0ae00e8df4bdee",
+        "text": "Etherscan token page for NVDAon"
+      },
+      {
+        "href": "https://explorer.portals.fi/rwa/ethereum:0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+        "text": "Portals entry for NVDAx"
+      },
+      {
+        "href": "https://docs.ondo.finance/ondo-global-markets/overview",
+        "text": "Ondo Stocks overview"
+      },
+      {
+        "href": "https://docs.ondo.finance/ondo-global-markets/eligibility",
+        "text": "eligibility"
+      },
+      {
+        "href": "https://docs.ondo.finance/addresses",
+        "text": "contract addresses"
+      },
+      {
+        "href": "https://www.kraken.com/uk/legal/xstocks",
+        "text": "xStocks risk disclosure and FAQ"
+      },
+      {
+        "href": "https://www.binance.com/en-AE/support/faq/detail/f0c03cd6509a4085b4cce1636f16be38",
+        "text": "Frequently Asked Questions on bStocks"
+      },
+      {
+        "href": "https://static-r2.jup.ag/lend/risk-research/xstocks-risk-report.pdf",
+        "text": "xStocks collateral asset assessment"
+      },
+      {
+        "href": "../methodology/",
+        "text": "Read the standing independence and conflicts policy"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Tokenomics · Float analysis · Tokenized stocks"
+      },
+      {
+        "tag": "p",
+        "text": "RWA.xyz says its transfer volume is not trading volume. Two Nvidia tokens show how far it sits from displayed bid depth, and why one float fraction cannot yet be measured."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher"
+      },
+      {
+        "tag": "p",
+        "text": "December 5, 2026 · Data as of December 4, 2026, 00:00 UTC for on-chain samples; dashboard figures retrieved December 5, 2026, 02:37–02:52 UTC · Historical snapshot, not a live quote"
+      },
+      {
+        "tag": "p",
+        "text": "RWA.xyz’s tokenized-stock dashboard pairs $3.85 billion of distributed value with $91.70 billion of monthly transfer volume, a ratio of 23.8 [1]. Its own methodology says transfer volume includes issuer treasury wallets and “is not trading volume” [2]. In two Nvidia tokens on Ethereum, netting transfers left 37% to 41% of gross volume, and displayed bid-side depth within 2% was 1.0% to 9.0% of listed value across four readings, or 0.9% to 1.6% once one issuer-linked venue is excluded [4][5]. No public record I reached fixes one sellable-float fraction, so the result is conditional."
+      },
+      {
+        "tag": "p",
+        "text": "The distinction is between four things that dashboards place near each other: tokens issued, tokens transferred, tokens redeemable under issuer terms, and tokens that an independent buyer can absorb at a stated price impact. Only the last is float for a seller, and none of the headline figures measure it."
+      },
+      {
+        "tag": "p",
+        "text": "RWA.xyz classifies a token as “Distributed” when it can be moved to wallets outside the issuing platform and transferred between wallets, “including those with whitelist or eligibility controls” [3]. That label describes portability. It does not say who may sell, to whom, or at what size."
+      },
+      {
+        "tag": "p",
+        "text": "The dashboard’s value figure is built differently from its volume figure. RWA.xyz says site-wide value uses bridged supply multiplied by issuer-reported net asset value (NAV), a basis that “counts only circulating supply” [3]. Transfer volume is “the total USD value of peer-to-peer transfers,” excluding mints and burns but including “transfers to and from issuer treasury wallets” [2]."
+      },
+      {
+        "tag": "p",
+        "text": "An adjusted version removes any transfer with a treasury wallet on either side. RWA.xyz states plainly that “Adjusted transfer volume is not trading volume,” because liquidity deposits and withdrawals, multi-hop transfers, and flash-loan loops remain in it [2]."
+      },
+      {
+        "tag": "caption",
+        "text": "Distributed value and monthly transfer volume, RWA.xyz pages labeled December 4–5, 2026; read as raw page text on December 5, 2026, at about 02:51 UTC. An earlier read of the first page, minutes before, showed $3.86B and $90.48B. Ratios calculated."
+      },
+      {
+        "tag": "p",
+        "text": "A ratio near 24 does not mean the supply turned over 23 times through sales. RWA.xyz gives its own example of the gap. For xStocks in October 2026, it reports $14.78 billion of gross transfer volume, of which $5.99 billion had a treasury wallet on at least one side and $5.19 billion moved between two treasury wallets [2]. Those are 40.5% and 35.1% of the gross figure."
+      },
+      {
+        "tag": "p",
+        "text": "The dashboard pages I retrieved do not say whether the headline monthly figure is gross or adjusted [1]. The methodology also says treasury classification is uneven: almost all xStocks tokens have classified treasury wallets, while several other issuers have none, so for them adjusted equals gross [2]. The comparison across issuers is therefore not like for like."
+      },
+      {
+        "tag": "p",
+        "text": "To see the effect without relying on a dashboard, I took ERC-20 Transfer logs for two Ethereum tokens up to block 26,553,065, the last block before December 4, 2026, 00:00 UTC [5]. One is Ondo’s NVDAon, at 0x2d1f7226bd1f780af6b9a49dcc0ae00e8df4bdee. The other is xStocks’ NVDAx, at 0xc845b2894dbddd03858fd2d643b4ef725fe0849d. Etherscan labels the first “NVIDIA (Ondo Tokenized),” and a second index lists the other as NVIDIA xStock [5]. I did not retrieve the issuers’ own address lists, so contract identity rests on those two indexes and on the NVDAon contract’s documented link to Ondo’s manager contract."
+      },
+      {
+        "tag": "p",
+        "text": "“Netted volume” here is half the sum of each address’s absolute net balance change over the window. It is the minimum quantity that had to change hands, so round trips and multi-hop routing drop out."
+      },
+      {
+        "tag": "caption",
+        "text": "Ethereum Transfer logs; mints and burns are excluded from transfer totals. Tokens are priced at the December 3, 2026 Nvidia close of $150.57 for scale only; that is not an executable token price [9]. Calculated."
+      },
+      {
+        "tag": "p",
+        "text": "The NVDAon sample also shows the issuer channel at work. All 173 burns that day, totaling 5,734.2 tokens, were sent by Ondo’s Ethereum GMTokenManager, and each followed an inflow to that contract of the same amount in the same transaction. Ondo documents the manager as the contract that performs mints and redemptions of Ondo Stocks [6]. Those inflows are 22.0% of the sample’s gross transfer volume. Reading them as redemptions is my inference from the documented role, not a labeled record."
+      },
+      {
+        "tag": "p",
+        "text": "At the reference price, those burns were about $0.86 million in one day, or 4.3% of the 134,418 NVDAon that RWA.xyz lists on Ethereum [4]. That is comparable in scale to displayed bid depth, discussed next, so issuer-side flow is not a footnote."
+      },
+      {
+        "tag": "caption",
+        "text": "Secondary-market data from CoinGecko as relayed by RWA.xyz, read as raw page text on December 5, 2026, at about 02:48 UTC; ratios calculated. Depth is the sum of the page’s ±2% depth across its listed venue rows."
+      },
+      {
+        "tag": "p",
+        "text": "I read the −2% row as bid-side depth, the amount a seller could sell before moving the price down 2%. I could not verify CoinGecko’s definition, so treat that reading as inferred. The volume comparison sets a 30-day average against one day. The venue labels are my classification, based on Kraken offering xStocks to its clients and Ondo Stocks being Ondo’s own platform [6][7]."
+      },
+      {
+        "tag": "p",
+        "text": "The depth figures are unstable, and I would not lean on any single read. An earlier read of the same pages, minutes before, showed Ondo’s own venue at $0.76 million of −2% depth; the later read showed $2.6 million. Depth outside that venue stayed near $0.58 million in both. The later NVDAon page header also did not match the sum of its rows, and some rows show a few hundred dollars on one side and over a million on the other. NVDAon traded near $134 against a NAV near $150, so re-pricing value at the venue price would raise each NVDAon ratio by about an eighth of itself."
+      },
+      {
+        "tag": "p",
+        "text": "Redemption is not an open exit. Ondo’s eligibility page prohibits persons in the United States and certain other jurisdictions from “subscribing for, acquiring or redeeming” Ondo Stocks, and restricts several others to qualified categories [6]. Its overview says direct buying and selling requires know-your-customer onboarding, charges 0.05% per redemption, and describes minting and burning as instant [6]."
+      },
+      {
+        "tag": "p",
+        "text": "Kraken says xStocks “are not accessible in the US, Canada, UK, or Australia,” and that holders may redeem with Backed for an additional fee or sell on Kraken [7]. Binance says bStocks minting and redemption “are currently not available to Binance FZE clients,” that institutional participants mint or redeem through the issuer, and that addresses may be blacklisted at the smart-contract level [8]."
+      },
+      {
+        "tag": "p",
+        "text": "These terms matter for the question asked here. Whether a token is redeemable under issuer terms depends on the holder and the channel, not on the token alone. Public records do not show what share of holders could use that channel. RWA.xyz also labels NVDAon “Transferable within whitelist” and NVDAx “Transferable without restrictions” [4], a difference that the volume figures do not reflect."
+      },
+      {
+        "tag": "p",
+        "text": "Primary-channel elasticity. Ondo says its stocks are “designed to be as liquid as the underlying assets,” the NVDAon sample shows real mint and burn flow, and Ondo’s own venue carried most of NVDAon’s displayed depth in the later read [4][6]. If eligible participants can create and redeem at low cost, sellable float may be far larger than displayed depth, and low depth would then say little about exit capacity."
+      },
+      {
+        "tag": "p",
+        "text": "Venue structure. A Jupiter Lend collateral assessment dated April 15, 2026, describes xStocks as traded through requests for quotes rather than automated pools and claims more than $100 million of sell-side liquidity per asset [10]. It is an internal document that does not cite the issuer’s own data, so I treat the claim as reported and untested. Order-book depth from CoinGecko would miss it, although the same dashboard lists NVDAx on automated Solana pools as well as exchanges [4]."
+      },
+      {
+        "tag": "p",
+        "text": "Routing is not inflation. Multi-hop transfers and market-maker rebalancing are real settlements. They overstate how much independent demand exists, not whether activity occurred."
+      },
+      {
+        "tag": "p",
+        "text": "What this does to the thesis. The part that held is narrow: transfer volume, by RWA.xyz’s own definition, is not trading volume and is not float. The part that did not hold is the idea that distributed value is inflated by issuer inventory. For NVDAx, RWA.xyz lists 1,280,358.60 tokens in per-chain supply but values only 507,574.23 circulating tokens, implying about $152.55 each [4]. The gap may reflect treasury holdings, bridging adjustments, or both; the page does not split them."
+      },
+      {
+        "tag": "p",
+        "text": "The record does not give a single fraction of supply that was sellable on the cutoff date. It does not cover Solana, which RWA.xyz lists as the largest xStocks network, or BNB Chain, the only network shown for bStocks, the largest issuer by listed value [1][4]. Only two Ethereum tokens were measured, and only for one day and one week."
+      },
+      {
+        "tag": "p",
+        "text": "The assignment covered January 1, 2026 through the cutoff. I tested pre-cutoff windows rather than a year-to-date series. Dashboard figures were retrieved after the cutoff and carry their own labels from December 1 to 5, so they are not pinned to it. Holder concentration was not tested. Holder eligibility, redemption capacity, and order-book depth beyond 2% were also outside the evidence."
+      },
+      {
+        "tag": "p",
+        "text": "I would revise the conditional result if issuer-published address lists and treasury-wallet classifications allowed supply to be split into treasury, venue inventory, pools, and end-user wallets at one block across all chains. I would also revise it if RWA.xyz disclosed whether its headline volume is gross or adjusted, or if redemption capacity and eligible-holder counts became public. A rerun on a fixed window showing netted-to-gross volume far from 37% to 41% in other tokens would change the size of the gap."
+      },
+      {
+        "tag": "p",
+        "text": "For these two tokens, headline transfer volume is not a measure of independent selling capacity, and displayed bid depth within 2% outside the issuer-linked venue is small, between 0.9% and 1.6% of listed value in these readings. Neither number is sellable float. A defensible float figure needs holder eligibility and redemption capacity that public records do not yet provide, so I am leaving the fraction unresolved. For the related volume-versus-depth distinction, see the liquidity basics note."
+      },
+      {
+        "tag": "li",
+        "text": "RWA.xyz — Tokenized Stocks, xStocks, and bStocks pages, retrieved December 5, 2026, 02:37–02:52 UTC, first through a summarizing fetch tool and then as raw page text at about 02:51 UTC. The pages are live dashboards whose figures moved between reads, they carry date labels from December 4–5, and they do not define their metrics."
+      },
+      {
+        "tag": "li",
+        "text": "RWA.xyz — Metric calculations, retrieved December 5, 2026, about 02:45 UTC. Quoted text read from the raw page."
+      },
+      {
+        "tag": "li",
+        "text": "RWA.xyz — Tokenization type and Market cap and total value, retrieved December 5, 2026, about 02:45 UTC. Quoted text read from the raw pages."
+      },
+      {
+        "tag": "li",
+        "text": "RWA.xyz — NVDAon and NVDAx asset pages, including secondary-market data from CoinGecko labeled December 1–4, 2026; retrieved December 5, 2026. The pages were read twice: first through a summarizing fetch tool, then as raw page text at about 02:48 UTC. The depth table uses the raw read; supply and value figures matched across both reads."
+      },
+      {
+        "tag": "li",
+        "text": "Etherscan API V2, chain ID 1, event logs for the two contracts above, blocks 26,545,881–26,553,065 (NVDAon) and 26,502,817–26,553,065 (NVDAx), retrieved December 5, 2026; Etherscan token page for NVDAon; Portals entry for NVDAx, which listed 110,303.61 tokens at 02:43 UTC on December 5 against 110,180.54 on RWA.xyz."
+      },
+      {
+        "tag": "li",
+        "text": "Ondo — Ondo Stocks overview, eligibility, and contract addresses, retrieved December 5, 2026."
+      },
+      {
+        "tag": "li",
+        "text": "Kraken — xStocks risk disclosure and FAQ, retrieved December 5, 2026."
+      },
+      {
+        "tag": "li",
+        "text": "Binance — Frequently Asked Questions on bStocks, published June 11, 2026; retrieved December 5, 2026."
+      },
+      {
+        "tag": "li",
+        "text": "Financial Modeling Prep — NVDA end-of-day closes for December 3, 2026 ($150.57) and December 4, 2026 ($138.81), retrieved December 5, 2026."
+      },
+      {
+        "tag": "li",
+        "text": "Jupiter Lend — xStocks collateral asset assessment, April 15, 2026, retrieved December 5, 2026. Internal document, author not stated."
+      },
+      {
+        "tag": "p",
+        "text": "Method. Gross transfer volume sums Transfer log values, excluding transfers from or to the zero address. Netted volume is half the sum of absolute per-address net changes. Depth ratios divide the sum of RWA.xyz-relayed ±2% venue depth by its circulating asset value. Percentages are shares, and percentage-point differences are labeled as such. The calculation script and saved log inputs are kept with the research files. The cutoff for on-chain samples is December 4, 2026, 00:00 UTC."
+      },
+      {
+        "tag": "p",
+        "text": "Independent Market Notes — Evidence before conviction."
+      },
+      {
+        "tag": "p",
+        "text": "Independent Market Notes publishes independent research and historical analysis. It is not investment, legal or tax advice, and nothing here is a recommendation to buy, sell or hold any asset. Figures are dated snapshots, not live quotes."
+      },
+      {
+        "tag": "p",
+        "text": "Read the standing independence and conflicts policy."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Scope",
+          "Distributed value",
+          "Monthly transfer volume",
+          "Volume ÷ value"
+        ],
+        [
+          "All tokenized stocks",
+          "$3.85B",
+          "$91.70B",
+          "23.8"
+        ],
+        [
+          "xStocks",
+          "$770.25M",
+          "$18.67B",
+          "24.2"
+        ],
+        [
+          "bStocks",
+          "$1.42B",
+          "$11.87B",
+          "8.4"
+        ]
+      ],
+      [
+        [
+          "Token and window (UTC)",
+          "Transfers",
+          "Gross",
+          "Netted",
+          "Netted ÷ gross",
+          "Mints / burns"
+        ],
+        [
+          "NVDAon, December 3 00:00 – December 4 00:00",
+          "1,097",
+          "26,104.1 tokens (about $3.93M)",
+          "10,651.4 tokens (about $1.60M)",
+          "40.8%",
+          "5,250.1 / 5,734.2 tokens"
+        ],
+        [
+          "NVDAx, November 27 00:00 – December 4 00:00",
+          "686",
+          "14,292.5 tokens (about $2.15M)",
+          "5,262.7 tokens (about $0.79M)",
+          "36.8%",
+          "none logged"
+        ]
+      ],
+      [
+        [
+          "Measure",
+          "NVDAx (xStocks)",
+          "NVDAon (Ondo)"
+        ],
+        [
+          "Data label on page",
+          "December 2, 2026",
+          "December 5, 2026"
+        ],
+        [
+          "Circulating asset value, RWA.xyz",
+          "$77.43M",
+          "$35.27M"
+        ],
+        [
+          "24-hour venue volume",
+          "$15.97M",
+          "$3.78M"
+        ],
+        [
+          "−2% depth, sum of venue rows",
+          "$0.80M",
+          "$3.18M"
+        ],
+        [
+          "−2% depth ÷ value",
+          "1.0%",
+          "9.0%"
+        ],
+        [
+          "Share of −2% depth on one issuer-linked venue",
+          "12.3% (Kraken)",
+          "81.8% (Ondo Stocks)"
+        ],
+        [
+          "−2% depth outside that venue ÷ value",
+          "0.9%",
+          "1.6%"
+        ],
+        [
+          "Earlier read of the same pages: −2% depth ÷ value, and outside that venue",
+          "1.6%; 1.2% (label December 1)",
+          "3.8%; 1.6% (label December 4)"
+        ],
+        [
+          "30-day transfer volume ÷ 30, versus 24-hour venue volume",
+          "7.7 times",
+          "1.8 times"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 0,
+    "svgSha256": [],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 0,
+    "scriptSha256": []
+  },
   "bitcoin-at-the-50000-fault-line": {
     "text": "Market structure / BitcoinBitcoin at the $50,000 Fault LineEight declining weekly closes and a violent sell-off have brought Bitcoin to a critical threshold. The question is whether buyers can absorb the next wave of selling.December 4, 2026 · Historical market snapshot, 14:18 UTC Bitcoin was trading at 51,729.20 USDT on OKX at 14:18 UTC on December 4, after touching 50,100 in the preceding 24 hours. The number that attracts attention is 50,000. The number I find more revealing is 29.63%: the loss across the preceding 30 completed daily candles. The market did not arrive at this threshold in a single panic. It had already spent weeks losing ground. That distinction matters. A market can be deeply oversold and still be in a downtrend; it can also begin to recover while the larger trend remains bearish. What I want to know is not simply whether Bitcoin bounces, but whether the market can absorb further selling without surrendering another major price region. −29.63%30 completed daily bars3.65×Daily volume vs prior 20-bar average57.25%30-day realized volatility, annualized The breakdown started before the panic The weekly sequence is unusually clear in the selected observation window: eight completed closes fell successively from 83,902.10 to 59,982.70 USDT. The unfinished week then traded as low as 50,100, below the preceding weekly low of 57,300. The decline also carried price beneath both the 20- and 50-period simple moving averages on the weekly, daily, four-hour and hourly charts.Eight completed weekly closesOKX BTC-USDT spot · USDT · completed bars57,11264,52771,94279,35786,772Oct 5Oct 12Oct 19Oct 26Nov 2Nov 9Nov 16Nov 23View exact chart valuesPeriodClose (USDT)Oct 583,902.1Oct 1281,175.0Oct 1980,637.1Oct 2677,982.5Nov 276,074.8Nov 964,747.7Nov 1660,890.5Nov 2359,982.7 The last completed daily candle fell from roughly 59,702 to 54,680, on 37,366 BTC of spot volume, approximately 3.65 times the previous 20-day average. A drop of that size with a surge in turnover is consistent with a market undergoing substantial repricing. It is not, on its own, evidence that sellers have exhausted their inventory.The daily breakdownOKX BTC-USDT spot · USDT · completed bars53,91755,88657,85559,82461,793Nov 26Nov 27Nov 28Nov 29Nov 30Dec 1Dec 2Dec 3View exact chart valuesPeriodClose (USDT)Nov 2660,627.6Nov 2760,123.3Nov 2859,495.8Nov 2959,982.7Nov 3058,901.2Dec 161,030.4Dec 259,701.5Dec 354,679.5 The shorter intervals tell a more complicated story. After a low near 50,100, the hourly market recovered toward 52,000. By the 14:00 UTC close it was at 51,883.40, still marginally below the hourly 20-period average. The four-hour averages remained much further overhead. This is the sort of rebound that can look convincing in isolation and much less convincing in context.The intraday rebound attempt, December 4 (UTC close)OKX BTC-USDT spot · USDT · completed bars50,31950,78051,24151,70152,16207:0008:0009:0010:0011:0012:0013:0014:00View exact chart valuesPeriodClose (USDT)07:0051,475.708:0050,625.209:0051,176.610:0050,497.611:0051,259.712:0051,120.713:0051,983.514:0051,883.4 Completed-bar measurements as of December 4, 2026MeasureWeeklyDaily4-hour1-hourLast close59,98354,68051,12151,883SMA2073,48561,05457,12851,940SMA5073,90571,58758,85455,047ATR14 (simple)6,7663,6802,1961,053RV30 annualized46.82%57.25%112.83%159.74%Completed bars99999999 Prices and ATR in USDT. Daily and weekly bars retain the exchange’s UTC+8 calendar. Annualized volatility uses 30 returns at each respective frequency; these are different observation windows, not interchangeable forecasts. The shorter windows show much larger recent fluctuations. A rebound can be real without being a reversal. The difference lies in what happens after the first recovery. The liquidity illusion At 14:18:10 UTC, the OKX spot order book displayed a best bid of 51,636.10 and an ask of 51,636.20. A spread of just 0.10 USDT, or about 0.0194 basis points, sounds reassuring. But the price of the best quote is only one part of liquidity. The quantity behind it determines how much selling the market can absorb before the next price level comes into play. Five displayed levels on either sideOKX BTC-USDT · December 4, 14:18:10 UTC · price in USDT, quantity in BTC; bars scaled to 0.25 BTCBid priceBid BTCAsk BTCAsk price51,636.10.137295480.0814000051,636.251,629.70.000015010.2465611151,637.251,629.20.000010000.0000100051,637.551,627.60.037772120.0035191651,641.251,627.20.195756290.0000150051,641.3 Several of the adjacent price levels held almost negligible quantities. The top bid itself displayed about 0.137 BTC. That is not proof of a market-wide liquidity crisis: a single snapshot cannot reveal replenishment, hidden liquidity or competing venues. Nor does it establish the cost of a larger exit. It does illustrate why a narrow spread and deep, persistent liquidity are different things. During a sell-off, the second matters far more than the first. A quoted price can disappear as orders are cancelled, and displayed size is not a promise that it will still be available when an order arrives. The initial last trade and the later book midpoint were also different observations; they should not be treated as simultaneous quotes. Leverage has not told us who is winning The OKX BTC-USDT perpetual last traded at 51,691.30 around 14:18:02 UTC, approximately 7.33 basis points below the spot last trade observed two seconds later. That comparison is indicative, not an executable basis trade or a synchronized mark-index premium. Perpetual market observations, December 4, 2026MetricValueSpot last trade51,729.20 USDTPerpetual last trade51,691.30 USDTLast-price difference−7.33 bps (approx.)Open interest3,668,623 contractsOpen interest (BTC equivalent)36,686.23 BTCReported USD open interest$1.893 billionIndicative 8-hour funding+0.0069185%Reported settled funding+0.0035982%Indicative simple annualized funding+7.58%Reported premium−0.03433% Funding remained positive, meaning longs would pay shorts if the indicated rate applied at settlement. The annualized figure assumes that rate continues unchanged; it is not a realized return. Meanwhile, reported open interest was about 36,686 BTC, or $1.893 billion in venue-reported notional. That is an inventory of outstanding contracts, not a count of bullish bets. Every long has a corresponding short. The combination is compatible with continued demand for leveraged long exposure in a falling market. It does not prove that longs are crowded or that a liquidation cascade is imminent. To identify deleveraging, I would want to see changes in native-unit open interest alongside realized liquidation activity, funding and spot demand. A single OI observation cannot distinguish expanding leverage from contracting leverage. The same caution applies in reverse. A heavily bearish chart is not proof of a crowded short trade. If sellers become exhausted while shorts accumulate, a sharp recovery is entirely plausible. Neither side has earned the right to claim the positioning evidence as decisive. The institutional and macro narrative There are several plausible channels through which a sell-off can become self-reinforcing: institutional redemptions, weaker risk appetite, and leveraged positions forced to reduce exposure. They can occur together, but they are not the same mechanism. A fall in an ETF’s assets under management, for example, is not itself evidence of net redemptions; declining Bitcoin prices can produce the same accounting effect. The broader question of cryptographic security deserves the same discipline. A security warning, or market concern about the future of cryptography, is not evidence of a successful attack against Bitcoin. The distinction between a technological risk and an observed compromise is fundamental. I would not attribute the price decline to any one catalyst without evidence that separates the timing of the event from the wider market move. Institutional flow accounting, native-chain activity and options pricing would help distinguish forced selling from a change in long-term demand. The present observations do not establish those mechanisms. That is a meaningful boundary on the thesis, not a reason to substitute a more dramatic explanation. Where the market has to prove itself The initial spot trade sat about one-third of the way up the observed 24-hour range of 50,100 to 55,063.20. That leaves a substantial recovery distance before the market even regains the top of its most recent trading range. Position within the observed 24-hour rangeOKX BTC-USDT spot · 14:18:04 UTC, December 4 · reference trade 51,729.20 USDT50,10055,063.20 For me, the first test is the 52,750–52,850 region, followed by 54,680–55,100. Beyond that, the four-hour moving averages around 57,100–58,900 and the 59,980–61,100 area offer increasingly demanding tests of a recovery. These are reference regions derived from observed prices and averages, not confirmed resting liquidity or calibrated targets. Structural reference levels (USDT)ReferencePriceDaily SMA5071,587.0Daily SMA2061,054.0Last weekly close59,983.04-hour SMA2057,128.024-hour high55,063.2Recent hourly high52,750.5Reference trade51,729.2Observed low50,100.0 Below 50,000, I would not assign a precise next support level on this evidence. A round number is psychologically conspicuous; it is not an economic guarantee. A sustained move below it, followed by a failed recovery, would strengthen the continuation thesis. A reclaim of the breakdown region with persistent buying would weaken it. Three competing pathsThe following scenarios translate those observations into conditional tests across three horizons. They are not forecasts, trade instructions or probability estimates. Scenario horizon24 hours7 days30 daysShowing 24-hour scenarios. 24h conditional pathsPathConfirmationObservation zone (USDT)InvalidationRecoveryHourly closes above 52,850 and a successful retest.54,680–55,100Loss of 50,100.StabilizationRepeated rejection of both 50,100 and 52,850.50,100–52,850Sustained exit from range.ContinuationFour-hour close below 50,100 and failed recovery.Not establishedRecovery above 52,850.7d conditional pathsPathConfirmationObservation zone (USDT)InvalidationRecoveryFour-hour recovery above 55,100 and a higher low.57,100–58,900Failure to hold reclaimed region.StabilizationRepeated daily closes within breakdown range.50,100–55,100Daily acceptance outside range.ContinuationDaily close below 50,000 and failed retest.Not establishedSustained recovery above 55,100.30d conditional pathsPathConfirmationObservation zone (USDT)InvalidationRecoveryWeekly recovery toward 60,000 with daily higher highs and lows.59,980–61,100Renewed weekly lower low.StabilizationMultiweek consolidation without decisive breakout.50,100–61,100Confirmed weekly exit.ContinuationWeekly acceptance below 50,000.Not establishedReclaim 59,980–61,100 with improved spot demand.All three horizons are displayed because interactive selection requires JavaScript. Capital preservation is the harder question It is tempting to reduce the decision to an entry near 50,000 and an attractive upside target. That ignores the probability of reaching either level, the cost of getting out and the possibility of a discontinuous price move. Without a tested predictive edge, even an appealing nominal reward-to-risk ratio says very little about expected returns. The 30-day realized volatility measurement was 57.25% annualized, while the most recent 30 hourly returns implied 159.74% on the same annualized convention. Those figures measure different windows; the disparity illustrates how sharply the recent pace of movement had increased, not a precise prediction of tomorrow’s range. Hypothetical price shocksReference 51,729.20 USDT · arithmetic scenarios, not forecastsPrice shockStressed price (USDT)-30%36,210.44-20%41,383.36-10%46,556.28-5%49,142.74+0%51,729.20+10%56,902.12+20%62,075.04 To make the asymmetry of leverage tangible, consider a hypothetical linear exposure. A 10% adverse move on five times capital consumes half of initial capital before costs, and liquidation can intervene much sooner. The calculation below deliberately isolates the arithmetic from the much more complicated mechanics of actual margin accounts. Exposure stress calculatorIllustrative linear exposure only; no personal financial inputs are assumed or stored.Hypothetical capital (USDT)Exposure multiplier (1–10×)Adverse price move (1–40%)Assumed cost (0–200 bps)Notional (USDT)10,000.00Modeled loss (USDT)−1,030.00Capital loss10.3%Residual capital (USDT)8,970.00Loss = capital × multiplier × (adverse move / 100 + cost / 10,000). Costs are applied to initial notional. No maintenance margin, funding, nonlinear payoffs, collateral haircuts, or path-dependent liquidations. Actual liquidation may occur long before modeled capital reaches zero.The displayed example uses the default assumptions; editing the inputs requires JavaScript. Price shocks are only part of the risk. A tenfold spread widening, a 90% loss of displayed depth, a stablecoin depeg, an exchange halt or automatic deleveraging would change the practical ability to exit. These are hypothetical stresses, not observations from the December 4 session. Their relevance is that the worst price move and the worst execution conditions may occur together. A floor is an outcome, not a number My interpretation is that the observed bearish structure is well supported within the sampled market, while the next directional move is not. The daily and weekly trend, the volume surge and the elevated short-horizon volatility all deserve attention. None is independent proof that a profitable short remains available. Equally, the rebound from 50,100 is not enough to declare a bottom. What would change my view is a sustained recovery through the immediate breakdown regions, accompanied by evidence of spot demand and persistent liquidity. Alternatively, a sustained break of 50,000 with a failed recovery and corroborated selling would strengthen the continuation case. Until then, my analytical stance is to watch the market’s ability to absorb the next shock, rather than infer a directional edge from the last one. Bitcoin does not owe the market a floor at 50,000. The floor, if there is one, has to be earned by buyers willing and able to defend it. Evidence and measurement notesSource: OKX BTC-USDT spot and BTC-USDT-SWAP perpetual market observations, December 4, 2026. Initial spot ticker timestamp 14:18:04.967 UTC; perpetual ticker 14:18:02.819; order book 14:18:10.303; indicative funding 14:17:12.923; open interest 14:18:22.186. The spot ticker’s 24-hour change is calculated from its 52,970.80 opening reference (−2.34%). USDT is the native quotation currency; USD parity is not assumed. The figures are historical and venue-specific.Each timeframe uses 99 completed candles, with no missing intervals or basic OHLC inequality violations in those bounded samples. Daily bars open at 16:00 UTC; weekly bars open Sunday at 16:00 UTC. The most recent completed daily candle closed December 3 at 16:00 UTC; the most recent completed weekly candle closed November 29 at 16:00 UTC. Labels on daily and weekly charts use the native UTC+8 trading calendar. Returns are close-to-close; realized volatility is sample standard deviation of 30 log returns multiplied by the square root of annual periods (365 daily, 365/7 weekly, 2,190 four-hour, 8,760 hourly). ATR is the simple mean of 14 true ranges. Funding APR uses 1,095 eight-hour periods per year without compounding. No long-history volatility percentile or EMA200 is asserted. The technical observations are descriptive, not a validated trading model; the scenarios have not been calibrated out of sample. No market-wide liquidation, options, on-chain accumulation or ETF-flow estimate is asserted as verified fact.",
     "headings": [
