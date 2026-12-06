@@ -1,4 +1,722 @@
 {
+  "opcat-wbtc-hidden-liquidity-risk": {
+    "text": "Skip to articleIndependent Market Notes / Risk verificationOPCAT and the Limits of Locked LiquidityA Solana meme token with revoked authorities illustrates why a secure mint is not the same as a secure exit.By Bret Tousignant, Lead Quant Researcher · December 6, 2026 · Solana · Investigative analysis There is a comforting story in the microcap market: revoke the mint authority, burn the liquidity shares, and the danger is largely behind you. OPCAT offers a useful test of that story. Its reported token controls look reassuring, yet its trading history tells a very different tale. The primary PumpSwap pool opened on December 3, 2026. By the early hours of December 6, the token had already experienced a violent rally, a deep reversal and substantial net selling against its wrapped Bitcoin reserves. What interests me is not whether the token deserves a scam label. It is whether the mechanics usually cited as proof of safety actually protect the people who need to sell. My reading is that the most substantiated danger here is economic, not an identified administrative exploit. That distinction is important: a token can be difficult to freeze or inflate and still be difficult to exit at anything close to its quoted price. A secure mint is only half the story The asset is OP_CAT (OPCAT), paired with Wormhole-wrapped Bitcoin on Solana. Its name references Bitcoin’s OP_CAT opcode and BIP-347; that narrative does not establish an affiliation with Bitcoin developers or the bridge operator. Exact addresses matter because token names and tickers are not unique. Instrument identityOPCAT mintBJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCHPumpSwap poolGjTpwasQpHWQGCaCqG5V4WHfUWXxsWLD47giJ5qQVEHRWBTC mint3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh A December 5 RugSignal assessment of the Token-2022 mint reported revoked mint and freeze authorities, zero transfer fee, and no detected permanent delegate, transfer hook or pause authority. These are meaningful positives. They reduce the conventional risks of unauthorized issuance, frozen accounts and restrictive token-level transfer mechanics. They do not establish the security of every program or route involved in a swap. RugSignal and DexSheet also reported burned primary-pool LP shares. But there is a qualification: the reported outstanding LP mint supply was zero while internal pool LP accounting supply remained nonzero, and the global withdrawal function was enabled. Those observations can coexist. Without the historical burn and redemption records, I would describe the permanent protection claim as provisional rather than a settled fact. Other Meteora pools reportedly have different liquidity arrangements. Actual historical sells and a December 5 reported Jupiter route for a $500 sale argue against a blanket honeypot allegation. The reported price impact was approximately 2.2%, not a guaranteed fill. No current-slot execution result is established. The chart tells a harsher story At 05:26:07 UTC on December 6, the latest indexed trade was approximately $0.00025789, down 71.7% from the recorded intrabar high of $0.00091016. The same market snapshot reported $43,259 in pool liquidity, $584,692 of 24-hour volume and a 17.97% daily decline. An earlier DexScreener snapshot had reported roughly $40,000 in liquidity and a 32.19% daily decline; these are different snapshots, not interchangeable readings. OPCAT hourly closes in microdollars55 completed hourly bars, rising sharply from below 100 to a closing peak near 696, then falling to 225.48 microdollars.0200400600800Dec 3, 22:00Dec 6, 04:00 UTCHourly closing price, USD × 1,000,000. CoinGecko on-chain pool series, December 3–6, 2026. The opening partial hour and current unfinished hour are excluded. Values rounded for display.View chart data (55 hourly closes)Hour in sequenceUSD × 1,000,000191.942665229.581453334.557313425.969136528.751747632.703112719.222787818.688705923.7406371032.0677201128.4845591235.3154701339.9036161432.1923991546.1735771653.0203041791.28097918131.91255119103.23520820130.52054621222.90983022255.06273523394.61243924649.10393825520.33320526474.16011227330.08687728263.45493129322.14018330380.71736231360.38267032369.50026933556.74378534574.84237235696.11957836565.37312537541.69087538477.57093639513.39322940538.98458741555.44898442565.63157743631.64775144458.84752245385.12271346361.04783847391.10877548357.83007149351.54397650351.61351151279.45722152293.47776953210.38133954210.62876155225.478348 Risk measureResultHourly log-return sample volatility (54 returns)28.53%Maximum close-to-close drawdown−79.67%14-hour average true range (simple mean)$0.00011420ATR / last completed close50.65% These statistics use 55 complete hourly bars, from December 3 at 22:00 UTC to December 6 at 04:00 UTC. No gaps or invalid OHLCV relationships were detected within that series. Volatility is unannualized. The sample is too short to establish a durable trading edge, but the magnitude of the fluctuations is unmistakable. Daily turnover was 13.52 times reported liquidity. High turnover can be legitimate; it can also reflect repeated inventory recycling. It is not evidence, by itself, of artificial volume. More importantly, turnover is a measure of what already traded, not what can be sold next. The reserve is the real constraint The later pool snapshot reported about 85.33 million OPCAT and 0.47019730 WBTC, with the quote side valued at approximately $20,710. Total displayed liquidity includes both assets. The amount of wrapped Bitcoin available on the other side of the trade is far smaller than the headline market capitalization or fully diluted valuation. A December 5 decoded state report illustrates another complication. The raw WBTC vault balance was 0.68280866 WBTC; after reported accrued protocol and creator fees of 0.00000924 and 0.00010794 WBTC, the real withdrawal reserve was 0.68269148. The effective pricing reserve was reported as 0.71824690 WBTC. The difference is a virtual pricing adjustment, not additional withdrawable Bitcoin. Two reserve observations, not a reconciled ledgerDec 5, 14:02 UTC · raw vault: 0.68280866 WBTCDec 6, around 05:26 UTC · indexed reserve: 0.47019730 WBTCRugSignal decoded state and CoinGecko pool composition, respectively. The apparent decline is 31.14%; differing reserve definitions and observation times prevent treating it as a measured vault loss. Even if every primary LP share were irredeemable, selling OPCAT would still remove WBTC from the pool. The security of the LP position is a different proposition from the security of a trader’s exit. Liquidity can be locked while the value of the exit is disappearing. Concentration makes the distinction consequential RugSignal’s December 5 holder assessment aggregated 3,517 token accounts into 1,193 owner addresses. The ten largest qualifying owners held 30.94% of total mint supply; the next ten held another 14.51%. The largest qualifying owner held approximately 4.21%. Identified protocol custody was separated from these owner balances, but the percentage denominator remained total supply. Reported ownership distributionTop 10 qualifying owners30.94%Next 1014.51%Identified protocol custody6.47%Remaining unresolved owners48.08%Reported December 5, 14:01:55 UTC. Owner addresses are not necessarily independent economic entities. Using the reported supply of approximately 915.07 million, the top 20 represented roughly 416 million tokens. At the later sampled trade price, those balances would have a theoretical value of about $107,000 if unchanged. That is over five times the later quote-side reserve valuation. It is a mark-to-market comparison across dates, not a liquidation quote or proof that the holders intend to sell. There was no established common-funding pattern among the top ten in the supplied security assessment. That is useful counterevidence to a coordinated-wallet allegation, but it cannot prove economic independence. Indirect ownership and complete creator funding relationships remain unresolved. The apparent whale that may not be a whale The initial 100 indexed swaps, spanning roughly one hour ending at 05:26 UTC on December 6, were nearly balanced by USD notional: $4,244 in purchases and $4,116 in sales, despite 57 sells against 43 buys. The broader sample changed the picture. Gross native quote flow across two contiguous sampled batchesWindow (UTC)WBTC spent buyingWBTC received sellingDec 5, 16:15–20:071.273982331.40083367Dec 5, 20:07–Dec 6, 05:291.460348961.55723222Total2.734331292.95806589CoinGecko indexed pool swaps, 3,000 records, 1,500 in each batch. Exact endpoints: December 5, 16:15:48 UTC through December 6, 05:29:03 UTC. No within-batch duplicate record IDs or mismatched mint directions were reported. Completeness and cross-batch uniqueness were not independently established. The 3,000 records represent about $249,358 in gross turnover and $9,903 in net USD selling. More directly, sellers received 0.22373460 WBTC more than buyers spent. The scale is comparable to the apparent reserve decline, although it cannot be reconciled one-for-one without identical observation windows and complete balance records. One indexed sender, FHpcNSe6…92ng7wCT, was associated with 0.18656312 WBTC of net receipts across these two batches. That is 83.39% of the aggregate imbalance. At first glance, this looks like a single unusually influential seller. But the attribution is much less straightforward. A November 19 transaction indexed by Codex Scan, predating OPCAT’s launch, identifies two signers and a route through unrelated assets. Another signer was identified as the recipient of the purchased KFC tokens; the primary address received a separate 0.113421 USDC payment. PumpScan records also describe routing and fee-transfer activity involving the primary address. This is consistent with a trading intermediary, not necessarily a single beneficial owner. Why sender concentration is not owner concentrationTrader ATrader BTrader CPossible routing intermediaryFHpcNSe6…OPCAT/WBTC poolConceptual attribution model, not a reconstructed OPCAT transaction graph. Routed trades still affect reserves. Excluding that indexed address leaves 0.03717148 WBTC of net selling. This sensitivity check does not remove the actual impact of routed transactions; it shows how much the single-owner narrative depends on a potentially incorrect mapping. A signer, fee recipient, token-account owner and economic trader need not be the same entity. The possibility of large-holder distribution remains. One other sender, H6Ne6D…orqN, was provisionally matched by abbreviated address to a reported large holder. Full identity and synchronized balance changes remain unverified. The evidence is not sufficient to establish coordinated insider selling or wash trading. What an exit could cost To illustrate the economics, I use a deliberately simplified constant-product model with a $20,710.27 quote-reserve proxy. The calculation assumes a sale valued at the model’s initial marginal price, applies an assumed fee and holds other conditions fixed. Actual PumpSwap virtual reserve adjustments, routing, fee allocation, MEV and concurrent trades may materially alter the outcome. Hypothetical single-pool exit calculatorChange the inputs to explore modeled proceeds. This is not a swap quote or a trading interface.Sale mark value (USD)Remaining quote reserve100%50%25%Assumed fee (%)Proceeds$949.39Execution loss$50.61Execution discount5.06%Marginal price decline8.96%JavaScript is disabled. The static stress table below remains available.Formula: effective sale = Q × (1 − f); proceeds = R × effective sale / (R + effective sale). Marginal decline assumes effective input increases the modeled base reserve, excluding retained fee effects. Illustrative fee-free exit stress at full reference quote reserveSale markProceedsDiscount$100$1000.48%$500$4882.36%$1,000$9544.61%$2,500$2,23110.77%$5,000$4,02819.45%$10,000$6,74432.56%$20,000$10,17449.13%$50,000$14,64470.71% The lesson is not that this formula predicts an exact fill. It is that exit costs rise nonlinearly as a position becomes large relative to available quote liquidity. A nominal price multiplied by a token balance is not the same as an executable valuation. What would change my view A constructive interpretation would be that an initially speculative market is finding a new equilibrium. The short recent sample showed roughly balanced buying and selling, the reported token controls are favorable, and routed activity offers a credible alternative to the whale thesis. Sustained purchases across independently attributed traders and increasing real WBTC reserves would strengthen that case. The adverse interpretation is continued distribution into a shallow pool. The historical price regions around $0.000178–$0.000210 and $0.000279–$0.000297 are useful descriptive reference points, not validated support or resistance. A renewed collapse below the former region or sustained recovery through the latter would be observations to assess alongside native reserve movements—not standalone forecasts. Conditional price scenariosScenarioUSD priceChange from referenceSpeculative recovery$0.00039000+51.2%Major recovery$0.00063000+144.3%Historical high retest$0.00091016+252.9%Recent low retest$0.00017800-31.0%Earlier trading region$0.00010000-61.2%Deep capitulation$0.00003000-88.4%Hypothetical reference-price scenarios, no probabilities assigned, excluding execution costs. Reference $0.00025789, December 6, 05:26 UTC. The decisive evidence would be a complete finalized transaction history of the WBTC vault, separating swap movements from liquidity instructions, accrued fees and other changes, and matching each material swap to the actual token-account owner. A zero accounting residual would establish balance reconciliation, not beneficial ownership or intent by itself. That reconciliation is not established by the available evidence. Nor is the full inception-to-present swap history, historical creator-fee collection, common funding graph or fresh independent mint-state verification. No verified derivatives data was obtained, so funding, open interest and liquidation narratives are outside this analysis. The WBTC wrapper adds a separate bridge and backing dependency that has not been audited here. The verdict I regard OPCAT as a high-risk market, with medium confidence in the bounded economic-risk assessment and low confidence in complete security or insider attribution. The evidence supports extreme volatility, concentrated reported ownership and limited exit capacity. It does not establish a honeypot, a coordinated rug pull or a profitable directional opportunity. The temptation in small-token markets is to treat a reassuring security badge as the end of due diligence. I think it is better regarded as the beginning. The crucial question is not merely whether the mint is locked down, but whether there will be enough real value on the other side when holders decide to leave. Evidence and reading notesHistorical observations only; no live quotation is implied. Market and flow figures are from the dated CoinGecko on-chain pool and swap series and the supplied DexScreener snapshot. Token controls, holder distribution and decoded reserve state are attributed to December 5 RugSignal and DexSheet assessments; their exact report permalinks were not retained in the source record, so these remain reported findings. The chart and arithmetic are descriptive, not predictive validation.DexScreener pair · OPCAT mint · WBTC vault · Indexed routing example.Independent market research, not personalized financial advice.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "OPCAT and the Limits of Locked Liquidity"
+      },
+      {
+        "tag": "h2",
+        "text": "A secure mint is only half the story"
+      },
+      {
+        "tag": "h2",
+        "text": "The chart tells a harsher story"
+      },
+      {
+        "tag": "h2",
+        "text": "The reserve is the real constraint"
+      },
+      {
+        "tag": "h3",
+        "text": "Two reserve observations, not a reconciled ledger"
+      },
+      {
+        "tag": "h2",
+        "text": "Concentration makes the distinction consequential"
+      },
+      {
+        "tag": "h3",
+        "text": "Reported ownership distribution"
+      },
+      {
+        "tag": "h2",
+        "text": "The apparent whale that may not be a whale"
+      },
+      {
+        "tag": "h3",
+        "text": "Gross native quote flow across two contiguous sampled batches"
+      },
+      {
+        "tag": "h3",
+        "text": "Why sender concentration is not owner concentration"
+      },
+      {
+        "tag": "h2",
+        "text": "What an exit could cost"
+      },
+      {
+        "tag": "h3",
+        "text": "Hypothetical single-pool exit calculator"
+      },
+      {
+        "tag": "h2",
+        "text": "What would change my view"
+      },
+      {
+        "tag": "h3",
+        "text": "Conditional price scenarios"
+      },
+      {
+        "tag": "h2",
+        "text": "The verdict"
+      },
+      {
+        "tag": "h2",
+        "text": "Evidence and reading notes"
+      }
+    ],
+    "links": [
+      {
+        "href": "#main-content",
+        "text": "Skip to article"
+      },
+      {
+        "href": "https://solscan.io/token/BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH",
+        "text": "BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH"
+      },
+      {
+        "href": "https://dexscreener.com/solana/gjtpwasqphwqgcacqg5v4whfuwxxswld47gij5qqvehr",
+        "text": "GjTpwasQpHWQGCaCqG5V4WHfUWXxsWLD47giJ5qQVEHR"
+      },
+      {
+        "href": "https://solscan.io/token/3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+        "text": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh"
+      },
+      {
+        "href": "https://solscan.io/account/FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+        "text": "FHpcNSe6…92ng7wCT"
+      },
+      {
+        "href": "https://scan.codex.io/sol/tx/gfb64iVMGQ1hB3J2om5xTR59wErX1YWw5irpMdbQ5QngZteZTUNT3q3xKUFEonqUPUGhTCcJGBpsCP6Q9M5qu5C",
+        "text": "November 19 transaction indexed by Codex Scan"
+      },
+      {
+        "href": "https://solscan.io/account/2QCNgNwdJq95HF5DJqfrxrcJMCPzsehPa5RshmvkfhM3",
+        "text": "WBTC vault"
+      },
+      {
+        "href": "https://dexscreener.com/solana/gjtpwasqphwqgcacqg5v4whfuwxxswld47gij5qqvehr",
+        "text": "DexScreener pair"
+      },
+      {
+        "href": "https://solscan.io/token/BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH",
+        "text": "OPCAT mint"
+      },
+      {
+        "href": "https://solscan.io/account/2QCNgNwdJq95HF5DJqfrxrcJMCPzsehPa5RshmvkfhM3",
+        "text": "WBTC vault"
+      },
+      {
+        "href": "https://scan.codex.io/sol/tx/gfb64iVMGQ1hB3J2om5xTR59wErX1YWw5irpMdbQ5QngZteZTUNT3q3xKUFEonqUPUGhTCcJGBpsCP6Q9M5qu5C",
+        "text": "Indexed routing example"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Independent Market Notes / Risk verification"
+      },
+      {
+        "tag": "p",
+        "text": "A Solana meme token with revoked authorities illustrates why a secure mint is not the same as a secure exit."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher · December 6, 2026 · Solana · Investigative analysis"
+      },
+      {
+        "tag": "p",
+        "text": "There is a comforting story in the microcap market: revoke the mint authority, burn the liquidity shares, and the danger is largely behind you. OPCAT offers a useful test of that story. Its reported token controls look reassuring, yet its trading history tells a very different tale."
+      },
+      {
+        "tag": "p",
+        "text": "The primary PumpSwap pool opened on December 3, 2026. By the early hours of December 6, the token had already experienced a violent rally, a deep reversal and substantial net selling against its wrapped Bitcoin reserves. What interests me is not whether the token deserves a scam label. It is whether the mechanics usually cited as proof of safety actually protect the people who need to sell."
+      },
+      {
+        "tag": "p",
+        "text": "My reading is that the most substantiated danger here is economic, not an identified administrative exploit. That distinction is important: a token can be difficult to freeze or inflate and still be difficult to exit at anything close to its quoted price."
+      },
+      {
+        "tag": "p",
+        "text": "The asset is OP_CAT (OPCAT), paired with Wormhole-wrapped Bitcoin on Solana. Its name references Bitcoin’s OP_CAT opcode and BIP-347; that narrative does not establish an affiliation with Bitcoin developers or the bridge operator. Exact addresses matter because token names and tickers are not unique."
+      },
+      {
+        "tag": "caption",
+        "text": "Instrument identity"
+      },
+      {
+        "tag": "p",
+        "text": "A December 5 RugSignal assessment of the Token-2022 mint reported revoked mint and freeze authorities, zero transfer fee, and no detected permanent delegate, transfer hook or pause authority. These are meaningful positives. They reduce the conventional risks of unauthorized issuance, frozen accounts and restrictive token-level transfer mechanics. They do not establish the security of every program or route involved in a swap."
+      },
+      {
+        "tag": "p",
+        "text": "RugSignal and DexSheet also reported burned primary-pool LP shares. But there is a qualification: the reported outstanding LP mint supply was zero while internal pool LP accounting supply remained nonzero, and the global withdrawal function was enabled. Those observations can coexist. Without the historical burn and redemption records, I would describe the permanent protection claim as provisional rather than a settled fact. Other Meteora pools reportedly have different liquidity arrangements."
+      },
+      {
+        "tag": "p",
+        "text": "Actual historical sells and a December 5 reported Jupiter route for a $500 sale argue against a blanket honeypot allegation. The reported price impact was approximately 2.2%, not a guaranteed fill. No current-slot execution result is established."
+      },
+      {
+        "tag": "p",
+        "text": "At 05:26:07 UTC on December 6, the latest indexed trade was approximately $0.00025789, down 71.7% from the recorded intrabar high of $0.00091016. The same market snapshot reported $43,259 in pool liquidity, $584,692 of 24-hour volume and a 17.97% daily decline. An earlier DexScreener snapshot had reported roughly $40,000 in liquidity and a 32.19% daily decline; these are different snapshots, not interchangeable readings."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Hourly closing price, USD × 1,000,000. CoinGecko on-chain pool series, December 3–6, 2026. The opening partial hour and current unfinished hour are excluded. Values rounded for display."
+      },
+      {
+        "tag": "p",
+        "text": "These statistics use 55 complete hourly bars, from December 3 at 22:00 UTC to December 6 at 04:00 UTC. No gaps or invalid OHLCV relationships were detected within that series. Volatility is unannualized. The sample is too short to establish a durable trading edge, but the magnitude of the fluctuations is unmistakable."
+      },
+      {
+        "tag": "p",
+        "text": "Daily turnover was 13.52 times reported liquidity. High turnover can be legitimate; it can also reflect repeated inventory recycling. It is not evidence, by itself, of artificial volume. More importantly, turnover is a measure of what already traded, not what can be sold next."
+      },
+      {
+        "tag": "p",
+        "text": "The later pool snapshot reported about 85.33 million OPCAT and 0.47019730 WBTC, with the quote side valued at approximately $20,710. Total displayed liquidity includes both assets. The amount of wrapped Bitcoin available on the other side of the trade is far smaller than the headline market capitalization or fully diluted valuation."
+      },
+      {
+        "tag": "p",
+        "text": "A December 5 decoded state report illustrates another complication. The raw WBTC vault balance was 0.68280866 WBTC; after reported accrued protocol and creator fees of 0.00000924 and 0.00010794 WBTC, the real withdrawal reserve was 0.68269148. The effective pricing reserve was reported as 0.71824690 WBTC. The difference is a virtual pricing adjustment, not additional withdrawable Bitcoin."
+      },
+      {
+        "tag": "p",
+        "text": "Dec 5, 14:02 UTC · raw vault: 0.68280866 WBTC"
+      },
+      {
+        "tag": "p",
+        "text": "Dec 6, around 05:26 UTC · indexed reserve: 0.47019730 WBTC"
+      },
+      {
+        "tag": "figcaption",
+        "text": "RugSignal decoded state and CoinGecko pool composition, respectively. The apparent decline is 31.14%; differing reserve definitions and observation times prevent treating it as a measured vault loss."
+      },
+      {
+        "tag": "p",
+        "text": "Even if every primary LP share were irredeemable, selling OPCAT would still remove WBTC from the pool. The security of the LP position is a different proposition from the security of a trader’s exit."
+      },
+      {
+        "tag": "blockquote",
+        "text": "Liquidity can be locked while the value of the exit is disappearing."
+      },
+      {
+        "tag": "p",
+        "text": "RugSignal’s December 5 holder assessment aggregated 3,517 token accounts into 1,193 owner addresses. The ten largest qualifying owners held 30.94% of total mint supply; the next ten held another 14.51%. The largest qualifying owner held approximately 4.21%. Identified protocol custody was separated from these owner balances, but the percentage denominator remained total supply."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Reported December 5, 14:01:55 UTC. Owner addresses are not necessarily independent economic entities."
+      },
+      {
+        "tag": "p",
+        "text": "Using the reported supply of approximately 915.07 million, the top 20 represented roughly 416 million tokens. At the later sampled trade price, those balances would have a theoretical value of about $107,000 if unchanged. That is over five times the later quote-side reserve valuation. It is a mark-to-market comparison across dates, not a liquidation quote or proof that the holders intend to sell."
+      },
+      {
+        "tag": "p",
+        "text": "There was no established common-funding pattern among the top ten in the supplied security assessment. That is useful counterevidence to a coordinated-wallet allegation, but it cannot prove economic independence. Indirect ownership and complete creator funding relationships remain unresolved."
+      },
+      {
+        "tag": "p",
+        "text": "The initial 100 indexed swaps, spanning roughly one hour ending at 05:26 UTC on December 6, were nearly balanced by USD notional: $4,244 in purchases and $4,116 in sales, despite 57 sells against 43 buys. The broader sample changed the picture."
+      },
+      {
+        "tag": "figcaption",
+        "text": "CoinGecko indexed pool swaps, 3,000 records, 1,500 in each batch. Exact endpoints: December 5, 16:15:48 UTC through December 6, 05:29:03 UTC. No within-batch duplicate record IDs or mismatched mint directions were reported. Completeness and cross-batch uniqueness were not independently established."
+      },
+      {
+        "tag": "p",
+        "text": "The 3,000 records represent about $249,358 in gross turnover and $9,903 in net USD selling. More directly, sellers received 0.22373460 WBTC more than buyers spent. The scale is comparable to the apparent reserve decline, although it cannot be reconciled one-for-one without identical observation windows and complete balance records."
+      },
+      {
+        "tag": "p",
+        "text": "One indexed sender, FHpcNSe6…92ng7wCT, was associated with 0.18656312 WBTC of net receipts across these two batches. That is 83.39% of the aggregate imbalance. At first glance, this looks like a single unusually influential seller. But the attribution is much less straightforward."
+      },
+      {
+        "tag": "p",
+        "text": "A November 19 transaction indexed by Codex Scan, predating OPCAT’s launch, identifies two signers and a route through unrelated assets. Another signer was identified as the recipient of the purchased KFC tokens; the primary address received a separate 0.113421 USDC payment. PumpScan records also describe routing and fee-transfer activity involving the primary address. This is consistent with a trading intermediary, not necessarily a single beneficial owner."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Conceptual attribution model, not a reconstructed OPCAT transaction graph. Routed trades still affect reserves."
+      },
+      {
+        "tag": "p",
+        "text": "Excluding that indexed address leaves 0.03717148 WBTC of net selling. This sensitivity check does not remove the actual impact of routed transactions; it shows how much the single-owner narrative depends on a potentially incorrect mapping. A signer, fee recipient, token-account owner and economic trader need not be the same entity."
+      },
+      {
+        "tag": "p",
+        "text": "The possibility of large-holder distribution remains. One other sender, H6Ne6D…orqN, was provisionally matched by abbreviated address to a reported large holder. Full identity and synchronized balance changes remain unverified. The evidence is not sufficient to establish coordinated insider selling or wash trading."
+      },
+      {
+        "tag": "p",
+        "text": "To illustrate the economics, I use a deliberately simplified constant-product model with a $20,710.27 quote-reserve proxy. The calculation assumes a sale valued at the model’s initial marginal price, applies an assumed fee and holds other conditions fixed. Actual PumpSwap virtual reserve adjustments, routing, fee allocation, MEV and concurrent trades may materially alter the outcome."
+      },
+      {
+        "tag": "p",
+        "text": "Change the inputs to explore modeled proceeds. This is not a swap quote or a trading interface."
+      },
+      {
+        "tag": "p",
+        "text": "JavaScript is disabled. The static stress table below remains available."
+      },
+      {
+        "tag": "p",
+        "text": "Formula: effective sale = Q × (1 − f); proceeds = R × effective sale / (R + effective sale). Marginal decline assumes effective input increases the modeled base reserve, excluding retained fee effects."
+      },
+      {
+        "tag": "caption",
+        "text": "Illustrative fee-free exit stress at full reference quote reserve"
+      },
+      {
+        "tag": "p",
+        "text": "The lesson is not that this formula predicts an exact fill. It is that exit costs rise nonlinearly as a position becomes large relative to available quote liquidity. A nominal price multiplied by a token balance is not the same as an executable valuation."
+      },
+      {
+        "tag": "p",
+        "text": "A constructive interpretation would be that an initially speculative market is finding a new equilibrium. The short recent sample showed roughly balanced buying and selling, the reported token controls are favorable, and routed activity offers a credible alternative to the whale thesis. Sustained purchases across independently attributed traders and increasing real WBTC reserves would strengthen that case."
+      },
+      {
+        "tag": "p",
+        "text": "The adverse interpretation is continued distribution into a shallow pool. The historical price regions around $0.000178–$0.000210 and $0.000279–$0.000297 are useful descriptive reference points, not validated support or resistance. A renewed collapse below the former region or sustained recovery through the latter would be observations to assess alongside native reserve movements—not standalone forecasts."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Hypothetical reference-price scenarios, no probabilities assigned, excluding execution costs. Reference $0.00025789, December 6, 05:26 UTC."
+      },
+      {
+        "tag": "p",
+        "text": "The decisive evidence would be a complete finalized transaction history of the WBTC vault, separating swap movements from liquidity instructions, accrued fees and other changes, and matching each material swap to the actual token-account owner. A zero accounting residual would establish balance reconciliation, not beneficial ownership or intent by itself."
+      },
+      {
+        "tag": "p",
+        "text": "That reconciliation is not established by the available evidence. Nor is the full inception-to-present swap history, historical creator-fee collection, common funding graph or fresh independent mint-state verification. No verified derivatives data was obtained, so funding, open interest and liquidation narratives are outside this analysis. The WBTC wrapper adds a separate bridge and backing dependency that has not been audited here."
+      },
+      {
+        "tag": "p",
+        "text": "I regard OPCAT as a high-risk market, with medium confidence in the bounded economic-risk assessment and low confidence in complete security or insider attribution. The evidence supports extreme volatility, concentrated reported ownership and limited exit capacity. It does not establish a honeypot, a coordinated rug pull or a profitable directional opportunity."
+      },
+      {
+        "tag": "p",
+        "text": "The temptation in small-token markets is to treat a reassuring security badge as the end of due diligence. I think it is better regarded as the beginning. The crucial question is not merely whether the mint is locked down, but whether there will be enough real value on the other side when holders decide to leave."
+      },
+      {
+        "tag": "p",
+        "text": "Historical observations only; no live quotation is implied. Market and flow figures are from the dated CoinGecko on-chain pool and swap series and the supplied DexScreener snapshot. Token controls, holder distribution and decoded reserve state are attributed to December 5 RugSignal and DexSheet assessments; their exact report permalinks were not retained in the source record, so these remain reported findings. The chart and arithmetic are descriptive, not predictive validation."
+      },
+      {
+        "tag": "p",
+        "text": "DexScreener pair · OPCAT mint · WBTC vault · Indexed routing example."
+      },
+      {
+        "tag": "p",
+        "text": "Independent market research, not personalized financial advice."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "OPCAT mint",
+          "BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH"
+        ],
+        [
+          "PumpSwap pool",
+          "GjTpwasQpHWQGCaCqG5V4WHfUWXxsWLD47giJ5qQVEHR"
+        ],
+        [
+          "WBTC mint",
+          "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh"
+        ]
+      ],
+      [
+        [
+          "Hour in sequence",
+          "USD × 1,000,000"
+        ],
+        [
+          "1",
+          "91.942665"
+        ],
+        [
+          "2",
+          "29.581453"
+        ],
+        [
+          "3",
+          "34.557313"
+        ],
+        [
+          "4",
+          "25.969136"
+        ],
+        [
+          "5",
+          "28.751747"
+        ],
+        [
+          "6",
+          "32.703112"
+        ],
+        [
+          "7",
+          "19.222787"
+        ],
+        [
+          "8",
+          "18.688705"
+        ],
+        [
+          "9",
+          "23.740637"
+        ],
+        [
+          "10",
+          "32.067720"
+        ],
+        [
+          "11",
+          "28.484559"
+        ],
+        [
+          "12",
+          "35.315470"
+        ],
+        [
+          "13",
+          "39.903616"
+        ],
+        [
+          "14",
+          "32.192399"
+        ],
+        [
+          "15",
+          "46.173577"
+        ],
+        [
+          "16",
+          "53.020304"
+        ],
+        [
+          "17",
+          "91.280979"
+        ],
+        [
+          "18",
+          "131.912551"
+        ],
+        [
+          "19",
+          "103.235208"
+        ],
+        [
+          "20",
+          "130.520546"
+        ],
+        [
+          "21",
+          "222.909830"
+        ],
+        [
+          "22",
+          "255.062735"
+        ],
+        [
+          "23",
+          "394.612439"
+        ],
+        [
+          "24",
+          "649.103938"
+        ],
+        [
+          "25",
+          "520.333205"
+        ],
+        [
+          "26",
+          "474.160112"
+        ],
+        [
+          "27",
+          "330.086877"
+        ],
+        [
+          "28",
+          "263.454931"
+        ],
+        [
+          "29",
+          "322.140183"
+        ],
+        [
+          "30",
+          "380.717362"
+        ],
+        [
+          "31",
+          "360.382670"
+        ],
+        [
+          "32",
+          "369.500269"
+        ],
+        [
+          "33",
+          "556.743785"
+        ],
+        [
+          "34",
+          "574.842372"
+        ],
+        [
+          "35",
+          "696.119578"
+        ],
+        [
+          "36",
+          "565.373125"
+        ],
+        [
+          "37",
+          "541.690875"
+        ],
+        [
+          "38",
+          "477.570936"
+        ],
+        [
+          "39",
+          "513.393229"
+        ],
+        [
+          "40",
+          "538.984587"
+        ],
+        [
+          "41",
+          "555.448984"
+        ],
+        [
+          "42",
+          "565.631577"
+        ],
+        [
+          "43",
+          "631.647751"
+        ],
+        [
+          "44",
+          "458.847522"
+        ],
+        [
+          "45",
+          "385.122713"
+        ],
+        [
+          "46",
+          "361.047838"
+        ],
+        [
+          "47",
+          "391.108775"
+        ],
+        [
+          "48",
+          "357.830071"
+        ],
+        [
+          "49",
+          "351.543976"
+        ],
+        [
+          "50",
+          "351.613511"
+        ],
+        [
+          "51",
+          "279.457221"
+        ],
+        [
+          "52",
+          "293.477769"
+        ],
+        [
+          "53",
+          "210.381339"
+        ],
+        [
+          "54",
+          "210.628761"
+        ],
+        [
+          "55",
+          "225.478348"
+        ]
+      ],
+      [
+        [
+          "Risk measure",
+          "Result"
+        ],
+        [
+          "Hourly log-return sample volatility (54 returns)",
+          "28.53%"
+        ],
+        [
+          "Maximum close-to-close drawdown",
+          "−79.67%"
+        ],
+        [
+          "14-hour average true range (simple mean)",
+          "$0.00011420"
+        ],
+        [
+          "ATR / last completed close",
+          "50.65%"
+        ]
+      ],
+      [
+        [
+          "Top 10 qualifying owners",
+          "30.94%"
+        ],
+        [
+          "Next 10",
+          "14.51%"
+        ],
+        [
+          "Identified protocol custody",
+          "6.47%"
+        ],
+        [
+          "Remaining unresolved owners",
+          "48.08%"
+        ]
+      ],
+      [
+        [
+          "Window (UTC)",
+          "WBTC spent buying",
+          "WBTC received selling"
+        ],
+        [
+          "Dec 5, 16:15–20:07",
+          "1.27398233",
+          "1.40083367"
+        ],
+        [
+          "Dec 5, 20:07–Dec 6, 05:29",
+          "1.46034896",
+          "1.55723222"
+        ],
+        [
+          "Total",
+          "2.73433129",
+          "2.95806589"
+        ]
+      ],
+      [
+        [
+          "Sale mark",
+          "Proceeds",
+          "Discount"
+        ],
+        [
+          "$100",
+          "$100",
+          "0.48%"
+        ],
+        [
+          "$500",
+          "$488",
+          "2.36%"
+        ],
+        [
+          "$1,000",
+          "$954",
+          "4.61%"
+        ],
+        [
+          "$2,500",
+          "$2,231",
+          "10.77%"
+        ],
+        [
+          "$5,000",
+          "$4,028",
+          "19.45%"
+        ],
+        [
+          "$10,000",
+          "$6,744",
+          "32.56%"
+        ],
+        [
+          "$20,000",
+          "$10,174",
+          "49.13%"
+        ],
+        [
+          "$50,000",
+          "$14,644",
+          "70.71%"
+        ]
+      ],
+      [
+        [
+          "Scenario",
+          "USD price",
+          "Change from reference"
+        ],
+        [
+          "Speculative recovery",
+          "$0.00039000",
+          "+51.2%"
+        ],
+        [
+          "Major recovery",
+          "$0.00063000",
+          "+144.3%"
+        ],
+        [
+          "Historical high retest",
+          "$0.00091016",
+          "+252.9%"
+        ],
+        [
+          "Recent low retest",
+          "$0.00017800",
+          "-31.0%"
+        ],
+        [
+          "Earlier trading region",
+          "$0.00010000",
+          "-61.2%"
+        ],
+        [
+          "Deep capitulation",
+          "$0.00003000",
+          "-88.4%"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 3,
+    "svgSha256": [
+      "13ca6150f483a8c22809302b4845ae65902b8837e04cefe28de3fcb17e34ecee",
+      "fb99b745ddf1929527fc5998b1c18d90dfd69fb53d714a6da8f7015940b16e04",
+      "44a0da3d23b1e938a4583c53604bc6f02de54df23ad05836a5635763ac792f23"
+    ],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 1,
+    "scriptSha256": [
+      "845f2359bad92334f4a1c982181dc41c3367dca50ba32b3b00b770d2978108e2"
+    ]
+  },
   "pu55y-dormant-supply-two-second-exit": {
     "text": "Skip to article Risk verification · Solana · Launch forensics The Quiet 75%: How P=U55Y’s Dormant Supply Became a Two-Second Exit On December 5, 2026, most of a Solana meme token’s trading volume and three-quarters of its supply traced back to one funding network. That supply sat still for hours, and the stillness was the warning. Then 162 wallets sold in two seconds. By Bret Tousignant, Lead Quant Researcher December 5, 2026 · Times are Eastern (ET) · Every price, balance and liquidity figure is a historical reading from that day, not live data Illustration unavailable. The original image file is required at the referenced asset path.Editorial illustration. It depicts the article’s argument, not actual wallets, transactions or prices. Around 12:15 PM on December 5, 2026, I was watching a Solana meme token called P=U55Y print something close to a thousand percent. The pool’s own record puts the move at roughly 10.7 times its first trade: from about $0.0000479 at launch to a one-minute high near $0.000512 at 12:17 PM, less than an hour after the token existed. The chart looked like a crowd discovering something. The wallets told a different story. By early afternoon my working theory was that an organized network was quietly walking out the door, selling a little at a time into whoever was still buying. That theory turned out to be half right, and the half that was wrong is the more useful lesson. The network was real. The slow exit was not happening. Instead, roughly three-quarters of the token’s supply sat in wallets funded from a single hub, and it was not moving at all. At 6:47 PM, nearly all of it was sold in two seconds. My argument here is narrow, but I think it matters beyond one dead meme coin. In P=U55Y’s case, the absence of selling was itself the signal. Manufactured volume and manufactured holders built the look of a market on top of a thin pool, while the supply that mattered stayed parked. An exit that doesn’t show up as a slow bleed hasn’t necessarily been ruled out. It may simply not have started. 74.6%of supply in 165 wallets funded through one hub, confirmed by on-chain balances at about 2:44 PM ≈3%of pool volume from wallets with no traceable link to that network, launch to 2:19 PM 2 secondsfor 162 sales at 6:47 PM that emptied every watched wallet still holding tokens 372.08 SOLtaken from the pool across both sell waves; 2.22 SOL remained afterward A launch that passed the usual checks On the checks most traders run first, P=U55Y looked clean. It launched through pump.fun and moved to a PumpSwap pool, a path that burns the liquidity-provider tokens. The pool’s LP supply read zero, so there was no liquidity position anyone could pull. The mint and freeze authorities were both null, so nobody could print new tokens or freeze holders. The token is a Token-2022 mint whose only extensions are a metadata pointer and the metadata itself: no transfer hook, no transfer fee, no permanent delegate. RugCheck’s report listed no risks and detected no insider wallets. A scanner account posting on X at 11:45 AM called it “10/10 LOW RISK, No Bundle.” Every one of those statements was accurate, and none of them addressed the risk that played out. They describe what the contract can do. They say nothing about who owns the supply or who is generating the trades. The story wrapped around the token was thin from the start. The name riffed on a viral early-morning “rumour” post playing on the P versus NP problem, and copycats arrived almost instantly: a search the same day returned 34 pairs named P=U55Y or PU55Y, 29 of them on Solana, the first created within a minute of that post. This one came late. Its website domain was registered at 9:15 AM, about two hours and ten minutes before its pool existed, and its X account was created at 9:39 AM. The site’s visible page said the contract address was “TBA,” while a script on the same site already hard-coded this exact mint and pool. When I first read the site, it struck me as a lot of nonsense. That turned out to be the least of it. Promotion followed a tidy sequence. The token’s X account announced it was live at 11:39 AM. A DexScreener profile was paid for at 11:43 AM and a tenfold boost at 12:02 PM. Between 12:37 PM and 1:24 PM, a run of posts built from near-identical templates claimed “called early” gains measured from conflicting starting market caps, and a promotional post on X from a large account landed at 12:40 PM. The token’s own account also quote-posted a reply from a widely followed figure with a caption implying an endorsement that the reply itself does not make. Beyond the DexScreener orders, I can’t establish what was paid for. The timing and the templating are consistent with coordination. One hub, many hands The structure becomes visible when you follow the SOL instead of the token. In the transaction that created P=U55Y at 11:25:08 AM, a single wallet, HJXpep…, bought 792.7 million tokens, 79.3% of the original one-billion supply, for about 86.9 SOL. One second earlier, that wallet had received about 90.9 SOL from a hub wallet, Fpucq2…. The same slot held a second hub-funded purchase of about 110 million tokens, 11.1% of supply, for 97.4 SOL. The creator wallet was brand new, partly funded by the same hub, sold into the pool 19 seconds after launch and sent 0.69 SOL back to the hub a second after that. Then came the cluster. Between 11:26 and 11:30 AM, the hub sent roughly 37.5 SOL to each of 19 fresh wallets, 711.9 SOL in all. Each one bought within the same few minutes, and fourteen of them spent an identical 30.01 SOL. Together they took 38.2% of supply. At 11:31:31 to 11:31:33 AM, all 19 returned their unspent SOL to the hub inside a three-second window. Over the same minutes, the creation-transaction wallet sold out its 79% stake, finishing at 11:31:17 AM with about 1,232 SOL in gross proceeds, much of it paid by the cluster and by other wallets funded from the same network. The opening “demand” that lifted the price was, to a large extent, the network buying from itself. Downstream, the funding fans out. The launch hub fed a treasury-like wallet, DQr9PF…, which in turn funded a seller hub, eHfFs3…, and two micro-buy funders. eHfFs3 funded 401 wallets between 11:32:18 and 11:32:20 AM with about 4 to 4.7 SOL each, and 196 of the 200 largest net sellers after noon later sent SOL back to it. Starting around 11:51 AM, the micro-buy funders seeded thousands of throwaway wallets with roughly 0.02 or 0.08 SOL apiece. None of these links names a person, and common funding does not by itself prove common control. But batch timing measured in seconds, repeated identical amounts, a shared habit of leaving exactly 0.01 SOL behind, and SOL cycling back to the hubs make independent participants an implausible explanation, in my view. There is one more pattern worth stating carefully. Seconds before each of four earlier token launches that same day, at 8:56, 9:38, 10:18 and 10:47 AM, the same hub funded a similar pair of wallets, and in each case a wallet funded with about 90.9 SOL created and bought in the creation transaction. Three of those earlier tokens carried the same P=U55Y symbol and showed an identical top-buyer share. By the afternoon they were effectively dead, with market caps around $1,000 to $1,200. The funding pattern is on chain. That one operator ran all five launches is my inference. Who held P=U55Y at about 2:44 PM ET Share of P=U55Y supply by funding group, about 2:44 PM ET, December 5, 2026 The 19-wallet launch cluster held 32.05% and 146 other hub-funded wallets held 42.56%, together 74.6%, verified by on-chain balances. The eHfFs3-funded cohort held an estimated 18 to 19% by trade accounting. Everything else, including the pool and unlinked wallets, was roughly 6 to 7%. 32.05% 42.56% ≈18–19%* 165 hub-funded wallets: 74.6% of supply, verified on chain 19-wallet launch cluster 146 other hub-funded wallets eHfFs3-funded cohort Everything else * Estimated from the cohort's trading, not from balance checks. Segments are drawn to scale. Figure 1. Share of the 990.1 million-token supply by funding group. The two hub-funded groups (74.6% combined) are verified by token balances; the eHfFs3 cohort figure is estimated from its trading. Source: Solana token balances and pool swaps, December 5, 2026. That chart is the heart of the case. Top-holder lists showed 19 similar wallets with about 32% of supply, which was alarming enough. Following the funding, rather than ranking balances, roughly doubled the visible stack: another 146 hub-funded wallets held 42.56%, and the cohort funded by eHfFs3 held an estimated 18 to 19% more. Volume that mostly met itself By 2:19 PM the pool had processed 9,510 swaps worth about $398,000, from 6,603 signing wallets. Sorting every wallet by where its SOL came from produces a lopsided picture. The launch group accounted for 29.3% of volume, other hub-funded wallets 20.5%, the eHfFs3-funded cohort 46.1% and the dust wallets 1.0%. Wallets with no traceable link to the network contributed about 3%, roughly $11,800 from 303 wallets. Volume share versus wallet share, by funding group Share of P=U55Y pool volume versus share of trading wallets, by funding group, launch to 2:19 PM ET Launch group 29.3% of volume from 0.3% of wallets; other hub-funded 20.5% from 2.2%; eHfFs3 cohort 46.1% from 14.1%; dust wallets 1.0% of volume from 78.8% of wallets; wallets with no traceable link 3.0% of volume from 4.6% of wallets. Share of $398k volumeShare of 6,603 trading wallets Launch group 29.3% 0.3% (21 wallets) Other hub-funded 20.5% 2.2% (146 wallets) eHfFs3-funded cohort 46.1% 14.1% (928 wallets) Dust wallets 1.0% 78.8% (5,205 wallets) No traceable link 3.0% 4.6% (303 wallets) Groups assigned by where each wallet's SOL came from. 9,510 swaps, 11:25 AM–2:19 PM ET. Figure 2. Each group’s share of pool volume and of trading wallets, 11:25 AM to 2:19 PM ET. Source: all 9,510 swaps in the P=U55Y PumpSwap pool and the SOL transfers that funded each signing wallet. The dust wallets explain the holder count. They were 5,205 of the 6,603 trading wallets, 79%, yet they produced about 1% of volume and held under 1% of supply. Holders rose from 589 at 11:45 AM to around 4,000 by early afternoon, and RugCheck later listed 6,282. A DexScreener panel showing 4,920 buyers against 794 sellers reads like enthusiasm. Here it mostly measured how many wallets a script could create. In one sample of 243 buys, 147 were under a dollar and totaled about $58 between them. Estimating wash trading on an automated market maker takes some honesty about definitions, because pool swaps have no named counterparty. You can’t prove that a given buyer traded with a given seller. You can bound it. How much of P=U55Y’s $398k volume was artificial? Three bounds BoundDefinitionShare of volume FloorProvable self-trading: the same wallet bought and sold within 10 minutes≈15.8% CentralNetwork buys and sells offsetting each other within the same minute (an inference, not an observed counterparty)≈79% CeilingAll volume from wallets funded by the network≈97% Figure 3. Wash-share bounds, launch to 2:19 PM ET. Only the floor is provable trade by trade; the central figure depends on its definition. Wallets with no traceable link to the network supplied about 3% of volume and, on net, put about 36 SOL into the pool. I lean toward the central figure as the most honest single number, but the range is the finding. Even the floor is high for a token a few hours old, and the ceiling leaves almost nothing that looks like an independent market. Some figures that circulated about P=U55Y that afternoon don’t survive this kind of accounting. The claim that 79.3% of supply was bought in the first ten seconds checks out exactly: it was one wallet, in the creation transaction. The claims that five bot wallets produced 44% of volume and that 80% of volume was round-tripping do not reproduce from the full trade record. The top five wallets account for 24.5%, and round-trip shares range from 15.8% to 65.2% depending on the definition. A $6.6 million volume figure and a list of 50 “insider” wallets attached to P=U55Y in some discussion actually belonged to a sibling meme token, P=NIS. P=U55Y’s whole pool lifetime, up to mid-afternoon, was about $398,000. The afternoon the slow-exit theory failed An organized slow exit makes predictions, and that is what makes it testable. If insiders were bleeding out, tokens would leave the cluster wallets, either sold directly or shuffled to fresh wallets to be sold there. Linked wallets would be pulling more SOL out of the pool than they put in. And the selling would bunch up around the promotional bursts, when fresh buyers were arriving. Here is how each prediction fared against the record as of about 2:45 PM. Testing “an organized network doing a slow exit,” as of about 2:45 PM ET ClaimWhat would support itResult Sellers are linked to the launch hub or creatorFunding paths within three hops, plus shared destinations or batch timingSupported The network buys its own volume with micro-walletsMicro-buy funders traceable to the launch hubSupported Cluster tokens are moved to fresh wallets and sold thereCluster balances falling without pool sales; sellers holding tokens they never boughtNot supported Linked wallets are extracting SOL from the poolNetwork net SOL out of the pool greater than zeroNot supported (pool level) Selling concentrates in promotion wavesSell volume in those windows well above baselineNot supported Figure 4. The criteria were fixed before each result was examined. Network: yes. Slow exit: no. The reconciliation is unusually clean. The 19 cluster wallets bought 378.57 million tokens, sold 61.28 million, and held 317.29 million: zero left over, so nothing had been transferred out. For the other 146 hub-funded wallets, every balance matched the wallet’s own trading. Of the 174.6 million tokens sold after 12:15 PM, only about 0.3% exceeded what the sellers had themselves bought in the pool. People were selling tokens they had bought, not tokens delivered by insiders. The SOL ran the other way from what an exit predicts. The launch group was up about 935 SOL at the pool level, driven by that creation-transaction wallet’s sales. The rest of the network was down about 1,186 SOL. Net, the network had put roughly 251 SOL into the pool. HJXpep…’s windfall had been absorbed mostly by network-funded buyers, so the SOL largely circulated rather than leaving. The one cluster sale after 11:53 AM was small and telling. At 2:03:22 PM, wallet 3srqnD… sold 1.25 million tokens for 9.56 SOL, about 7% of its balance, and three seconds later the full 9.56 SOL went to the launch hub. It was the largest single net sale after noon. It was also the only one from the cluster. The 1:50 to 2:15 PM stretch, where the chart’s volume oscillator appeared to turn, was flat to slightly below average in dollar terms, and 91% of its sell flow came from the eHfFs3 cohort, the same churn that ran all session. So the honest midday conclusion was: organized network, yes; slow exit, no. Why the quiet was the warning This is where I think the analysis earns its keep. Set the dormant stack against the pool. At about 2:44 PM, 165 hub-funded wallets held 74.6% of supply, while the pool held roughly 374 SOL against about 49.7 million tokens. A constant-product pool keeps the product of its two reserves fixed, so selling T tokens into a pool holding B tokens and Q SOL returns Q × T ÷ (B + T). Plug in the cluster’s 317 million tokens and the answer is about 323 SOL, 86% of the pool’s SOL. Plug in the whole hub-funded stack, about 739 million tokens, and it is about 350 SOL, 94%. That arithmetic changes how you read the quiet. A slow bleed works against a holder this large: every partial sale lowers the price the remaining tokens can fetch, and in a thin pool that discount compounds quickly. A stack this concentrated, facing a pool this small, points toward one exit, all at once. Meanwhile the network kept the chart alive. It was a net buyer, the micro-buy script ran at a steady 130 to 143 tiny trades every five minutes, and between 1:26 and 2:48 PM the pool’s SOL side rose from 312.6 to 359.9 SOL while the price climbed about 25%, from $0.0003403 to $0.0004252. I want to be careful not to dress hindsight as foresight. At 2:45 PM the dormant stack was a capability, not an exit, and a capability is not an intention. But the shape of the risk had changed. The question was no longer whether the network was leaking. It was when, if ever, it would drain the pool. Illustrative: how much SOL does a dump take from a thin pool? Constant-product arithmetic only. It ignores swap fees and any other trades, and it is not a reconstruction of what happened. The defaults are the pool reserves at about 2:44 PM ET on December 5, 2026, and P=U55Y’s 990.1 million-token supply. Pool SOL reserve Pool token reserve (millions) Share of supply sold in one go: 74.60% Enter positive, finite pool reserves to calculate the result. Wave 1 size (4.31%) 19-wallet cluster (32.05%) All 165 wallets (74.60%) Tokens sold— SOL returned— Share of pool SOL taken— Price fall after the sale— SOL per 1% of supply— With scripts disabled: at the defaults, selling 32.05% of supply returns about 323 SOL (86% of pool SOL), and selling 74.60% returns about 350 SOL (94%). Two waves: 5:44 PM and 6:47 PM The stack held through 3:12 PM, when every balance was rechecked and nothing had moved since 2:44 PM. It held for another two and a half hours after that. At 5:44:44 PM, three of the 19 cluster wallets sold into the pool in the same second: 42,722,865 tokens, 4.31% of supply, for 194.37 SOL. Two of them sold their entire balances. Even within that single second the price decay is visible: the first sale fetched about 6.4 SOL per million tokens and the weakest about 2.9. Wave 1: three cluster wallets, 5:44:44 PM ET WalletTokens soldShare of supplySOL receivedNoteTransaction 3bWVWx…17.10 million1.73%109.00entire balanceView 67ha8a…17.06 million1.72%50.11entire balanceView ffkBzA…8.57 million0.87%35.26about half; the rest went at 6:47 PMView Figure 5. All three sales went directly into the P=U55Y PumpSwap pool. Total: 42,722,865 tokens (4.31%) for 194.37 SOL. At 6:47:22 PM the rest went. Across that second and the next, 162 more sales hit the pool. The remaining 16 cluster wallets emptied, the third wave-one wallet sold the rest of its balance, and all 145 of the other hub-funded wallets that still held tokens sold out. That was 695,933,630 tokens, 70.29% of supply, for just 177.71 SOL. In the first second, 95 sales took 153.5 SOL between them. In the second, 67 sales shared 24.3 SOL. Wave 2: what each of the 162 sales received SOL received per million tokens for each of the 162 wave-two sales, 6:47 PM ET, December 5, 2026 Sorted from best to worst price received. The best sale got about 2.09 SOL per million tokens; the worst got about 0.031. Most sales received well under 0.5 SOL per million tokens. 0 0.5 1 1.5 2 SOL per 1M tokens Best price receivedWorst price received Each bar is one sale (162 total), ordered by price received, not by confirmed position within the two seconds. Figure 6. SOL received per million tokens for each wave-two sale, 6:47:22–6:47:23 PM ET. The best got about 2.09 SOL per million tokens (example); the worst about 0.031 (example). Source: the 162 pool-sale transactions. Put the two waves side by side and the economics of the drain are stark. Wave one realized about 45.1 SOL for every 1% of supply sold. Wave two realized about 2.5 SOL per 1%. Combined, the 165 wallets sold 738,656,495 tokens, 74.60% of supply, for 372.08 SOL. The cluster’s 32.05% brought in 260.09 SOL. The other hub-funded wallets’ 42.56% brought in only 111.99 SOL, because so much of it sold after the pool was nearly dry. P=U55Y price, December 5, 2026 (ET) P=U55Y price in US dollars, December 5, 2026, Eastern time, logarithmic scale Price rose from about $0.0001 at launch to a peak near $0.0005 around 12:15 PM, drifted between roughly $0.00034 and $0.00047 through 2:48 PM, and was $0.000001143 at about 6:54 PM after two sell waves at 5:44 PM and 6:47 PM. No price readings are shown between 2:48 PM and 6:54 PM. $0.000001 $0.00001 $0.0001 $0.001 12 PM 1 PM 2 PM 3 PM 4 PM 5 PM 6 PM 7 PM No price readings in this record, 2:48–6:54 PM Wave 1, 5:44 PM Wave 2, 6:47 PM 12:17 PM one-minute high ≈ $0.000512 First pool print ≈ $0.0000479, 11:25 AM 2:48 PM: $0.0004252 ≈6:54 PM: $0.000001143 Line: 5-minute median swap price to 2:15 PM, then market-data readings to 2:48 PM. Log scale: each gridline is 10×. Figure 7. Pool swap prices from launch to 2:15 PM, DexScreener and GeckoTerminal readings to 2:48 PM, and one DexScreener reading at about 6:54 PM. Hatched area: no price readings in this record. Logarithmic scale, so the final drop is larger than it looks. By about 6:54 PM, DexScreener showed a price of $0.000001143 and a market cap of about $1,144, against $0.0004252 and $425,283 at 2:48 PM, a fall of about 99.7%. The pool’s SOL side was down to 2.22 SOL from 359.92. DexScreener’s total liquidity figure, about $1,243, mostly reflects the token side valued at its collapsed price. Its five-minute counter showed 1,228 sells and one buy. The 2:44 PM arithmetic had projected about 350 SOL for the full stack. The actual take was 372.08 SOL. The gap is not a contradiction. Since 372.08 SOL came out and 2.22 SOL remained, the pool must have taken in roughly 14 SOL more, net, after 2:48 PM, ignoring fees. Whatever happened in those three hours, the stack was sold into a pool that was, if anything, slightly fuller than at the midday check. What the record does not show The exit is documented. Several things around it are not, and they matter for anyone tempted to treat this as a solved case. Where the 372 SOL went. The proceeds landed in the selling wallets. Where they moved afterward has not been traced, so I can’t say whether they returned to the hubs, reached an exchange or went somewhere else. Who runs any of this. No wallet here is tied to an identity. The hubs’ upstream funding is only partly mapped; the treasury wallet received about 1,409 SOL from an address whose own source was not traced. Whether the network made money. On the arithmetic alone, 372 SOL more than offsets the roughly 251 SOL the network had put into the pool, net, by 2:19 PM. I can’t close that ledger. Trading between 2:19 PM and 5:44 PM isn’t in the accounting, the eHfFs3 cohort’s estimated 18 to 19% wasn’t part of the watched stack, and fees and promotion costs are unknown. Looked at alone, the 19-wallet cluster’s pool-side trading doesn’t even appear profitable: about 575 SOL in, about 537 SOL out across all its sales, before fees. That is why I distrust wallet-by-wallet accounting in a structure like this. The creation-transaction wallet alone took out about 1,232 SOL gross in its first six minutes. Why those times. Nothing in the record explains why the first wave came at 5:44 PM or the second at 6:47 PM. A small burn. About 9.9 million tokens of supply were burned (supply stood at 990.1 million against a one-billion launch figure), and the burner has not been identified. The strongest case against my reading I’d rather argue with this thesis myself than have someone else do it for me, so here are the best objections I can construct. Common funding is not common control Shared hubs and a shared 0.01 SOL leave-behind habit could come from shared launch tooling or a service acting for several clients, not one operator. That is a fair objection to the “one operator” inference, and I can’t rule it out. It doesn’t rescue the market, though. Sales from 162 wallets landing within two seconds required coordination by someone. Whether that was one person or a service acting for many, outside buyers faced the same thing. Maybe it was market-making Projects sometimes fund wallets to supply two-sided flow. Nothing disclosed any such arrangement here, and a market maker’s job is to keep a market functioning, not to liquidate its entire inventory into the pool in two seconds. I don’t find this persuasive, but it is the reading that would have been hardest to exclude at midday. The wash figures depend on definitions True. Only the 15.8% floor is provable trade by trade. The central 79% assumes that network buys and sells in the same minute offset each other. If you reject that assumption, the defensible claim shrinks to this: most volume came from network-funded wallets, and about 3% did not. Funding-based grouping can misclassify Wallets were grouped by funding paths within a few hops. A genuine trader who happened to receive SOL from a network-linked address could be misfiled as an insider, and network wallets funded through routes not followed could be misfiled as outsiders. The 3% outside share could therefore be somewhat too high or too low. It is hard to see it being large. This was not a “rug pull” in the narrow sense Liquidity was burned and no authority was abused. Nobody pulled the pool. Holders sold into it. I think the distinction matters, because it is exactly why contract-level checks came back clean. For the people left holding the token, the outcome looks the same. Hindsight flatters the midday read A dormant stack does not have to be sold. If those wallets had stayed idle while liquidity deepened, or turned out to belong to a disclosed party, the midday read would have been wrong. That the exit happened doesn’t prove the method predicts exits. It shows the method identified the right risk in this case. What this says about how tokens get screened The wider lesson is about which numbers deserve trust. Mint authority, freeze authority and LP burns tell you what a contract can do, and on launches like this one they are table stakes. Holder counts and buyer-to-seller ratios are cheap to manufacture. Here, the dust wallets’ combined net spending in the pool came to about 57 SOL, and it turned a few hundred real participants into a crowd of thousands. Volume can be produced the same way. Even insider detection that works from top-holder lists missed most of the stack: one scanner found zero insiders, and the top-twenty view showed 32% of supply where funding analysis found 74.6%. What held up was boring. It came from following the SOL into wallets, reconciling each wallet’s balance against its own trading, and setting the size of the stack against the depth of the pool. The warning signs were concrete: concentrated supply that doesn’t trade while volume stays busy, linked wallets that are net buyers rather than sellers, and a pool small enough that the stack can drain it in one go. None of these requires predicting intent. Together, they describe what a holder could do and what the pool could absorb. Where I land I came into the afternoon expecting to catch a network leaking out slowly. What the record showed was more disciplined than that, and more revealing: a market built to look busy, a supply built to sit still, and a pool kept just full enough to be worth emptying. My slow-exit theory was wrong in a way that pointed straight at the real risk. The number from December 5 that stays with me isn’t the thousand-percent candle. It’s how little 165 wallets holding three-quarters of the supply sold for nearly six hours, right up until they sold all of it. Timeline, December 5, 2026 (ET) Key events. On-chain times are to the second where available. Time (ET)Event Early morningA viral “rumour” post sparks the P=U55Y meme; dozens of copycat pairs follow, 29 on Solana. 8:56–10:47 AMThe same hub funds create-and-buy wallets for four earlier launches; three carry the P=U55Y symbol and are near-dead by afternoon. 9:15 AMThe project website’s domain is registered. 9:39 AMThe token’s X account is created. 11:25:08 AMToken and pool created; one hub-funded wallet buys 79.3% of supply in the creation transaction. 11:26–11:30 AMHub funds 19 cluster wallets (711.9 SOL); they buy 38.2% of supply. 11:31:17 AMCreation-transaction wallet finishes selling, about 1,232 SOL gross. 11:31:31–33 AMAll 19 cluster wallets return unspent SOL to the hub. 11:32:18–20 AMSeller hub eHfFs3 funds 401 wallets. 11:35–11:53 AMCluster sells 58.9 million tokens in 1–1.2 million-token clips, sweeping proceeds to the hub; then goes quiet. 11:39 AMToken’s X account posts that it is live. 11:43 AM / 12:02 PMDexScreener profile paid; tenfold boost paid. 12:15–12:17 PMPrice peaks, about 10.7× the first pool print. 12:37–1:24 PMWave of templated promotional posts; a large account’s promotional post at 12:40 PM. 2:03:22 PMOnly post-noon cluster sale: 1.25 million tokens for 9.56 SOL, swept to the hub three seconds later. ≈2:44 PM165 hub-funded wallets confirmed holding 74.6% of supply. 2:48 PMPrice $0.0004252; market cap $425,283; pool SOL side 359.92 SOL. 3:12 PMBalances rechecked; nothing has moved since 2:44 PM. 5:44:44 PMWave 1: three cluster wallets sell 4.31% of supply for 194.37 SOL. 6:47:22–23 PMWave 2: 162 sales, 70.29% of supply, for 177.71 SOL. ≈6:54 PMPrice $0.000001143; market cap about $1,144; pool SOL side 2.22 SOL. How the figures were built. Everything here comes from the public Solana record and public market pages: every swap in the P=U55Y pool from creation through 2:19 PM ET (9,510 swaps by 6,603 signing wallets); the SOL transfers that funded those wallets; token balances for the 165 hub-funded wallets checked at about 2:44 PM and again at 3:12 PM; and the 165 pool sales from those wallets between 5:44 PM and 6:47 PM. Market readings come from DexScreener and GeckoTerminal at the times stated. Funding links show common funding, not ownership. Wallet addresses are given as on-chain facts and do not identify any person. Sources All accessed December 5, 2026 (ET). The Solana explorer links show the primary on-chain records; market pages are aggregators that change over time and will not show the readings quoted above. Primary, on-chain: P=U55Y mint 4wTwrFaVzQbDPbnb3W68G9dA4YZBCURbt2QHEGPQpump, Token-2022, null mint and freeze authority. Primary, on-chain: PumpSwap pool 2hEL6YSTCoL8HCa8uSMY6TKPjAN5GQZY9UqSFGPZeYGt. Primary, on-chain: Creation transaction, 11:25:08 AM ET (79.3% buy by HJXpep…). Primary, on-chain: launch hub Fpucq2…; treasury wallet DQr9PF…; seller hub eHfFs3…. Primary, on-chain: 2:03 PM cluster sale transaction and sweep to the hub. Primary, on-chain: wave-one sales: 3bWVWx…, 67ha8a…, ffkBzA…; wave-two examples: best-priced sale, worst-priced sale. Aggregator: DexScreener, P=U55Y/SOL pair (price, market cap, liquidity, transaction counts, profile and boost orders). Aggregator: GeckoTerminal, P=U55Y/SOL pool (one-minute candles: first print and 12:17 PM high). Third-party scanner: RugCheck, P=U55Y report (no listed risks, zero detected insiders, holder count). Domain record: registration time for the project’s website domain from its public RDAP record (registrant redacted). This article analyzes public on-chain activity. It does not accuse any identified person of wrongdoing, and it makes no claim about anyone’s intent. Inferences are labeled as such. This is not financial advice. Microcap tokens can go to zero. Do your own research and never risk more than you can afford to lose.",
     "headings": [
