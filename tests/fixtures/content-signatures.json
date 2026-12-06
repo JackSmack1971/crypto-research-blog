@@ -1,4 +1,783 @@
 {
+  "pu55y-dormant-supply-two-second-exit": {
+    "text": "Skip to article Risk verification · Solana · Launch forensics The Quiet 75%: How P=U55Y’s Dormant Supply Became a Two-Second Exit On December 5, 2026, most of a Solana meme token’s trading volume and three-quarters of its supply traced back to one funding network. That supply sat still for hours, and the stillness was the warning. Then 162 wallets sold in two seconds. By Bret Tousignant, Lead Quant Researcher December 5, 2026 · Times are Eastern (ET) · Every price, balance and liquidity figure is a historical reading from that day, not live data Illustration unavailable. The original image file is required at the referenced asset path.Editorial illustration. It depicts the article’s argument, not actual wallets, transactions or prices. Around 12:15 PM on December 5, 2026, I was watching a Solana meme token called P=U55Y print something close to a thousand percent. The pool’s own record puts the move at roughly 10.7 times its first trade: from about $0.0000479 at launch to a one-minute high near $0.000512 at 12:17 PM, less than an hour after the token existed. The chart looked like a crowd discovering something. The wallets told a different story. By early afternoon my working theory was that an organized network was quietly walking out the door, selling a little at a time into whoever was still buying. That theory turned out to be half right, and the half that was wrong is the more useful lesson. The network was real. The slow exit was not happening. Instead, roughly three-quarters of the token’s supply sat in wallets funded from a single hub, and it was not moving at all. At 6:47 PM, nearly all of it was sold in two seconds. My argument here is narrow, but I think it matters beyond one dead meme coin. In P=U55Y’s case, the absence of selling was itself the signal. Manufactured volume and manufactured holders built the look of a market on top of a thin pool, while the supply that mattered stayed parked. An exit that doesn’t show up as a slow bleed hasn’t necessarily been ruled out. It may simply not have started. 74.6%of supply in 165 wallets funded through one hub, confirmed by on-chain balances at about 2:44 PM ≈3%of pool volume from wallets with no traceable link to that network, launch to 2:19 PM 2 secondsfor 162 sales at 6:47 PM that emptied every watched wallet still holding tokens 372.08 SOLtaken from the pool across both sell waves; 2.22 SOL remained afterward A launch that passed the usual checks On the checks most traders run first, P=U55Y looked clean. It launched through pump.fun and moved to a PumpSwap pool, a path that burns the liquidity-provider tokens. The pool’s LP supply read zero, so there was no liquidity position anyone could pull. The mint and freeze authorities were both null, so nobody could print new tokens or freeze holders. The token is a Token-2022 mint whose only extensions are a metadata pointer and the metadata itself: no transfer hook, no transfer fee, no permanent delegate. RugCheck’s report listed no risks and detected no insider wallets. A scanner account posting on X at 11:45 AM called it “10/10 LOW RISK, No Bundle.” Every one of those statements was accurate, and none of them addressed the risk that played out. They describe what the contract can do. They say nothing about who owns the supply or who is generating the trades. The story wrapped around the token was thin from the start. The name riffed on a viral early-morning “rumour” post playing on the P versus NP problem, and copycats arrived almost instantly: a search the same day returned 34 pairs named P=U55Y or PU55Y, 29 of them on Solana, the first created within a minute of that post. This one came late. Its website domain was registered at 9:15 AM, about two hours and ten minutes before its pool existed, and its X account was created at 9:39 AM. The site’s visible page said the contract address was “TBA,” while a script on the same site already hard-coded this exact mint and pool. When I first read the site, it struck me as a lot of nonsense. That turned out to be the least of it. Promotion followed a tidy sequence. The token’s X account announced it was live at 11:39 AM. A DexScreener profile was paid for at 11:43 AM and a tenfold boost at 12:02 PM. Between 12:37 PM and 1:24 PM, a run of posts built from near-identical templates claimed “called early” gains measured from conflicting starting market caps, and a promotional post on X from a large account landed at 12:40 PM. The token’s own account also quote-posted a reply from a widely followed figure with a caption implying an endorsement that the reply itself does not make. Beyond the DexScreener orders, I can’t establish what was paid for. The timing and the templating are consistent with coordination. One hub, many hands The structure becomes visible when you follow the SOL instead of the token. In the transaction that created P=U55Y at 11:25:08 AM, a single wallet, HJXpep…, bought 792.7 million tokens, 79.3% of the original one-billion supply, for about 86.9 SOL. One second earlier, that wallet had received about 90.9 SOL from a hub wallet, Fpucq2…. The same slot held a second hub-funded purchase of about 110 million tokens, 11.1% of supply, for 97.4 SOL. The creator wallet was brand new, partly funded by the same hub, sold into the pool 19 seconds after launch and sent 0.69 SOL back to the hub a second after that. Then came the cluster. Between 11:26 and 11:30 AM, the hub sent roughly 37.5 SOL to each of 19 fresh wallets, 711.9 SOL in all. Each one bought within the same few minutes, and fourteen of them spent an identical 30.01 SOL. Together they took 38.2% of supply. At 11:31:31 to 11:31:33 AM, all 19 returned their unspent SOL to the hub inside a three-second window. Over the same minutes, the creation-transaction wallet sold out its 79% stake, finishing at 11:31:17 AM with about 1,232 SOL in gross proceeds, much of it paid by the cluster and by other wallets funded from the same network. The opening “demand” that lifted the price was, to a large extent, the network buying from itself. Downstream, the funding fans out. The launch hub fed a treasury-like wallet, DQr9PF…, which in turn funded a seller hub, eHfFs3…, and two micro-buy funders. eHfFs3 funded 401 wallets between 11:32:18 and 11:32:20 AM with about 4 to 4.7 SOL each, and 196 of the 200 largest net sellers after noon later sent SOL back to it. Starting around 11:51 AM, the micro-buy funders seeded thousands of throwaway wallets with roughly 0.02 or 0.08 SOL apiece. None of these links names a person, and common funding does not by itself prove common control. But batch timing measured in seconds, repeated identical amounts, a shared habit of leaving exactly 0.01 SOL behind, and SOL cycling back to the hubs make independent participants an implausible explanation, in my view. There is one more pattern worth stating carefully. Seconds before each of four earlier token launches that same day, at 8:56, 9:38, 10:18 and 10:47 AM, the same hub funded a similar pair of wallets, and in each case a wallet funded with about 90.9 SOL created and bought in the creation transaction. Three of those earlier tokens carried the same P=U55Y symbol and showed an identical top-buyer share. By the afternoon they were effectively dead, with market caps around $1,000 to $1,200. The funding pattern is on chain. That one operator ran all five launches is my inference. Who held P=U55Y at about 2:44 PM ET Share of P=U55Y supply by funding group, about 2:44 PM ET, December 5, 2026 The 19-wallet launch cluster held 32.05% and 146 other hub-funded wallets held 42.56%, together 74.6%, verified by on-chain balances. The eHfFs3-funded cohort held an estimated 18 to 19% by trade accounting. Everything else, including the pool and unlinked wallets, was roughly 6 to 7%. 32.05% 42.56% ≈18–19%* 165 hub-funded wallets: 74.6% of supply, verified on chain 19-wallet launch cluster 146 other hub-funded wallets eHfFs3-funded cohort Everything else * Estimated from the cohort's trading, not from balance checks. Segments are drawn to scale. Figure 1. Share of the 990.1 million-token supply by funding group. The two hub-funded groups (74.6% combined) are verified by token balances; the eHfFs3 cohort figure is estimated from its trading. Source: Solana token balances and pool swaps, December 5, 2026. That chart is the heart of the case. Top-holder lists showed 19 similar wallets with about 32% of supply, which was alarming enough. Following the funding, rather than ranking balances, roughly doubled the visible stack: another 146 hub-funded wallets held 42.56%, and the cohort funded by eHfFs3 held an estimated 18 to 19% more. Volume that mostly met itself By 2:19 PM the pool had processed 9,510 swaps worth about $398,000, from 6,603 signing wallets. Sorting every wallet by where its SOL came from produces a lopsided picture. The launch group accounted for 29.3% of volume, other hub-funded wallets 20.5%, the eHfFs3-funded cohort 46.1% and the dust wallets 1.0%. Wallets with no traceable link to the network contributed about 3%, roughly $11,800 from 303 wallets. Volume share versus wallet share, by funding group Share of P=U55Y pool volume versus share of trading wallets, by funding group, launch to 2:19 PM ET Launch group 29.3% of volume from 0.3% of wallets; other hub-funded 20.5% from 2.2%; eHfFs3 cohort 46.1% from 14.1%; dust wallets 1.0% of volume from 78.8% of wallets; wallets with no traceable link 3.0% of volume from 4.6% of wallets. Share of $398k volumeShare of 6,603 trading wallets Launch group 29.3% 0.3% (21 wallets) Other hub-funded 20.5% 2.2% (146 wallets) eHfFs3-funded cohort 46.1% 14.1% (928 wallets) Dust wallets 1.0% 78.8% (5,205 wallets) No traceable link 3.0% 4.6% (303 wallets) Groups assigned by where each wallet's SOL came from. 9,510 swaps, 11:25 AM–2:19 PM ET. Figure 2. Each group’s share of pool volume and of trading wallets, 11:25 AM to 2:19 PM ET. Source: all 9,510 swaps in the P=U55Y PumpSwap pool and the SOL transfers that funded each signing wallet. The dust wallets explain the holder count. They were 5,205 of the 6,603 trading wallets, 79%, yet they produced about 1% of volume and held under 1% of supply. Holders rose from 589 at 11:45 AM to around 4,000 by early afternoon, and RugCheck later listed 6,282. A DexScreener panel showing 4,920 buyers against 794 sellers reads like enthusiasm. Here it mostly measured how many wallets a script could create. In one sample of 243 buys, 147 were under a dollar and totaled about $58 between them. Estimating wash trading on an automated market maker takes some honesty about definitions, because pool swaps have no named counterparty. You can’t prove that a given buyer traded with a given seller. You can bound it. How much of P=U55Y’s $398k volume was artificial? Three bounds BoundDefinitionShare of volume FloorProvable self-trading: the same wallet bought and sold within 10 minutes≈15.8% CentralNetwork buys and sells offsetting each other within the same minute (an inference, not an observed counterparty)≈79% CeilingAll volume from wallets funded by the network≈97% Figure 3. Wash-share bounds, launch to 2:19 PM ET. Only the floor is provable trade by trade; the central figure depends on its definition. Wallets with no traceable link to the network supplied about 3% of volume and, on net, put about 36 SOL into the pool. I lean toward the central figure as the most honest single number, but the range is the finding. Even the floor is high for a token a few hours old, and the ceiling leaves almost nothing that looks like an independent market. Some figures that circulated about P=U55Y that afternoon don’t survive this kind of accounting. The claim that 79.3% of supply was bought in the first ten seconds checks out exactly: it was one wallet, in the creation transaction. The claims that five bot wallets produced 44% of volume and that 80% of volume was round-tripping do not reproduce from the full trade record. The top five wallets account for 24.5%, and round-trip shares range from 15.8% to 65.2% depending on the definition. A $6.6 million volume figure and a list of 50 “insider” wallets attached to P=U55Y in some discussion actually belonged to a sibling meme token, P=NIS. P=U55Y’s whole pool lifetime, up to mid-afternoon, was about $398,000. The afternoon the slow-exit theory failed An organized slow exit makes predictions, and that is what makes it testable. If insiders were bleeding out, tokens would leave the cluster wallets, either sold directly or shuffled to fresh wallets to be sold there. Linked wallets would be pulling more SOL out of the pool than they put in. And the selling would bunch up around the promotional bursts, when fresh buyers were arriving. Here is how each prediction fared against the record as of about 2:45 PM. Testing “an organized network doing a slow exit,” as of about 2:45 PM ET ClaimWhat would support itResult Sellers are linked to the launch hub or creatorFunding paths within three hops, plus shared destinations or batch timingSupported The network buys its own volume with micro-walletsMicro-buy funders traceable to the launch hubSupported Cluster tokens are moved to fresh wallets and sold thereCluster balances falling without pool sales; sellers holding tokens they never boughtNot supported Linked wallets are extracting SOL from the poolNetwork net SOL out of the pool greater than zeroNot supported (pool level) Selling concentrates in promotion wavesSell volume in those windows well above baselineNot supported Figure 4. The criteria were fixed before each result was examined. Network: yes. Slow exit: no. The reconciliation is unusually clean. The 19 cluster wallets bought 378.57 million tokens, sold 61.28 million, and held 317.29 million: zero left over, so nothing had been transferred out. For the other 146 hub-funded wallets, every balance matched the wallet’s own trading. Of the 174.6 million tokens sold after 12:15 PM, only about 0.3% exceeded what the sellers had themselves bought in the pool. People were selling tokens they had bought, not tokens delivered by insiders. The SOL ran the other way from what an exit predicts. The launch group was up about 935 SOL at the pool level, driven by that creation-transaction wallet’s sales. The rest of the network was down about 1,186 SOL. Net, the network had put roughly 251 SOL into the pool. HJXpep…’s windfall had been absorbed mostly by network-funded buyers, so the SOL largely circulated rather than leaving. The one cluster sale after 11:53 AM was small and telling. At 2:03:22 PM, wallet 3srqnD… sold 1.25 million tokens for 9.56 SOL, about 7% of its balance, and three seconds later the full 9.56 SOL went to the launch hub. It was the largest single net sale after noon. It was also the only one from the cluster. The 1:50 to 2:15 PM stretch, where the chart’s volume oscillator appeared to turn, was flat to slightly below average in dollar terms, and 91% of its sell flow came from the eHfFs3 cohort, the same churn that ran all session. So the honest midday conclusion was: organized network, yes; slow exit, no. Why the quiet was the warning This is where I think the analysis earns its keep. Set the dormant stack against the pool. At about 2:44 PM, 165 hub-funded wallets held 74.6% of supply, while the pool held roughly 374 SOL against about 49.7 million tokens. A constant-product pool keeps the product of its two reserves fixed, so selling T tokens into a pool holding B tokens and Q SOL returns Q × T ÷ (B + T). Plug in the cluster’s 317 million tokens and the answer is about 323 SOL, 86% of the pool’s SOL. Plug in the whole hub-funded stack, about 739 million tokens, and it is about 350 SOL, 94%. That arithmetic changes how you read the quiet. A slow bleed works against a holder this large: every partial sale lowers the price the remaining tokens can fetch, and in a thin pool that discount compounds quickly. A stack this concentrated, facing a pool this small, points toward one exit, all at once. Meanwhile the network kept the chart alive. It was a net buyer, the micro-buy script ran at a steady 130 to 143 tiny trades every five minutes, and between 1:26 and 2:48 PM the pool’s SOL side rose from 312.6 to 359.9 SOL while the price climbed about 25%, from $0.0003403 to $0.0004252. I want to be careful not to dress hindsight as foresight. At 2:45 PM the dormant stack was a capability, not an exit, and a capability is not an intention. But the shape of the risk had changed. The question was no longer whether the network was leaking. It was when, if ever, it would drain the pool. Illustrative: how much SOL does a dump take from a thin pool? Constant-product arithmetic only. It ignores swap fees and any other trades, and it is not a reconstruction of what happened. The defaults are the pool reserves at about 2:44 PM ET on December 5, 2026, and P=U55Y’s 990.1 million-token supply. Pool SOL reserve Pool token reserve (millions) Share of supply sold in one go: 74.60% Enter positive, finite pool reserves to calculate the result. Wave 1 size (4.31%) 19-wallet cluster (32.05%) All 165 wallets (74.60%) Tokens sold— SOL returned— Share of pool SOL taken— Price fall after the sale— SOL per 1% of supply— With scripts disabled: at the defaults, selling 32.05% of supply returns about 323 SOL (86% of pool SOL), and selling 74.60% returns about 350 SOL (94%). Two waves: 5:44 PM and 6:47 PM The stack held through 3:12 PM, when every balance was rechecked and nothing had moved since 2:44 PM. It held for another two and a half hours after that. At 5:44:44 PM, three of the 19 cluster wallets sold into the pool in the same second: 42,722,865 tokens, 4.31% of supply, for 194.37 SOL. Two of them sold their entire balances. Even within that single second the price decay is visible: the first sale fetched about 6.4 SOL per million tokens and the weakest about 2.9. Wave 1: three cluster wallets, 5:44:44 PM ET WalletTokens soldShare of supplySOL receivedNoteTransaction 3bWVWx…17.10 million1.73%109.00entire balanceView 67ha8a…17.06 million1.72%50.11entire balanceView ffkBzA…8.57 million0.87%35.26about half; the rest went at 6:47 PMView Figure 5. All three sales went directly into the P=U55Y PumpSwap pool. Total: 42,722,865 tokens (4.31%) for 194.37 SOL. At 6:47:22 PM the rest went. Across that second and the next, 162 more sales hit the pool. The remaining 16 cluster wallets emptied, the third wave-one wallet sold the rest of its balance, and all 145 of the other hub-funded wallets that still held tokens sold out. That was 695,933,630 tokens, 70.29% of supply, for just 177.71 SOL. In the first second, 95 sales took 153.5 SOL between them. In the second, 67 sales shared 24.3 SOL. Wave 2: what each of the 162 sales received SOL received per million tokens for each of the 162 wave-two sales, 6:47 PM ET, December 5, 2026 Sorted from best to worst price received. The best sale got about 2.09 SOL per million tokens; the worst got about 0.031. Most sales received well under 0.5 SOL per million tokens. 0 0.5 1 1.5 2 SOL per 1M tokens Best price receivedWorst price received Each bar is one sale (162 total), ordered by price received, not by confirmed position within the two seconds. Figure 6. SOL received per million tokens for each wave-two sale, 6:47:22–6:47:23 PM ET. The best got about 2.09 SOL per million tokens (example); the worst about 0.031 (example). Source: the 162 pool-sale transactions. Put the two waves side by side and the economics of the drain are stark. Wave one realized about 45.1 SOL for every 1% of supply sold. Wave two realized about 2.5 SOL per 1%. Combined, the 165 wallets sold 738,656,495 tokens, 74.60% of supply, for 372.08 SOL. The cluster’s 32.05% brought in 260.09 SOL. The other hub-funded wallets’ 42.56% brought in only 111.99 SOL, because so much of it sold after the pool was nearly dry. P=U55Y price, December 5, 2026 (ET) P=U55Y price in US dollars, December 5, 2026, Eastern time, logarithmic scale Price rose from about $0.0001 at launch to a peak near $0.0005 around 12:15 PM, drifted between roughly $0.00034 and $0.00047 through 2:48 PM, and was $0.000001143 at about 6:54 PM after two sell waves at 5:44 PM and 6:47 PM. No price readings are shown between 2:48 PM and 6:54 PM. $0.000001 $0.00001 $0.0001 $0.001 12 PM 1 PM 2 PM 3 PM 4 PM 5 PM 6 PM 7 PM No price readings in this record, 2:48–6:54 PM Wave 1, 5:44 PM Wave 2, 6:47 PM 12:17 PM one-minute high ≈ $0.000512 First pool print ≈ $0.0000479, 11:25 AM 2:48 PM: $0.0004252 ≈6:54 PM: $0.000001143 Line: 5-minute median swap price to 2:15 PM, then market-data readings to 2:48 PM. Log scale: each gridline is 10×. Figure 7. Pool swap prices from launch to 2:15 PM, DexScreener and GeckoTerminal readings to 2:48 PM, and one DexScreener reading at about 6:54 PM. Hatched area: no price readings in this record. Logarithmic scale, so the final drop is larger than it looks. By about 6:54 PM, DexScreener showed a price of $0.000001143 and a market cap of about $1,144, against $0.0004252 and $425,283 at 2:48 PM, a fall of about 99.7%. The pool’s SOL side was down to 2.22 SOL from 359.92. DexScreener’s total liquidity figure, about $1,243, mostly reflects the token side valued at its collapsed price. Its five-minute counter showed 1,228 sells and one buy. The 2:44 PM arithmetic had projected about 350 SOL for the full stack. The actual take was 372.08 SOL. The gap is not a contradiction. Since 372.08 SOL came out and 2.22 SOL remained, the pool must have taken in roughly 14 SOL more, net, after 2:48 PM, ignoring fees. Whatever happened in those three hours, the stack was sold into a pool that was, if anything, slightly fuller than at the midday check. What the record does not show The exit is documented. Several things around it are not, and they matter for anyone tempted to treat this as a solved case. Where the 372 SOL went. The proceeds landed in the selling wallets. Where they moved afterward has not been traced, so I can’t say whether they returned to the hubs, reached an exchange or went somewhere else. Who runs any of this. No wallet here is tied to an identity. The hubs’ upstream funding is only partly mapped; the treasury wallet received about 1,409 SOL from an address whose own source was not traced. Whether the network made money. On the arithmetic alone, 372 SOL more than offsets the roughly 251 SOL the network had put into the pool, net, by 2:19 PM. I can’t close that ledger. Trading between 2:19 PM and 5:44 PM isn’t in the accounting, the eHfFs3 cohort’s estimated 18 to 19% wasn’t part of the watched stack, and fees and promotion costs are unknown. Looked at alone, the 19-wallet cluster’s pool-side trading doesn’t even appear profitable: about 575 SOL in, about 537 SOL out across all its sales, before fees. That is why I distrust wallet-by-wallet accounting in a structure like this. The creation-transaction wallet alone took out about 1,232 SOL gross in its first six minutes. Why those times. Nothing in the record explains why the first wave came at 5:44 PM or the second at 6:47 PM. A small burn. About 9.9 million tokens of supply were burned (supply stood at 990.1 million against a one-billion launch figure), and the burner has not been identified. The strongest case against my reading I’d rather argue with this thesis myself than have someone else do it for me, so here are the best objections I can construct. Common funding is not common control Shared hubs and a shared 0.01 SOL leave-behind habit could come from shared launch tooling or a service acting for several clients, not one operator. That is a fair objection to the “one operator” inference, and I can’t rule it out. It doesn’t rescue the market, though. Sales from 162 wallets landing within two seconds required coordination by someone. Whether that was one person or a service acting for many, outside buyers faced the same thing. Maybe it was market-making Projects sometimes fund wallets to supply two-sided flow. Nothing disclosed any such arrangement here, and a market maker’s job is to keep a market functioning, not to liquidate its entire inventory into the pool in two seconds. I don’t find this persuasive, but it is the reading that would have been hardest to exclude at midday. The wash figures depend on definitions True. Only the 15.8% floor is provable trade by trade. The central 79% assumes that network buys and sells in the same minute offset each other. If you reject that assumption, the defensible claim shrinks to this: most volume came from network-funded wallets, and about 3% did not. Funding-based grouping can misclassify Wallets were grouped by funding paths within a few hops. A genuine trader who happened to receive SOL from a network-linked address could be misfiled as an insider, and network wallets funded through routes not followed could be misfiled as outsiders. The 3% outside share could therefore be somewhat too high or too low. It is hard to see it being large. This was not a “rug pull” in the narrow sense Liquidity was burned and no authority was abused. Nobody pulled the pool. Holders sold into it. I think the distinction matters, because it is exactly why contract-level checks came back clean. For the people left holding the token, the outcome looks the same. Hindsight flatters the midday read A dormant stack does not have to be sold. If those wallets had stayed idle while liquidity deepened, or turned out to belong to a disclosed party, the midday read would have been wrong. That the exit happened doesn’t prove the method predicts exits. It shows the method identified the right risk in this case. What this says about how tokens get screened The wider lesson is about which numbers deserve trust. Mint authority, freeze authority and LP burns tell you what a contract can do, and on launches like this one they are table stakes. Holder counts and buyer-to-seller ratios are cheap to manufacture. Here, the dust wallets’ combined net spending in the pool came to about 57 SOL, and it turned a few hundred real participants into a crowd of thousands. Volume can be produced the same way. Even insider detection that works from top-holder lists missed most of the stack: one scanner found zero insiders, and the top-twenty view showed 32% of supply where funding analysis found 74.6%. What held up was boring. It came from following the SOL into wallets, reconciling each wallet’s balance against its own trading, and setting the size of the stack against the depth of the pool. The warning signs were concrete: concentrated supply that doesn’t trade while volume stays busy, linked wallets that are net buyers rather than sellers, and a pool small enough that the stack can drain it in one go. None of these requires predicting intent. Together, they describe what a holder could do and what the pool could absorb. Where I land I came into the afternoon expecting to catch a network leaking out slowly. What the record showed was more disciplined than that, and more revealing: a market built to look busy, a supply built to sit still, and a pool kept just full enough to be worth emptying. My slow-exit theory was wrong in a way that pointed straight at the real risk. The number from December 5 that stays with me isn’t the thousand-percent candle. It’s how little 165 wallets holding three-quarters of the supply sold for nearly six hours, right up until they sold all of it. Timeline, December 5, 2026 (ET) Key events. On-chain times are to the second where available. Time (ET)Event Early morningA viral “rumour” post sparks the P=U55Y meme; dozens of copycat pairs follow, 29 on Solana. 8:56–10:47 AMThe same hub funds create-and-buy wallets for four earlier launches; three carry the P=U55Y symbol and are near-dead by afternoon. 9:15 AMThe project website’s domain is registered. 9:39 AMThe token’s X account is created. 11:25:08 AMToken and pool created; one hub-funded wallet buys 79.3% of supply in the creation transaction. 11:26–11:30 AMHub funds 19 cluster wallets (711.9 SOL); they buy 38.2% of supply. 11:31:17 AMCreation-transaction wallet finishes selling, about 1,232 SOL gross. 11:31:31–33 AMAll 19 cluster wallets return unspent SOL to the hub. 11:32:18–20 AMSeller hub eHfFs3 funds 401 wallets. 11:35–11:53 AMCluster sells 58.9 million tokens in 1–1.2 million-token clips, sweeping proceeds to the hub; then goes quiet. 11:39 AMToken’s X account posts that it is live. 11:43 AM / 12:02 PMDexScreener profile paid; tenfold boost paid. 12:15–12:17 PMPrice peaks, about 10.7× the first pool print. 12:37–1:24 PMWave of templated promotional posts; a large account’s promotional post at 12:40 PM. 2:03:22 PMOnly post-noon cluster sale: 1.25 million tokens for 9.56 SOL, swept to the hub three seconds later. ≈2:44 PM165 hub-funded wallets confirmed holding 74.6% of supply. 2:48 PMPrice $0.0004252; market cap $425,283; pool SOL side 359.92 SOL. 3:12 PMBalances rechecked; nothing has moved since 2:44 PM. 5:44:44 PMWave 1: three cluster wallets sell 4.31% of supply for 194.37 SOL. 6:47:22–23 PMWave 2: 162 sales, 70.29% of supply, for 177.71 SOL. ≈6:54 PMPrice $0.000001143; market cap about $1,144; pool SOL side 2.22 SOL. How the figures were built. Everything here comes from the public Solana record and public market pages: every swap in the P=U55Y pool from creation through 2:19 PM ET (9,510 swaps by 6,603 signing wallets); the SOL transfers that funded those wallets; token balances for the 165 hub-funded wallets checked at about 2:44 PM and again at 3:12 PM; and the 165 pool sales from those wallets between 5:44 PM and 6:47 PM. Market readings come from DexScreener and GeckoTerminal at the times stated. Funding links show common funding, not ownership. Wallet addresses are given as on-chain facts and do not identify any person. Sources All accessed December 5, 2026 (ET). The Solana explorer links show the primary on-chain records; market pages are aggregators that change over time and will not show the readings quoted above. Primary, on-chain: P=U55Y mint 4wTwrFaVzQbDPbnb3W68G9dA4YZBCURbt2QHEGPQpump, Token-2022, null mint and freeze authority. Primary, on-chain: PumpSwap pool 2hEL6YSTCoL8HCa8uSMY6TKPjAN5GQZY9UqSFGPZeYGt. Primary, on-chain: Creation transaction, 11:25:08 AM ET (79.3% buy by HJXpep…). Primary, on-chain: launch hub Fpucq2…; treasury wallet DQr9PF…; seller hub eHfFs3…. Primary, on-chain: 2:03 PM cluster sale transaction and sweep to the hub. Primary, on-chain: wave-one sales: 3bWVWx…, 67ha8a…, ffkBzA…; wave-two examples: best-priced sale, worst-priced sale. Aggregator: DexScreener, P=U55Y/SOL pair (price, market cap, liquidity, transaction counts, profile and boost orders). Aggregator: GeckoTerminal, P=U55Y/SOL pool (one-minute candles: first print and 12:17 PM high). Third-party scanner: RugCheck, P=U55Y report (no listed risks, zero detected insiders, holder count). Domain record: registration time for the project’s website domain from its public RDAP record (registrant redacted). This article analyzes public on-chain activity. It does not accuse any identified person of wrongdoing, and it makes no claim about anyone’s intent. Inferences are labeled as such. This is not financial advice. Microcap tokens can go to zero. Do your own research and never risk more than you can afford to lose.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "The Quiet 75%: How P=U55Y’s Dormant Supply Became a Two-Second Exit"
+      },
+      {
+        "tag": "h2",
+        "text": "A launch that passed the usual checks"
+      },
+      {
+        "tag": "h2",
+        "text": "One hub, many hands"
+      },
+      {
+        "tag": "h3",
+        "text": "Who held P=U55Y at about 2:44 PM ET"
+      },
+      {
+        "tag": "h2",
+        "text": "Volume that mostly met itself"
+      },
+      {
+        "tag": "h3",
+        "text": "Volume share versus wallet share, by funding group"
+      },
+      {
+        "tag": "h2",
+        "text": "The afternoon the slow-exit theory failed"
+      },
+      {
+        "tag": "h2",
+        "text": "Why the quiet was the warning"
+      },
+      {
+        "tag": "h3",
+        "text": "Illustrative: how much SOL does a dump take from a thin pool?"
+      },
+      {
+        "tag": "h2",
+        "text": "Two waves: 5:44 PM and 6:47 PM"
+      },
+      {
+        "tag": "h3",
+        "text": "Wave 2: what each of the 162 sales received"
+      },
+      {
+        "tag": "h3",
+        "text": "P=U55Y price, December 5, 2026 (ET)"
+      },
+      {
+        "tag": "h2",
+        "text": "What the record does not show"
+      },
+      {
+        "tag": "h2",
+        "text": "The strongest case against my reading"
+      },
+      {
+        "tag": "h3",
+        "text": "Common funding is not common control"
+      },
+      {
+        "tag": "h3",
+        "text": "Maybe it was market-making"
+      },
+      {
+        "tag": "h3",
+        "text": "The wash figures depend on definitions"
+      },
+      {
+        "tag": "h3",
+        "text": "Funding-based grouping can misclassify"
+      },
+      {
+        "tag": "h3",
+        "text": "This was not a “rug pull” in the narrow sense"
+      },
+      {
+        "tag": "h3",
+        "text": "Hindsight flatters the midday read"
+      },
+      {
+        "tag": "h2",
+        "text": "What this says about how tokens get screened"
+      },
+      {
+        "tag": "h2",
+        "text": "Where I land"
+      },
+      {
+        "tag": "h2",
+        "text": "Timeline, December 5, 2026 (ET)"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources"
+      }
+    ],
+    "links": [
+      {
+        "href": "#main-content",
+        "text": "Skip to article"
+      },
+      {
+        "href": "https://solscan.io/tx/4HqcFUfpwJTzHLs49MHBgJo2MABbXkDrMeKaxwot41krvm9bpam6NpdvdCPocWJwQwwnfaPjjSQ73kPFj8wvH2D",
+        "text": "transaction that created P=U55Y"
+      },
+      {
+        "href": "https://solscan.io/account/HJXpepHiwE1GTNyzjMwWf46JHY1v5kf3F7iJjjyQUwwf",
+        "text": "HJXpep…"
+      },
+      {
+        "href": "https://solscan.io/account/Fpucq2CjD2wmHm4kVbBNxgmo6yJUTo63coPm3jTDqmNR",
+        "text": "Fpucq2…"
+      },
+      {
+        "href": "https://solscan.io/account/DQr9PFEyN9wpHEBkG2cTyBhGCn9Jo2c4LBFPZhy85VRx",
+        "text": "DQr9PF…"
+      },
+      {
+        "href": "https://solscan.io/account/eHfFs3aXY87tQLTGZHc4uTJ27XMp6iGvLGT77amyYV7",
+        "text": "eHfFs3…"
+      },
+      {
+        "href": "https://solscan.io/account/3srqnDsZpHgbWjHjBDbCs5MqA9EfouSFEnv36rBshJKs",
+        "text": "3srqnD…"
+      },
+      {
+        "href": "https://solscan.io/tx/4dhHaXWwKezCvzvF52vw8gtL8BaKdMW7VnkbaxpdyyQCNFgnSDtsLxV39VY5w9KyziCWRiMSJGfQ7hapcEeT5yTk",
+        "text": "sold 1.25 million tokens for 9.56 SOL"
+      },
+      {
+        "href": "https://solscan.io/tx/5xFvKB4Jx3KEFDDpJqeNXfpJVzfXjYXXcCTttW1gLjCiVrvFdYnJNrYcnPur5RL2G1ZET1yuEqGrnoEhYddb69EA",
+        "text": "three seconds later"
+      },
+      {
+        "href": "https://solscan.io/account/3bWVWxtVnrMWXqvStBVSRt5NSxSoSWUduxmqTrvqxBLk",
+        "text": "3bWVWx…"
+      },
+      {
+        "href": "https://solscan.io/tx/KDfSBfBbYpRmm1S1UGyAyUqBUKv4Pmb6HjoU6TyfrpWtZMGMPXVA1vpkBT7CrP96rXvTTifEgEeLKn2MAQQvWoj",
+        "text": "View"
+      },
+      {
+        "href": "https://solscan.io/account/67ha8aFfw5SDZUziu6DVLnTxw6gduwdYQfACz2qLnb4s",
+        "text": "67ha8a…"
+      },
+      {
+        "href": "https://solscan.io/tx/4CiJVFi22TXeMbdxczygNw43Rvc2zy9tmUKGcWvdb1rCabCDYpaYSd7mJr9W6snuhSW61a6P2fWctXauzLedCzCs",
+        "text": "View"
+      },
+      {
+        "href": "https://solscan.io/account/ffkBzAfcPQtjNEjKar8BLqe4CajzwkRF8tQhnvLjHST",
+        "text": "ffkBzA…"
+      },
+      {
+        "href": "https://solscan.io/tx/3s1Z5Bz3yawXXCM18Rd8sZxucwvh6KQ9JNPjxF3h9noHkjtfAoWK33rVzcm7nKmLreSPMQZ4PojbHshWYL1YXDih",
+        "text": "View"
+      },
+      {
+        "href": "https://solscan.io/tx/64SsnTSxkXJnEXNQ6zdUNTTpx6bQt4fbqQRzN3Eg18HZyVbu8esRGCEXGkWcaXLktDKPYj4hTaX46HTAA6qDdXxz",
+        "text": "example"
+      },
+      {
+        "href": "https://solscan.io/tx/3KyDQmhUJEoCzc3K6QXPEXBFBo2BAgraXftgDRQM2rQcMbC2Jnz9AiKn5uEm6hMwLyQUSn1PRYDYCHsNPCofGQjM",
+        "text": "example"
+      },
+      {
+        "href": "https://solscan.io/token/4wTwrFaVzQbDPbnb3W68G9dA4YZBCURbt2QHEGPQpump",
+        "text": "P=U55Y mint 4wTwrFaVzQbDPbnb3W68G9dA4YZBCURbt2QHEGPQpump"
+      },
+      {
+        "href": "https://solscan.io/account/2hEL6YSTCoL8HCa8uSMY6TKPjAN5GQZY9UqSFGPZeYGt",
+        "text": "PumpSwap pool 2hEL6YSTCoL8HCa8uSMY6TKPjAN5GQZY9UqSFGPZeYGt"
+      },
+      {
+        "href": "https://solscan.io/tx/4HqcFUfpwJTzHLs49MHBgJo2MABbXkDrMeKaxwot41krvm9bpam6NpdvdCPocWJwQwwnfaPjjSQ73kPFj8wvH2D",
+        "text": "Creation transaction, 11:25:08 AM ET"
+      },
+      {
+        "href": "https://solscan.io/account/HJXpepHiwE1GTNyzjMwWf46JHY1v5kf3F7iJjjyQUwwf",
+        "text": "HJXpep…"
+      },
+      {
+        "href": "https://solscan.io/account/Fpucq2CjD2wmHm4kVbBNxgmo6yJUTo63coPm3jTDqmNR",
+        "text": "Fpucq2…"
+      },
+      {
+        "href": "https://solscan.io/account/DQr9PFEyN9wpHEBkG2cTyBhGCn9Jo2c4LBFPZhy85VRx",
+        "text": "DQr9PF…"
+      },
+      {
+        "href": "https://solscan.io/account/eHfFs3aXY87tQLTGZHc4uTJ27XMp6iGvLGT77amyYV7",
+        "text": "eHfFs3…"
+      },
+      {
+        "href": "https://solscan.io/tx/4dhHaXWwKezCvzvF52vw8gtL8BaKdMW7VnkbaxpdyyQCNFgnSDtsLxV39VY5w9KyziCWRiMSJGfQ7hapcEeT5yTk",
+        "text": "transaction"
+      },
+      {
+        "href": "https://solscan.io/tx/5xFvKB4Jx3KEFDDpJqeNXfpJVzfXjYXXcCTttW1gLjCiVrvFdYnJNrYcnPur5RL2G1ZET1yuEqGrnoEhYddb69EA",
+        "text": "sweep to the hub"
+      },
+      {
+        "href": "https://solscan.io/tx/KDfSBfBbYpRmm1S1UGyAyUqBUKv4Pmb6HjoU6TyfrpWtZMGMPXVA1vpkBT7CrP96rXvTTifEgEeLKn2MAQQvWoj",
+        "text": "3bWVWx…"
+      },
+      {
+        "href": "https://solscan.io/tx/4CiJVFi22TXeMbdxczygNw43Rvc2zy9tmUKGcWvdb1rCabCDYpaYSd7mJr9W6snuhSW61a6P2fWctXauzLedCzCs",
+        "text": "67ha8a…"
+      },
+      {
+        "href": "https://solscan.io/tx/3s1Z5Bz3yawXXCM18Rd8sZxucwvh6KQ9JNPjxF3h9noHkjtfAoWK33rVzcm7nKmLreSPMQZ4PojbHshWYL1YXDih",
+        "text": "ffkBzA…"
+      },
+      {
+        "href": "https://solscan.io/tx/64SsnTSxkXJnEXNQ6zdUNTTpx6bQt4fbqQRzN3Eg18HZyVbu8esRGCEXGkWcaXLktDKPYj4hTaX46HTAA6qDdXxz",
+        "text": "best-priced sale"
+      },
+      {
+        "href": "https://solscan.io/tx/3KyDQmhUJEoCzc3K6QXPEXBFBo2BAgraXftgDRQM2rQcMbC2Jnz9AiKn5uEm6hMwLyQUSn1PRYDYCHsNPCofGQjM",
+        "text": "worst-priced sale"
+      },
+      {
+        "href": "https://dexscreener.com/solana/2hel6ystcol8hca8usmy6tkpjan5gqzy9uqsfgpzeygt",
+        "text": "DexScreener, P=U55Y/SOL pair"
+      },
+      {
+        "href": "https://www.geckoterminal.com/solana/pools/2hEL6YSTCoL8HCa8uSMY6TKPjAN5GQZY9UqSFGPZeYGt",
+        "text": "GeckoTerminal, P=U55Y/SOL pool"
+      },
+      {
+        "href": "https://rugcheck.xyz/tokens/4wTwrFaVzQbDPbnb3W68G9dA4YZBCURbt2QHEGPQpump",
+        "text": "RugCheck, P=U55Y report"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Risk verification · Solana · Launch forensics"
+      },
+      {
+        "tag": "p",
+        "text": "On December 5, 2026, most of a Solana meme token’s trading volume and three-quarters of its supply traced back to one funding network. That supply sat still for hours, and the stillness was the warning. Then 162 wallets sold in two seconds."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher"
+      },
+      {
+        "tag": "p",
+        "text": "December 5, 2026 · Times are Eastern (ET) · Every price, balance and liquidity figure is a historical reading from that day, not live data"
+      },
+      {
+        "tag": "p",
+        "text": "Illustration unavailable. The original image file is required at the referenced asset path."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Editorial illustration. It depicts the article’s argument, not actual wallets, transactions or prices."
+      },
+      {
+        "tag": "p",
+        "text": "Around 12:15 PM on December 5, 2026, I was watching a Solana meme token called P=U55Y print something close to a thousand percent. The pool’s own record puts the move at roughly 10.7 times its first trade: from about $0.0000479 at launch to a one-minute high near $0.000512 at 12:17 PM, less than an hour after the token existed. The chart looked like a crowd discovering something. The wallets told a different story."
+      },
+      {
+        "tag": "p",
+        "text": "By early afternoon my working theory was that an organized network was quietly walking out the door, selling a little at a time into whoever was still buying. That theory turned out to be half right, and the half that was wrong is the more useful lesson. The network was real. The slow exit was not happening. Instead, roughly three-quarters of the token’s supply sat in wallets funded from a single hub, and it was not moving at all. At 6:47 PM, nearly all of it was sold in two seconds."
+      },
+      {
+        "tag": "p",
+        "text": "My argument here is narrow, but I think it matters beyond one dead meme coin. In P=U55Y’s case, the absence of selling was itself the signal. Manufactured volume and manufactured holders built the look of a market on top of a thin pool, while the supply that mattered stayed parked. An exit that doesn’t show up as a slow bleed hasn’t necessarily been ruled out. It may simply not have started."
+      },
+      {
+        "tag": "p",
+        "text": "On the checks most traders run first, P=U55Y looked clean. It launched through pump.fun and moved to a PumpSwap pool, a path that burns the liquidity-provider tokens. The pool’s LP supply read zero, so there was no liquidity position anyone could pull. The mint and freeze authorities were both null, so nobody could print new tokens or freeze holders. The token is a Token-2022 mint whose only extensions are a metadata pointer and the metadata itself: no transfer hook, no transfer fee, no permanent delegate. RugCheck’s report listed no risks and detected no insider wallets. A scanner account posting on X at 11:45 AM called it “10/10 LOW RISK, No Bundle.”"
+      },
+      {
+        "tag": "p",
+        "text": "Every one of those statements was accurate, and none of them addressed the risk that played out. They describe what the contract can do. They say nothing about who owns the supply or who is generating the trades."
+      },
+      {
+        "tag": "p",
+        "text": "The story wrapped around the token was thin from the start. The name riffed on a viral early-morning “rumour” post playing on the P versus NP problem, and copycats arrived almost instantly: a search the same day returned 34 pairs named P=U55Y or PU55Y, 29 of them on Solana, the first created within a minute of that post. This one came late. Its website domain was registered at 9:15 AM, about two hours and ten minutes before its pool existed, and its X account was created at 9:39 AM. The site’s visible page said the contract address was “TBA,” while a script on the same site already hard-coded this exact mint and pool. When I first read the site, it struck me as a lot of nonsense. That turned out to be the least of it."
+      },
+      {
+        "tag": "p",
+        "text": "Promotion followed a tidy sequence. The token’s X account announced it was live at 11:39 AM. A DexScreener profile was paid for at 11:43 AM and a tenfold boost at 12:02 PM. Between 12:37 PM and 1:24 PM, a run of posts built from near-identical templates claimed “called early” gains measured from conflicting starting market caps, and a promotional post on X from a large account landed at 12:40 PM. The token’s own account also quote-posted a reply from a widely followed figure with a caption implying an endorsement that the reply itself does not make. Beyond the DexScreener orders, I can’t establish what was paid for. The timing and the templating are consistent with coordination."
+      },
+      {
+        "tag": "p",
+        "text": "The structure becomes visible when you follow the SOL instead of the token."
+      },
+      {
+        "tag": "p",
+        "text": "In the transaction that created P=U55Y at 11:25:08 AM, a single wallet, HJXpep…, bought 792.7 million tokens, 79.3% of the original one-billion supply, for about 86.9 SOL. One second earlier, that wallet had received about 90.9 SOL from a hub wallet, Fpucq2…. The same slot held a second hub-funded purchase of about 110 million tokens, 11.1% of supply, for 97.4 SOL. The creator wallet was brand new, partly funded by the same hub, sold into the pool 19 seconds after launch and sent 0.69 SOL back to the hub a second after that."
+      },
+      {
+        "tag": "p",
+        "text": "Then came the cluster. Between 11:26 and 11:30 AM, the hub sent roughly 37.5 SOL to each of 19 fresh wallets, 711.9 SOL in all. Each one bought within the same few minutes, and fourteen of them spent an identical 30.01 SOL. Together they took 38.2% of supply. At 11:31:31 to 11:31:33 AM, all 19 returned their unspent SOL to the hub inside a three-second window. Over the same minutes, the creation-transaction wallet sold out its 79% stake, finishing at 11:31:17 AM with about 1,232 SOL in gross proceeds, much of it paid by the cluster and by other wallets funded from the same network."
+      },
+      {
+        "tag": "p",
+        "text": "The opening “demand” that lifted the price was, to a large extent, the network buying from itself."
+      },
+      {
+        "tag": "p",
+        "text": "Downstream, the funding fans out. The launch hub fed a treasury-like wallet, DQr9PF…, which in turn funded a seller hub, eHfFs3…, and two micro-buy funders. eHfFs3 funded 401 wallets between 11:32:18 and 11:32:20 AM with about 4 to 4.7 SOL each, and 196 of the 200 largest net sellers after noon later sent SOL back to it. Starting around 11:51 AM, the micro-buy funders seeded thousands of throwaway wallets with roughly 0.02 or 0.08 SOL apiece."
+      },
+      {
+        "tag": "p",
+        "text": "None of these links names a person, and common funding does not by itself prove common control. But batch timing measured in seconds, repeated identical amounts, a shared habit of leaving exactly 0.01 SOL behind, and SOL cycling back to the hubs make independent participants an implausible explanation, in my view."
+      },
+      {
+        "tag": "p",
+        "text": "There is one more pattern worth stating carefully. Seconds before each of four earlier token launches that same day, at 8:56, 9:38, 10:18 and 10:47 AM, the same hub funded a similar pair of wallets, and in each case a wallet funded with about 90.9 SOL created and bought in the creation transaction. Three of those earlier tokens carried the same P=U55Y symbol and showed an identical top-buyer share. By the afternoon they were effectively dead, with market caps around $1,000 to $1,200. The funding pattern is on chain. That one operator ran all five launches is my inference."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Figure 1. Share of the 990.1 million-token supply by funding group. The two hub-funded groups (74.6% combined) are verified by token balances; the eHfFs3 cohort figure is estimated from its trading. Source: Solana token balances and pool swaps, December 5, 2026."
+      },
+      {
+        "tag": "p",
+        "text": "That chart is the heart of the case. Top-holder lists showed 19 similar wallets with about 32% of supply, which was alarming enough. Following the funding, rather than ranking balances, roughly doubled the visible stack: another 146 hub-funded wallets held 42.56%, and the cohort funded by eHfFs3 held an estimated 18 to 19% more."
+      },
+      {
+        "tag": "p",
+        "text": "By 2:19 PM the pool had processed 9,510 swaps worth about $398,000, from 6,603 signing wallets. Sorting every wallet by where its SOL came from produces a lopsided picture. The launch group accounted for 29.3% of volume, other hub-funded wallets 20.5%, the eHfFs3-funded cohort 46.1% and the dust wallets 1.0%. Wallets with no traceable link to the network contributed about 3%, roughly $11,800 from 303 wallets."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Figure 2. Each group’s share of pool volume and of trading wallets, 11:25 AM to 2:19 PM ET. Source: all 9,510 swaps in the P=U55Y PumpSwap pool and the SOL transfers that funded each signing wallet."
+      },
+      {
+        "tag": "p",
+        "text": "The dust wallets explain the holder count. They were 5,205 of the 6,603 trading wallets, 79%, yet they produced about 1% of volume and held under 1% of supply. Holders rose from 589 at 11:45 AM to around 4,000 by early afternoon, and RugCheck later listed 6,282. A DexScreener panel showing 4,920 buyers against 794 sellers reads like enthusiasm. Here it mostly measured how many wallets a script could create. In one sample of 243 buys, 147 were under a dollar and totaled about $58 between them."
+      },
+      {
+        "tag": "p",
+        "text": "Estimating wash trading on an automated market maker takes some honesty about definitions, because pool swaps have no named counterparty. You can’t prove that a given buyer traded with a given seller. You can bound it."
+      },
+      {
+        "tag": "caption",
+        "text": "How much of P=U55Y’s $398k volume was artificial? Three bounds"
+      },
+      {
+        "tag": "figcaption",
+        "text": "Figure 3. Wash-share bounds, launch to 2:19 PM ET. Only the floor is provable trade by trade; the central figure depends on its definition. Wallets with no traceable link to the network supplied about 3% of volume and, on net, put about 36 SOL into the pool."
+      },
+      {
+        "tag": "p",
+        "text": "I lean toward the central figure as the most honest single number, but the range is the finding. Even the floor is high for a token a few hours old, and the ceiling leaves almost nothing that looks like an independent market."
+      },
+      {
+        "tag": "p",
+        "text": "Some figures that circulated about P=U55Y that afternoon don’t survive this kind of accounting. The claim that 79.3% of supply was bought in the first ten seconds checks out exactly: it was one wallet, in the creation transaction. The claims that five bot wallets produced 44% of volume and that 80% of volume was round-tripping do not reproduce from the full trade record. The top five wallets account for 24.5%, and round-trip shares range from 15.8% to 65.2% depending on the definition. A $6.6 million volume figure and a list of 50 “insider” wallets attached to P=U55Y in some discussion actually belonged to a sibling meme token, P=NIS. P=U55Y’s whole pool lifetime, up to mid-afternoon, was about $398,000."
+      },
+      {
+        "tag": "p",
+        "text": "An organized slow exit makes predictions, and that is what makes it testable. If insiders were bleeding out, tokens would leave the cluster wallets, either sold directly or shuffled to fresh wallets to be sold there. Linked wallets would be pulling more SOL out of the pool than they put in. And the selling would bunch up around the promotional bursts, when fresh buyers were arriving. Here is how each prediction fared against the record as of about 2:45 PM."
+      },
+      {
+        "tag": "caption",
+        "text": "Testing “an organized network doing a slow exit,” as of about 2:45 PM ET"
+      },
+      {
+        "tag": "figcaption",
+        "text": "Figure 4. The criteria were fixed before each result was examined. Network: yes. Slow exit: no."
+      },
+      {
+        "tag": "p",
+        "text": "The reconciliation is unusually clean. The 19 cluster wallets bought 378.57 million tokens, sold 61.28 million, and held 317.29 million: zero left over, so nothing had been transferred out. For the other 146 hub-funded wallets, every balance matched the wallet’s own trading. Of the 174.6 million tokens sold after 12:15 PM, only about 0.3% exceeded what the sellers had themselves bought in the pool. People were selling tokens they had bought, not tokens delivered by insiders."
+      },
+      {
+        "tag": "p",
+        "text": "The SOL ran the other way from what an exit predicts. The launch group was up about 935 SOL at the pool level, driven by that creation-transaction wallet’s sales. The rest of the network was down about 1,186 SOL. Net, the network had put roughly 251 SOL into the pool. HJXpep…’s windfall had been absorbed mostly by network-funded buyers, so the SOL largely circulated rather than leaving."
+      },
+      {
+        "tag": "p",
+        "text": "The one cluster sale after 11:53 AM was small and telling. At 2:03:22 PM, wallet 3srqnD… sold 1.25 million tokens for 9.56 SOL, about 7% of its balance, and three seconds later the full 9.56 SOL went to the launch hub. It was the largest single net sale after noon. It was also the only one from the cluster. The 1:50 to 2:15 PM stretch, where the chart’s volume oscillator appeared to turn, was flat to slightly below average in dollar terms, and 91% of its sell flow came from the eHfFs3 cohort, the same churn that ran all session."
+      },
+      {
+        "tag": "p",
+        "text": "So the honest midday conclusion was: organized network, yes; slow exit, no."
+      },
+      {
+        "tag": "p",
+        "text": "This is where I think the analysis earns its keep. Set the dormant stack against the pool. At about 2:44 PM, 165 hub-funded wallets held 74.6% of supply, while the pool held roughly 374 SOL against about 49.7 million tokens. A constant-product pool keeps the product of its two reserves fixed, so selling T tokens into a pool holding B tokens and Q SOL returns Q × T ÷ (B + T). Plug in the cluster’s 317 million tokens and the answer is about 323 SOL, 86% of the pool’s SOL. Plug in the whole hub-funded stack, about 739 million tokens, and it is about 350 SOL, 94%."
+      },
+      {
+        "tag": "p",
+        "text": "That arithmetic changes how you read the quiet. A slow bleed works against a holder this large: every partial sale lowers the price the remaining tokens can fetch, and in a thin pool that discount compounds quickly. A stack this concentrated, facing a pool this small, points toward one exit, all at once. Meanwhile the network kept the chart alive. It was a net buyer, the micro-buy script ran at a steady 130 to 143 tiny trades every five minutes, and between 1:26 and 2:48 PM the pool’s SOL side rose from 312.6 to 359.9 SOL while the price climbed about 25%, from $0.0003403 to $0.0004252."
+      },
+      {
+        "tag": "p",
+        "text": "I want to be careful not to dress hindsight as foresight. At 2:45 PM the dormant stack was a capability, not an exit, and a capability is not an intention. But the shape of the risk had changed. The question was no longer whether the network was leaking. It was when, if ever, it would drain the pool."
+      },
+      {
+        "tag": "p",
+        "text": "Constant-product arithmetic only. It ignores swap fees and any other trades, and it is not a reconstruction of what happened. The defaults are the pool reserves at about 2:44 PM ET on December 5, 2026, and P=U55Y’s 990.1 million-token supply."
+      },
+      {
+        "tag": "p",
+        "text": "Enter positive, finite pool reserves to calculate the result."
+      },
+      {
+        "tag": "p",
+        "text": "With scripts disabled: at the defaults, selling 32.05% of supply returns about 323 SOL (86% of pool SOL), and selling 74.60% returns about 350 SOL (94%)."
+      },
+      {
+        "tag": "p",
+        "text": "The stack held through 3:12 PM, when every balance was rechecked and nothing had moved since 2:44 PM. It held for another two and a half hours after that."
+      },
+      {
+        "tag": "p",
+        "text": "At 5:44:44 PM, three of the 19 cluster wallets sold into the pool in the same second: 42,722,865 tokens, 4.31% of supply, for 194.37 SOL. Two of them sold their entire balances. Even within that single second the price decay is visible: the first sale fetched about 6.4 SOL per million tokens and the weakest about 2.9."
+      },
+      {
+        "tag": "caption",
+        "text": "Wave 1: three cluster wallets, 5:44:44 PM ET"
+      },
+      {
+        "tag": "figcaption",
+        "text": "Figure 5. All three sales went directly into the P=U55Y PumpSwap pool. Total: 42,722,865 tokens (4.31%) for 194.37 SOL."
+      },
+      {
+        "tag": "p",
+        "text": "At 6:47:22 PM the rest went. Across that second and the next, 162 more sales hit the pool. The remaining 16 cluster wallets emptied, the third wave-one wallet sold the rest of its balance, and all 145 of the other hub-funded wallets that still held tokens sold out. That was 695,933,630 tokens, 70.29% of supply, for just 177.71 SOL. In the first second, 95 sales took 153.5 SOL between them. In the second, 67 sales shared 24.3 SOL."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Figure 6. SOL received per million tokens for each wave-two sale, 6:47:22–6:47:23 PM ET. The best got about 2.09 SOL per million tokens (example); the worst about 0.031 (example). Source: the 162 pool-sale transactions."
+      },
+      {
+        "tag": "p",
+        "text": "Put the two waves side by side and the economics of the drain are stark. Wave one realized about 45.1 SOL for every 1% of supply sold. Wave two realized about 2.5 SOL per 1%. Combined, the 165 wallets sold 738,656,495 tokens, 74.60% of supply, for 372.08 SOL. The cluster’s 32.05% brought in 260.09 SOL. The other hub-funded wallets’ 42.56% brought in only 111.99 SOL, because so much of it sold after the pool was nearly dry."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Figure 7. Pool swap prices from launch to 2:15 PM, DexScreener and GeckoTerminal readings to 2:48 PM, and one DexScreener reading at about 6:54 PM. Hatched area: no price readings in this record. Logarithmic scale, so the final drop is larger than it looks."
+      },
+      {
+        "tag": "p",
+        "text": "By about 6:54 PM, DexScreener showed a price of $0.000001143 and a market cap of about $1,144, against $0.0004252 and $425,283 at 2:48 PM, a fall of about 99.7%. The pool’s SOL side was down to 2.22 SOL from 359.92. DexScreener’s total liquidity figure, about $1,243, mostly reflects the token side valued at its collapsed price. Its five-minute counter showed 1,228 sells and one buy."
+      },
+      {
+        "tag": "p",
+        "text": "The 2:44 PM arithmetic had projected about 350 SOL for the full stack. The actual take was 372.08 SOL. The gap is not a contradiction. Since 372.08 SOL came out and 2.22 SOL remained, the pool must have taken in roughly 14 SOL more, net, after 2:48 PM, ignoring fees. Whatever happened in those three hours, the stack was sold into a pool that was, if anything, slightly fuller than at the midday check."
+      },
+      {
+        "tag": "p",
+        "text": "The exit is documented. Several things around it are not, and they matter for anyone tempted to treat this as a solved case."
+      },
+      {
+        "tag": "li",
+        "text": "Where the 372 SOL went. The proceeds landed in the selling wallets. Where they moved afterward has not been traced, so I can’t say whether they returned to the hubs, reached an exchange or went somewhere else."
+      },
+      {
+        "tag": "li",
+        "text": "Who runs any of this. No wallet here is tied to an identity. The hubs’ upstream funding is only partly mapped; the treasury wallet received about 1,409 SOL from an address whose own source was not traced."
+      },
+      {
+        "tag": "li",
+        "text": "Whether the network made money. On the arithmetic alone, 372 SOL more than offsets the roughly 251 SOL the network had put into the pool, net, by 2:19 PM. I can’t close that ledger. Trading between 2:19 PM and 5:44 PM isn’t in the accounting, the eHfFs3 cohort’s estimated 18 to 19% wasn’t part of the watched stack, and fees and promotion costs are unknown. Looked at alone, the 19-wallet cluster’s pool-side trading doesn’t even appear profitable: about 575 SOL in, about 537 SOL out across all its sales, before fees. That is why I distrust wallet-by-wallet accounting in a structure like this. The creation-transaction wallet alone took out about 1,232 SOL gross in its first six minutes."
+      },
+      {
+        "tag": "li",
+        "text": "Why those times. Nothing in the record explains why the first wave came at 5:44 PM or the second at 6:47 PM."
+      },
+      {
+        "tag": "li",
+        "text": "A small burn. About 9.9 million tokens of supply were burned (supply stood at 990.1 million against a one-billion launch figure), and the burner has not been identified."
+      },
+      {
+        "tag": "p",
+        "text": "I’d rather argue with this thesis myself than have someone else do it for me, so here are the best objections I can construct."
+      },
+      {
+        "tag": "p",
+        "text": "Shared hubs and a shared 0.01 SOL leave-behind habit could come from shared launch tooling or a service acting for several clients, not one operator. That is a fair objection to the “one operator” inference, and I can’t rule it out. It doesn’t rescue the market, though. Sales from 162 wallets landing within two seconds required coordination by someone. Whether that was one person or a service acting for many, outside buyers faced the same thing."
+      },
+      {
+        "tag": "p",
+        "text": "Projects sometimes fund wallets to supply two-sided flow. Nothing disclosed any such arrangement here, and a market maker’s job is to keep a market functioning, not to liquidate its entire inventory into the pool in two seconds. I don’t find this persuasive, but it is the reading that would have been hardest to exclude at midday."
+      },
+      {
+        "tag": "p",
+        "text": "True. Only the 15.8% floor is provable trade by trade. The central 79% assumes that network buys and sells in the same minute offset each other. If you reject that assumption, the defensible claim shrinks to this: most volume came from network-funded wallets, and about 3% did not."
+      },
+      {
+        "tag": "p",
+        "text": "Wallets were grouped by funding paths within a few hops. A genuine trader who happened to receive SOL from a network-linked address could be misfiled as an insider, and network wallets funded through routes not followed could be misfiled as outsiders. The 3% outside share could therefore be somewhat too high or too low. It is hard to see it being large."
+      },
+      {
+        "tag": "p",
+        "text": "Liquidity was burned and no authority was abused. Nobody pulled the pool. Holders sold into it. I think the distinction matters, because it is exactly why contract-level checks came back clean. For the people left holding the token, the outcome looks the same."
+      },
+      {
+        "tag": "p",
+        "text": "A dormant stack does not have to be sold. If those wallets had stayed idle while liquidity deepened, or turned out to belong to a disclosed party, the midday read would have been wrong. That the exit happened doesn’t prove the method predicts exits. It shows the method identified the right risk in this case."
+      },
+      {
+        "tag": "p",
+        "text": "The wider lesson is about which numbers deserve trust. Mint authority, freeze authority and LP burns tell you what a contract can do, and on launches like this one they are table stakes. Holder counts and buyer-to-seller ratios are cheap to manufacture. Here, the dust wallets’ combined net spending in the pool came to about 57 SOL, and it turned a few hundred real participants into a crowd of thousands. Volume can be produced the same way. Even insider detection that works from top-holder lists missed most of the stack: one scanner found zero insiders, and the top-twenty view showed 32% of supply where funding analysis found 74.6%."
+      },
+      {
+        "tag": "p",
+        "text": "What held up was boring. It came from following the SOL into wallets, reconciling each wallet’s balance against its own trading, and setting the size of the stack against the depth of the pool. The warning signs were concrete: concentrated supply that doesn’t trade while volume stays busy, linked wallets that are net buyers rather than sellers, and a pool small enough that the stack can drain it in one go. None of these requires predicting intent. Together, they describe what a holder could do and what the pool could absorb."
+      },
+      {
+        "tag": "p",
+        "text": "I came into the afternoon expecting to catch a network leaking out slowly. What the record showed was more disciplined than that, and more revealing: a market built to look busy, a supply built to sit still, and a pool kept just full enough to be worth emptying. My slow-exit theory was wrong in a way that pointed straight at the real risk."
+      },
+      {
+        "tag": "p",
+        "text": "The number from December 5 that stays with me isn’t the thousand-percent candle. It’s how little 165 wallets holding three-quarters of the supply sold for nearly six hours, right up until they sold all of it."
+      },
+      {
+        "tag": "caption",
+        "text": "Key events. On-chain times are to the second where available."
+      },
+      {
+        "tag": "p",
+        "text": "How the figures were built. Everything here comes from the public Solana record and public market pages: every swap in the P=U55Y pool from creation through 2:19 PM ET (9,510 swaps by 6,603 signing wallets); the SOL transfers that funded those wallets; token balances for the 165 hub-funded wallets checked at about 2:44 PM and again at 3:12 PM; and the 165 pool sales from those wallets between 5:44 PM and 6:47 PM. Market readings come from DexScreener and GeckoTerminal at the times stated. Funding links show common funding, not ownership. Wallet addresses are given as on-chain facts and do not identify any person."
+      },
+      {
+        "tag": "p",
+        "text": "All accessed December 5, 2026 (ET). The Solana explorer links show the primary on-chain records; market pages are aggregators that change over time and will not show the readings quoted above."
+      },
+      {
+        "tag": "li",
+        "text": "Primary, on-chain: P=U55Y mint 4wTwrFaVzQbDPbnb3W68G9dA4YZBCURbt2QHEGPQpump, Token-2022, null mint and freeze authority."
+      },
+      {
+        "tag": "li",
+        "text": "Primary, on-chain: PumpSwap pool 2hEL6YSTCoL8HCa8uSMY6TKPjAN5GQZY9UqSFGPZeYGt."
+      },
+      {
+        "tag": "li",
+        "text": "Primary, on-chain: Creation transaction, 11:25:08 AM ET (79.3% buy by HJXpep…)."
+      },
+      {
+        "tag": "li",
+        "text": "Primary, on-chain: launch hub Fpucq2…; treasury wallet DQr9PF…; seller hub eHfFs3…."
+      },
+      {
+        "tag": "li",
+        "text": "Primary, on-chain: 2:03 PM cluster sale transaction and sweep to the hub."
+      },
+      {
+        "tag": "li",
+        "text": "Primary, on-chain: wave-one sales: 3bWVWx…, 67ha8a…, ffkBzA…; wave-two examples: best-priced sale, worst-priced sale."
+      },
+      {
+        "tag": "li",
+        "text": "Aggregator: DexScreener, P=U55Y/SOL pair (price, market cap, liquidity, transaction counts, profile and boost orders)."
+      },
+      {
+        "tag": "li",
+        "text": "Aggregator: GeckoTerminal, P=U55Y/SOL pool (one-minute candles: first print and 12:17 PM high)."
+      },
+      {
+        "tag": "li",
+        "text": "Third-party scanner: RugCheck, P=U55Y report (no listed risks, zero detected insiders, holder count)."
+      },
+      {
+        "tag": "li",
+        "text": "Domain record: registration time for the project’s website domain from its public RDAP record (registrant redacted)."
+      },
+      {
+        "tag": "p",
+        "text": "This article analyzes public on-chain activity. It does not accuse any identified person of wrongdoing, and it makes no claim about anyone’s intent. Inferences are labeled as such."
+      },
+      {
+        "tag": "p",
+        "text": "This is not financial advice. Microcap tokens can go to zero. Do your own research and never risk more than you can afford to lose."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Bound",
+          "Definition",
+          "Share of volume"
+        ],
+        [
+          "Floor",
+          "Provable self-trading: the same wallet bought and sold within 10 minutes",
+          "≈15.8%"
+        ],
+        [
+          "Central",
+          "Network buys and sells offsetting each other within the same minute (an inference, not an observed counterparty)",
+          "≈79%"
+        ],
+        [
+          "Ceiling",
+          "All volume from wallets funded by the network",
+          "≈97%"
+        ]
+      ],
+      [
+        [
+          "Claim",
+          "What would support it",
+          "Result"
+        ],
+        [
+          "Sellers are linked to the launch hub or creator",
+          "Funding paths within three hops, plus shared destinations or batch timing",
+          "Supported"
+        ],
+        [
+          "The network buys its own volume with micro-wallets",
+          "Micro-buy funders traceable to the launch hub",
+          "Supported"
+        ],
+        [
+          "Cluster tokens are moved to fresh wallets and sold there",
+          "Cluster balances falling without pool sales; sellers holding tokens they never bought",
+          "Not supported"
+        ],
+        [
+          "Linked wallets are extracting SOL from the pool",
+          "Network net SOL out of the pool greater than zero",
+          "Not supported (pool level)"
+        ],
+        [
+          "Selling concentrates in promotion waves",
+          "Sell volume in those windows well above baseline",
+          "Not supported"
+        ]
+      ],
+      [
+        [
+          "Wallet",
+          "Tokens sold",
+          "Share of supply",
+          "SOL received",
+          "Note",
+          "Transaction"
+        ],
+        [
+          "3bWVWx…",
+          "17.10 million",
+          "1.73%",
+          "109.00",
+          "entire balance",
+          "View"
+        ],
+        [
+          "67ha8a…",
+          "17.06 million",
+          "1.72%",
+          "50.11",
+          "entire balance",
+          "View"
+        ],
+        [
+          "ffkBzA…",
+          "8.57 million",
+          "0.87%",
+          "35.26",
+          "about half; the rest went at 6:47 PM",
+          "View"
+        ]
+      ],
+      [
+        [
+          "Time (ET)",
+          "Event"
+        ],
+        [
+          "Early morning",
+          "A viral “rumour” post sparks the P=U55Y meme; dozens of copycat pairs follow, 29 on Solana."
+        ],
+        [
+          "8:56–10:47 AM",
+          "The same hub funds create-and-buy wallets for four earlier launches; three carry the P=U55Y symbol and are near-dead by afternoon."
+        ],
+        [
+          "9:15 AM",
+          "The project website’s domain is registered."
+        ],
+        [
+          "9:39 AM",
+          "The token’s X account is created."
+        ],
+        [
+          "11:25:08 AM",
+          "Token and pool created; one hub-funded wallet buys 79.3% of supply in the creation transaction."
+        ],
+        [
+          "11:26–11:30 AM",
+          "Hub funds 19 cluster wallets (711.9 SOL); they buy 38.2% of supply."
+        ],
+        [
+          "11:31:17 AM",
+          "Creation-transaction wallet finishes selling, about 1,232 SOL gross."
+        ],
+        [
+          "11:31:31–33 AM",
+          "All 19 cluster wallets return unspent SOL to the hub."
+        ],
+        [
+          "11:32:18–20 AM",
+          "Seller hub eHfFs3 funds 401 wallets."
+        ],
+        [
+          "11:35–11:53 AM",
+          "Cluster sells 58.9 million tokens in 1–1.2 million-token clips, sweeping proceeds to the hub; then goes quiet."
+        ],
+        [
+          "11:39 AM",
+          "Token’s X account posts that it is live."
+        ],
+        [
+          "11:43 AM / 12:02 PM",
+          "DexScreener profile paid; tenfold boost paid."
+        ],
+        [
+          "12:15–12:17 PM",
+          "Price peaks, about 10.7× the first pool print."
+        ],
+        [
+          "12:37–1:24 PM",
+          "Wave of templated promotional posts; a large account’s promotional post at 12:40 PM."
+        ],
+        [
+          "2:03:22 PM",
+          "Only post-noon cluster sale: 1.25 million tokens for 9.56 SOL, swept to the hub three seconds later."
+        ],
+        [
+          "≈2:44 PM",
+          "165 hub-funded wallets confirmed holding 74.6% of supply."
+        ],
+        [
+          "2:48 PM",
+          "Price $0.0004252; market cap $425,283; pool SOL side 359.92 SOL."
+        ],
+        [
+          "3:12 PM",
+          "Balances rechecked; nothing has moved since 2:44 PM."
+        ],
+        [
+          "5:44:44 PM",
+          "Wave 1: three cluster wallets sell 4.31% of supply for 194.37 SOL."
+        ],
+        [
+          "6:47:22–23 PM",
+          "Wave 2: 162 sales, 70.29% of supply, for 177.71 SOL."
+        ],
+        [
+          "≈6:54 PM",
+          "Price $0.000001143; market cap about $1,144; pool SOL side 2.22 SOL."
+        ]
+      ]
+    ],
+    "alts": [
+      "Editorial photograph of a long, orderly row of identical charcoal tiles standing on a pale limestone ledge, each tied by a fine oxblood-red thread to a single brass ring on the wall at left, with the tiles at the right end tipping toward a wide, shallow stone basin that holds only a thin film of water. Conceptual artwork, not market data."
+    ],
+    "svgCount": 4,
+    "svgSha256": [
+      "cbd3255cecef29a96c847ae56fad40409151fcd52d51aea2d6f92c761e9a198e",
+      "ed47aa611db9d4f47beaf1b3aa83c1dac27c7928dca7e09d7cfc4da8bf1e2ff1",
+      "be3385a587577def828eed828580f83f0207b9a5da051ab65af9e64a0f792cf7",
+      "286340dfe5c2bcef3ce6b4c5363bb3468c677f584771bbf9eac8ebc74e1c4dda"
+    ],
+    "imageCount": 1,
+    "imageSha256": [
+      "2160442ba9936915e2cf5b54434211c8680f2f2652e3b8e3bad161d478b26ff1"
+    ],
+    "scriptCount": 1,
+    "scriptSha256": [
+      "ddf02ae7722cf5f0ef01bf162f8b7f1e6e050f854c9ce0467161722dc9e9f486"
+    ]
+  },
   "does-hanukkah-move-crypto-markets": {
     "text": "Market structure / Calendar effectsDoes Hanukkah Move Crypto Markets?By Bret Tousignant, Lead Quant ResearcherThirteen Bitcoin holiday windows reveal a stubborn problem for calendar-based trading: the apparent effect changes when market conditions enter the model.December 5, 2026 · Historical investigation; 2026 outcome pendingConceptual editorial illustration, not a market observation. Bitcoin rose nearly 23% during the eight-day window around Hanukkah in 2020. Two years earlier, it fell more than 15%. Both observations are real features of the historical price series used here. Neither, by itself, tells us whether the holiday matters to the market. Calendar effects appeal to investors because the dates are known in advance. Unlike an earnings surprise or a sudden liquidity shock, a holiday can be placed on a trading calendar years ahead. But that predictability is useful only if the date itself adds information about subsequent returns. Otherwise, a calendar strategy is simply a familiar market exposure dressed up as a seasonal pattern. What stands out to me in this investigation is how quickly the apparent effect becomes unstable. Bitcoin's average Hanukkah return is positive, but ordinary late-year windows have historically done better. Momentum matching can reverse that conclusion. Add the prevailing trend, then ask the resulting model to predict later years, and the case for including Hanukkah becomes weaker still. +1.81%BTC average holiday return, 2013–25−2.10 ppBTC excess versus seasonal controls+8.84%BTC forecast error increase with holiday model First, define what the calendar actually measures Hanukkah follows the Hebrew calendar, so its Gregorian dates move from year to year. The analysis uses the calendar date of the first evening and daily observations at midnight UTC, ending eight days later. That is a consistent market-data convention, not a measurement from actual local sunset. A second specification moves both boundaries forward one day. The earliest Bitcoin history considered in the preliminary investigation began in 2010, but the consistently reconstructed comparison starts in 2013. Some early annual values in the preliminary series differ materially from the later reconstruction; the two series are not interchangeable. I use the later, internally consistent figures throughout this article. Ethereum begins in 2015 for the basic event study. Aggregate cryptocurrency capitalization begins in 2013; it measures changes in reported market value, not returns on a portfolio. Eight-day holiday-window changes by yearCoinGecko historical daily USD observations; author calculations.-25%-12.5%0%12.5%25%13141516171819202122232425BTCETHGlobal cap Annual observations (%) — dash means unavailableYearFirst eveningBTCETHGlobal cap2013Nov 27+8.19—+12.942014Dec 16-1.93—-0.372015Dec 6+12.50+19.22+13.472016Dec 24+11.93+11.66+12.092017Dec 12-1.10+22.90+24.072018Dec 2-15.28-20.84-16.962019Dec 22+3.54+5.72+3.862020Dec 10+22.84+12.13+17.572021Nov 28-9.75+2.69-7.402022Dec 18+0.35+2.72-0.032023Dec 7-1.66+3.70+2.412024Dec 25-4.31-4.00-3.762025Dec 14-1.75-3.56-2.56 Six of Bitcoin's 13 observations were positive. Its median was −1.10%, even as the mean was +1.81%. Ethereum rose in eight of 11 observations, with a +4.76% mean; that is the strongest superficial case for a holiday rally. Yet an average tells us little about what those assets would normally have done in the same season.The comparison that changes the storyRather than compare Hanukkah with zero, the study compares it with other eight-day windows beginning in November or December of the same year. Windows overlapping the holiday are excluded. Each year receives equal weight, regardless of how many candidate windows are available. Some controls extend into January; the restriction is on their start dates. Holiday change versus seasonal baselineCoinGecko historical daily USD observations; author calculations.0%1.25%2.5%3.75%5%BTCETHGlobal capHanukkahSeasonal baseline Seasonal comparison, 2013–2025 (ETH from 2015)MetricBTCETHGlobal capHoliday mean+1.81%+4.76%+4.26%Control mean+3.92%+2.11%+4.45%Excess (pp)−2.10+2.64−0.19Annual N131113Candidate controls599507599Placebo p-value0.60510.49010.9606 Seasonal excess: uncertainty around the mean95% annual-bootstrap intervals, percentage points.-10-5051015BTCETHGlobal cap 95% annual-bootstrap intervals (pp)AssetEstimateLowerUpperBTC−2.10−7.73+3.32ETH+2.64−4.49+9.42Global cap−0.19−4.90+4.26 Bitcoin's positive mean is therefore not a holiday premium. Its matched seasonal excess is negative. Ethereum's positive excess is intriguing, but its uncertainty spans substantial losses and gains. The aggregate market-cap result is almost indistinguishable from the seasonal baseline in point-estimate terms. None of the three placebo comparisons is statistically significant at a conventional 5% threshold.The annual observations, rather than hundreds of overlapping windows, are the meaningful independent units in this small sample. The placebo experiment draws one control per year, and the bootstrap resamples years. Both are exploratory and cannot fully account for persistent cross-year market regimes.A date can be predictable without its return being predictable.Momentum makes the apparent edge change directionThe obvious objection is that late-year windows are not necessarily comparable. A holiday entering a fast-moving bull market will behave differently from one arriving during a liquidation-driven decline. Matching only the time of year does not remove that distinction. Seasonal robustness checks — excess changes (pp)SpecificationBTCETHGlobal capFull sample−2.10+2.64−0.19Same weekday−3.03+1.86−1.26Prior volatility−1.48+1.11+0.092017–25−3.34−1.00−1.312020–25−1.37−0.74−1.62 Bitcoin's seasonal underperformance survived every single-year omission in the initial study: the resulting means ranged from −3.34 to −0.73 percentage points. But the more stringent question is whether that direction survives a change in the economic comparison itself. Nonoverlapping windows, spaced eight days apart, leave the estimate almost unchanged. Matching preceding 14-day returns within ten percentage points does not. Sensitivity to control selectionCoinGecko historical daily USD observations; author calculations.-5 pp-1.25 pp2.5 pp6.25 pp10 ppNonoverlapUTC shiftMomentumBothBTCETHGlobal cap Nonoverlap and momentum sensitivity (pp)SpecificationBTCETHGlobal capNonoverlap−2.06+3.59−0.11Next UTC day−2.01+2.30−0.82Momentum match+0.74+6.82+5.10Momentum + shift+4.05+5.83+4.21 Momentum-matched uncertainty (pp)Asset / boundaryAnnual NExcess95% lower95% upperBTC primary12+0.74−6.51+7.90BTC shifted10+4.05−3.46+12.22ETH primary10+6.82−0.46+13.19ETH shifted8+5.83−0.78+12.82Cap primary12+5.10−0.86+11.61Cap shifted9+4.21−1.34+10.16 This is the most tempting bullish interpretation: Bitcoin's excess becomes +0.74 points after matching momentum, or +4.05 after also moving the UTC boundary. Ethereum and capitalization show larger positive conditional estimates. But matching changes which years qualify, and the tolerance was selected for exploration rather than calibrated prospectively. Some sparse control pools yield nominally tiny placebo p-values while annual-bootstrap intervals still cross zero. I would not treat those p-values as confirmation. The different samples and narrow conditional distributions make that apparent precision misleading.What happens when the market trend enters the model?To separate the holiday from the direction of the market, the next test combines a lagged 14-day momentum sign with the location of the preceding observation relative to its 200-day moving average. A positive momentum reading above the average defines bullish continuation; negative momentum above it defines a bull-market pullback. Below the average, the corresponding states are bear-market recovery and bearish continuation. These are technical classifications, not measured macroeconomic regimes. BTC primary boundary: holiday and pooled control returns (%)StateHoliday meanControl meanHoliday NControl NBull continuation+5.97+5.86541Bull pullback+2.92+5.29310Bear recovery—−3.74010Bear continuation−3.01−2.46522 The bullish-continuation cell is particularly instructive. A +5.97% holiday mean looks appealing until the ordinary windows in that same state average +5.86%. Once controls are matched within the same year as well, the holiday difference becomes −2.00 percentage points. This is a change in weighting and comparison, not evidence that the holiday causes selling. Holiday-window means by state (%)StateBTCETHGlobal capBull continuation+5.97+13.30+12.99Bull pullback+2.92+3.61+2.14Bear recovery—−3.56—Bear continuation−3.01−0.19−3.21 Same-year matched state differences (pp)StateBTCETHGlobal capBull continuation−2.00+2.68+3.87Bull pullback−8.81+7.61−11.83Bear recovery—−6.73—Bear continuation−1.31+2.49−4.05Combined−2.31+2.03−2.05 Regime-matched excess changes95% annual-bootstrap intervals, percentage points.-10-5051015BTCETHGlobal cap Regime-matched annual uncertainty (pp)AssetAnnual NExcessLowerUpperBTC11−2.31−7.56+3.22ETH8+2.03−6.08+9.14Global cap12−2.05−7.75+3.57 Some cells contain only one or two matched years. Bitcoin and global capitalization have no holiday observations in the bear-recovery state. Ethereum's 2015 observation is excluded because the full 200-day lookback is unavailable. These gaps make a fully unrestricted three-way interaction unidentifiable in some states. The estimates that can be calculated remain too uncertain to establish a stable premium.The decisive question is predictive, not descriptiveHistorical averages can be persuasive even when they are useless for forecasting. The stronger test asks whether adding a holiday adjustment improves a model that already knows the market's momentum and trend.Model A predicts the mean of historical nonholiday windows in the same state. Model B adds a holiday-specific adjustment, shrunk toward zero so that a small number of holiday observations cannot dominate the forecast.Model B = Model A + [n / (n + 3)] × (mean holiday return in state − Model A)The parameter three is an exploratory regularization assumption, not an optimized value. After five eligible training years, each model forecasts the next annual event using only earlier years. The exercise is chronological but retrospective: its design was selected with historical evidence already in view. Chronological mean absolute forecast errorCoinGecko historical daily USD observations; author calculations.0 pp3.75 pp7.5 pp11.25 pp15 ppBTCETHGlobal capMarket state onlyWith holiday Forecast errors (pp); relative changes are percentagesMetricModel AModel BChangeBTC MAE9.8210.69+8.84%BTC RMSE11.5712.42+7.40%ETH MAE4.065.37+32.48%ETH RMSE5.036.36+26.41%Cap MAE9.4210.44+10.81%Cap RMSE13.0313.05+0.20% BTC actual and chronological forecast returnsCoinGecko historical daily USD observations; author calculations.-20%-8.75%2.5%13.75%25%1819202122232425ActualModel AModel B BTC annual forecast reconstruction (%)YearActualModel AModel B2018−15.28+2.37+1.292019+3.54−1.96−4.622020+22.84+9.44+9.442021−9.75+9.44+12.792022+0.35−3.26−3.912023−1.66+6.99+7.502024−4.31+5.29+5.792025−1.75−2.71−3.06 The holiday model increased Bitcoin's mean absolute error by 8.84%. It improved absolute accuracy in one of eight years, worsened it in six and tied in one. Ethereum and aggregate capitalization also deteriorated on the primary boundary, although their test samples are small: five and eight years, respectively. The shifted Ethereum specification improves MAE slightly but worsens RMSE. Bitcoin's deterioration persists when the boundary shifts by one day. Next-UTC-day sensitivityAssetExcess (pp)Model A MAEModel B MAEBTC−3.7410.3111.43ETH−0.696.566.40Global cap−2.519.7011.26 That does not establish that every possible holiday model must fail. It does directly contradict the claim that this particular adjustment improved historical Bitcoin forecasts. The distinction matters because the search across specifications creates opportunities for accidental discoveries. Even a model that wins one comparison should earn its place on data not used to choose it.The 2026 test: a forecast that cannot be rewrittenAs of December 5, 2026, Hanukkah has begun and its terminal outcome is unknown. The preceding 14-day changes used for the primary entry classification were −6.52% for Bitcoin, −7.31% for Ethereum and −5.56% for aggregate capitalization. Each preceding observation was below its 200-day average. All three were therefore classified as bearish continuation.The following predictions are fixed under protocol HNK-2026-OOS-v1.0. They are model outputs, not price targets or trading recommendations. The primary window is December 4–12 at 00:00 UTC; the shifted window is December 5–13 at 00:00 UTC. The freeze on December 5 came after the primary event had begun, so this is a locked terminal-outcome evaluation, not a fully pre-event registration. No future tuning is part of the test. Frozen 2026 forecasts (%) — primary and shiftedAsset / boundaryModel AModel BBTC primary−2.4575−2.8051ETH primary−1.7038−0.8366Cap primary−1.6538−2.6274BTC shifted−2.5482−3.4812ETH shifted−1.8288−1.3890Cap shifted−1.2096−3.2905 Score the frozen forecastEnter a hypothetical or subsequently verified eight-day percentage change. Nothing is fetched or stored. The 2026 outcome is not supplied here.Asset and timingBTC — primaryETH — primaryGlobal cap — primaryBTC — shiftedETH — shiftedGlobal cap — shiftedEight-day change (%)No outcome entered.To score manually, subtract each forecast from the observed return and compare the absolute differences.A single new year cannot establish significance, but it can test whether the locked holiday adjustment improves absolute error without the benefit of hindsight. Directional accuracy and squared errors provide additional diagnostics. Assets are correlated and must not be pooled as if they were independent experiments.What the holiday cannot explainA genuine calendar effect could have an economic mechanism: changing participation, thin liquidity, institutional year-end rebalancing or shifts in risk appetite. Those mechanisms deserve direct measurement. A religious observance is not evidence that any community coordinates or controls market outcomes. The price series identify no such behavior, and attributing moves to a group would go well beyond the evidence.There are important unresolved tests. Exact sunset alignment would require intraday prices and a specified geographic reference. A point-in-time investable index with historical constituents would be preferable to aggregate capitalization, which also changes when supply and listings change. Dollar liquidity, equity volatility, interest rates and derivatives positioning have not been controlled here. Nor has a net-of-cost trading strategy been validated. These are meaningful evidentiary boundaries.Recent return comparisons offer limited reassurance about the underlying daily series: for 2024 and 2025, the BTC and ETH eight-day returns differed from Massive's aggregated USD open-to-close observations by roughly 0.04–0.08 percentage points. That is a bounded cross-provider check with slightly different price conventions, not a full historical reconciliation or proof of upstream independence.The calendar is not the catalystMy conclusion is narrower than the claim that holidays never matter. The historical evidence does not establish a reliable Hanukkah rally or sell-off, and the tested holiday adjustment worsens Bitcoin forecasts relative to a market-state baseline. I would give momentum, trend, liquidity and risk conditions priority over the holiday indicator itself.What would change my view is repeatable incremental forecast improvement on genuinely unseen years, with stable estimates across timing conventions and independently corroborated data. A plausible mechanism would make that finding more compelling. A single unusually strong or weak December will not suffice.The calendar tells us when the candles will be lit. It has yet to demonstrate that it can tell us where Bitcoin will trade eight days later. Evidence and measurement notesHistorical data: CoinGecko Bitcoin, Ethereum and global market capitalization, daily USD observations. Holiday dates: Hebcal Hanukkah calendar. Recent cross-check: Massive BTC/USD and ETH/USD daily aggregates for 2024–25. These links identify source providers; the historical numerical results above are derived calculations, not quotations from those pages.Eight-day percentage change = 100 × (value at t+8 / value at t − 1). The initial seasonal study used 599 BTC/global and 507 ETH candidate windows, excluding holiday overlap, with equal annual weighting. Nonoverlapping primary comparisons used 85, 72 and 85 controls respectively. Volatility matching used 14 days of preceding log-return volatility and a 0.67–1.50× band; momentum matching used a ±10 percentage-point band around the preceding 14-day change. The interaction study uses strictly lagged momentum P(t−1)/P(t−15) and the prior 200 daily observations; 96 BTC/global windows and 75 ETH windows qualified. Incomplete windows were excluded. Each bootstrap and placebo specification used 20,000 draws (seeds 123456789 and 987654321 in earlier tests; 321 for the interaction bootstrap). Intervals are percentile annual-bootstrap estimates, exploratory and unadjusted for multiple testing. No finding is represented as statistically confirmed or execution-qualified.Featured artwork: conceptual editorial illustration, not a market observation.",
     "headings": [
