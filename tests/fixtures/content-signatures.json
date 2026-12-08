@@ -1,4 +1,432 @@
 {
+  "moonriver-liquidity-after-chain-shutdown": {
+    "text": "Skip to articleIndependent Market Notes / LiquidityMoonriver: The $6 Million Token That Outlived Its BlockchainAfter migrating to Base and facing removal from Binance, Moonriver exposes the difference between a cryptocurrency’s technical survival and its economic viability.December 8, 2026 · Pre-delisting investigation A blockchain can stop operating without its token disappearing. Moonriver is a particularly revealing example. Its original network has wound down, its token has migrated to Base, and Binance has announced the end of spot trading. Yet on December 8, MOVR was still generating reported daily turnover several times its entire market capitalization. What interests me is not whether the token can survive another speculative rally. It is who will stand on the other side of a sale when one of its largest markets disappears. A replacement token contract can preserve balances. It cannot, by itself, preserve the economic reasons to hold those balances or the willingness of market makers to quote them. A market that trades three times its valuationAn initial indicative snapshot put capitalization at $5.9 million, daily turnover at $18.4 million and the daily decline at 31%. Its exact observation time and source are not established, so I would not treat that decline as a verified return. The implied turnover-to-capitalization ratio is 312%.A separately timed CoinGecko observation at 17:26:47 UTC on December 8 reported a price of $0.4897, capitalization of $6,154,744 and rolling 24-hour volume of $19,466,680. Capitalization had fallen 26.85% over 24 hours; that is a capitalization change, not necessarily the price return. The ratio of volume to capitalization was 316.3%.Market capitalization — $6.15MReported 24-hour volume — $19.47MCoinGecko, December 8, 2026, 17:26:47 UTC. Common linear USD scale. Turnover is a flow; capitalization is a valuation, not available cash.CoinGecko also recorded a historical high of $494.26 on September 11, 2021 and a low of $0.420288 at 14:22:30 UTC on December 8, 2026. The later snapshot was roughly 99.90% below the high. These are provider-reported observations, not independently reconciled exchange prices.High turnover does not mean that three times the token’s capitalization is waiting to buy it. The same inventory can trade repeatedly. A small number of participants can generate substantial volume without maintaining substantial bids. That distinction becomes decisive when an exchange closes its market. What survived the original chain?Moonriver began as a Kusama parachain. In July 2026, Binance announced a one-for-one migration to Base, with trading continuing during conversion. Kraken’s migration notice described a July 21 funding pause, July 22–24 conversion and July 31 self-custody deadline. Bybit announced the migration on July 15. The exact final native block remains unconfirmed.The reported Base contract is 0x43fEB74608334DDa8c1a6500D185cFC3Ea962B83 (chain ID 8453, 18 decimals). The migration preserves nominal balances, not the original network’s staking and transaction economy.Kraken’s October 1 asset statement says the project team has not published a post-wind-down function for MOVR. Its second page describes 12,568,389 tokens minted once, with no further mint or burn function, replacing historical annual inflation of 5% and ending staking and collator issuance. CoinGecko reports the same circulating and total supply, but its maximum-supply fields do not establish a fixed cap. Contract permissions have not been independently established. The foundation’s separate pre-launch Moonbeam Protocol settlement initiative on Base for AI agents does not establish a new economic role for MOVR. Binance is leaving in stagesThe December 8 Binance announcement includes MOVR, GLMR, GNS and HEI. It does not establish an individual reason for MOVR’s removal. The sequence is important: derivatives, copy trading, spot trading and custody access do not end simultaneously.December 14, 08:30 / 09:00 UTCNew futures positions stop; settlement follows at 09:00 (4 a.m. EST).December 15, 03:00 UTCCopy trading ends (December 14, 10 p.m. EST); assets may be sold or transferred to spot if unsellable.December 22, 03:00 UTCSpot trading ends (December 21, 10 p.m. EST).December 23, 03:00 UTCDeposits no longer credited.February 21, 2027, 03:00 UTCWithdrawal cutoff (February 20, 10 p.m. EST).After February 22, 2027, 03:00 UTCPossible stablecoin conversion, not guaranteed; exceptions depend on network availability.Source: Binance December 8 notice. All dates are scheduled as of December 8, 2026.Forced settlement can change positioning before the spot market closes. Withdrawal availability after delisting is not equivalent to an active market. Nor does the announcement tell us how much inventory will leave Binance or whether other exchanges will absorb it. Who is still making a market?CoinGecko’s reported spot tickers around 17:25 UTC show two large centers of turnover: HTX and Binance. Binance’s USDT and Turkish lira markets together reported about $8.71 million, almost identical to HTX’s $8.69 million USDT market. The difference in quoted spreads is striking.Binance (two pairs) — $8.709MHTX — $8.694MBitvavo — $1.549MBybit — $419,331LBank — $384,282Kraken (two pairs) — $366,632Selected CoinGecko spot tickers, approximately 17:25 UTC, December 8. USD-converted reported turnover, common linear scale; not reconciled market shares.Selected reported spot marketsVenue / pair24h USD volumeSpreadHTX / USDT$8,693,5111.644%Binance / USDT$5,790,2010.205%Binance / TRY$2,918,6260.402%Bitvavo / EUR*$1,548,5900.616%Bybit / USDT$419,3310.265%LBank / USDT$384,2820.204%Kraken / USD$301,7830.776%Kraken / EUR$64,8491.303%BitKan$277,478Not retainedKuCoin*$183,1991.878%Bitget$145,4530.265%Bitkub*$118,393Not retainedMEXC$112,7940.371%Gate$110,9210.955%DigiFinex$67,209Not retained*Provider anomaly flag. Trust scores were unavailable; selected tickers were not flagged stale. Pair totals exceed the aggregate market volume, so exact venue shares are withheld. Spreads are snapshot observations, not execution costs.HTX’s quoted spread was roughly eight times Binance’s USDT spread despite comparable reported turnover to Binance’s combined pairs. That discrepancy deserves scrutiny, but it does not prove wash trading. Different quote timing, volatility, inventory risk or trading incentives could explain it. Without native order books and trade records, neither the durability of bids nor the identity of the market makers is established. Base is not yet a replacement marketThe decentralized market tells a very different story. A December 8 CoinGecko on-chain observation for the Base contract reported $3,049.31 in total pool reserves and $2,464.40 in rolling daily volume. The exact snapshot time and finalized block are not established. Its price of $0.56665 was about 15.7% above the separately timed aggregate quote, with reported capitalization and fully diluted valuation of $7.12 million. That gap is not evidence of executable arbitrage.Aggregate reported turnover — $19,466,680Base DEX reported turnover — $2,464.40December 8 CoinGecko observations, asynchronous. Common linear USD scale; the Base bar is less than one pixel at ordinary display widths. Approximately 7,899× difference, not a reconciled market share.Three reported Uniswap v4 pools on BasePair / fee labelReserves24h volumeBuys / sellsMOVR / USDC · 25.5%$445.20$224.143 / 11MOVR / GLMR · 5%$293.03$209.5912 / 19MOVR / GLMR · 1%$181.55$326.5740 / 50CoinGecko on-chain observation, December 8. Fee labels are provider labels, not independently verified contract parameters. These three pools are a subset, totaling $919.78 in reserves, $760.29 in daily turnover and 135 reported swaps. Pool identifiers are bytes32 IDs, not contract addresses.Two of these pools pair MOVR with GLMR, another asset named in Binance’s delisting notice. A pool containing two distressed assets is not equivalent to a deep stablecoin exit. Reserves also include both sides of a pool; they cannot be interpreted as cash available for sellers. Concentrated liquidity, fees and price ranges further complicate execution.Moving a token to a functioning blockchain is not the same as moving its market there.At this scale, Base appears more like a settlement destination than a substantial replacement trading ecosystem. I cannot identify the liquidity providers from these observations, establish foundation support, or determine how much can be sold within a given price impact. That unanswered question is the investigation’s central finding, not a reason to invent a culprit. How much turnover could follow Binance?The following sensitivity model asks what would happen to reported turnover if a fraction of Binance’s two-pair reference volume migrated elsewhere. It does not predict capital flows, price, or liquidity.Hypothetical turnover redistributionReference Binance turnover: $8,708,827 per day. Base DEX reference: $2,464.40 per day. Assume a fixed retention fraction and no feedback, new listings or secondary delistings.Fraction retained elsewhere: 25%Redistributed: $2,177,207/day. Not retained: $6,531,620/day. Redistributed turnover is 883× the Base DEX reference.Reset assumptionsJavaScript is disabled; the default scenario remains visible.Formula: reference turnover × retention fraction; remainder = reference minus redistributed turnover. Ratio = redistributed turnover ÷ $2,464.4040273126. Display rounded to whole dollars and multiples.Even a quarter of Binance’s reported turnover would dwarf the observed Base DEX activity. That does not mean decentralized pools must absorb it: centralized venues could capture most of the activity, or the turnover could disappear. The model isolates scale rather than forecasting behavior. The case for survivalThere is a credible rival interpretation. Base could reduce infrastructure costs, the end of native emissions could improve supply economics if the fixed-issuance description holds, and remaining exchanges could continue to support a speculative market. New utility or committed market makers could change the picture. A price rebound alone would not settle the question in either direction.Conversely, a large reported volume figure cannot establish a healthy market. The test is whether actual bids remain available after Binance exits, whether spreads narrow elsewhere, and whether decentralized reserves grow in assets that can serve as reliable exit routes.What would change my viewI would compare December 8–13 with the derivatives and copy-trading events on December 14–15, the spot closure on December 21–22 Eastern time, the residual market on December 23–29, January trading and the February 21–22 custody milestones. The primary outcome should be executable bid depth within 1% and 2% of the midpoint, measured consistently across venues, with spreads, realized trades and fees recorded separately.Durable bids, converging prices and independently corroborated turnover would weaken the structural-deterioration thesis. Persistent discounts, disappearing bids and shrinking accessible venues would strengthen it. A broader market selloff or speculative reversal could confound the comparison. The final native block, contract controls, holder and pool ownership, foundation roadmap, synchronized quotes and venue-level trade records remain important unresolved evidence.My conclusion is narrower than a declaration that MOVR is dead. The evidence supports deterioration in its original economic structure and a serious market-access risk. It does not establish who supplies liquidity, whether reported trading is artificial, or where price goes next. Moonriver may ultimately be more useful as a post-mortem than as a directional thesis. A token can outlive its blockchain. The harder question is whether its market can outlive the institutions that kept it trading.Source notesExchange migration and delisting notices and Kraken’s asset statement are linked above. CoinGecko supplied the dated aggregate and ticker observations and Base pool figures. Dynamic source pages may no longer show these historical values. Quantitative observations were not independently reconciled. This is market-structure research, not an investment recommendation.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Moonriver: The $6 Million Token That Outlived Its Blockchain"
+      },
+      {
+        "tag": "h2",
+        "text": "A market that trades three times its valuation"
+      },
+      {
+        "tag": "h2",
+        "text": "What survived the original chain?"
+      },
+      {
+        "tag": "h2",
+        "text": "Binance is leaving in stages"
+      },
+      {
+        "tag": "h2",
+        "text": "Who is still making a market?"
+      },
+      {
+        "tag": "h2",
+        "text": "Base is not yet a replacement market"
+      },
+      {
+        "tag": "h2",
+        "text": "How much turnover could follow Binance?"
+      },
+      {
+        "tag": "h3",
+        "text": "Hypothetical turnover redistribution"
+      },
+      {
+        "tag": "h2",
+        "text": "The case for survival"
+      },
+      {
+        "tag": "h2",
+        "text": "What would change my view"
+      },
+      {
+        "tag": "h2",
+        "text": "Source notes"
+      }
+    ],
+    "links": [
+      {
+        "href": "#main-content",
+        "text": "Skip to article"
+      },
+      {
+        "href": "https://www.coingecko.com/en/coins/moonriver",
+        "text": "CoinGecko observation"
+      },
+      {
+        "href": "https://www.binance.com/en/support/announcement/detail/c73b5b014270473abc2f61d85d65bee3",
+        "text": "Binance announced a one-for-one migration to Base"
+      },
+      {
+        "href": "https://support.kraken.com/articles/movr-migration",
+        "text": "Kraken’s migration notice"
+      },
+      {
+        "href": "https://announcements.bybit-e.com/en/article/termination-of-moonriver-movr-moonbeam-glmr-networks-and-migration-to-base--art3d0ff9b1d547/",
+        "text": "Bybit announced the migration"
+      },
+      {
+        "href": "https://assets-cms.kraken.com/files/51n36hrp/facade/6563bad06432e1ad1fbd0c4059f91dbc4b40d533.pdf#page=1",
+        "text": "October 1 asset statement"
+      },
+      {
+        "href": "https://www.binance.com/en/square/post/396524981232175",
+        "text": "December 8 Binance announcement"
+      },
+      {
+        "href": "https://www.coingecko.com/en/coins/moonriver",
+        "text": "CoinGecko"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Independent Market Notes / Liquidity"
+      },
+      {
+        "tag": "p",
+        "text": "After migrating to Base and facing removal from Binance, Moonriver exposes the difference between a cryptocurrency’s technical survival and its economic viability."
+      },
+      {
+        "tag": "p",
+        "text": "December 8, 2026 · Pre-delisting investigation"
+      },
+      {
+        "tag": "p",
+        "text": "A blockchain can stop operating without its token disappearing. Moonriver is a particularly revealing example. Its original network has wound down, its token has migrated to Base, and Binance has announced the end of spot trading. Yet on December 8, MOVR was still generating reported daily turnover several times its entire market capitalization."
+      },
+      {
+        "tag": "p",
+        "text": "What interests me is not whether the token can survive another speculative rally. It is who will stand on the other side of a sale when one of its largest markets disappears. A replacement token contract can preserve balances. It cannot, by itself, preserve the economic reasons to hold those balances or the willingness of market makers to quote them."
+      },
+      {
+        "tag": "p",
+        "text": "An initial indicative snapshot put capitalization at $5.9 million, daily turnover at $18.4 million and the daily decline at 31%. Its exact observation time and source are not established, so I would not treat that decline as a verified return. The implied turnover-to-capitalization ratio is 312%."
+      },
+      {
+        "tag": "p",
+        "text": "A separately timed CoinGecko observation at 17:26:47 UTC on December 8 reported a price of $0.4897, capitalization of $6,154,744 and rolling 24-hour volume of $19,466,680. Capitalization had fallen 26.85% over 24 hours; that is a capitalization change, not necessarily the price return. The ratio of volume to capitalization was 316.3%."
+      },
+      {
+        "tag": "p",
+        "text": "Market capitalization — $6.15M"
+      },
+      {
+        "tag": "p",
+        "text": "Reported 24-hour volume — $19.47M"
+      },
+      {
+        "tag": "figcaption",
+        "text": "CoinGecko, December 8, 2026, 17:26:47 UTC. Common linear USD scale. Turnover is a flow; capitalization is a valuation, not available cash."
+      },
+      {
+        "tag": "p",
+        "text": "CoinGecko also recorded a historical high of $494.26 on September 11, 2021 and a low of $0.420288 at 14:22:30 UTC on December 8, 2026. The later snapshot was roughly 99.90% below the high. These are provider-reported observations, not independently reconciled exchange prices."
+      },
+      {
+        "tag": "p",
+        "text": "High turnover does not mean that three times the token’s capitalization is waiting to buy it. The same inventory can trade repeatedly. A small number of participants can generate substantial volume without maintaining substantial bids. That distinction becomes decisive when an exchange closes its market."
+      },
+      {
+        "tag": "p",
+        "text": "Moonriver began as a Kusama parachain. In July 2026, Binance announced a one-for-one migration to Base, with trading continuing during conversion. Kraken’s migration notice described a July 21 funding pause, July 22–24 conversion and July 31 self-custody deadline. Bybit announced the migration on July 15. The exact final native block remains unconfirmed."
+      },
+      {
+        "tag": "p",
+        "text": "The reported Base contract is 0x43fEB74608334DDa8c1a6500D185cFC3Ea962B83 (chain ID 8453, 18 decimals). The migration preserves nominal balances, not the original network’s staking and transaction economy."
+      },
+      {
+        "tag": "p",
+        "text": "Kraken’s October 1 asset statement says the project team has not published a post-wind-down function for MOVR. Its second page describes 12,568,389 tokens minted once, with no further mint or burn function, replacing historical annual inflation of 5% and ending staking and collator issuance. CoinGecko reports the same circulating and total supply, but its maximum-supply fields do not establish a fixed cap. Contract permissions have not been independently established. The foundation’s separate pre-launch Moonbeam Protocol settlement initiative on Base for AI agents does not establish a new economic role for MOVR."
+      },
+      {
+        "tag": "p",
+        "text": "The December 8 Binance announcement includes MOVR, GLMR, GNS and HEI. It does not establish an individual reason for MOVR’s removal. The sequence is important: derivatives, copy trading, spot trading and custody access do not end simultaneously."
+      },
+      {
+        "tag": "li",
+        "text": "December 14, 08:30 / 09:00 UTCNew futures positions stop; settlement follows at 09:00 (4 a.m. EST)."
+      },
+      {
+        "tag": "li",
+        "text": "December 15, 03:00 UTCCopy trading ends (December 14, 10 p.m. EST); assets may be sold or transferred to spot if unsellable."
+      },
+      {
+        "tag": "li",
+        "text": "December 22, 03:00 UTCSpot trading ends (December 21, 10 p.m. EST)."
+      },
+      {
+        "tag": "li",
+        "text": "December 23, 03:00 UTCDeposits no longer credited."
+      },
+      {
+        "tag": "li",
+        "text": "February 21, 2027, 03:00 UTCWithdrawal cutoff (February 20, 10 p.m. EST)."
+      },
+      {
+        "tag": "li",
+        "text": "After February 22, 2027, 03:00 UTCPossible stablecoin conversion, not guaranteed; exceptions depend on network availability."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Source: Binance December 8 notice. All dates are scheduled as of December 8, 2026."
+      },
+      {
+        "tag": "p",
+        "text": "Forced settlement can change positioning before the spot market closes. Withdrawal availability after delisting is not equivalent to an active market. Nor does the announcement tell us how much inventory will leave Binance or whether other exchanges will absorb it."
+      },
+      {
+        "tag": "p",
+        "text": "CoinGecko’s reported spot tickers around 17:25 UTC show two large centers of turnover: HTX and Binance. Binance’s USDT and Turkish lira markets together reported about $8.71 million, almost identical to HTX’s $8.69 million USDT market. The difference in quoted spreads is striking."
+      },
+      {
+        "tag": "p",
+        "text": "Binance (two pairs) — $8.709M"
+      },
+      {
+        "tag": "p",
+        "text": "HTX — $8.694M"
+      },
+      {
+        "tag": "p",
+        "text": "Bitvavo — $1.549M"
+      },
+      {
+        "tag": "p",
+        "text": "Bybit — $419,331"
+      },
+      {
+        "tag": "p",
+        "text": "LBank — $384,282"
+      },
+      {
+        "tag": "p",
+        "text": "Kraken (two pairs) — $366,632"
+      },
+      {
+        "tag": "figcaption",
+        "text": "Selected CoinGecko spot tickers, approximately 17:25 UTC, December 8. USD-converted reported turnover, common linear scale; not reconciled market shares."
+      },
+      {
+        "tag": "caption",
+        "text": "Selected reported spot markets"
+      },
+      {
+        "tag": "p",
+        "text": "*Provider anomaly flag. Trust scores were unavailable; selected tickers were not flagged stale. Pair totals exceed the aggregate market volume, so exact venue shares are withheld. Spreads are snapshot observations, not execution costs."
+      },
+      {
+        "tag": "p",
+        "text": "HTX’s quoted spread was roughly eight times Binance’s USDT spread despite comparable reported turnover to Binance’s combined pairs. That discrepancy deserves scrutiny, but it does not prove wash trading. Different quote timing, volatility, inventory risk or trading incentives could explain it. Without native order books and trade records, neither the durability of bids nor the identity of the market makers is established."
+      },
+      {
+        "tag": "p",
+        "text": "The decentralized market tells a very different story. A December 8 CoinGecko on-chain observation for the Base contract reported $3,049.31 in total pool reserves and $2,464.40 in rolling daily volume. The exact snapshot time and finalized block are not established. Its price of $0.56665 was about 15.7% above the separately timed aggregate quote, with reported capitalization and fully diluted valuation of $7.12 million. That gap is not evidence of executable arbitrage."
+      },
+      {
+        "tag": "p",
+        "text": "Aggregate reported turnover — $19,466,680"
+      },
+      {
+        "tag": "p",
+        "text": "Base DEX reported turnover — $2,464.40"
+      },
+      {
+        "tag": "figcaption",
+        "text": "December 8 CoinGecko observations, asynchronous. Common linear USD scale; the Base bar is less than one pixel at ordinary display widths. Approximately 7,899× difference, not a reconciled market share."
+      },
+      {
+        "tag": "caption",
+        "text": "Three reported Uniswap v4 pools on Base"
+      },
+      {
+        "tag": "p",
+        "text": "CoinGecko on-chain observation, December 8. Fee labels are provider labels, not independently verified contract parameters. These three pools are a subset, totaling $919.78 in reserves, $760.29 in daily turnover and 135 reported swaps. Pool identifiers are bytes32 IDs, not contract addresses."
+      },
+      {
+        "tag": "p",
+        "text": "Two of these pools pair MOVR with GLMR, another asset named in Binance’s delisting notice. A pool containing two distressed assets is not equivalent to a deep stablecoin exit. Reserves also include both sides of a pool; they cannot be interpreted as cash available for sellers. Concentrated liquidity, fees and price ranges further complicate execution."
+      },
+      {
+        "tag": "blockquote",
+        "text": "Moving a token to a functioning blockchain is not the same as moving its market there."
+      },
+      {
+        "tag": "p",
+        "text": "At this scale, Base appears more like a settlement destination than a substantial replacement trading ecosystem. I cannot identify the liquidity providers from these observations, establish foundation support, or determine how much can be sold within a given price impact. That unanswered question is the investigation’s central finding, not a reason to invent a culprit."
+      },
+      {
+        "tag": "p",
+        "text": "The following sensitivity model asks what would happen to reported turnover if a fraction of Binance’s two-pair reference volume migrated elsewhere. It does not predict capital flows, price, or liquidity."
+      },
+      {
+        "tag": "p",
+        "text": "Reference Binance turnover: $8,708,827 per day. Base DEX reference: $2,464.40 per day. Assume a fixed retention fraction and no feedback, new listings or secondary delistings."
+      },
+      {
+        "tag": "p",
+        "text": "Redistributed: $2,177,207/day. Not retained: $6,531,620/day. Redistributed turnover is 883× the Base DEX reference."
+      },
+      {
+        "tag": "p",
+        "text": "JavaScript is disabled; the default scenario remains visible."
+      },
+      {
+        "tag": "p",
+        "text": "Formula: reference turnover × retention fraction; remainder = reference minus redistributed turnover. Ratio = redistributed turnover ÷ $2,464.4040273126. Display rounded to whole dollars and multiples."
+      },
+      {
+        "tag": "p",
+        "text": "Even a quarter of Binance’s reported turnover would dwarf the observed Base DEX activity. That does not mean decentralized pools must absorb it: centralized venues could capture most of the activity, or the turnover could disappear. The model isolates scale rather than forecasting behavior."
+      },
+      {
+        "tag": "p",
+        "text": "There is a credible rival interpretation. Base could reduce infrastructure costs, the end of native emissions could improve supply economics if the fixed-issuance description holds, and remaining exchanges could continue to support a speculative market. New utility or committed market makers could change the picture. A price rebound alone would not settle the question in either direction."
+      },
+      {
+        "tag": "p",
+        "text": "Conversely, a large reported volume figure cannot establish a healthy market. The test is whether actual bids remain available after Binance exits, whether spreads narrow elsewhere, and whether decentralized reserves grow in assets that can serve as reliable exit routes."
+      },
+      {
+        "tag": "p",
+        "text": "I would compare December 8–13 with the derivatives and copy-trading events on December 14–15, the spot closure on December 21–22 Eastern time, the residual market on December 23–29, January trading and the February 21–22 custody milestones. The primary outcome should be executable bid depth within 1% and 2% of the midpoint, measured consistently across venues, with spreads, realized trades and fees recorded separately."
+      },
+      {
+        "tag": "p",
+        "text": "Durable bids, converging prices and independently corroborated turnover would weaken the structural-deterioration thesis. Persistent discounts, disappearing bids and shrinking accessible venues would strengthen it. A broader market selloff or speculative reversal could confound the comparison. The final native block, contract controls, holder and pool ownership, foundation roadmap, synchronized quotes and venue-level trade records remain important unresolved evidence."
+      },
+      {
+        "tag": "p",
+        "text": "My conclusion is narrower than a declaration that MOVR is dead. The evidence supports deterioration in its original economic structure and a serious market-access risk. It does not establish who supplies liquidity, whether reported trading is artificial, or where price goes next. Moonriver may ultimately be more useful as a post-mortem than as a directional thesis. A token can outlive its blockchain. The harder question is whether its market can outlive the institutions that kept it trading."
+      },
+      {
+        "tag": "p",
+        "text": "Exchange migration and delisting notices and Kraken’s asset statement are linked above. CoinGecko supplied the dated aggregate and ticker observations and Base pool figures. Dynamic source pages may no longer show these historical values. Quantitative observations were not independently reconciled. This is market-structure research, not an investment recommendation."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Venue / pair",
+          "24h USD volume",
+          "Spread"
+        ],
+        [
+          "HTX / USDT",
+          "$8,693,511",
+          "1.644%"
+        ],
+        [
+          "Binance / USDT",
+          "$5,790,201",
+          "0.205%"
+        ],
+        [
+          "Binance / TRY",
+          "$2,918,626",
+          "0.402%"
+        ],
+        [
+          "Bitvavo / EUR*",
+          "$1,548,590",
+          "0.616%"
+        ],
+        [
+          "Bybit / USDT",
+          "$419,331",
+          "0.265%"
+        ],
+        [
+          "LBank / USDT",
+          "$384,282",
+          "0.204%"
+        ],
+        [
+          "Kraken / USD",
+          "$301,783",
+          "0.776%"
+        ],
+        [
+          "Kraken / EUR",
+          "$64,849",
+          "1.303%"
+        ],
+        [
+          "BitKan",
+          "$277,478",
+          "Not retained"
+        ],
+        [
+          "KuCoin*",
+          "$183,199",
+          "1.878%"
+        ],
+        [
+          "Bitget",
+          "$145,453",
+          "0.265%"
+        ],
+        [
+          "Bitkub*",
+          "$118,393",
+          "Not retained"
+        ],
+        [
+          "MEXC",
+          "$112,794",
+          "0.371%"
+        ],
+        [
+          "Gate",
+          "$110,921",
+          "0.955%"
+        ],
+        [
+          "DigiFinex",
+          "$67,209",
+          "Not retained"
+        ]
+      ],
+      [
+        [
+          "Pair / fee label",
+          "Reserves",
+          "24h volume",
+          "Buys / sells"
+        ],
+        [
+          "MOVR / USDC · 25.5%",
+          "$445.20",
+          "$224.14",
+          "3 / 11"
+        ],
+        [
+          "MOVR / GLMR · 5%",
+          "$293.03",
+          "$209.59",
+          "12 / 19"
+        ],
+        [
+          "MOVR / GLMR · 1%",
+          "$181.55",
+          "$326.57",
+          "40 / 50"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 0,
+    "svgSha256": [],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 1,
+    "scriptSha256": [
+      "8bf7ab77e1bf2ffb9a8df2f775185f555e7fe99d2bbe0876bc7593f9edd9a9c7"
+    ]
+  },
   "initia-recovery-premium": {
     "text": "Market investigation · December 8, 2026Initia Fixed Its Bridge. Did Leverage Inflate Its Recovery?A reported 75% weekly rally collides with shrinking network activity, heavy futures exposure and a demanding dilution schedule.Editorial illustration: financial repair is not the same as economic recovery. Initia has a legitimate recovery story. Its Foundation reportedly restored backing after a bridge shortfall without selling INIT to finance the repair. Yet the token’s reported 46% daily and 75% weekly rally raises a different question: how much future success is the market already paying for?At the reported $35.6 million circulating capitalization and $43.1 million trading volume, turnover was 121% of capitalization. That is not evidence of equivalent new capital entering the network. It is evidence of intense trading, with the composition and precise observation time uncertain. My interpretation is that a genuine reduction in distress risk has collided with a speculative derivatives market. The economic recovery has much more to prove. Repairing the bridgeAccording to Bull Run Flash’s December 8 account and archived Foundation statements, the October 23 incident involved roughly $2.7 million in unbacked bridge assets. Operations restarted November 2. On November 9, fraudulent withdrawals involving five rollups reportedly moved $3.27 million to an attacker address, with $2.16 million remaining frozen on the paused chain. The Foundation said no INIT was withdrawn from Initia.On November 20 the Foundation reported authorizing up to 3.67 million INIT from its holdings and $330,000 in other assets to cover verified shortfalls, without selling INIT to fund the repair. It reported restored backing and online rollups. Exchange reviews and outbound transfer limits remained relevant. A November 26 update described protective DEX arbitrage profit claims through December 24. These are reported restoration measures, not an independent reconciliation of every bridge liability. Upbit’s reported December 21–25 warning review was not a confirmed delisting.Repair reduces the probability of catastrophic failure. But the November 20 announcement preceded December 8 by 18 days. A delayed reassessment is plausible; the timing does not establish that the repair caused the latest rally. When futures dwarf spot demandCoinGlass reported $22.92 million of open interest at December 7, 20:58 UTC, equivalent to 201.18 million INIT and 91.10% of market capitalization. A separate December 7 account cited $24.18 million against $26.47 million, or 91.2%. These are different snapshots, not interchangeable measurements. The original $35.6 million capitalization multiplied by 91% gives $32.40 million only as an illustration, not observed historical open interest.Reported December 7 open-interest concentration (CoinGlass; percent)Binance46.90 %Bybit11.90 %WhiteBIT9.50 %Other venues31.70 %The top three venues accounted for 68.3%. CoinGlass reported stablecoin-margined exposure and coin-denominated open interest up 1.9% over 24 hours, down 23.1% over seven days and up 38.6% over 30 days. A separate futures snapshot showed $46.48 million in futures volume against $4.10 million spot, an 11.34-to-one ratio; $25.44 million open interest rose 16.07% in dollars but only 1.62% in token units. Funding was reported at +0.0118% per eight hours, with 78% of $32,570 in liquidations attributed to shorts. Another report put futures volume at 29.7 times spot and late-November short liquidations at $286,000 versus $93,000 long. Exact clocks and coverage differ, and exchange-native reconciliation is absent.Open interest is outstanding exposure, not net short positioning or actual leverage. A rising token price mechanically increases dollar open interest. Positive funding may indicate crowded longs, and declining weekly token-denominated exposure is compatible with deleveraging. Short covering can amplify a legitimate repricing without proving it initiated the move.The economics were weakening before the exploitDefiLlama’s historical InitiaDEX series shows monthly fees falling from $495,939 in May 2025 to $15,179 in November 2026, a 96.94% contraction. November was nearly 3.8 times July’s trough and 5.31% above October. That is a recovery, but from a tiny base. Launch incentives and speculative activity make May an imperfect benchmark.InitiaDEX monthly fees (USD; DefiLlama historical series)495,939.00May 2025Late 20260InitiaDEX month-end TVL (USD millions; final point December 7, 2026)28.63May 2025Late 20260Historical data underlying both chartsMonthFees (USD)TVL (USD M)May 25495,93928.63Jun 25176,61414.88Jul 25153,72713.09Aug 2568,47812.19Sep 2537,05211.33Oct 2544,3185.93Nov 2532,7364.36Dec 2516,9343.34Jan 2616,1063.55Feb 2638,1153.26Mar 2619,8562.89Apr 2613,1863.38May 2611,1622.88Jun 269,1842.12Jul 263,9951.84Aug 266,3561.97Sep 2611,8203.04Oct 2614,4143.60Nov 2615,1791.98Dec 7, 2026Not available2.30December 7 TVL of $2.30 million was 94.54% below the reported May 2025 peak of $42.15 million, 36.11% below October month-end and 29.66% below the November 20 restoration reference of $3.27 million. Dollar TVL also responds to asset prices, so this is not a pure measure of withdrawals.The December 8 DefiLlama snapshot showed tracked DeFi TVL of $2.51 million, daily DEX volume of $139,543, daily capital flows of negative $5,826 and DEX volume rank 99 of 173 chains. InitiaDEX reported zero daily protocol revenue under the provider’s definition. Weekly fees fell 49.95% and ecosystem DEX volume fell 58.85%, even as the reported token return was +75%. These windows are not synchronized. The tracked DEX is not the entire multichain economy.Reported market and economic snapshots (not synchronized)MetricValueWeekly token return+75%Weekly fee change−49.95%Weekly DEX volume change−58.85%Weekly fees$1,936Weekly DEX volume$861,106Earlier TVL reference$2.49MOriginal circulating capitalization$35.60MLater displayed capitalization$22.41MThe later displayed capitalization was substantially lower than the original reference, but inconsistent quotes and missing exact timestamps prevent me from treating that difference as a verified price reversal.How much growth is embedded in the valuation?Using 220.79 million circulating INIT and one billion total supply, the original capitalization implies $0.1612 per token and $161.24 million fully diluted valuation (FDV). Against $2.49 million TVL, the ratios are 14.30 and 64.76 respectively. Annualizing $1,936 in weekly fees gives $100,949, not realized annual income. The circulating valuation is 352.7 times that run rate; FDV is roughly 1,597 times. Fees are not necessarily holder revenue, and none of these ratios independently establishes fair value.Valuation and activity (USD millions; linear scale, different economic quantities)FDV161.24 MCirculating cap35.60 MTVL2.49 MAnnualized fees0.10 MReverse valuation at $35.6M; hypothetical fee multiples, 100% captureMultipleAnnual fees neededGrowth factor10x$3,560,00035.27x20x$1,780,00017.63x50x$712,0007.05x100x$356,0003.53x200x$178,0001.76xAt 50 times annual fees, the circulating valuation requires $712,000 per year, roughly 605% growth. FDV requires about $3.22 million, or approximately 3,095% growth. These multiples are sensitivity assumptions, not peer-calibrated benchmarks. If only 20% of fees economically benefit holders, the required activity is five times greater.Reverse valuation — hypotheticalCirculating cap (USD millions)Valuation basisCirculatingFully dilutedAssumed multiple102050100200Value capture (%)Default: $35.60M valuation; $712,000 annual fees; $13,655 weekly; 7.05x current run rate.Reset assumptionsInteractive updates require JavaScript; default scenario and sensitivity table remain readable.The strongest case for the bullsInitia does not need unprecedented activity to make the circulating valuation more plausible. Its third-quarter 2025 fees annualize to just over $1 million, which would put the original capitalization at 34.3 times fees. October–November 2026 also improved on the third quarter. The question is whether the former activity can return without unsustainable subsidies.Annualized historical InitiaDEX fees (USD; quarterly totals ×4, two-month total ×6)Q3 20251,037,028.00 USDQ4 2025375,952.00 USDQ1 2026296,308.00 USDQ2 2026134,128.00 USDQ3 202688,684.00 USDOct–Nov 2026177,558.00 USDReported annual incentives of about 30 million INIT (12.5 million staking/liquidity and 17.5 million VIP) would be worth $4.84 million at the original implied price, about 47.9 times the weekly fee run rate annualized. This is a hypothetical valuation of distributions, not realized spending, an accounting loss or proof of selling. It highlights the importance of measuring organic retention rather than subsidized activity.Dilution raises the recovery hurdleApril 2027 reportedly brings a scheduled release of approximately 82.97 million INIT, including 37.5 million team, 38.125 million investor, 2.5 million Echo and 4.84 million Foundation tokens (rounded). Team and investor releases were reportedly deferred a year in April 2026. Subsequent team and investor releases of about 75.6 million annually over 36 months, and total distributions of roughly 115 million annually including other allocations and incentives, remain schedule estimates rather than verified future float.Illustrative full release; no other supply changesMetricBeforeAfterCirculating supply220.79M303.76MCap at unchanged price$35.60M$48.98MAnnual fees at 50x$712,000$979,560Growth factor7.05x9.70xThe release would increase circulating supply by 37.58% if fully included, worth about $13.38 million at the reference price. At constant capitalization, implied price falls 27.31%. Unlocking is sale capacity, not selling intent.Dilution sensitivity — hypotheticalFuture circulating cap (USD millions)Scheduled release entering circulation (%)Default: 303.76M supply; $0.1172 implied price; −27.31% versus baseline; $48.98M cap to preserve price.Reset assumptionsInteractive updates require JavaScript.What happens when the squeeze ends?At the original implied price, surrendering half the reported daily gain would imply about $0.1358; surrendering the entire daily gain $0.1104; and surrendering the weekly gain $0.0921. These are arithmetic retracements, not support levels or forecasts. The daily gain accounts for about 67.6% of the weekly log return if the windows nest, with the earlier portion of the week returning about 19.9%.Hypothetical price retracements (USD per INIT; rounded)Reference0.16124 USDHalf daily gain surrendered0.13584 USDEntire daily gain surrendered0.11044 USDEntire weekly gain surrendered0.09214 USDOver the next 72 hours, the useful test would be synchronized spot and perpetual activity: does price hold as coin-denominated open interest and funding normalize, with persistent aggressive spot buying, stable basis and improving bid depth? Or does the rally unwind as leveraged demand fades? Neither outcome can be established from a single snapshot.For the longer-term thesis, I would look for tracked TVL above $10 million, weekly fees above $15,000, weekly DEX volume above $5 million, sustained positive capital flows and improving organic user retention over 30–90 days. These are judgment-based monitoring thresholds, not validated trading signals. Demonstrable tokenholder value capture would matter as much as activity itself.Survival is not a business modelThe evidence supports a conditional conclusion: INIT’s recovery premium appears ahead of demonstrated economic recovery. Confidence is moderate in the divergence and lower in absolute overvaluation. A spot-led repricing with futures following remains plausible. Historical DEX figures depend principally on one aggregator, full ecosystem economics and tokenholder value capture remain unresolved, and bridge backing and exchange exposure have not been independently reconciled.Initia may have repaired its bridge, but it has yet to demonstrate that it has repaired its business model.The Foundation’s intervention deserves recognition. The market can rationally assign value to survival and future adoption. But a sustainable valuation requires more than the removal of an immediate threat: it requires users, liquidity and economic demand that persist after incentives and leverage lose their power to move the price.Sources and methodologyDefiLlama (historical InitiaDEX fees and TVL; December 8 ecosystem snapshot); CoinGlass open interest and futures; Bull Run Flash, December 8; mirrored Foundation statements. Historical observations are not live quotes. Fee annualization uses 365/7 for weekly data; valuation sensitivities divide capitalization by assumed multiple and capture fraction. No peer-calibrated fair value or investment recommendation is implied.",
     "headings": [
