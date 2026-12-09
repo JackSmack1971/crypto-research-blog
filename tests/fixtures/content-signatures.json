@@ -1,4 +1,291 @@
 {
+  "does-global-liquidity-lead-bitcoin": {
+    "text": "Liquidity · Investigative analysis · BTC Does Global Liquidity Lead Bitcoin? A three-central-bank liquidity basket added little to monthly Bitcoin forecasts. The dollar-translated version scored better, with gains concentrated in one part of the test. By Bret Tousignant, Lead Quant Researcher Data as of December 9, 2026, 01:06 UTC. The main liquidity measure made Bitcoin forecasts slightly worse. Adding growth in Federal Reserve, Eurosystem, and Bank of Japan assets in local currencies raised forecast error by 0.68% on a squared-error basis. Converting the same basket to dollars lowered average error by 5.55%, but the improvement came from the later half of the test and the uncertainty interval included zero. The comparison uses 53 monthly Bitcoin returns from July 2022 through November 2026, the final completed month in the sample. What counts as liquidity? A central bank can expand its balance sheet while investors are selling risky assets. It can also expand its balance sheet as financial conditions improve. Those episodes can produce different Bitcoin returns even if asset growth looks the same on a chart. I tested whether that growth would have improved a forecast made at the start of a month, after allowing for market variables an analyst could already see. The main proxy gives equal weight to three-month growth in the local-currency assets of the Fed, Eurosystem, and Bank of Japan. The dollar version translates each balance sheet at the exchange rate for the corresponding reference month before calculating the same equally weighted growth rate. A change in the dollar version can therefore come from exchange rates alone. The other monthly comparisons use Fed assets and US M2, a measure of broad money. The basket covers three central banks and leaves out China and other economies. Fed assets · Eurosystem statements · Bank of Japan assets · US broad money · Euro exchange rate · Yen exchange rate I measured Coinbase BTC-USD spot log returns from one UTC month-end close to the next. At each forecast date, the liquidity input used a reference month two calendar months back and values available in a vintage dated two calendar days before the forecast. When early Eurosystem vintages were unavailable, I used archived ECB statements whose reporting dates and totals matched the corresponding historical rows. Missing or unreconciled inputs stayed out of the affected comparisons. The monthly return series was complete, and a second venue provided an independent price check at overlapping month-ends. Coinbase candle specification · ALFRED archive · Kraken OHLC data How the forecasts performed The baseline used the previous Bitcoin return and dated changes in US equities, the broad dollar, the 10-year Treasury yield, and the VIX. Each alternative added one liquidity measure to the same baseline for the same months. The models were refit as each month closed. The January 2022 start fell short of the minimum training sample, so the test began at the prespecified July 2022 fallback date. At that point 38 complete training months were available for the main basket. The S&P 500 input uses historical closes from the current data file, so I repeated the test without it to check whether that limitation drove the result. S&P 500 · Broad dollar · Treasury yield · VIX Monthly forecast errors relative to controls. Source: Coinbase, ALFRED, FRED, and ECB archives. Test window July 2022 through November 2026. Added liquidity measure Test months Squared-error improvement Conditional 95% interval Improvement by test half Three central banks, local currencies 53 −0.68% −5.43% to +4.51% −2.53% / +1.61% Three central banks, USD translated 53 +5.55% −6.32% to +17.33% −0.19% / +12.67% Federal Reserve assets 53 −0.67% −2.49% to +1.18% −1.27% / +0.07% US M2 52 −1.24% −4.20% to +2.07% −2.57% / +0.47% Positive percentages indicate lower mean squared error than the controls-only model. Intervals resample paired forecast errors in blocks of four observed months and are conditional on the forecasts already fitted. The US M2 run has one fewer test month because an archived input was unavailable. In the main comparison, the controls-only root mean squared error was 13.65 log-return points, versus 14.09 for an expanding historical mean and 13.70 after adding local-currency liquidity. The other side The dollar-translated measure is the strongest case for keeping liquidity in the forecasting discussion. It improved average error in both versions of the benchmark. Without equities it still lowered error by 2.23%, versus a 1.26% increase for the local-currency basket. The dollar result fell short of the reliability test because its interval included losses and the earlier half showed no gain. Foreign exchange may carry information about risk appetite or funding conditions that the balance sheets alone miss. A monthly broad-dollar control cannot fully isolate the effects of a currency conversion measured over three months. The lead depends on the measure and the period At the first forecastable month, the correlation with Bitcoin returns was 0.075 for the local-currency basket and 0.218 for the dollar-translated basket. The local-currency measure's largest positive correlation was 0.133 when Bitcoin returns were pushed three more months into the future. None of the 28 monthly correlations survived adjustment for the number of proxy and lag combinations. The negative offsets were part of the same test because a useful lead should offer evidence beyond correlations with returns that already occurred. The Fed-only relationship also changed around a date chosen before estimating the model. Across the January 2022 boundary its fitted slope went from +0.07 to −2.68 monthly Bitcoin log-return points per log point of three-month Fed asset growth, after controlling for market variables. Its adjusted p-value was 0.034 across eight boundary tests. The main basket's slope change at the same boundary had an adjusted p-value of 0.139. The model also checked April 2020, but only 12 complete observations preceded that boundary in the controlled sample. These comparisons leave substantial uncertainty about when the relationship shifted and which market conditions explain it. The credit measure tells a different story The Bank for International Settlements measures another aspect of global liquidity through foreign-currency borrowing. I examined year-over-year growth in dollar loans and debt securities owed by nonbanks outside the United States, using the latest data vintage over 34 quarters through June 2026. The correlation with Bitcoin returns two quarters later was −0.215, with an adjusted p-value of 0.475. Quarterly publication delays and revisions mean this period-aligned exercise cannot show what a forecaster could have known at each quarter-end. It does show how much the apparent direction can change when liquidity means credit rather than central-bank assets. BIS USD credit series · BIS measurement and revision policy What would change my view The results leave room for liquidity to matter in particular regimes or at other forecast horizons. For a repeatable monthly lead, I would look for improved forecasts in a fresh test that archives inputs as they are released. I would fix the definition, lag, and benchmark in advance, then require the gain to hold in both halves of the new window. An improvement that persisted under both local-currency and dollar measurement would make the balance-sheet explanation more credible. Sources and method Coinbase spot candles supplied the monthly Bitcoin returns. ALFRED vintage files and original Eurosystem statements supplied the dated balance-sheet and money inputs. The monthly tests use a complete-case sample for each proxy, expanding ordinary least squares for forecasts, and serial-dependence-adjusted slope tests for correlations and regime interactions. Holm adjustment accounts for the number of tests within each family. BIS quarterly credit is a separate descriptive test. For other meanings of liquidity, see liquidity versus daily volume and liquidity under leverage. Independent Market Notes publishes independent research and historical analysis. It is not investment, legal or tax advice, and nothing here is a recommendation to buy, sell or hold any asset. Figures are dated snapshots, not live quotes. Methodology and editorial standards",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Does Global Liquidity Lead Bitcoin?"
+      },
+      {
+        "tag": "h2",
+        "text": "What counts as liquidity?"
+      },
+      {
+        "tag": "h2",
+        "text": "How the forecasts performed"
+      },
+      {
+        "tag": "h2",
+        "text": "The other side"
+      },
+      {
+        "tag": "h2",
+        "text": "The lead depends on the measure and the period"
+      },
+      {
+        "tag": "h2",
+        "text": "The credit measure tells a different story"
+      },
+      {
+        "tag": "h2",
+        "text": "What would change my view"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources and method"
+      }
+    ],
+    "links": [
+      {
+        "href": "https://fred.stlouisfed.org/series/WALCL",
+        "text": "Fed assets"
+      },
+      {
+        "href": "https://www.ecb.europa.eu/press/annual-reports-financial-statements/wfs/html/index.en.html",
+        "text": "Eurosystem statements"
+      },
+      {
+        "href": "https://fred.stlouisfed.org/series/JPNASSETS",
+        "text": "Bank of Japan assets"
+      },
+      {
+        "href": "https://fred.stlouisfed.org/series/M2SL",
+        "text": "US broad money"
+      },
+      {
+        "href": "https://fred.stlouisfed.org/series/DEXUSEU",
+        "text": "Euro exchange rate"
+      },
+      {
+        "href": "https://fred.stlouisfed.org/series/DEXJPUS",
+        "text": "Yen exchange rate"
+      },
+      {
+        "href": "https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles",
+        "text": "Coinbase candle specification"
+      },
+      {
+        "href": "https://alfred.stlouisfed.org/",
+        "text": "ALFRED archive"
+      },
+      {
+        "href": "https://docs.kraken.com/api-reference/market-data/get-ohlc-data",
+        "text": "Kraken OHLC data"
+      },
+      {
+        "href": "https://fred.stlouisfed.org/series/SP500",
+        "text": "S&P 500"
+      },
+      {
+        "href": "https://fred.stlouisfed.org/series/DTWEXBGS",
+        "text": "Broad dollar"
+      },
+      {
+        "href": "https://fred.stlouisfed.org/series/DGS10",
+        "text": "Treasury yield"
+      },
+      {
+        "href": "https://fred.stlouisfed.org/series/VIXCLS",
+        "text": "VIX"
+      },
+      {
+        "href": "https://data.bis.org/topics/GLI/BIS%2CWS_GLI%2C1.0/Q.USD.3P.N.A.I.B.771",
+        "text": "BIS USD credit series"
+      },
+      {
+        "href": "https://data.bis.org/topics/GLI",
+        "text": "BIS measurement and revision policy"
+      },
+      {
+        "href": "https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles",
+        "text": "Coinbase spot candles"
+      },
+      {
+        "href": "https://alfred.stlouisfed.org/",
+        "text": "ALFRED vintage files"
+      },
+      {
+        "href": "https://www.ecb.europa.eu/press/annual-reports-financial-statements/wfs/html/index.en.html",
+        "text": "original Eurosystem statements"
+      },
+      {
+        "href": "https://data.bis.org/topics/GLI/BIS%2CWS_GLI%2C1.0/Q.USD.3P.N.A.I.B.771",
+        "text": "BIS quarterly credit"
+      },
+      {
+        "href": "../crypto-liquidity-basics-liquidity-versus-daily-volume/",
+        "text": "liquidity versus daily volume"
+      },
+      {
+        "href": "../crypto-leverage-liquidity-trap/",
+        "text": "liquidity under leverage"
+      },
+      {
+        "href": "../methodology/",
+        "text": "Methodology and editorial standards"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Liquidity · Investigative analysis · BTC"
+      },
+      {
+        "tag": "p",
+        "text": "A three-central-bank liquidity basket added little to monthly Bitcoin forecasts. The dollar-translated version scored better, with gains concentrated in one part of the test."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher"
+      },
+      {
+        "tag": "p",
+        "text": "Data as of December 9, 2026, 01:06 UTC."
+      },
+      {
+        "tag": "p",
+        "text": "The main liquidity measure made Bitcoin forecasts slightly worse. Adding growth in Federal Reserve, Eurosystem, and Bank of Japan assets in local currencies raised forecast error by 0.68% on a squared-error basis. Converting the same basket to dollars lowered average error by 5.55%, but the improvement came from the later half of the test and the uncertainty interval included zero."
+      },
+      {
+        "tag": "p",
+        "text": "The comparison uses 53 monthly Bitcoin returns from July 2022 through November 2026, the final completed month in the sample."
+      },
+      {
+        "tag": "p",
+        "text": "A central bank can expand its balance sheet while investors are selling risky assets. It can also expand its balance sheet as financial conditions improve. Those episodes can produce different Bitcoin returns even if asset growth looks the same on a chart. I tested whether that growth would have improved a forecast made at the start of a month, after allowing for market variables an analyst could already see."
+      },
+      {
+        "tag": "p",
+        "text": "The main proxy gives equal weight to three-month growth in the local-currency assets of the Fed, Eurosystem, and Bank of Japan. The dollar version translates each balance sheet at the exchange rate for the corresponding reference month before calculating the same equally weighted growth rate. A change in the dollar version can therefore come from exchange rates alone."
+      },
+      {
+        "tag": "p",
+        "text": "The other monthly comparisons use Fed assets and US M2, a measure of broad money. The basket covers three central banks and leaves out China and other economies. Fed assets · Eurosystem statements · Bank of Japan assets · US broad money · Euro exchange rate · Yen exchange rate"
+      },
+      {
+        "tag": "p",
+        "text": "I measured Coinbase BTC-USD spot log returns from one UTC month-end close to the next. At each forecast date, the liquidity input used a reference month two calendar months back and values available in a vintage dated two calendar days before the forecast. When early Eurosystem vintages were unavailable, I used archived ECB statements whose reporting dates and totals matched the corresponding historical rows."
+      },
+      {
+        "tag": "p",
+        "text": "Missing or unreconciled inputs stayed out of the affected comparisons. The monthly return series was complete, and a second venue provided an independent price check at overlapping month-ends. Coinbase candle specification · ALFRED archive · Kraken OHLC data"
+      },
+      {
+        "tag": "p",
+        "text": "The baseline used the previous Bitcoin return and dated changes in US equities, the broad dollar, the 10-year Treasury yield, and the VIX. Each alternative added one liquidity measure to the same baseline for the same months. The models were refit as each month closed. The January 2022 start fell short of the minimum training sample, so the test began at the prespecified July 2022 fallback date. At that point 38 complete training months were available for the main basket."
+      },
+      {
+        "tag": "p",
+        "text": "The S&P 500 input uses historical closes from the current data file, so I repeated the test without it to check whether that limitation drove the result. S&P 500 · Broad dollar · Treasury yield · VIX"
+      },
+      {
+        "tag": "caption",
+        "text": "Monthly forecast errors relative to controls. Source: Coinbase, ALFRED, FRED, and ECB archives. Test window July 2022 through November 2026."
+      },
+      {
+        "tag": "p",
+        "text": "Positive percentages indicate lower mean squared error than the controls-only model. Intervals resample paired forecast errors in blocks of four observed months and are conditional on the forecasts already fitted. The US M2 run has one fewer test month because an archived input was unavailable. In the main comparison, the controls-only root mean squared error was 13.65 log-return points, versus 14.09 for an expanding historical mean and 13.70 after adding local-currency liquidity."
+      },
+      {
+        "tag": "p",
+        "text": "The dollar-translated measure is the strongest case for keeping liquidity in the forecasting discussion. It improved average error in both versions of the benchmark. Without equities it still lowered error by 2.23%, versus a 1.26% increase for the local-currency basket. The dollar result fell short of the reliability test because its interval included losses and the earlier half showed no gain."
+      },
+      {
+        "tag": "p",
+        "text": "Foreign exchange may carry information about risk appetite or funding conditions that the balance sheets alone miss. A monthly broad-dollar control cannot fully isolate the effects of a currency conversion measured over three months."
+      },
+      {
+        "tag": "p",
+        "text": "At the first forecastable month, the correlation with Bitcoin returns was 0.075 for the local-currency basket and 0.218 for the dollar-translated basket. The local-currency measure's largest positive correlation was 0.133 when Bitcoin returns were pushed three more months into the future. None of the 28 monthly correlations survived adjustment for the number of proxy and lag combinations. The negative offsets were part of the same test because a useful lead should offer evidence beyond correlations with returns that already occurred."
+      },
+      {
+        "tag": "p",
+        "text": "The Fed-only relationship also changed around a date chosen before estimating the model. Across the January 2022 boundary its fitted slope went from +0.07 to −2.68 monthly Bitcoin log-return points per log point of three-month Fed asset growth, after controlling for market variables."
+      },
+      {
+        "tag": "p",
+        "text": "Its adjusted p-value was 0.034 across eight boundary tests. The main basket's slope change at the same boundary had an adjusted p-value of 0.139. The model also checked April 2020, but only 12 complete observations preceded that boundary in the controlled sample. These comparisons leave substantial uncertainty about when the relationship shifted and which market conditions explain it."
+      },
+      {
+        "tag": "p",
+        "text": "The Bank for International Settlements measures another aspect of global liquidity through foreign-currency borrowing. I examined year-over-year growth in dollar loans and debt securities owed by nonbanks outside the United States, using the latest data vintage over 34 quarters through June 2026."
+      },
+      {
+        "tag": "p",
+        "text": "The correlation with Bitcoin returns two quarters later was −0.215, with an adjusted p-value of 0.475. Quarterly publication delays and revisions mean this period-aligned exercise cannot show what a forecaster could have known at each quarter-end. It does show how much the apparent direction can change when liquidity means credit rather than central-bank assets. BIS USD credit series · BIS measurement and revision policy"
+      },
+      {
+        "tag": "p",
+        "text": "The results leave room for liquidity to matter in particular regimes or at other forecast horizons. For a repeatable monthly lead, I would look for improved forecasts in a fresh test that archives inputs as they are released. I would fix the definition, lag, and benchmark in advance, then require the gain to hold in both halves of the new window. An improvement that persisted under both local-currency and dollar measurement would make the balance-sheet explanation more credible."
+      },
+      {
+        "tag": "li",
+        "text": "Coinbase spot candles supplied the monthly Bitcoin returns. ALFRED vintage files and original Eurosystem statements supplied the dated balance-sheet and money inputs."
+      },
+      {
+        "tag": "li",
+        "text": "The monthly tests use a complete-case sample for each proxy, expanding ordinary least squares for forecasts, and serial-dependence-adjusted slope tests for correlations and regime interactions. Holm adjustment accounts for the number of tests within each family."
+      },
+      {
+        "tag": "li",
+        "text": "BIS quarterly credit is a separate descriptive test. For other meanings of liquidity, see liquidity versus daily volume and liquidity under leverage."
+      },
+      {
+        "tag": "p",
+        "text": "Independent Market Notes publishes independent research and historical analysis. It is not investment, legal or tax advice, and nothing here is a recommendation to buy, sell or hold any asset. Figures are dated snapshots, not live quotes."
+      },
+      {
+        "tag": "p",
+        "text": "Methodology and editorial standards"
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Added liquidity measure",
+          "Test months",
+          "Squared-error improvement",
+          "Conditional 95% interval",
+          "Improvement by test half"
+        ],
+        [
+          "Three central banks, local currencies",
+          "53",
+          "−0.68%",
+          "−5.43% to +4.51%",
+          "−2.53% / +1.61%"
+        ],
+        [
+          "Three central banks, USD translated",
+          "53",
+          "+5.55%",
+          "−6.32% to +17.33%",
+          "−0.19% / +12.67%"
+        ],
+        [
+          "Federal Reserve assets",
+          "53",
+          "−0.67%",
+          "−2.49% to +1.18%",
+          "−1.27% / +0.07%"
+        ],
+        [
+          "US M2",
+          "52",
+          "−1.24%",
+          "−4.20% to +2.07%",
+          "−2.57% / +0.47%"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 0,
+    "svgSha256": [],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 0,
+    "scriptSha256": []
+  },
   "moonriver-liquidity-after-chain-shutdown": {
     "text": "Skip to articleIndependent Market Notes / LiquidityMoonriver: The $6 Million Token That Outlived Its BlockchainAfter migrating to Base and facing removal from Binance, Moonriver exposes the difference between a cryptocurrency’s technical survival and its economic viability.December 8, 2026 · Pre-delisting investigation A blockchain can stop operating without its token disappearing. Moonriver is a particularly revealing example. Its original network has wound down, its token has migrated to Base, and Binance has announced the end of spot trading. Yet on December 8, MOVR was still generating reported daily turnover several times its entire market capitalization. What interests me is not whether the token can survive another speculative rally. It is who will stand on the other side of a sale when one of its largest markets disappears. A replacement token contract can preserve balances. It cannot, by itself, preserve the economic reasons to hold those balances or the willingness of market makers to quote them. A market that trades three times its valuationAn initial indicative snapshot put capitalization at $5.9 million, daily turnover at $18.4 million and the daily decline at 31%. Its exact observation time and source are not established, so I would not treat that decline as a verified return. The implied turnover-to-capitalization ratio is 312%.A separately timed CoinGecko observation at 17:26:47 UTC on December 8 reported a price of $0.4897, capitalization of $6,154,744 and rolling 24-hour volume of $19,466,680. Capitalization had fallen 26.85% over 24 hours; that is a capitalization change, not necessarily the price return. The ratio of volume to capitalization was 316.3%.Market capitalization — $6.15MReported 24-hour volume — $19.47MCoinGecko, December 8, 2026, 17:26:47 UTC. Common linear USD scale. Turnover is a flow; capitalization is a valuation, not available cash.CoinGecko also recorded a historical high of $494.26 on September 11, 2021 and a low of $0.420288 at 14:22:30 UTC on December 8, 2026. The later snapshot was roughly 99.90% below the high. These are provider-reported observations, not independently reconciled exchange prices.High turnover does not mean that three times the token’s capitalization is waiting to buy it. The same inventory can trade repeatedly. A small number of participants can generate substantial volume without maintaining substantial bids. That distinction becomes decisive when an exchange closes its market. What survived the original chain?Moonriver began as a Kusama parachain. In July 2026, Binance announced a one-for-one migration to Base, with trading continuing during conversion. Kraken’s migration notice described a July 21 funding pause, July 22–24 conversion and July 31 self-custody deadline. Bybit announced the migration on July 15. The exact final native block remains unconfirmed.The reported Base contract is 0x43fEB74608334DDa8c1a6500D185cFC3Ea962B83 (chain ID 8453, 18 decimals). The migration preserves nominal balances, not the original network’s staking and transaction economy.Kraken’s October 1 asset statement says the project team has not published a post-wind-down function for MOVR. Its second page describes 12,568,389 tokens minted once, with no further mint or burn function, replacing historical annual inflation of 5% and ending staking and collator issuance. CoinGecko reports the same circulating and total supply, but its maximum-supply fields do not establish a fixed cap. Contract permissions have not been independently established. The foundation’s separate pre-launch Moonbeam Protocol settlement initiative on Base for AI agents does not establish a new economic role for MOVR. Binance is leaving in stagesThe December 8 Binance announcement includes MOVR, GLMR, GNS and HEI. It does not establish an individual reason for MOVR’s removal. The sequence is important: derivatives, copy trading, spot trading and custody access do not end simultaneously.December 14, 08:30 / 09:00 UTCNew futures positions stop; settlement follows at 09:00 (4 a.m. EST).December 15, 03:00 UTCCopy trading ends (December 14, 10 p.m. EST); assets may be sold or transferred to spot if unsellable.December 22, 03:00 UTCSpot trading ends (December 21, 10 p.m. EST).December 23, 03:00 UTCDeposits no longer credited.February 21, 2027, 03:00 UTCWithdrawal cutoff (February 20, 10 p.m. EST).After February 22, 2027, 03:00 UTCPossible stablecoin conversion, not guaranteed; exceptions depend on network availability.Source: Binance December 8 notice. All dates are scheduled as of December 8, 2026.Forced settlement can change positioning before the spot market closes. Withdrawal availability after delisting is not equivalent to an active market. Nor does the announcement tell us how much inventory will leave Binance or whether other exchanges will absorb it. Who is still making a market?CoinGecko’s reported spot tickers around 17:25 UTC show two large centers of turnover: HTX and Binance. Binance’s USDT and Turkish lira markets together reported about $8.71 million, almost identical to HTX’s $8.69 million USDT market. The difference in quoted spreads is striking.Binance (two pairs) — $8.709MHTX — $8.694MBitvavo — $1.549MBybit — $419,331LBank — $384,282Kraken (two pairs) — $366,632Selected CoinGecko spot tickers, approximately 17:25 UTC, December 8. USD-converted reported turnover, common linear scale; not reconciled market shares.Selected reported spot marketsVenue / pair24h USD volumeSpreadHTX / USDT$8,693,5111.644%Binance / USDT$5,790,2010.205%Binance / TRY$2,918,6260.402%Bitvavo / EUR*$1,548,5900.616%Bybit / USDT$419,3310.265%LBank / USDT$384,2820.204%Kraken / USD$301,7830.776%Kraken / EUR$64,8491.303%BitKan$277,478Not retainedKuCoin*$183,1991.878%Bitget$145,4530.265%Bitkub*$118,393Not retainedMEXC$112,7940.371%Gate$110,9210.955%DigiFinex$67,209Not retained*Provider anomaly flag. Trust scores were unavailable; selected tickers were not flagged stale. Pair totals exceed the aggregate market volume, so exact venue shares are withheld. Spreads are snapshot observations, not execution costs.HTX’s quoted spread was roughly eight times Binance’s USDT spread despite comparable reported turnover to Binance’s combined pairs. That discrepancy deserves scrutiny, but it does not prove wash trading. Different quote timing, volatility, inventory risk or trading incentives could explain it. Without native order books and trade records, neither the durability of bids nor the identity of the market makers is established. Base is not yet a replacement marketThe decentralized market tells a very different story. A December 8 CoinGecko on-chain observation for the Base contract reported $3,049.31 in total pool reserves and $2,464.40 in rolling daily volume. The exact snapshot time and finalized block are not established. Its price of $0.56665 was about 15.7% above the separately timed aggregate quote, with reported capitalization and fully diluted valuation of $7.12 million. That gap is not evidence of executable arbitrage.Aggregate reported turnover — $19,466,680Base DEX reported turnover — $2,464.40December 8 CoinGecko observations, asynchronous. Common linear USD scale; the Base bar is less than one pixel at ordinary display widths. Approximately 7,899× difference, not a reconciled market share.Three reported Uniswap v4 pools on BasePair / fee labelReserves24h volumeBuys / sellsMOVR / USDC · 25.5%$445.20$224.143 / 11MOVR / GLMR · 5%$293.03$209.5912 / 19MOVR / GLMR · 1%$181.55$326.5740 / 50CoinGecko on-chain observation, December 8. Fee labels are provider labels, not independently verified contract parameters. These three pools are a subset, totaling $919.78 in reserves, $760.29 in daily turnover and 135 reported swaps. Pool identifiers are bytes32 IDs, not contract addresses.Two of these pools pair MOVR with GLMR, another asset named in Binance’s delisting notice. A pool containing two distressed assets is not equivalent to a deep stablecoin exit. Reserves also include both sides of a pool; they cannot be interpreted as cash available for sellers. Concentrated liquidity, fees and price ranges further complicate execution.Moving a token to a functioning blockchain is not the same as moving its market there.At this scale, Base appears more like a settlement destination than a substantial replacement trading ecosystem. I cannot identify the liquidity providers from these observations, establish foundation support, or determine how much can be sold within a given price impact. That unanswered question is the investigation’s central finding, not a reason to invent a culprit. How much turnover could follow Binance?The following sensitivity model asks what would happen to reported turnover if a fraction of Binance’s two-pair reference volume migrated elsewhere. It does not predict capital flows, price, or liquidity.Hypothetical turnover redistributionReference Binance turnover: $8,708,827 per day. Base DEX reference: $2,464.40 per day. Assume a fixed retention fraction and no feedback, new listings or secondary delistings.Fraction retained elsewhere: 25%Redistributed: $2,177,207/day. Not retained: $6,531,620/day. Redistributed turnover is 883× the Base DEX reference.Reset assumptionsJavaScript is disabled; the default scenario remains visible.Formula: reference turnover × retention fraction; remainder = reference minus redistributed turnover. Ratio = redistributed turnover ÷ $2,464.4040273126. Display rounded to whole dollars and multiples.Even a quarter of Binance’s reported turnover would dwarf the observed Base DEX activity. That does not mean decentralized pools must absorb it: centralized venues could capture most of the activity, or the turnover could disappear. The model isolates scale rather than forecasting behavior. The case for survivalThere is a credible rival interpretation. Base could reduce infrastructure costs, the end of native emissions could improve supply economics if the fixed-issuance description holds, and remaining exchanges could continue to support a speculative market. New utility or committed market makers could change the picture. A price rebound alone would not settle the question in either direction.Conversely, a large reported volume figure cannot establish a healthy market. The test is whether actual bids remain available after Binance exits, whether spreads narrow elsewhere, and whether decentralized reserves grow in assets that can serve as reliable exit routes.What would change my viewI would compare December 8–13 with the derivatives and copy-trading events on December 14–15, the spot closure on December 21–22 Eastern time, the residual market on December 23–29, January trading and the February 21–22 custody milestones. The primary outcome should be executable bid depth within 1% and 2% of the midpoint, measured consistently across venues, with spreads, realized trades and fees recorded separately.Durable bids, converging prices and independently corroborated turnover would weaken the structural-deterioration thesis. Persistent discounts, disappearing bids and shrinking accessible venues would strengthen it. A broader market selloff or speculative reversal could confound the comparison. The final native block, contract controls, holder and pool ownership, foundation roadmap, synchronized quotes and venue-level trade records remain important unresolved evidence.My conclusion is narrower than a declaration that MOVR is dead. The evidence supports deterioration in its original economic structure and a serious market-access risk. It does not establish who supplies liquidity, whether reported trading is artificial, or where price goes next. Moonriver may ultimately be more useful as a post-mortem than as a directional thesis. A token can outlive its blockchain. The harder question is whether its market can outlive the institutions that kept it trading.Source notesExchange migration and delisting notices and Kraken’s asset statement are linked above. CoinGecko supplied the dated aggregate and ticker observations and Base pool figures. Dynamic source pages may no longer show these historical values. Quantitative observations were not independently reconciled. This is market-structure research, not an investment recommendation.",
     "headings": [
