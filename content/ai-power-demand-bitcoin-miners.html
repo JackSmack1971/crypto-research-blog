@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Bret Tousignant">
+<meta name="description" content="Bitcoin hashrate is near 1,000 EH/s while listed miners convert sites to AI hosting. The public record cannot yet separate power competition from a price squeeze.">
+<title>Is AI Demand Crowding Bitcoin Miners Off the Grid?</title>
+<style>body{font:1rem/1.65 system-ui,sans-serif;color:#1a1924;background:#fff}
+article{max-width:46rem;margin:2rem auto;padding:0 1rem}
+.dek{font-size:1.15rem}.byline,.eyebrow{font-size:.91rem}a,.eyebrow{color:#5a35a0}
+.table-scroll{overflow:auto;margin:1rem 0}
+.table-scroll:focus-visible,a:focus-visible{outline:2px solid #5735a6;outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+caption{text-align:left;font-weight:650;padding:.35rem}
+th,td{padding:.5rem;border-bottom:1px solid #d8d5e0}
+th{background:#f2eff8;text-align:left;vertical-align:bottom}
+@media(max-width:600px){table{min-width:38rem}}</style>
+</head>
+<body>
+<main id="main"><article>
+<p class="eyebrow">Market structure · Investigative analysis · BTC</p>
+<h1>Is AI Demand Crowding Bitcoin Miners Off the Grid?</h1>
+<p class="dek">Bitcoin's hashrate sits near 1,000 EH/s while several listed miners shut down mining for AI hosting. The public record fits a price squeeze as well as power competition, and it does not yet separate them.</p>
+<p class="byline">By Bret Tousignant, Lead Quant Researcher</p>
+<p>Data as of December 9, 2026. Bitcoin price at 14:34 UTC; hashrate and hashprice from December 3 to 6.</p>
+<p>The idea that AI data centers are pushing Bitcoin miners out of power is only partly visible in the data. Network hashrate was about 998.6 EH/s on December 6, 13.3% above early September, even as five listed miners cut output by a reported 47%. Bitcoin's price fell 44.8% over a year. That decline alone can explain the squeeze in revenue per unit of hashrate, so the AI channel has not been isolated.</p>
+<h2>The claim and the competing explanation</h2>
+<p>The claim is that AI demand for electricity and sites is raising the opportunity cost of mining power. A <a href="https://www.dallasfed.org/~/media/documents/research/papers/2026/wp2606r1.pdf">Dallas Fed working paper</a>, revised October 9, models data center demand as raising US wholesale electricity prices by 6.9% in 2025 across 23 markets, with a 15.0% effect in northern Virginia. These are model estimates, not observed bills, and the paper does not study Bitcoin mining.</p>
+<p>The alternative is that miners are responding to price. Bitcoin traded at $49,814 on December 9 according to <a href="https://coinmarketcap.com/currencies/bitcoin/">CoinMarketCap</a>, down 33.1% over 30 days. A fall of that size lowers revenue per unit of hashing power regardless of who else wants the electricity.</p>
+<h2>What each explanation predicts</h2>
+<p>If outside power demand were the binding constraint, I would expect total hashrate to fall even when hashprice is stable, and I would expect the losses to appear at sites near data center growth. If price is the constraint, hashrate should follow hashprice down, and operators with the cheapest power should absorb the machines others retire.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Observed values and what they show"><table><caption>Observations relevant to the test. All values are reported by the named publisher; I did not retrieve the underlying data feeds directly.</caption>
+<thead>
+<tr><th>Observation</th><th style="text-align: right;">Value</th><th>Date</th><th>Reported by</th></tr>
+</thead>
+<tbody>
+<tr><td>Network hashrate, daily average</td><td style="text-align: right;">998.6 EH/s</td><td>Dec. 6, 2026</td><td><a href="https://blockchainreporter.net/bitcoin-hashprice-one-year-low/">Blockchainreporter</a>, citing mempool.space</td></tr>
+<tr><td>Hashrate, early September</td><td style="text-align: right;">881.3 EH/s</td><td>Sept. 8, 2026</td><td>Same</td></tr>
+<tr><td>Hashprice, subsidy only</td><td style="text-align: right;">$20.08 per PH/s per day</td><td>Dec. 6, 2026</td><td>Same</td></tr>
+<tr><td>Hashprice, early September</td><td style="text-align: right;">$40.39</td><td>Sept. 8, 2026</td><td>Same</td></tr>
+<tr><td>Difficulty adjustments</td><td style="text-align: right;">−9.13%, then +7.61%</td><td>Nov. 14 and 27</td><td>Same</td></tr>
+<tr><td>Mining output, five listed miners</td><td style="text-align: right;">−47%</td><td>Through mid-Oct. vs. 2025</td><td><a href="https://www.marketminute.com/article/globeprwire-2026-12-9-are-bitcoin-miners-actually-pivoting-to-ai-the-hashrate-says-its-complicated">MarketMinute</a>, citing CryptoQuant</td></tr>
+<tr><td>Bitcoin mined by IREN in its fiscal quarter</td><td style="text-align: right;">402 BTC vs. 2,039</td><td>Q3 2026 vs. year earlier</td><td><a href="https://www.blockhead.co/2026/11/11/bitcoin-miners-q3-three-majors-earn-most-of-their-revenue-from-ai-while-others-sell-bitcoin-to-fund-the-pivot/">Blockhead</a>, citing company results</td></tr>
+<tr><td>Bitcoin sold vs. mined by Marathon, Q3</td><td style="text-align: right;">17,488 vs. 2,247 BTC</td><td>Q3 2026</td><td>Same</td></tr>
+</tbody>
+</table></div>
+<p>The calculated changes are: hashrate +13.3% from September 8 to December 6, hashprice −50.3% over the same dates, IREN's mined bitcoin down 80.3%, and Marathon's sales at 7.8 times its production. The first two come from rounded figures in one report, so the percentages carry that rounding.</p>
+<h2>What the numbers show</h2>
+<p>Hashrate did not fall with hashprice. It rose about 13% while hashprice halved, and Blockchainreporter reports it roughly flat over the 30 days to December 6. That pattern does not look like a power shortage cutting total mining. It looks like machines moving between operators. The same report puts hashrate 23.5% below the October 2025 peak it cites, so the network has not recovered, but it has not followed hashprice down either.</p>
+<p>At the company level the pattern is stronger. Several listed miners are leaving mining, which Blockhead's summary of company filings describes for Core Scientific and IREN. The MarketMinute piece reports that IREN expects its exit to be substantially complete by the end of December and that private operators with cheap power are buying used machines. The second claim has no named source, and the article's own data comes from a firm that sells miners and runs hosting sites, so I treat it as a lead, not a finding.</p>
+<p>The strongest economic reason to expect a shift is the reported gap in returns. Sources reported by MarketMinute and <a href="https://www.coindesk.com/markets/2026/03/27/bitcoin-miners-are-becoming-ai-companies-and-selling-their-btc-to-fund-the-transition">CoinDesk</a> put AI hosting at roughly three times mining revenue per megawatt, with conversion costs of $8 million to $15 million per megawatt. Those are reported figures, and contract sizes in these stories use different definitions. When a miner converts its own site, it is choosing a higher-paying use of power it already controls. That is opportunity cost at work, but it is not the same as an outside bidder taking power away.</p>
+<h2>Where the measurements disagree</h2>
+<p>The sources do not agree on basic levels. The October 2025 hashrate peak is given as about 1,150 EH/s in MarketMinute, about 1,160 EH/s in CoinDesk, and 1,305.7 EH/s in Blockchainreporter's mempool.space daily average. Hashprice on early December dates ranges from $20.08 to about $26 across Blockchainreporter, <a href="https://bitcoinmagazine.com/news/bitcoin-miners-hashprice-difficulty-cut">Bitcoin Magazine's two trackers</a>. Blockchainreporter's figure counts the block subsidy only, and I did not confirm whether the others add transaction fees. A claim that hashrate is 6.5%, 15%, or 23.5% below its peak can all be true depending on the series. For that reason I use one report for each figure and do not mix them.</p>
+<h2>What would change my view</h2>
+<p>I would move toward the power-competition explanation if hashrate fell while hashprice held steady or recovered, or if miners' disclosed power contracts show higher renewal prices tied to nearby data center demand. I would move toward the price explanation if hashrate follows hashprice with a lag and recovers when Bitcoin's price does. A cleaner test needs daily hashrate and hashprice from the original feeds, miner-level site and power disclosures, and a comparison of sites with and without nearby data center load.</p>
+<p>My reading is that the evidence supports a narrower claim than the headline. AI hosting is changing which companies mine and where, which is a market-structure change. It has not been shown to be reducing the amount of mining, and the price decline remains the simpler explanation for the squeeze in miner margins.</p>
+<h2>Limits</h2>
+<p>I could not reach mempool.space, Glassnode, CryptoQuant, or the company filings directly, so every network and company figure above is second-hand. The Bitcoin price is from a single provider at one time. Contract totals, such as the more than $70 billion in AI and HPC deals that MarketMinute and CoinDesk both report, mix announced, contracted and conditional amounts. No causal test was run.</p>
+<p>Independent Market Notes publishes independent research and historical analysis. It is not investment, legal or tax advice, and nothing here is a recommendation to buy, sell or hold any asset. Figures are dated snapshots, not live quotes.</p>
+<p><a href="../methodology/">Methodology and editorial standards</a></p>
+</article></main>
+</body>
+</html>
