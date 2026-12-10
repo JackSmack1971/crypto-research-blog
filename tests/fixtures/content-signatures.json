@@ -1,4 +1,667 @@
 {
+  "arkm-value-capture": {
+    "text": "Skip to articleIndependent Market Notes / TokenomicsArkham’s Intelligence Business Has a Token ProblemA collapsing token, conflicting supply estimates and an unresolved fee-burning ledger expose the gap between blockchain intelligence and measurable tokenholder value.Research snapshot · December 10, 2026 · Ethereum / ARKMSupplyWallet flowsBusinessMarketplace ledgerScenario modelsVerdict Arkham has built a business around making cryptocurrency less opaque. Its own token, however, presents a particularly awkward puzzle. On December 9, 2026, the company reportedly introduced Screener, a wallet and transaction risk-assessment product. A day later, ARKM was changing hands near six cents, roughly 98.5% below its March 2024 peak. Depending on which data provider an investor consulted, the token was worth about $13 million or more than $43 million in circulating market capitalization. That discrepancy is not just a disagreement about price. It is a disagreement about how much of the token exists in the economically relevant supply. And it sits alongside another, more fundamental uncertainty: how much independent demand does Arkham's intelligence business actually generate for ARKM? I think the strongest case for caution rests on that question, not on a falling price alone. The available evidence also complicates the bearish narrative: scheduled unlocks are not necessarily immediate selling pressure, and the historical marketplace design contains a fee-burning mechanism. The problem is that the realized economics of that mechanism remain unestablished. Three versions of the same token supplyARKM is an Ethereum ERC-20 token (18 decimals), associated with Arkham's intelligence and trading products. The token contract is an ERC1967 proxy. The original allocation is one billion tokens, with no additional emissions planned in the original documentation. That is not proof of an immutable cap: upgrade and minting permissions have not been fully reconstructed. December 10 provider snapshots were not synchronized. CoinMarketCap reported $0.059960, CoinPaprika $0.060313, and Blockscout metadata $0.058682. CoinGecko reported a $43.94 million market cap. The supply estimates below reflect distinct provider definitions or vintages rather than a single verified free-float measurement.CoinMarketCap225.1MCoinPaprika (implied)568.5MDefiLlama731.22MOriginal maximum1BDecember 10, 2026. ARKM units; CoinPaprika implied from $34.29M ÷ $0.060313. Blockscout also reported 731,216,707 circulating; its market metadata appears to share CoinGecko inputs. Provider agreement is not independent proof.The high and low estimates differ by 506.12 million tokens; the higher estimate is 3.25 times the lower number. At $0.060 that creates a $30.37 million valuation gap. The lower 225.1 million figure also appeared in Kraken's August 14, 2025 Canadian asset disclosure. Its persistence makes stale reporting a credible explanation, though different treatment of treasury balances or vested-but-unclaimed tokens remains possible. I would not average the figures or assume either represents actual free float.Valuation sensitivityHypothetical sensitivity model, not a prediction or live market data.Token price (USD)Reset assumptionsAt $0.060: $13.51M / $34.11M / $43.87M circulating estimates; $60M FDV.Market capitalization = price × assumed supply; FDV = price × 1 billion.JavaScript is disabled; the default example and formula remain readable.Ecosystem incentives and grants37.3%Core contributors20%Investors17.5%Foundation treasury17.2%Binance Launchpad5%Advisors3%Original allocations per Arkham Codex. Bars scaled to the largest category, not current wallet ownership.Initial circulation was about 15%. The original schedule places contributor, investor and advisor vesting completion in July 2027, ecosystem completion in July 2028 and treasury completion in July 2030. DefiLlama reported a 3.43 million ARKM weekly rate; another tracker implied 3.82 million, while Tokenomics.com reported a 17.85 million release scheduled for December 18. These conventions should not be added together. At a constant 3.43 million rate, 52 weeks would imply 178.36 million ARKM, or 24.4% of the higher circulating estimate, but the actual schedule changes as allocations complete.What the wallets actually revealCryptoRank reported 94.52% of supply in the top 100 addresses. Provider-attributed balances included Arkham at 36.59%, Binance at 17.36% and Coinbase at 8.77%. Two project-associated wallets reportedly held 195.33 million and 154.06 million ARKM, or 34.94% combined. These unsynchronized snapshots describe address concentration, not the distribution of beneficial ownership. Exchange omnibus wallets may represent thousands of customers.More revealing are the actual transfer records. Arkham previously identified its Ecosystem Fund and Foundation Treasury. Blockscout returned five successful ARKM transfers from the first wallet between January 1 and December 10, 2026 UTC. All went to the same unattributed downstream address. No further pages were indicated.Blockscout returned transfer records; independent receipt/finality validation not completed.2026 date (UTC)ARKMReceiptJan 262,750,000TransactionMar 41,400,000TransactionMar 31900,000TransactionMay 22940,000TransactionSep 25910,000TransactionTotal6,900,000Jan 262,750,000Mar 41,400,000Mar 31900,000May 22940,000Sep 25910,000Ecosystem Fund observed outflows, ARKM. At $0.058682 the combined reference value is $404,906, not historical sale proceeds.The Foundation Treasury query returned no ARKM transfers over the same period, not proof of inactivity across every Foundation-controlled address. Earlier project disclosures described a 20 million treasury transfer after governance approval, a 5 million ecosystem transfer and roughly 24 million unlocked treasury tokens not yet allocated. A comprehensive wallet universe must include reserves previously moved elsewhere.On November 30, the downstream wallet sent three nonzero amounts to three addresses. Two zero-value transfer records were excluded. The bounded November 10–December 10 query returned no additional pages.November 30, 2026 UTC; provider-returned ERC-20 records.RecipientARKMReceipt0xfBE2…372D362,320Transaction0xd7Fd…377f85,527Transaction0x72b5…b8302,222.22TransactionTotal450,069.22Ecosystem Fund↓ 6.9M ARKM during 2026Unattributed downstream wallet↓ 450,069.22 ARKM on November 30Three recipient addresses; ultimate economic purpose unknownObserved transfer paths, not proof that particular token units were forwarded, that recipients were independent, or that a sale occurred.These distributions could represent grants, compensation, market making or internal treasury management. The records alone cannot distinguish those explanations. The same 30-day period had a modeled vesting equivalent of 14.7 million ARKM. The sampled downstream transfers represented just 3.06% of that number.Modeled 30-day vesting14.7MSampled downstream distributions450,069.22Different populations: aggregate schedule versus a single sampled wallet. This is not the percentage of all newly vested tokens sold, and neither figure proves actual liquid-float expansion.Unlocking creates the capacity to sell. A transfer establishes movement. Neither proves selling.The company and the token are different investmentsArkham's attribution platform, Visualizer, Intel Exchange, trading exchange and Enterprise products address several markets. Nansen competes in wallet analytics; Chainalysis, TRM Labs and Elliptic compete in institutional investigations and compliance. The reported December 9 Screener release evaluates wallet and transaction risk across 12 categories on a 0–100 scale, with basic access free and fuller reporting associated with Enterprise. That is an understandable commercial expansion, but neither comparative customer counts nor audited recurring revenue are established here.The October 21, 2026 Enterprise guide reportedly describes team-specific pricing. A secondary claim of $1,500 per month is not a verified universal subscription price. No contractual entitlement to enterprise earnings, programmatic revenue sharing or recurring enterprise-funded buybacks has been established. By contrast, ARKM-denominated intelligence bounties, auctions, governance, trading incentives and a documented February 2025 exchange fee-payment discount of 25% show that the token has more utility than the marketplace alone. Current adoption and availability of those incentives remain uncertain.Enterprise subscriptions → corporate business economics↓ direct token benefit not establishedARKM↑ documented utility, realized scale unknownIntel Exchange bounties and auctions / trading fee incentivesConceptual value-capture map; not a verified corporate accounting structure.That is the distinction I find most consequential. A company can build valuable products, gain institutional customers and improve its competitive position while the token used in one part of its ecosystem fails to capture those gains. A historical private-company valuation of roughly $150 million, even if accurate, is not comparable to token equity value.The marketplace's missing accounting ledgerIntel Exchange turns intelligence into a purchasable product. Its early design uses ARKM escrow, researcher submissions and approval before payout. The July 6, 2023 Quantstamp audit, as indexed by Trustblock, identifies a contract named BountyV1 and a function called burnAndWithdraw(). It also identifies privileged owner and approver powers and the possibility of submitting intelligence to a bounty funded by the same user. That finding is a possible accounting confounder, not evidence of actual manipulation.The deployed marketplace address, complete ABI, owner, fee recipient and auction implementation remain unresolved. The available audit registry identifies token deployments, not an authenticated marketplace deployment. A function appearing in audited source does not establish its deployed execution or economic impact.Original Codex and audit design; live contract parameters not verified.Historical design parameterReported valueMaker fee2.5%Taker fee5%Submission stake10 ARKMPayout lock15 daysEarly withdrawal fee10%Intelligence exclusivity90 daysCustomer or project funds bounty → escrow↓ researcher submits intelligence and stakeApproval decision → approved reward or forfeited stake↓ withdrawal after lock, or early withdrawal with feeRealized payout / accrued fees↓ possible burn or owner withdrawalActual fee disposal unverifiedHistorical intended lifecycle; no executed settlement inferred from this diagram.Approval creates an obligation, not necessarily a paid settlement. Refunds, recycled stakes, additional contributions and unsuccessful bids must be separated from completed intelligence sales. A project-funded reward is an acquisition or incentive expense, not automatically external revenue.Historical reporting: CryptoSlate, CoinDesk, The Block, Arkham and Bybit; individual report URLs were not retained for every claim. No complete chain-settlement reconciliation.EventReported rewardAccounting statusJuly 18, 2023 launch listings204,250 ARKM (~$134,539)Offered rewards; not settled volumeJuly 24, 2023 Terra bounty9,519.26 ARKM (~$4,950)Reported paid/approved; project-associatedJune 2024 DJT bounty$150,000Reported awarded; Arkham-fundedJuly 2024 WazirX bountyUnknownReported claimedFeb 21, 2025 Bybit bounty50,000 ARKM (~$34,000)Reported awarded; Arkham-fundedTerra reward$4,950DJT reward$150,000Bybit reward$34,000Selected reported historical reward values, totaling $188,950. Not lifetime volume, realized fees or organic expenditure.CoinDesk also reported a launch-period average listed bounty of 5,931 ARKM, with more than 72% of listings valued at 1,000 ARKM. These figures demonstrate the existence of a market, not its present commercial scale. Several of its most visible rewards were funded by the platform itself. Even genuine intelligence acquisition can increase potential liquid supply when researchers receive previously restricted reserves.The burn question is especially important. Blockscout returned an exact one-billion-token total supply in its December 10 metadata, along with the implementation address 0x2291…90cf. The indexed source references a burnable implementation. However, the balance-update block 26,601,385 is not a pinned totalSupply() read. Without complete mint and burn history, an unchanged reported supply cannot prove zero historical burns. If initial and final supply are both one billion and no subsequent minting occurred, standard supply-reducing burns would necessarily be zero. Those premises still require verification.How much demand would actually matter?For a marketplace business, external fee revenue minus project incentives and operating costs is an operating-economics measure. For the token, permanent burns, escrow balances and verified changes in liquid supply are separate monetary measures. A purchase using tokens already in circulation can simply move them between buyer and seller. It does not necessarily create fresh market demand.Hypothetical annual value captureHypothetical sensitivity model, not a prediction or live market data.Annual transaction value (USD)Effective fee (%)Captured share (%)Reset assumptionsGross fees $500,000; captured value $125,000; 0.28% of $43.87M cap and 0.21% of $60M FDV.Gross fees = volume × fee rate; captured value = gross fees × capture share. Ratios are not investment yields.JavaScript is disabled; the default example and formula remain readable.Scheduled unlock sale sensitivityHypothetical sensitivity model, not a prediction or live market data.Fraction of 3.43M weekly unlocked tokens sold (%)Reset assumptions857,500 ARKM/week; $51,450/week; $220,500 per 30 days; $7,350/day.Weekly potential sales = 3,430,000 × assumed sale fraction; USD reference = sales × $0.060.JavaScript is disabled; the default example and formula remain readable.If a project funds a hypothetical 100,000 ARKM reward and 7.5% is deducted and permanently burned, the researcher receives 92,500 ARKM while no external buyer expenditure has been demonstrated. Depending on the origin of the tokens, the payout may expand liquid supply despite the burn. The example assumes both fees apply to the same amount; the deployed fee bases remain unverified.Monthly dilution-offset sensitivityHypothetical sensitivity model, not a prediction or live market data.Observed or assumed distribution (ARKM)Fraction entering liquid supply (%)Effective fee (%)Fee share permanently burned (%)Reset assumptions450,069.22 ARKM assumed new liquid supply; 6,000,922.93 ARKM required turnover (~$352,146).Required turnover = distribution × liquid fraction ÷ (fee rate × burn share). Reference price $0.058682. Assumes fees originate in existing liquid supply.JavaScript is disabled; the default example and formula remain readable.Scenario: all 450,069.22 sampled distributions become liquid; reference price $0.058682.Effective permanent burn rateRequired monthly ARKM turnoverUSD reference7.5%6.00M$352K5%9.00M$528K2.5%18.00M$1.06M1%45.01M$2.64M0.5%90.01M$5.28M0%No finite amount—Sampled distribution scenario~$352KFull modeled vesting scenario~$11.50MHypothetical monthly marketplace turnover to offset assumed liquid expansion, 7.5% effective burn rate; not realized sales or a matched-period absorption measurement.Subsidy-adjusted monthly marketplace modelHypothetical sensitivity model, not a prediction or live market data.Gross settled volume (ARKM)Project-funded share (%)Effective fee (%)Fee share permanently burned (%)Assumed new liquid supply (ARKM)Reset assumptionsOrganic throughput 500,000 ARKM; external fees 37,500; external fee burns 18,750; absorption 4.17%; residual 431,319 ARKM.Organic volume = volume × (1 − subsidy share); external burns = organic volume × fee rate × burn share; absorption = burns ÷ assumed new liquid supply.JavaScript is disabled; the default example and formula remain readable.The default scenario illustrates how little a seemingly large marketplace could contribute. One million ARKM of monthly throughput, half project-funded, with a 7.5% fee and half the fees burned, would remove 18,750 ARKM through externally funded fees. That is only 4.17% of the assumed 450,069 ARKM liquid expansion. None of those inputs is a realized marketplace statistic.Market turnover is not exit liquidityCoinMarketCap reported $157.42 million in daily volume, while Blockscout market metadata reported approximately $4.57 million. The original research reported spot volumes commonly near $2–4 million and suspected derivatives dominated the headline figure; instrument-level reconciliation did not establish that explanation. Comparing $157.42 million with the lower capitalization gives turnover near 1,167%, versus 359% using the higher supply estimate at $0.060, and 262% against FDV. These are cross-provider illustrative ratios, not proof of manipulation or executable depth.Lower supply capitalization1,167%Higher supply capitalization359%Fully diluted valuation262%Illustrative turnover using identical $157.42M headline numerator and different denominators. Not an estimate of spot liquidity.Without venue-specific trades, funding, open interest, basis and side-specific depth, neither a directional derivatives signal nor an exit-cost estimate is defensible. A low nominal price also says little about intrinsic value. Returning from six cents to the old $3.99 peak requires a 6,550% gain and implies $3.99 billion in fully diluted valuation.Arithmetic scenarios, not price targets.Hypothetical priceGain from $0.060FDV$0.1066.7%$100M$0.25316.7%$250M$0.50733.3%$500M$1.001,566.7%$1B$3.996,550%$3.99B$0.06$60M$0.10$100M$0.25$250M$0.50$500M$1.00$1B$3.99$3.99BFully diluted valuation at assumed prices; one billion supply assumption.Illustrative unleveraged portfolio stressHypothetical sensitivity model, not a prediction or live market data.Hypothetical portfolio allocation (%)Token loss (%)Reset assumptionsPortfolio loss 0.400%; $40 per hypothetical $10,000 portfolio.Loss percentage = allocation % × token loss % ÷ 100; excludes fees and slippage. No personal holdings or allocation recommendation.JavaScript is disabled; the default example and formula remain readable.What would change my assessment?The bullish argument deserves a fair hearing. A transactional token need not have equity-like cash flows to be valuable. Recurring marketplace activity, fee discounts, governance participation and a functioning burn mechanism might create demand or reduce supply. The sampled wallet records also weaken the assumption that every scheduled unlock immediately becomes market float.The base case is continued product development with uncertain token value capture. The bearish case is that project-funded rewards and ongoing distribution introduce potentially liquid tokens faster than independent customers create durable demand. A further price decline would not prove this mechanism: market beta, macro conditions and liquidity shocks could explain it. Conversely, a price rebound alone would not prove value accrual.The earlier 28/100 setup score was not reproducible. An exploratory alternative assigned product development 80/100 (15% weight), value capture 20 (25%), dilution 20 (20%), custody concentration 25 (10%), and valuation 35 (15%). Liquidity, 15% of the weighting, remained unscored. The assessed component subtotal is 28.75 points, or 33.82/100 after normalization to the 85% assessed. Allowing the missing component any score gives 28.75–43.75 overall. These arbitrary weights are a transparent judgment exercise, not validated predictive evidence. I would not attach investment probabilities or allocation rules to them.A credible next test would resolve all marketplace deployments and implementation versions, enumerate settlements and fee events, classify customer funding and subsidies, trace withdrawals and permanent burns, and reconcile balances at common finalized blocks. The public Intel Exchange dashboard is one starting point, but its underlying values and definitions are not established here. Standard ERC-20 zero-address transfer events provide another route to a candidate mint/burn ledger; dead-address transfers must be distinguished from supply-reducing burns. The decisive comparison is verified permanent burns divided by verified positive new liquid supply, measured over the same period. Neither side of that ratio is currently established.My conclusion is conditional. Arkham may become a successful intelligence company, and ARKM may yet acquire a defensible monetary role within it. But the available evidence does not establish that the token is undervalued, that its marketplace can absorb distribution, or that its price must fall further. The most persuasive evidence would not be another product release. It would be an auditable ledger showing who pays, where the fees go and how much supply actually becomes available to the market.Evidence and reading notesResearch cutoff December 10, 2026. Provider snapshots are historical and asynchronous; reported figures are not live quotes. Transfer records are indexer observations, not independently finalized receipt proofs. The historical audit findings are design evidence, not an audit of current deployed code. No complete settlement, fee, burn or liquid-supply ledger is claimed. This is research, not investment advice.Source entry points: Arkham, Arkham Codex, CoinMarketCap, CoinGecko, CoinPaprika, DefiLlama, CryptoRank, Blockscout Ethereum. Historical reporting and audit references are named in context where exact article links were not preserved; source entry points are not substitutes for specific reports.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Arkham’s Intelligence Business Has a Token Problem"
+      },
+      {
+        "tag": "h2",
+        "text": "Three versions of the same token supply"
+      },
+      {
+        "tag": "h2",
+        "text": "What the wallets actually reveal"
+      },
+      {
+        "tag": "h2",
+        "text": "The company and the token are different investments"
+      },
+      {
+        "tag": "h2",
+        "text": "The marketplace's missing accounting ledger"
+      },
+      {
+        "tag": "h2",
+        "text": "How much demand would actually matter?"
+      },
+      {
+        "tag": "h2",
+        "text": "Market turnover is not exit liquidity"
+      },
+      {
+        "tag": "h2",
+        "text": "What would change my assessment?"
+      },
+      {
+        "tag": "h2",
+        "text": "Evidence and reading notes"
+      }
+    ],
+    "links": [
+      {
+        "href": "#arkm-main",
+        "text": "Skip to article"
+      },
+      {
+        "href": "#supply",
+        "text": "Supply"
+      },
+      {
+        "href": "#wallets",
+        "text": "Wallet flows"
+      },
+      {
+        "href": "#business",
+        "text": "Business"
+      },
+      {
+        "href": "#ledger",
+        "text": "Marketplace ledger"
+      },
+      {
+        "href": "#models",
+        "text": "Scenario models"
+      },
+      {
+        "href": "#verdict",
+        "text": "Verdict"
+      },
+      {
+        "href": "https://etherscan.io/address/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050",
+        "text": "token contract"
+      },
+      {
+        "href": "https://etherscan.io/address/0xd6aBb89b27eADC93C79649aF472d238ED2B40165",
+        "text": "Ecosystem Fund"
+      },
+      {
+        "href": "https://etherscan.io/address/0x90423cBdE95cBC6FA30860b22eF5DD0181283914",
+        "text": "Foundation Treasury"
+      },
+      {
+        "href": "https://etherscan.io/address/0x8251326F948bDFDAdAfaCFB81424EaDF91DBC12f",
+        "text": "unattributed downstream address"
+      },
+      {
+        "href": "https://etherscan.io/tx/0x7bf0722d1674855856bc796427a8a54f625209b994a40e5d7f15d882b0c6fd46",
+        "text": "Transaction"
+      },
+      {
+        "href": "https://etherscan.io/tx/0x567eb1e9156e1913d93df9407019274d56ffd7d465b32ef7a2537ee2917ab775",
+        "text": "Transaction"
+      },
+      {
+        "href": "https://etherscan.io/tx/0xacdf60d301f4f80adf57f8f9a19dc62491ece7b2e8abb54af43d9a6071ceca0d",
+        "text": "Transaction"
+      },
+      {
+        "href": "https://etherscan.io/tx/0xb30ffccc93e8e940c14e7da94eb72055c360e61d6d96345009e9ece74243b707",
+        "text": "Transaction"
+      },
+      {
+        "href": "https://etherscan.io/tx/0x3185ee24db4ea35f09985ba47b74e9b04f28e15e793a0900860f56a1ddf05002",
+        "text": "Transaction"
+      },
+      {
+        "href": "https://etherscan.io/address/0xfBE242741a6F89acb425A05FB38864bb7Bc9372D",
+        "text": "0xfBE2…372D"
+      },
+      {
+        "href": "https://etherscan.io/tx/0x06d8851e6405c53cef1af698a52692fde3e99f966280a65036fa50f6b4101991",
+        "text": "Transaction"
+      },
+      {
+        "href": "https://etherscan.io/address/0xd7Fd14EB654740175F01670b6a97dF111A52377f",
+        "text": "0xd7Fd…377f"
+      },
+      {
+        "href": "https://etherscan.io/tx/0x8387a2f00e83d95db2dac1c80cb931554b02a6d6334524c336710b770bd3887c",
+        "text": "Transaction"
+      },
+      {
+        "href": "https://etherscan.io/address/0x72b5143284781157e3bc8d156C3B070E934db830",
+        "text": "0x72b5…b830"
+      },
+      {
+        "href": "https://etherscan.io/tx/0x105a725581890da1596731177226899f98746ca48c7cc9f2efa694883e5f49af",
+        "text": "Transaction"
+      },
+      {
+        "href": "https://etherscan.io/address/0x2291323CF23d1553C6F79dc30b4A8865C03a90cf",
+        "text": "0x2291…90cf"
+      },
+      {
+        "href": "https://dune.com/kouei/arkham-intel-exchange",
+        "text": "public Intel Exchange dashboard"
+      },
+      {
+        "href": "https://arkm.com",
+        "text": "Arkham"
+      },
+      {
+        "href": "https://codex.arkm.com",
+        "text": "Arkham Codex"
+      },
+      {
+        "href": "https://coinmarketcap.com",
+        "text": "CoinMarketCap"
+      },
+      {
+        "href": "https://www.coingecko.com",
+        "text": "CoinGecko"
+      },
+      {
+        "href": "https://coinpaprika.com",
+        "text": "CoinPaprika"
+      },
+      {
+        "href": "https://defillama.com",
+        "text": "DefiLlama"
+      },
+      {
+        "href": "https://cryptorank.io",
+        "text": "CryptoRank"
+      },
+      {
+        "href": "https://eth.blockscout.com",
+        "text": "Blockscout Ethereum"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Independent Market Notes / Tokenomics"
+      },
+      {
+        "tag": "p",
+        "text": "A collapsing token, conflicting supply estimates and an unresolved fee-burning ledger expose the gap between blockchain intelligence and measurable tokenholder value."
+      },
+      {
+        "tag": "p",
+        "text": "Research snapshot · December 10, 2026 · Ethereum / ARKM"
+      },
+      {
+        "tag": "p",
+        "text": "Arkham has built a business around making cryptocurrency less opaque. Its own token, however, presents a particularly awkward puzzle. On December 9, 2026, the company reportedly introduced Screener, a wallet and transaction risk-assessment product. A day later, ARKM was changing hands near six cents, roughly 98.5% below its March 2024 peak. Depending on which data provider an investor consulted, the token was worth about $13 million or more than $43 million in circulating market capitalization."
+      },
+      {
+        "tag": "p",
+        "text": "That discrepancy is not just a disagreement about price. It is a disagreement about how much of the token exists in the economically relevant supply. And it sits alongside another, more fundamental uncertainty: how much independent demand does Arkham's intelligence business actually generate for ARKM?"
+      },
+      {
+        "tag": "p",
+        "text": "I think the strongest case for caution rests on that question, not on a falling price alone. The available evidence also complicates the bearish narrative: scheduled unlocks are not necessarily immediate selling pressure, and the historical marketplace design contains a fee-burning mechanism. The problem is that the realized economics of that mechanism remain unestablished."
+      },
+      {
+        "tag": "p",
+        "text": "ARKM is an Ethereum ERC-20 token (18 decimals), associated with Arkham's intelligence and trading products. The token contract is an ERC1967 proxy. The original allocation is one billion tokens, with no additional emissions planned in the original documentation. That is not proof of an immutable cap: upgrade and minting permissions have not been fully reconstructed."
+      },
+      {
+        "tag": "p",
+        "text": "December 10 provider snapshots were not synchronized. CoinMarketCap reported $0.059960, CoinPaprika $0.060313, and Blockscout metadata $0.058682. CoinGecko reported a $43.94 million market cap. The supply estimates below reflect distinct provider definitions or vintages rather than a single verified free-float measurement."
+      },
+      {
+        "tag": "figcaption",
+        "text": "December 10, 2026. ARKM units; CoinPaprika implied from $34.29M ÷ $0.060313. Blockscout also reported 731,216,707 circulating; its market metadata appears to share CoinGecko inputs. Provider agreement is not independent proof."
+      },
+      {
+        "tag": "p",
+        "text": "The high and low estimates differ by 506.12 million tokens; the higher estimate is 3.25 times the lower number. At $0.060 that creates a $30.37 million valuation gap. The lower 225.1 million figure also appeared in Kraken's August 14, 2025 Canadian asset disclosure. Its persistence makes stale reporting a credible explanation, though different treatment of treasury balances or vested-but-unclaimed tokens remains possible. I would not average the figures or assume either represents actual free float."
+      },
+      {
+        "tag": "p",
+        "text": "Hypothetical sensitivity model, not a prediction or live market data."
+      },
+      {
+        "tag": "p",
+        "text": "Market capitalization = price × assumed supply; FDV = price × 1 billion."
+      },
+      {
+        "tag": "p",
+        "text": "JavaScript is disabled; the default example and formula remain readable."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Original allocations per Arkham Codex. Bars scaled to the largest category, not current wallet ownership."
+      },
+      {
+        "tag": "p",
+        "text": "Initial circulation was about 15%. The original schedule places contributor, investor and advisor vesting completion in July 2027, ecosystem completion in July 2028 and treasury completion in July 2030. DefiLlama reported a 3.43 million ARKM weekly rate; another tracker implied 3.82 million, while Tokenomics.com reported a 17.85 million release scheduled for December 18. These conventions should not be added together. At a constant 3.43 million rate, 52 weeks would imply 178.36 million ARKM, or 24.4% of the higher circulating estimate, but the actual schedule changes as allocations complete."
+      },
+      {
+        "tag": "p",
+        "text": "CryptoRank reported 94.52% of supply in the top 100 addresses. Provider-attributed balances included Arkham at 36.59%, Binance at 17.36% and Coinbase at 8.77%. Two project-associated wallets reportedly held 195.33 million and 154.06 million ARKM, or 34.94% combined. These unsynchronized snapshots describe address concentration, not the distribution of beneficial ownership. Exchange omnibus wallets may represent thousands of customers."
+      },
+      {
+        "tag": "p",
+        "text": "More revealing are the actual transfer records. Arkham previously identified its Ecosystem Fund and Foundation Treasury. Blockscout returned five successful ARKM transfers from the first wallet between January 1 and December 10, 2026 UTC. All went to the same unattributed downstream address. No further pages were indicated."
+      },
+      {
+        "tag": "caption",
+        "text": "Blockscout returned transfer records; independent receipt/finality validation not completed."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Ecosystem Fund observed outflows, ARKM. At $0.058682 the combined reference value is $404,906, not historical sale proceeds."
+      },
+      {
+        "tag": "p",
+        "text": "The Foundation Treasury query returned no ARKM transfers over the same period, not proof of inactivity across every Foundation-controlled address. Earlier project disclosures described a 20 million treasury transfer after governance approval, a 5 million ecosystem transfer and roughly 24 million unlocked treasury tokens not yet allocated. A comprehensive wallet universe must include reserves previously moved elsewhere."
+      },
+      {
+        "tag": "p",
+        "text": "On November 30, the downstream wallet sent three nonzero amounts to three addresses. Two zero-value transfer records were excluded. The bounded November 10–December 10 query returned no additional pages."
+      },
+      {
+        "tag": "caption",
+        "text": "November 30, 2026 UTC; provider-returned ERC-20 records."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Observed transfer paths, not proof that particular token units were forwarded, that recipients were independent, or that a sale occurred."
+      },
+      {
+        "tag": "p",
+        "text": "These distributions could represent grants, compensation, market making or internal treasury management. The records alone cannot distinguish those explanations. The same 30-day period had a modeled vesting equivalent of 14.7 million ARKM. The sampled downstream transfers represented just 3.06% of that number."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Different populations: aggregate schedule versus a single sampled wallet. This is not the percentage of all newly vested tokens sold, and neither figure proves actual liquid-float expansion."
+      },
+      {
+        "tag": "blockquote",
+        "text": "Unlocking creates the capacity to sell. A transfer establishes movement. Neither proves selling."
+      },
+      {
+        "tag": "p",
+        "text": "Arkham's attribution platform, Visualizer, Intel Exchange, trading exchange and Enterprise products address several markets. Nansen competes in wallet analytics; Chainalysis, TRM Labs and Elliptic compete in institutional investigations and compliance. The reported December 9 Screener release evaluates wallet and transaction risk across 12 categories on a 0–100 scale, with basic access free and fuller reporting associated with Enterprise. That is an understandable commercial expansion, but neither comparative customer counts nor audited recurring revenue are established here."
+      },
+      {
+        "tag": "p",
+        "text": "The October 21, 2026 Enterprise guide reportedly describes team-specific pricing. A secondary claim of $1,500 per month is not a verified universal subscription price. No contractual entitlement to enterprise earnings, programmatic revenue sharing or recurring enterprise-funded buybacks has been established. By contrast, ARKM-denominated intelligence bounties, auctions, governance, trading incentives and a documented February 2025 exchange fee-payment discount of 25% show that the token has more utility than the marketplace alone. Current adoption and availability of those incentives remain uncertain."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Conceptual value-capture map; not a verified corporate accounting structure."
+      },
+      {
+        "tag": "p",
+        "text": "That is the distinction I find most consequential. A company can build valuable products, gain institutional customers and improve its competitive position while the token used in one part of its ecosystem fails to capture those gains. A historical private-company valuation of roughly $150 million, even if accurate, is not comparable to token equity value."
+      },
+      {
+        "tag": "p",
+        "text": "Intel Exchange turns intelligence into a purchasable product. Its early design uses ARKM escrow, researcher submissions and approval before payout. The July 6, 2023 Quantstamp audit, as indexed by Trustblock, identifies a contract named BountyV1 and a function called burnAndWithdraw(). It also identifies privileged owner and approver powers and the possibility of submitting intelligence to a bounty funded by the same user. That finding is a possible accounting confounder, not evidence of actual manipulation."
+      },
+      {
+        "tag": "p",
+        "text": "The deployed marketplace address, complete ABI, owner, fee recipient and auction implementation remain unresolved. The available audit registry identifies token deployments, not an authenticated marketplace deployment. A function appearing in audited source does not establish its deployed execution or economic impact."
+      },
+      {
+        "tag": "caption",
+        "text": "Original Codex and audit design; live contract parameters not verified."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Historical intended lifecycle; no executed settlement inferred from this diagram."
+      },
+      {
+        "tag": "p",
+        "text": "Approval creates an obligation, not necessarily a paid settlement. Refunds, recycled stakes, additional contributions and unsuccessful bids must be separated from completed intelligence sales. A project-funded reward is an acquisition or incentive expense, not automatically external revenue."
+      },
+      {
+        "tag": "caption",
+        "text": "Historical reporting: CryptoSlate, CoinDesk, The Block, Arkham and Bybit; individual report URLs were not retained for every claim. No complete chain-settlement reconciliation."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Selected reported historical reward values, totaling $188,950. Not lifetime volume, realized fees or organic expenditure."
+      },
+      {
+        "tag": "p",
+        "text": "CoinDesk also reported a launch-period average listed bounty of 5,931 ARKM, with more than 72% of listings valued at 1,000 ARKM. These figures demonstrate the existence of a market, not its present commercial scale. Several of its most visible rewards were funded by the platform itself. Even genuine intelligence acquisition can increase potential liquid supply when researchers receive previously restricted reserves."
+      },
+      {
+        "tag": "p",
+        "text": "The burn question is especially important. Blockscout returned an exact one-billion-token total supply in its December 10 metadata, along with the implementation address 0x2291…90cf. The indexed source references a burnable implementation. However, the balance-update block 26,601,385 is not a pinned totalSupply() read. Without complete mint and burn history, an unchanged reported supply cannot prove zero historical burns. If initial and final supply are both one billion and no subsequent minting occurred, standard supply-reducing burns would necessarily be zero. Those premises still require verification."
+      },
+      {
+        "tag": "p",
+        "text": "For a marketplace business, external fee revenue minus project incentives and operating costs is an operating-economics measure. For the token, permanent burns, escrow balances and verified changes in liquid supply are separate monetary measures. A purchase using tokens already in circulation can simply move them between buyer and seller. It does not necessarily create fresh market demand."
+      },
+      {
+        "tag": "p",
+        "text": "Hypothetical sensitivity model, not a prediction or live market data."
+      },
+      {
+        "tag": "p",
+        "text": "Gross fees = volume × fee rate; captured value = gross fees × capture share. Ratios are not investment yields."
+      },
+      {
+        "tag": "p",
+        "text": "JavaScript is disabled; the default example and formula remain readable."
+      },
+      {
+        "tag": "p",
+        "text": "Hypothetical sensitivity model, not a prediction or live market data."
+      },
+      {
+        "tag": "p",
+        "text": "Weekly potential sales = 3,430,000 × assumed sale fraction; USD reference = sales × $0.060."
+      },
+      {
+        "tag": "p",
+        "text": "JavaScript is disabled; the default example and formula remain readable."
+      },
+      {
+        "tag": "p",
+        "text": "If a project funds a hypothetical 100,000 ARKM reward and 7.5% is deducted and permanently burned, the researcher receives 92,500 ARKM while no external buyer expenditure has been demonstrated. Depending on the origin of the tokens, the payout may expand liquid supply despite the burn. The example assumes both fees apply to the same amount; the deployed fee bases remain unverified."
+      },
+      {
+        "tag": "p",
+        "text": "Hypothetical sensitivity model, not a prediction or live market data."
+      },
+      {
+        "tag": "p",
+        "text": "Required turnover = distribution × liquid fraction ÷ (fee rate × burn share). Reference price $0.058682. Assumes fees originate in existing liquid supply."
+      },
+      {
+        "tag": "p",
+        "text": "JavaScript is disabled; the default example and formula remain readable."
+      },
+      {
+        "tag": "caption",
+        "text": "Scenario: all 450,069.22 sampled distributions become liquid; reference price $0.058682."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Hypothetical monthly marketplace turnover to offset assumed liquid expansion, 7.5% effective burn rate; not realized sales or a matched-period absorption measurement."
+      },
+      {
+        "tag": "p",
+        "text": "Hypothetical sensitivity model, not a prediction or live market data."
+      },
+      {
+        "tag": "p",
+        "text": "Organic volume = volume × (1 − subsidy share); external burns = organic volume × fee rate × burn share; absorption = burns ÷ assumed new liquid supply."
+      },
+      {
+        "tag": "p",
+        "text": "JavaScript is disabled; the default example and formula remain readable."
+      },
+      {
+        "tag": "p",
+        "text": "The default scenario illustrates how little a seemingly large marketplace could contribute. One million ARKM of monthly throughput, half project-funded, with a 7.5% fee and half the fees burned, would remove 18,750 ARKM through externally funded fees. That is only 4.17% of the assumed 450,069 ARKM liquid expansion. None of those inputs is a realized marketplace statistic."
+      },
+      {
+        "tag": "p",
+        "text": "CoinMarketCap reported $157.42 million in daily volume, while Blockscout market metadata reported approximately $4.57 million. The original research reported spot volumes commonly near $2–4 million and suspected derivatives dominated the headline figure; instrument-level reconciliation did not establish that explanation. Comparing $157.42 million with the lower capitalization gives turnover near 1,167%, versus 359% using the higher supply estimate at $0.060, and 262% against FDV. These are cross-provider illustrative ratios, not proof of manipulation or executable depth."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Illustrative turnover using identical $157.42M headline numerator and different denominators. Not an estimate of spot liquidity."
+      },
+      {
+        "tag": "p",
+        "text": "Without venue-specific trades, funding, open interest, basis and side-specific depth, neither a directional derivatives signal nor an exit-cost estimate is defensible. A low nominal price also says little about intrinsic value. Returning from six cents to the old $3.99 peak requires a 6,550% gain and implies $3.99 billion in fully diluted valuation."
+      },
+      {
+        "tag": "caption",
+        "text": "Arithmetic scenarios, not price targets."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Fully diluted valuation at assumed prices; one billion supply assumption."
+      },
+      {
+        "tag": "p",
+        "text": "Hypothetical sensitivity model, not a prediction or live market data."
+      },
+      {
+        "tag": "p",
+        "text": "Loss percentage = allocation % × token loss % ÷ 100; excludes fees and slippage. No personal holdings or allocation recommendation."
+      },
+      {
+        "tag": "p",
+        "text": "JavaScript is disabled; the default example and formula remain readable."
+      },
+      {
+        "tag": "p",
+        "text": "The bullish argument deserves a fair hearing. A transactional token need not have equity-like cash flows to be valuable. Recurring marketplace activity, fee discounts, governance participation and a functioning burn mechanism might create demand or reduce supply. The sampled wallet records also weaken the assumption that every scheduled unlock immediately becomes market float."
+      },
+      {
+        "tag": "p",
+        "text": "The base case is continued product development with uncertain token value capture. The bearish case is that project-funded rewards and ongoing distribution introduce potentially liquid tokens faster than independent customers create durable demand. A further price decline would not prove this mechanism: market beta, macro conditions and liquidity shocks could explain it. Conversely, a price rebound alone would not prove value accrual."
+      },
+      {
+        "tag": "p",
+        "text": "The earlier 28/100 setup score was not reproducible. An exploratory alternative assigned product development 80/100 (15% weight), value capture 20 (25%), dilution 20 (20%), custody concentration 25 (10%), and valuation 35 (15%). Liquidity, 15% of the weighting, remained unscored. The assessed component subtotal is 28.75 points, or 33.82/100 after normalization to the 85% assessed. Allowing the missing component any score gives 28.75–43.75 overall. These arbitrary weights are a transparent judgment exercise, not validated predictive evidence. I would not attach investment probabilities or allocation rules to them."
+      },
+      {
+        "tag": "p",
+        "text": "A credible next test would resolve all marketplace deployments and implementation versions, enumerate settlements and fee events, classify customer funding and subsidies, trace withdrawals and permanent burns, and reconcile balances at common finalized blocks. The public Intel Exchange dashboard is one starting point, but its underlying values and definitions are not established here. Standard ERC-20 zero-address transfer events provide another route to a candidate mint/burn ledger; dead-address transfers must be distinguished from supply-reducing burns. The decisive comparison is verified permanent burns divided by verified positive new liquid supply, measured over the same period. Neither side of that ratio is currently established."
+      },
+      {
+        "tag": "p",
+        "text": "My conclusion is conditional. Arkham may become a successful intelligence company, and ARKM may yet acquire a defensible monetary role within it. But the available evidence does not establish that the token is undervalued, that its marketplace can absorb distribution, or that its price must fall further. The most persuasive evidence would not be another product release. It would be an auditable ledger showing who pays, where the fees go and how much supply actually becomes available to the market."
+      },
+      {
+        "tag": "p",
+        "text": "Research cutoff December 10, 2026. Provider snapshots are historical and asynchronous; reported figures are not live quotes. Transfer records are indexer observations, not independently finalized receipt proofs. The historical audit findings are design evidence, not an audit of current deployed code. No complete settlement, fee, burn or liquid-supply ledger is claimed. This is research, not investment advice."
+      },
+      {
+        "tag": "p",
+        "text": "Source entry points: Arkham, Arkham Codex, CoinMarketCap, CoinGecko, CoinPaprika, DefiLlama, CryptoRank, Blockscout Ethereum. Historical reporting and audit references are named in context where exact article links were not preserved; source entry points are not substitutes for specific reports."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "2026 date (UTC)",
+          "ARKM",
+          "Receipt"
+        ],
+        [
+          "Jan 26",
+          "2,750,000",
+          "Transaction"
+        ],
+        [
+          "Mar 4",
+          "1,400,000",
+          "Transaction"
+        ],
+        [
+          "Mar 31",
+          "900,000",
+          "Transaction"
+        ],
+        [
+          "May 22",
+          "940,000",
+          "Transaction"
+        ],
+        [
+          "Sep 25",
+          "910,000",
+          "Transaction"
+        ],
+        [
+          "Total",
+          "6,900,000",
+          ""
+        ]
+      ],
+      [
+        [
+          "Recipient",
+          "ARKM",
+          "Receipt"
+        ],
+        [
+          "0xfBE2…372D",
+          "362,320",
+          "Transaction"
+        ],
+        [
+          "0xd7Fd…377f",
+          "85,527",
+          "Transaction"
+        ],
+        [
+          "0x72b5…b830",
+          "2,222.22",
+          "Transaction"
+        ],
+        [
+          "Total",
+          "450,069.22",
+          ""
+        ]
+      ],
+      [
+        [
+          "Historical design parameter",
+          "Reported value"
+        ],
+        [
+          "Maker fee",
+          "2.5%"
+        ],
+        [
+          "Taker fee",
+          "5%"
+        ],
+        [
+          "Submission stake",
+          "10 ARKM"
+        ],
+        [
+          "Payout lock",
+          "15 days"
+        ],
+        [
+          "Early withdrawal fee",
+          "10%"
+        ],
+        [
+          "Intelligence exclusivity",
+          "90 days"
+        ]
+      ],
+      [
+        [
+          "Event",
+          "Reported reward",
+          "Accounting status"
+        ],
+        [
+          "July 18, 2023 launch listings",
+          "204,250 ARKM (~$134,539)",
+          "Offered rewards; not settled volume"
+        ],
+        [
+          "July 24, 2023 Terra bounty",
+          "9,519.26 ARKM (~$4,950)",
+          "Reported paid/approved; project-associated"
+        ],
+        [
+          "June 2024 DJT bounty",
+          "$150,000",
+          "Reported awarded; Arkham-funded"
+        ],
+        [
+          "July 2024 WazirX bounty",
+          "Unknown",
+          "Reported claimed"
+        ],
+        [
+          "Feb 21, 2025 Bybit bounty",
+          "50,000 ARKM (~$34,000)",
+          "Reported awarded; Arkham-funded"
+        ]
+      ],
+      [
+        [
+          "Effective permanent burn rate",
+          "Required monthly ARKM turnover",
+          "USD reference"
+        ],
+        [
+          "7.5%",
+          "6.00M",
+          "$352K"
+        ],
+        [
+          "5%",
+          "9.00M",
+          "$528K"
+        ],
+        [
+          "2.5%",
+          "18.00M",
+          "$1.06M"
+        ],
+        [
+          "1%",
+          "45.01M",
+          "$2.64M"
+        ],
+        [
+          "0.5%",
+          "90.01M",
+          "$5.28M"
+        ],
+        [
+          "0%",
+          "No finite amount",
+          "—"
+        ]
+      ],
+      [
+        [
+          "Hypothetical price",
+          "Gain from $0.060",
+          "FDV"
+        ],
+        [
+          "$0.10",
+          "66.7%",
+          "$100M"
+        ],
+        [
+          "$0.25",
+          "316.7%",
+          "$250M"
+        ],
+        [
+          "$0.50",
+          "733.3%",
+          "$500M"
+        ],
+        [
+          "$1.00",
+          "1,566.7%",
+          "$1B"
+        ],
+        [
+          "$3.99",
+          "6,550%",
+          "$3.99B"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 0,
+    "svgSha256": [],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 1,
+    "scriptSha256": [
+      "1b89caa00e46a9db93e7379b3b09d448d3780bde0828146e18e6e4532e832bb8"
+    ]
+  },
   "spark-buyback-capital-surplus": {
     "text": "Skip to articleIndependent Market Notes / TokenomicsSpark’s SPK Buybacks: Profit Engine or Reserve Release?A $2.68 million buyback allocation looks like a turning point. The capital behind it tells a more complicated story about Spark’s profitability, reserves and token dilution.Research dated December 10, 2026 · Historical data through December 10; exact intraday market timestamps unavailable. In December, Spark proposed allocating 2,681,519 USDS to buy SPK. That is almost 42 times the amount specified in July. A plan to burn roughly 204 million treasury tokens and distribute most future repurchases to stakers makes the announcement especially attractive. But the number that interests me most is not the buyback itself. It is the capital requirement that fell before it.According to the November 1 treasury calculation published by Phoenix Labs, Spark had nearly $49 million in USDS at its SubProxy, the governance-controlled capital account. Once depositor liabilities and required reserves were accounted for, only $10.73 million qualified as excess capital. A quarter of that excess was allocated for repurchases. The distinction matters: the allocation was drawn from a balance sheet, not directly from that month’s profits.My thesis is that Spark has a credible profit-generating business, but SPK’s proposed value-accrual mechanism is still an irregular claim on distributable surplus. A reserve release can produce a spectacular buyback without establishing a permanently higher earnings rate. Conversely, a modest buyback can coexist with a profitable protocol. That is the economic question I would put ahead of the headline burn.$2.55MQ3 reported net protocol surplus$2.68MDecember proposed buyback allocation203.8MSPK proposed treasury burn~76%Conditional reserve-release explanation of the October–December funding increaseA strong lending business is not the same as a strong tokenSpark is Sky’s capital-allocation and lending arm. Its products include SparkLend, Spark Liquidity Layer, Savings and institutional credit. Its Ethereum SPK token is 0xc20059e0317DE91738d13af027DfC4a50781b066. The protocol’s privileged access to Sky’s USDS and DAI capital gives it a structural advantage against competitors such as Aave and Morpho. That advantage comes with dependence on Sky governance, base-rate terms and risk-capital requirements.On December 9–10, DefiLlama reported $3.725 billion in TVL, down roughly 42.5% in 30 days, alongside $17.68 million in rolling 30-day fees and $1.25 million in protocol revenue. The ratio is 7.07%: about $7 retained as reported revenue for each $100 in gross fees. It is not a net profit margin. Costs, reserves, credit risk and the timing of settlements still matter. Aave’s scale and Morpho’s distinct revenue model make a simple peer multiple unreliable without like-for-like accounting. Gross fees versus retained revenueDefiLlama, rolling 30 days, December 9–10, 2026; USD millions. Gross fees$17.68M Protocol revenue$1.25M Market and fundamentals: conflicting provider snapshotsMetricCMC / supplied snapshotDefiLlama snapshotPrice$0.011678 (CMC); $0.0118 reference~$0.012Market capitalization$49.2M (supplied) $42.49MCirculating SPK4.164B3.506BGenesis supply10B10BFDV$118M $121.19MTVL$3.65B (supplied)$3.725B30-day fees$17.4M (supplied)$17.68M30-day revenue$1.17M (supplied)$1.25MTrailing-year revenue$6.57M (supplied)$6.63M The two circulating-supply estimates differ by 658 million SPK, or 18.8% of the lower figure. At $0.0118 that is $7.76 million of notional capitalization. The difference is larger than three proposed treasury burns. Treasury, staking and distribution classifications are plausible explanations, but the reconciliation remains open. I would not average the figures or pretend either one establishes the freely tradable float.There is a similar distinction in valuation. The $6.63 million trailing-year revenue figure is not the same as annualizing a recent month: $1.25 million over 30 days implies a $15.21 million annual run rate. On the DefiLlama snapshot, circulating market capitalization is 6.41 times trailing revenue and 2.79 times the annualized recent month. FDV is 18.28 and 7.97 times those respective measures. All four are ratios of token valuation to protocol revenue, not claims on earnings payable to token owners.The reserve gate behind every buybackThe capital-disposition policy allocates 25% of excess eligible SubProxy capital under its standard rule. An enhanced 100% rate applies above twice the target under the documented policy; the exact band implementation has not been independently reproduced. Earlier in 2026 the standard rate was 10%, so today’s parameters must not be projected backward indiscriminately. SAEP-23 extended the execution window to 90 days and reportedly increased the product reserve from $1 million to $5 million.For the November calculation, the governing target was the greater of a risk-adjusted capital requirement plus the product backstop, or the operational expense reserve. The original Phoenix Labs governance submission dated November 23 specifies the valuation at Ethereum block 26,320,975, November 1, 15:59:59 UTC. Its figures are unusually useful because they separate the gross balance from what can actually be distributed. November 1 capital assessment — USDS, Phoenix Labs proposal action 5ComponentAmountGross SubProxy USDS48,995,094Accrued Spark Savings liabilities−9,827,709Eligible value39,167,385Highest three-month required risk capital21,097,180Risk capital divided by 0.9023,441,311Product backstop5,000,000Risk-adjusted requirement28,441,311Operating expense reserve19,830,000Applicable target28,441,311Excess10,726,07425% funding (rounded)2,681,519 Target = max(three-month maximum required risk capital ÷ 0.90 + 5M, operating expense reserve). Eligible value = gross balance − depositor liabilities.Where the $49 million was committedNovember 1 assessment, calculated from Phoenix Labs’ submission. Percentages of gross USDS.Liabilities $9.828M (20.06%); required reserves $28.441M (58.05%); retained excess $8.045M (16.42%); buyback funding $2.682M (5.47%).Almost 78% of the gross balance was tied to obligations or required capital. Only 5.47% qualified for the immediate allocation. The available records do not establish the current December balance at a finalized block.More importantly, the previously reported three-month risk-capital maximum was approximately $27.48 million. The November assessment brought it to $21.10 million. Holding all other factors constant, the $6.38 million decline, adjusted for the 90% encumbrance ratio and multiplied by the 25% allocation rate, implies $1.77 million of additional buyback eligibility. That is approximately 76% of the $2.34 million increase between October’s and December’s allocations. The earlier risk-capital figure comes from a secondary governance reconstruction; this decomposition is conditional, not a verified causal bridge.Capital released from a reserve is economically valuable. It is not recurring income.Lower capital requirements may reflect genuine improvement in efficiency, rather than financial weakness. The risk is extrapolation: once capital is released and spent, the same reserve cannot be released again unless the balance is replenished or the target falls further. Explore the reserve gateIllustrative band model, millions of USDS. The defaults use the November assessment. Standard 25%; enhanced 100% above twice target, assumed separate bands. Not a current balance. Gross USDS capital Required target capital Depositor liability deduction Reset assumptionsEligible value $39.167M Excess $10.726M New funding $2.682M Daily budget over 90 days $29,795Default scenario shown. Enable JavaScript to change assumptions. The buyback history is anything but smoothGovernance proposals identify nine allocations between February and December. These are proposal-date amounts, not independently reconciled transfers or executed purchases. April and a separate November proposal remain unresolved; the November 1 assessment belongs to the December spell. Proposed buyback funding, 2026USDS by executive proposal date. Missing months are unknown, not zero. Source: Sky governance executive records. Feb 26571,957 Mar 26414,215 AprUnknown May 7326,945 Jun 4663,354 Jul 1664,231 Aug 131,756,359 Sep 24972,485 Oct 22341,970 NovUnknown Dec 32,681,519 The nine known allocations sum to 7,793,035 USDS. The July-to-December ratio is 41.7. If the 25% standard band applied throughout the later proposals, implied excess was $0.257M in July, $7.025M in August, $3.890M in September, $1.368M in October and $10.726M for the November assessment. These reverse calculations are not measured historical balances.The business has improved — and that is real evidenceSpark’s reported Q2 and Q3 financial results are a stronger starting point for assessing recurring earning power than a single governance allocation. The quarterly reports describe positive net protocol surplus in every month of both quarters. Net protocol returns rose 33%, while net surplus rose approximately 300% from a low base. Spark quarterly financial reports; Q2 returns and surplus approximated from reported Q3 growthMetricQ2 2026Q3 2026Net protocol returns$4.23M$5.63MNet protocol surplus$0.638M$2.55MExecuted buybacks$1.31M$2.00MSPK repurchased58.26M106.89MAverage purchase price$0.02249$0.01871Surplus / buyback spend0.49×1.28×Monthly surplus range$45K–$417K$399K–$1.69M Accounting surplus and reported buyback expenditureUSD millions, Q2 and Q3 2026. Both series use a common scale. Q2 surplus$0.638M Q2 buybacks$1.31M Q3 surplus$2.55M Q3 buybacks$2.00M Across six months the combined surplus was approximately $3.19 million against $3.31 million of executed buybacks, a coverage ratio of 0.96. That is encouraging: the program has actual reported purchases, and spending roughly matched accounting surplus over this period. Q3 alone covered its reported buybacks 1.28 times. But settlement delays from Sky, capital transfers and differences between accrual accounting and liquid surplus prevent a direct cash-flow reconciliation. Blockworks’ reported Q2 net income of $3 million also differs materially from Spark’s implied $638,000 net protocol surplus; they cannot be treated as the same measure without reconciling accounting definitions.Six months of positive results are meaningful, not conclusive. The recent TVL drawdown, changes in stablecoin rates and credit losses could reshape the next six months. I see a genuine business here, but not yet a proven through-cycle distribution engine.The $5 million decision competing with SPKSAEP-26 adds a separate variable. December reporting describes a 5 million USDS transfer to Spark Assets Foundation for a strategic forward SKY purchase involving Galaxy, alongside the 2,681,519 USDS buyback allocation. The transfers were reported on December 9 UTC, December 10 in the reporting source’s local time. The same reporting identified 600 million SPK associated with collateral that had not yet returned to the foundation at its cutoff. Settlement status, control and restrictions are not established here. This is not evidence of a forced sale or wrongdoing, but the 600 million represents 6% of genesis supply and warrants scrutiny.In a deliberately static illustration, subtracting both outflows from the November excess of $10.726 million leaves $3.045 million. At the 25% standard rate, that would fund a subsequent allocation of $761,139 — approximately 72% less than December. The calculation holds intervening income, liabilities, target changes and other transfers fixed. It is not a prediction of December’s closing balance, and the SKY investment may eventually generate income.SAEP-27 changes who receives the moneyUnder the proposed policy, 70% of eligible repurchased SPK would be distributed as liquid staking rewards through Merkl, and 30% would be permanently burned. Previous repurchases were held in treasury. The new approach therefore offers direct benefits to participating stakers, but returns most newly repurchased tokens to recipients who may sell them. The mechanism is still conditional on capital surplus.The December reward figure of approximately 19.57 million SPK was reported against roughly 27.95 million eligible November repurchases. A separate supplied figure of 29.1 million total November repurchases may reflect a different scope; it has not been reconciled. Spark’s December 10 approval announcement was reported, while retrieved governance trackers still showed an active proposal. Final approval was not independently confirmed. December 17 executive authorization and December 21 execution were prospective as of this article’s cutoff.Proposed route for future repurchased SPKSAEP-27: conditional on eligible capital and actual purchases.Eligible capital above target → new USDS allocation → market repurchases over 90 days → distribution.70% liquid staker rewards · 30% permanent retirement. No new allocation need not mean earlier tranches stop buying.The proposed one-time burn of 203,814,464 SPK would remove about 2.04% of genesis supply, notionally $2.405 million at $0.0118. The tokens are reportedly already in treasury. Their destruction removes potential future supply rather than necessarily reducing the current circulating float by 4.9%. At fixed fully diluted valuation, removing 2.04% of total supply would imply only about 2.08% more value per remaining token. The actual market response could be very different. Illustrative staking yieldGross token-denominated scenario; assumes a constant participating balance and recurring monthly rewards. Not a forecast or promised yield. Participating stSPK (millions) Monthly SPK reward (millions) Reset assumptionsMonthly token yield 3.91% Simple annualized APR 46.96%Default scenario shown. Enable JavaScript to change assumptions. The dilution hurdle remains largeTen billion SPK were allocated at genesis. Official token documentation distinguishes the 4.55 billion scheduled farming program from the 1.95 billion discretionary Sky rewards reserve. Ecosystem and team allocations are another 2.3 billion and 1.2 billion respectively. The reported team schedule is a 25% cliff after 12 months followed by three years of linear vesting. These are allocations and releases, not necessarily new minting or immediate sales. The reported restriction on future minting is not an independent contract audit. Genesis allocationPercentages of 10 billion SPK; official Spark token documentation. Scheduled Sky farming45.5% Discretionary Sky rewards19.5% Ecosystem23% Team12% Scheduled farming by program yearMillions of SPK; program years, not calendar years. Rounded amounts; claims and sales not established. 11,137.50M 21,137.50M 3568.75M 4568.75M 5284.38M 6284.38M 7142.19M 8142.19M 9142.19M 10142.19M Using the second farming year as an illustrative annualized benchmark, the farming schedule releases 94.79 million SPK per month and team vesting another 25 million. Combined, that is 119.79 million per month or 1.4375 billion per year, before discretionary allocations. A 12-month projection must account for the transition to lower farming rates; the constant-rate benchmark deliberately does not model that calendar transition.At $0.0118, the December tranche would purchase around 227.25 million SPK over 90 days, assuming USDS parity, unchanged average price and even execution. Monthly equivalents are 75.75 million purchases, 53.02 million staking rewards and 22.72 million permanent burns. The latter matches about 19% of scheduled monthly releases in token quantities. Monthly token quantities: December tranche scenarioMillions of SPK; assumed 90-day budget $2.681519M, price $0.0118, 30% burn; rounded. Scheduled farming and team vesting119.79M Gross repurchases75.75M Liquid rewards53.02M Permanent burns22.72M Dilution-offset calculatorHypothetical monthly token-quantity comparison. Releases are not sales; permanent burns are not necessarily reductions in circulating float. Does not model overlapping tranches. Average purchase price (USD) 90-day budget (million USDS) Burn share (%) Assumed share of scheduled releases entering available supply (%) Reset assumptionsMonthly purchases 75.76M SPK Monthly burns 22.73M SPK Monthly rewards 53.03M SPK Release benchmark less burns 97.06M SPK Required 90-day funding $14.14MDefault scenario shown. Enable JavaScript to change assumptions. The reported address concentration is also material: roughly 86% in the ten largest addresses, with a Sky Pause Proxy label near 46%, and other large balances attributed to proxies, vesting and exchanges. Holder-count estimates of 18,000–22,000 and the concentration figures have not been reconstructed at a common finalized block. Contract custody is not beneficial ownership, and absence of documented non-contract accumulation does not establish an absence of buyers.What a sustainable distribution engine would look likeA simplified treasury recurrence helps separate the stock of capital from its monthly replenishment. Let E represent eligible excess above target, S recurring eligible net cash generation, I extraordinary outflows, and ΔT increases in the reserve target. Under the standard band, new funding B is 25% of positive E. The next period’s excess equals the old excess minus new funding plus S minus I minus ΔT.B = 0.25 × max(E, 0)E(next) = E − B + S − I − ΔTIf S is constant and positive, the target remains unchanged, and extraordinary spending is zero, the equilibrium excess becomes four times S. Monthly funding converges to S itself. The 25% rate governs the speed of distribution from accumulated capital; it does not mean that long-run buybacks are always 25% of monthly profits. Accounting surplus is only a scenario proxy for cash generation, not a validated equivalent. Twelve-month treasury simulationStandard band only; funding, not executed purchases. Starting excess is the static bridge after both December outflows. $0.85M monthly cash generation is a scenario based on Q3 average accounting surplus. Ignores enhanced rates, overlapping purchase tranches and settlement delays. Starting excess (million USDS) Monthly eligible cash generation (million USDS) Monthly target increase (million USDS) Extraordinary outflow in month 3 (million USDS) Average purchase price (USD) Reset assumptions12-month funding $9.856M Ending excess $3.389M Eventual repurchases 835.24M SPK Eventual burns 250.57M SPK Eventual rewards 584.67M SPK Months without funding 0/12 Month 1: $0.761M Month 2: $0.783M Month 3: $0.800M Month 4: $0.813M Month 5: $0.822M Month 6: $0.829M Month 7: $0.834M Month 8: $0.838M Month 9: $0.841M Month 10: $0.843M Month 11: $0.845M Month 12: $0.846MDefault scenario shown. Enable JavaScript to change assumptions. In a steady state, three cash-generation assumptions illustrate the possible economic scale. None has a calibrated probability. The 70/30 distribution is applied only as a scenario under unchanged policy and complete deployment of eligible funding. Steady-state annual funding scenarios, constant $0.0118 average SPK priceMetricBearBaseBullMonthly eligible cash generation$0.20M$0.85M$1.50MAnnual funding$2.40M$10.20M$18.00MStaker reward allocation$1.68M$7.14M$12.60MBurn allocation$0.72M$3.06M$5.40MSPK burned annually61.0M259.3M457.6MGenesis supply equivalent0.61%2.59%4.58%Scheduled release equivalent offset4.2%18.0%31.8% Permanent burns versus constant-rate scheduled releasesMillions of SPK annually, illustrative scenarios; not net circulating-supply estimates. Release benchmark1,437.5M Bear61.0M Base259.3M Bull457.6M At that reference price, the 30% burn portion would require around $56.54 million in annual buyback funding to match the constant-rate release benchmark. The base scenario of $10.2 million is economically plausible if Q3-like profits become cash eligible for distribution, but is nowhere near that hurdle. Lower future farming rates could narrow the gap, while higher SPK prices would buy fewer tokens per USDS. The base scenario corresponds to gross funding of 20.7% of the supplied $49.2 million market cap, not a dividend yield.Cheap multiples do not settle the investment caseSPK’s December 10 CMC snapshot was $0.011678, with reported 24-hour volume of $5.58 million and a 5.8% daily decline. The July 23, 2025 high was $0.1865 and the December 4, 2026 low $0.0106. A roughly 94% peak-to-current drawdown may signal excessive original valuation or deterioration in expectations, not automatic cheapness. Reported turnover is not executable liquidity. Venue-specific spot depth, derivatives positioning, wash-trade screening and market impact remain unestablished.Relative valuation becomes more sensitive when future float expands. The following examples divide a hypothetical future circulating market cap by 5.5 billion SPK. They are deliberately not discounted cash-flow estimates: no defensible fraction of protocol earnings payable to token holders or justified multiple has been established. Illustrative 6–12 month relative valuation scenariosAssumptionBearBaseBullAnnual protocol revenue$4M$10M$18MAssumed revenue multiple4×7×12×Future circulating supply5.5B5.5B5.5BImplied capitalization$16M$70M$216MImplied SPK price$0.00291$0.01273$0.03927Change vs $0.0118−75.3%+7.9%+232.8% Relative valuation sensitivityHypothetical market cap = annual protocol revenue × assumed multiple. Excludes staking, execution costs and probability weights. Not intrinsic value. Annual revenue (USD millions) Revenue multiple Future circulating SPK (billions) Reset assumptionsImplied capitalization $70.00M Implied price $0.01273 Change from $0.0118 +7.9%Default scenario shown. Enable JavaScript to change assumptions. The range makes the bull case look asymmetric, but without outcome probabilities, liquidity and defensible valuation assumptions there is no established positive expected return. I would not attach a numerical setup score to this analysis without a calibrated scoring methodology.The next three buyback cycles matter more than the burnMy bullish case is sustained growth in recurring surplus, continued access to Sky capital, cash-covered allocations, and a successful transition to revenue-funded staking. My bearish case is an intermittent distribution program financed substantially by reserve releases, while falling TVL, a rising capital target, strategic investments and scheduled releases compete for value. Neither case is established by the token’s price alone.The decisive evidence is the next monthly SubProxy assessment: the eligible balance, accrued savings liabilities, risk-capital maximum, operational reserve and cash receipts. I would want three successive profitable, cash-covered monthly buyback cycles following the December capital events. The December 17 authorization and subsequent burn receipt should also be checked, including the actual token supply change; the $5 million SKY investment and collateral need settlement reconciliation. Staking participation, claims and actual rewards must be separated from theoretical APR. Future circulating supply estimates need a common definition.Failure to execute the burn, two months at or below the target, sustained deterioration in surplus, loss of favorable Sky capital terms or a deepening TVL decline would weaken the thesis. These are proposed monitoring conditions, not calibrated trading rules. The more persuasive positive evidence would be steady cash generation after removing nonrecurring transfers and reserve releases.My verdict is conditional. Spark has a credible economic engine, but SPK’s durable claim on its output remains unproven. The burn could eliminate a meaningful treasury overhang. Yet it is the surplus generated after that burn — not the spectacle of the burn itself — that will decide whether the token has a lasting economic foundation.Sources and measurement notesResearch cutoff December 10, 2026. USDS is treated as approximately USD only in stated illustrative calculations. Market data are historical provider snapshots, not synchronized executable quotes. Governance proposals, reported execution, observed accounting surplus and hypothetical models are distinguished throughout. Exact transaction reconciliation, independently verified current balances and comparable peer income statements remain outstanding.Phoenix Labs, December 3, 2026 proposed changes to Spark, published November 23; action 5, November 1 valuation block and capital arithmetic.Spark official website and Spark token documentation: genesis allocation, farming schedule, staking and governance mechanics. Official Spark Q2 and Q3 2026 financial reports supply the quarterly results. Individual report URLs were not established in the available source record.Sky governance forum: executive proposals dated February 26, March 26, May 7, June 4, July 16, August 13, September 24, October 22 and December 3; SAEP-23, SAEP-26 and SAEP-27. Individual proposal URLs except December 3 are not reproduced here.DefiLlama, Spark protocol metrics, December 9–10, 2026; CoinMarketCap, Spark (SPK) market snapshot, December 10. Values use provider-specific supply definitions. Exact snapshot URLs and times are not established here.BlockPinned, December governance reconstruction; secondary reporting on December transfers and SAEP-26 collateral. The prior $27.48M risk-capital figure and collateral status are reported, not independently reconstructed. Blockworks, Q2 net-income comparison; accounting basis differs or remains unresolved. Exact article URLs not established.Independent research and hypothetical analysis; no execution or expected-return claim.",
     "headings": [
