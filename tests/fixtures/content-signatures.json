@@ -1,4 +1,638 @@
 {
+  "spark-buyback-capital-surplus": {
+    "text": "Skip to articleIndependent Market Notes / TokenomicsSpark’s SPK Buybacks: Profit Engine or Reserve Release?A $2.68 million buyback allocation looks like a turning point. The capital behind it tells a more complicated story about Spark’s profitability, reserves and token dilution.Research dated December 10, 2026 · Historical data through December 10; exact intraday market timestamps unavailable. In December, Spark proposed allocating 2,681,519 USDS to buy SPK. That is almost 42 times the amount specified in July. A plan to burn roughly 204 million treasury tokens and distribute most future repurchases to stakers makes the announcement especially attractive. But the number that interests me most is not the buyback itself. It is the capital requirement that fell before it.According to the November 1 treasury calculation published by Phoenix Labs, Spark had nearly $49 million in USDS at its SubProxy, the governance-controlled capital account. Once depositor liabilities and required reserves were accounted for, only $10.73 million qualified as excess capital. A quarter of that excess was allocated for repurchases. The distinction matters: the allocation was drawn from a balance sheet, not directly from that month’s profits.My thesis is that Spark has a credible profit-generating business, but SPK’s proposed value-accrual mechanism is still an irregular claim on distributable surplus. A reserve release can produce a spectacular buyback without establishing a permanently higher earnings rate. Conversely, a modest buyback can coexist with a profitable protocol. That is the economic question I would put ahead of the headline burn.$2.55MQ3 reported net protocol surplus$2.68MDecember proposed buyback allocation203.8MSPK proposed treasury burn~76%Conditional reserve-release explanation of the October–December funding increaseA strong lending business is not the same as a strong tokenSpark is Sky’s capital-allocation and lending arm. Its products include SparkLend, Spark Liquidity Layer, Savings and institutional credit. Its Ethereum SPK token is 0xc20059e0317DE91738d13af027DfC4a50781b066. The protocol’s privileged access to Sky’s USDS and DAI capital gives it a structural advantage against competitors such as Aave and Morpho. That advantage comes with dependence on Sky governance, base-rate terms and risk-capital requirements.On December 9–10, DefiLlama reported $3.725 billion in TVL, down roughly 42.5% in 30 days, alongside $17.68 million in rolling 30-day fees and $1.25 million in protocol revenue. The ratio is 7.07%: about $7 retained as reported revenue for each $100 in gross fees. It is not a net profit margin. Costs, reserves, credit risk and the timing of settlements still matter. Aave’s scale and Morpho’s distinct revenue model make a simple peer multiple unreliable without like-for-like accounting. Gross fees versus retained revenueDefiLlama, rolling 30 days, December 9–10, 2026; USD millions. Gross fees$17.68M Protocol revenue$1.25M Market and fundamentals: conflicting provider snapshotsMetricCMC / supplied snapshotDefiLlama snapshotPrice$0.011678 (CMC); $0.0118 reference~$0.012Market capitalization$49.2M (supplied) $42.49MCirculating SPK4.164B3.506BGenesis supply10B10BFDV$118M $121.19MTVL$3.65B (supplied)$3.725B30-day fees$17.4M (supplied)$17.68M30-day revenue$1.17M (supplied)$1.25MTrailing-year revenue$6.57M (supplied)$6.63M The two circulating-supply estimates differ by 658 million SPK, or 18.8% of the lower figure. At $0.0118 that is $7.76 million of notional capitalization. The difference is larger than three proposed treasury burns. Treasury, staking and distribution classifications are plausible explanations, but the reconciliation remains open. I would not average the figures or pretend either one establishes the freely tradable float.There is a similar distinction in valuation. The $6.63 million trailing-year revenue figure is not the same as annualizing a recent month: $1.25 million over 30 days implies a $15.21 million annual run rate. On the DefiLlama snapshot, circulating market capitalization is 6.41 times trailing revenue and 2.79 times the annualized recent month. FDV is 18.28 and 7.97 times those respective measures. All four are ratios of token valuation to protocol revenue, not claims on earnings payable to token owners.The reserve gate behind every buybackThe capital-disposition policy allocates 25% of excess eligible SubProxy capital under its standard rule. An enhanced 100% rate applies above twice the target under the documented policy; the exact band implementation has not been independently reproduced. Earlier in 2026 the standard rate was 10%, so today’s parameters must not be projected backward indiscriminately. SAEP-23 extended the execution window to 90 days and reportedly increased the product reserve from $1 million to $5 million.For the November calculation, the governing target was the greater of a risk-adjusted capital requirement plus the product backstop, or the operational expense reserve. The original Phoenix Labs governance submission dated November 23 specifies the valuation at Ethereum block 26,320,975, November 1, 15:59:59 UTC. Its figures are unusually useful because they separate the gross balance from what can actually be distributed. November 1 capital assessment — USDS, Phoenix Labs proposal action 5ComponentAmountGross SubProxy USDS48,995,094Accrued Spark Savings liabilities−9,827,709Eligible value39,167,385Highest three-month required risk capital21,097,180Risk capital divided by 0.9023,441,311Product backstop5,000,000Risk-adjusted requirement28,441,311Operating expense reserve19,830,000Applicable target28,441,311Excess10,726,07425% funding (rounded)2,681,519 Target = max(three-month maximum required risk capital ÷ 0.90 + 5M, operating expense reserve). Eligible value = gross balance − depositor liabilities.Where the $49 million was committedNovember 1 assessment, calculated from Phoenix Labs’ submission. Percentages of gross USDS.Liabilities $9.828M (20.06%); required reserves $28.441M (58.05%); retained excess $8.045M (16.42%); buyback funding $2.682M (5.47%).Almost 78% of the gross balance was tied to obligations or required capital. Only 5.47% qualified for the immediate allocation. The available records do not establish the current December balance at a finalized block.More importantly, the previously reported three-month risk-capital maximum was approximately $27.48 million. The November assessment brought it to $21.10 million. Holding all other factors constant, the $6.38 million decline, adjusted for the 90% encumbrance ratio and multiplied by the 25% allocation rate, implies $1.77 million of additional buyback eligibility. That is approximately 76% of the $2.34 million increase between October’s and December’s allocations. The earlier risk-capital figure comes from a secondary governance reconstruction; this decomposition is conditional, not a verified causal bridge.Capital released from a reserve is economically valuable. It is not recurring income.Lower capital requirements may reflect genuine improvement in efficiency, rather than financial weakness. The risk is extrapolation: once capital is released and spent, the same reserve cannot be released again unless the balance is replenished or the target falls further. Explore the reserve gateIllustrative band model, millions of USDS. The defaults use the November assessment. Standard 25%; enhanced 100% above twice target, assumed separate bands. Not a current balance. Gross USDS capital Required target capital Depositor liability deduction Reset assumptionsEligible value $39.167M Excess $10.726M New funding $2.682M Daily budget over 90 days $29,795Default scenario shown. Enable JavaScript to change assumptions. The buyback history is anything but smoothGovernance proposals identify nine allocations between February and December. These are proposal-date amounts, not independently reconciled transfers or executed purchases. April and a separate November proposal remain unresolved; the November 1 assessment belongs to the December spell. Proposed buyback funding, 2026USDS by executive proposal date. Missing months are unknown, not zero. Source: Sky governance executive records. Feb 26571,957 Mar 26414,215 AprUnknown May 7326,945 Jun 4663,354 Jul 1664,231 Aug 131,756,359 Sep 24972,485 Oct 22341,970 NovUnknown Dec 32,681,519 The nine known allocations sum to 7,793,035 USDS. The July-to-December ratio is 41.7. If the 25% standard band applied throughout the later proposals, implied excess was $0.257M in July, $7.025M in August, $3.890M in September, $1.368M in October and $10.726M for the November assessment. These reverse calculations are not measured historical balances.The business has improved — and that is real evidenceSpark’s reported Q2 and Q3 financial results are a stronger starting point for assessing recurring earning power than a single governance allocation. The quarterly reports describe positive net protocol surplus in every month of both quarters. Net protocol returns rose 33%, while net surplus rose approximately 300% from a low base. Spark quarterly financial reports; Q2 returns and surplus approximated from reported Q3 growthMetricQ2 2026Q3 2026Net protocol returns$4.23M$5.63MNet protocol surplus$0.638M$2.55MExecuted buybacks$1.31M$2.00MSPK repurchased58.26M106.89MAverage purchase price$0.02249$0.01871Surplus / buyback spend0.49×1.28×Monthly surplus range$45K–$417K$399K–$1.69M Accounting surplus and reported buyback expenditureUSD millions, Q2 and Q3 2026. Both series use a common scale. Q2 surplus$0.638M Q2 buybacks$1.31M Q3 surplus$2.55M Q3 buybacks$2.00M Across six months the combined surplus was approximately $3.19 million against $3.31 million of executed buybacks, a coverage ratio of 0.96. That is encouraging: the program has actual reported purchases, and spending roughly matched accounting surplus over this period. Q3 alone covered its reported buybacks 1.28 times. But settlement delays from Sky, capital transfers and differences between accrual accounting and liquid surplus prevent a direct cash-flow reconciliation. Blockworks’ reported Q2 net income of $3 million also differs materially from Spark’s implied $638,000 net protocol surplus; they cannot be treated as the same measure without reconciling accounting definitions.Six months of positive results are meaningful, not conclusive. The recent TVL drawdown, changes in stablecoin rates and credit losses could reshape the next six months. I see a genuine business here, but not yet a proven through-cycle distribution engine.The $5 million decision competing with SPKSAEP-26 adds a separate variable. December reporting describes a 5 million USDS transfer to Spark Assets Foundation for a strategic forward SKY purchase involving Galaxy, alongside the 2,681,519 USDS buyback allocation. The transfers were reported on December 9 UTC, December 10 in the reporting source’s local time. The same reporting identified 600 million SPK associated with collateral that had not yet returned to the foundation at its cutoff. Settlement status, control and restrictions are not established here. This is not evidence of a forced sale or wrongdoing, but the 600 million represents 6% of genesis supply and warrants scrutiny.In a deliberately static illustration, subtracting both outflows from the November excess of $10.726 million leaves $3.045 million. At the 25% standard rate, that would fund a subsequent allocation of $761,139 — approximately 72% less than December. The calculation holds intervening income, liabilities, target changes and other transfers fixed. It is not a prediction of December’s closing balance, and the SKY investment may eventually generate income.SAEP-27 changes who receives the moneyUnder the proposed policy, 70% of eligible repurchased SPK would be distributed as liquid staking rewards through Merkl, and 30% would be permanently burned. Previous repurchases were held in treasury. The new approach therefore offers direct benefits to participating stakers, but returns most newly repurchased tokens to recipients who may sell them. The mechanism is still conditional on capital surplus.The December reward figure of approximately 19.57 million SPK was reported against roughly 27.95 million eligible November repurchases. A separate supplied figure of 29.1 million total November repurchases may reflect a different scope; it has not been reconciled. Spark’s December 10 approval announcement was reported, while retrieved governance trackers still showed an active proposal. Final approval was not independently confirmed. December 17 executive authorization and December 21 execution were prospective as of this article’s cutoff.Proposed route for future repurchased SPKSAEP-27: conditional on eligible capital and actual purchases.Eligible capital above target → new USDS allocation → market repurchases over 90 days → distribution.70% liquid staker rewards · 30% permanent retirement. No new allocation need not mean earlier tranches stop buying.The proposed one-time burn of 203,814,464 SPK would remove about 2.04% of genesis supply, notionally $2.405 million at $0.0118. The tokens are reportedly already in treasury. Their destruction removes potential future supply rather than necessarily reducing the current circulating float by 4.9%. At fixed fully diluted valuation, removing 2.04% of total supply would imply only about 2.08% more value per remaining token. The actual market response could be very different. Illustrative staking yieldGross token-denominated scenario; assumes a constant participating balance and recurring monthly rewards. Not a forecast or promised yield. Participating stSPK (millions) Monthly SPK reward (millions) Reset assumptionsMonthly token yield 3.91% Simple annualized APR 46.96%Default scenario shown. Enable JavaScript to change assumptions. The dilution hurdle remains largeTen billion SPK were allocated at genesis. Official token documentation distinguishes the 4.55 billion scheduled farming program from the 1.95 billion discretionary Sky rewards reserve. Ecosystem and team allocations are another 2.3 billion and 1.2 billion respectively. The reported team schedule is a 25% cliff after 12 months followed by three years of linear vesting. These are allocations and releases, not necessarily new minting or immediate sales. The reported restriction on future minting is not an independent contract audit. Genesis allocationPercentages of 10 billion SPK; official Spark token documentation. Scheduled Sky farming45.5% Discretionary Sky rewards19.5% Ecosystem23% Team12% Scheduled farming by program yearMillions of SPK; program years, not calendar years. Rounded amounts; claims and sales not established. 11,137.50M 21,137.50M 3568.75M 4568.75M 5284.38M 6284.38M 7142.19M 8142.19M 9142.19M 10142.19M Using the second farming year as an illustrative annualized benchmark, the farming schedule releases 94.79 million SPK per month and team vesting another 25 million. Combined, that is 119.79 million per month or 1.4375 billion per year, before discretionary allocations. A 12-month projection must account for the transition to lower farming rates; the constant-rate benchmark deliberately does not model that calendar transition.At $0.0118, the December tranche would purchase around 227.25 million SPK over 90 days, assuming USDS parity, unchanged average price and even execution. Monthly equivalents are 75.75 million purchases, 53.02 million staking rewards and 22.72 million permanent burns. The latter matches about 19% of scheduled monthly releases in token quantities. Monthly token quantities: December tranche scenarioMillions of SPK; assumed 90-day budget $2.681519M, price $0.0118, 30% burn; rounded. Scheduled farming and team vesting119.79M Gross repurchases75.75M Liquid rewards53.02M Permanent burns22.72M Dilution-offset calculatorHypothetical monthly token-quantity comparison. Releases are not sales; permanent burns are not necessarily reductions in circulating float. Does not model overlapping tranches. Average purchase price (USD) 90-day budget (million USDS) Burn share (%) Assumed share of scheduled releases entering available supply (%) Reset assumptionsMonthly purchases 75.76M SPK Monthly burns 22.73M SPK Monthly rewards 53.03M SPK Release benchmark less burns 97.06M SPK Required 90-day funding $14.14MDefault scenario shown. Enable JavaScript to change assumptions. The reported address concentration is also material: roughly 86% in the ten largest addresses, with a Sky Pause Proxy label near 46%, and other large balances attributed to proxies, vesting and exchanges. Holder-count estimates of 18,000–22,000 and the concentration figures have not been reconstructed at a common finalized block. Contract custody is not beneficial ownership, and absence of documented non-contract accumulation does not establish an absence of buyers.What a sustainable distribution engine would look likeA simplified treasury recurrence helps separate the stock of capital from its monthly replenishment. Let E represent eligible excess above target, S recurring eligible net cash generation, I extraordinary outflows, and ΔT increases in the reserve target. Under the standard band, new funding B is 25% of positive E. The next period’s excess equals the old excess minus new funding plus S minus I minus ΔT.B = 0.25 × max(E, 0)E(next) = E − B + S − I − ΔTIf S is constant and positive, the target remains unchanged, and extraordinary spending is zero, the equilibrium excess becomes four times S. Monthly funding converges to S itself. The 25% rate governs the speed of distribution from accumulated capital; it does not mean that long-run buybacks are always 25% of monthly profits. Accounting surplus is only a scenario proxy for cash generation, not a validated equivalent. Twelve-month treasury simulationStandard band only; funding, not executed purchases. Starting excess is the static bridge after both December outflows. $0.85M monthly cash generation is a scenario based on Q3 average accounting surplus. Ignores enhanced rates, overlapping purchase tranches and settlement delays. Starting excess (million USDS) Monthly eligible cash generation (million USDS) Monthly target increase (million USDS) Extraordinary outflow in month 3 (million USDS) Average purchase price (USD) Reset assumptions12-month funding $9.856M Ending excess $3.389M Eventual repurchases 835.24M SPK Eventual burns 250.57M SPK Eventual rewards 584.67M SPK Months without funding 0/12 Month 1: $0.761M Month 2: $0.783M Month 3: $0.800M Month 4: $0.813M Month 5: $0.822M Month 6: $0.829M Month 7: $0.834M Month 8: $0.838M Month 9: $0.841M Month 10: $0.843M Month 11: $0.845M Month 12: $0.846MDefault scenario shown. Enable JavaScript to change assumptions. In a steady state, three cash-generation assumptions illustrate the possible economic scale. None has a calibrated probability. The 70/30 distribution is applied only as a scenario under unchanged policy and complete deployment of eligible funding. Steady-state annual funding scenarios, constant $0.0118 average SPK priceMetricBearBaseBullMonthly eligible cash generation$0.20M$0.85M$1.50MAnnual funding$2.40M$10.20M$18.00MStaker reward allocation$1.68M$7.14M$12.60MBurn allocation$0.72M$3.06M$5.40MSPK burned annually61.0M259.3M457.6MGenesis supply equivalent0.61%2.59%4.58%Scheduled release equivalent offset4.2%18.0%31.8% Permanent burns versus constant-rate scheduled releasesMillions of SPK annually, illustrative scenarios; not net circulating-supply estimates. Release benchmark1,437.5M Bear61.0M Base259.3M Bull457.6M At that reference price, the 30% burn portion would require around $56.54 million in annual buyback funding to match the constant-rate release benchmark. The base scenario of $10.2 million is economically plausible if Q3-like profits become cash eligible for distribution, but is nowhere near that hurdle. Lower future farming rates could narrow the gap, while higher SPK prices would buy fewer tokens per USDS. The base scenario corresponds to gross funding of 20.7% of the supplied $49.2 million market cap, not a dividend yield.Cheap multiples do not settle the investment caseSPK’s December 10 CMC snapshot was $0.011678, with reported 24-hour volume of $5.58 million and a 5.8% daily decline. The July 23, 2025 high was $0.1865 and the December 4, 2026 low $0.0106. A roughly 94% peak-to-current drawdown may signal excessive original valuation or deterioration in expectations, not automatic cheapness. Reported turnover is not executable liquidity. Venue-specific spot depth, derivatives positioning, wash-trade screening and market impact remain unestablished.Relative valuation becomes more sensitive when future float expands. The following examples divide a hypothetical future circulating market cap by 5.5 billion SPK. They are deliberately not discounted cash-flow estimates: no defensible fraction of protocol earnings payable to token holders or justified multiple has been established. Illustrative 6–12 month relative valuation scenariosAssumptionBearBaseBullAnnual protocol revenue$4M$10M$18MAssumed revenue multiple4×7×12×Future circulating supply5.5B5.5B5.5BImplied capitalization$16M$70M$216MImplied SPK price$0.00291$0.01273$0.03927Change vs $0.0118−75.3%+7.9%+232.8% Relative valuation sensitivityHypothetical market cap = annual protocol revenue × assumed multiple. Excludes staking, execution costs and probability weights. Not intrinsic value. Annual revenue (USD millions) Revenue multiple Future circulating SPK (billions) Reset assumptionsImplied capitalization $70.00M Implied price $0.01273 Change from $0.0118 +7.9%Default scenario shown. Enable JavaScript to change assumptions. The range makes the bull case look asymmetric, but without outcome probabilities, liquidity and defensible valuation assumptions there is no established positive expected return. I would not attach a numerical setup score to this analysis without a calibrated scoring methodology.The next three buyback cycles matter more than the burnMy bullish case is sustained growth in recurring surplus, continued access to Sky capital, cash-covered allocations, and a successful transition to revenue-funded staking. My bearish case is an intermittent distribution program financed substantially by reserve releases, while falling TVL, a rising capital target, strategic investments and scheduled releases compete for value. Neither case is established by the token’s price alone.The decisive evidence is the next monthly SubProxy assessment: the eligible balance, accrued savings liabilities, risk-capital maximum, operational reserve and cash receipts. I would want three successive profitable, cash-covered monthly buyback cycles following the December capital events. The December 17 authorization and subsequent burn receipt should also be checked, including the actual token supply change; the $5 million SKY investment and collateral need settlement reconciliation. Staking participation, claims and actual rewards must be separated from theoretical APR. Future circulating supply estimates need a common definition.Failure to execute the burn, two months at or below the target, sustained deterioration in surplus, loss of favorable Sky capital terms or a deepening TVL decline would weaken the thesis. These are proposed monitoring conditions, not calibrated trading rules. The more persuasive positive evidence would be steady cash generation after removing nonrecurring transfers and reserve releases.My verdict is conditional. Spark has a credible economic engine, but SPK’s durable claim on its output remains unproven. The burn could eliminate a meaningful treasury overhang. Yet it is the surplus generated after that burn — not the spectacle of the burn itself — that will decide whether the token has a lasting economic foundation.Sources and measurement notesResearch cutoff December 10, 2026. USDS is treated as approximately USD only in stated illustrative calculations. Market data are historical provider snapshots, not synchronized executable quotes. Governance proposals, reported execution, observed accounting surplus and hypothetical models are distinguished throughout. Exact transaction reconciliation, independently verified current balances and comparable peer income statements remain outstanding.Phoenix Labs, December 3, 2026 proposed changes to Spark, published November 23; action 5, November 1 valuation block and capital arithmetic.Spark official website and Spark token documentation: genesis allocation, farming schedule, staking and governance mechanics. Official Spark Q2 and Q3 2026 financial reports supply the quarterly results. Individual report URLs were not established in the available source record.Sky governance forum: executive proposals dated February 26, March 26, May 7, June 4, July 16, August 13, September 24, October 22 and December 3; SAEP-23, SAEP-26 and SAEP-27. Individual proposal URLs except December 3 are not reproduced here.DefiLlama, Spark protocol metrics, December 9–10, 2026; CoinMarketCap, Spark (SPK) market snapshot, December 10. Values use provider-specific supply definitions. Exact snapshot URLs and times are not established here.BlockPinned, December governance reconstruction; secondary reporting on December transfers and SAEP-26 collateral. The prior $27.48M risk-capital figure and collateral status are reported, not independently reconstructed. Blockworks, Q2 net-income comparison; accounting basis differs or remains unresolved. Exact article URLs not established.Independent research and hypothetical analysis; no execution or expected-return claim.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Spark’s SPK Buybacks: Profit Engine or Reserve Release?"
+      },
+      {
+        "tag": "h2",
+        "text": "A strong lending business is not the same as a strong token"
+      },
+      {
+        "tag": "h2",
+        "text": "The reserve gate behind every buyback"
+      },
+      {
+        "tag": "h2",
+        "text": "The buyback history is anything but smooth"
+      },
+      {
+        "tag": "h2",
+        "text": "The business has improved — and that is real evidence"
+      },
+      {
+        "tag": "h2",
+        "text": "The $5 million decision competing with SPK"
+      },
+      {
+        "tag": "h2",
+        "text": "SAEP-27 changes who receives the money"
+      },
+      {
+        "tag": "h2",
+        "text": "The dilution hurdle remains large"
+      },
+      {
+        "tag": "h2",
+        "text": "What a sustainable distribution engine would look like"
+      },
+      {
+        "tag": "h2",
+        "text": "Cheap multiples do not settle the investment case"
+      },
+      {
+        "tag": "h2",
+        "text": "The next three buyback cycles matter more than the burn"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources and measurement notes"
+      }
+    ],
+    "links": [
+      {
+        "href": "#spk-main",
+        "text": "Skip to article"
+      },
+      {
+        "href": "https://forum.skyeco.com/t/december-3-2026-proposed-changes-to-spark-for-upcoming-spell/28472",
+        "text": "Phoenix Labs governance submission"
+      },
+      {
+        "href": "https://forum.skyeco.com/t/december-3-2026-proposed-changes-to-spark-for-upcoming-spell/28472",
+        "text": "Phoenix Labs, December 3, 2026 proposed changes to Spark"
+      },
+      {
+        "href": "https://spark.fi/",
+        "text": "Spark official website"
+      },
+      {
+        "href": "https://forum.skyeco.com/",
+        "text": "Sky governance forum"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Independent Market Notes / Tokenomics"
+      },
+      {
+        "tag": "p",
+        "text": "A $2.68 million buyback allocation looks like a turning point. The capital behind it tells a more complicated story about Spark’s profitability, reserves and token dilution."
+      },
+      {
+        "tag": "p",
+        "text": "Research dated December 10, 2026 · Historical data through December 10; exact intraday market timestamps unavailable."
+      },
+      {
+        "tag": "p",
+        "text": "In December, Spark proposed allocating 2,681,519 USDS to buy SPK. That is almost 42 times the amount specified in July. A plan to burn roughly 204 million treasury tokens and distribute most future repurchases to stakers makes the announcement especially attractive. But the number that interests me most is not the buyback itself. It is the capital requirement that fell before it."
+      },
+      {
+        "tag": "p",
+        "text": "According to the November 1 treasury calculation published by Phoenix Labs, Spark had nearly $49 million in USDS at its SubProxy, the governance-controlled capital account. Once depositor liabilities and required reserves were accounted for, only $10.73 million qualified as excess capital. A quarter of that excess was allocated for repurchases. The distinction matters: the allocation was drawn from a balance sheet, not directly from that month’s profits."
+      },
+      {
+        "tag": "p",
+        "text": "My thesis is that Spark has a credible profit-generating business, but SPK’s proposed value-accrual mechanism is still an irregular claim on distributable surplus. A reserve release can produce a spectacular buyback without establishing a permanently higher earnings rate. Conversely, a modest buyback can coexist with a profitable protocol. That is the economic question I would put ahead of the headline burn."
+      },
+      {
+        "tag": "p",
+        "text": "Spark is Sky’s capital-allocation and lending arm. Its products include SparkLend, Spark Liquidity Layer, Savings and institutional credit. Its Ethereum SPK token is 0xc20059e0317DE91738d13af027DfC4a50781b066. The protocol’s privileged access to Sky’s USDS and DAI capital gives it a structural advantage against competitors such as Aave and Morpho. That advantage comes with dependence on Sky governance, base-rate terms and risk-capital requirements."
+      },
+      {
+        "tag": "p",
+        "text": "On December 9–10, DefiLlama reported $3.725 billion in TVL, down roughly 42.5% in 30 days, alongside $17.68 million in rolling 30-day fees and $1.25 million in protocol revenue. The ratio is 7.07%: about $7 retained as reported revenue for each $100 in gross fees. It is not a net profit margin. Costs, reserves, credit risk and the timing of settlements still matter. Aave’s scale and Morpho’s distinct revenue model make a simple peer multiple unreliable without like-for-like accounting."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Gross fees versus retained revenueDefiLlama, rolling 30 days, December 9–10, 2026; USD millions."
+      },
+      {
+        "tag": "caption",
+        "text": "Market and fundamentals: conflicting provider snapshots"
+      },
+      {
+        "tag": "p",
+        "text": "The two circulating-supply estimates differ by 658 million SPK, or 18.8% of the lower figure. At $0.0118 that is $7.76 million of notional capitalization. The difference is larger than three proposed treasury burns. Treasury, staking and distribution classifications are plausible explanations, but the reconciliation remains open. I would not average the figures or pretend either one establishes the freely tradable float."
+      },
+      {
+        "tag": "p",
+        "text": "There is a similar distinction in valuation. The $6.63 million trailing-year revenue figure is not the same as annualizing a recent month: $1.25 million over 30 days implies a $15.21 million annual run rate. On the DefiLlama snapshot, circulating market capitalization is 6.41 times trailing revenue and 2.79 times the annualized recent month. FDV is 18.28 and 7.97 times those respective measures. All four are ratios of token valuation to protocol revenue, not claims on earnings payable to token owners."
+      },
+      {
+        "tag": "p",
+        "text": "The capital-disposition policy allocates 25% of excess eligible SubProxy capital under its standard rule. An enhanced 100% rate applies above twice the target under the documented policy; the exact band implementation has not been independently reproduced. Earlier in 2026 the standard rate was 10%, so today’s parameters must not be projected backward indiscriminately. SAEP-23 extended the execution window to 90 days and reportedly increased the product reserve from $1 million to $5 million."
+      },
+      {
+        "tag": "p",
+        "text": "For the November calculation, the governing target was the greater of a risk-adjusted capital requirement plus the product backstop, or the operational expense reserve. The original Phoenix Labs governance submission dated November 23 specifies the valuation at Ethereum block 26,320,975, November 1, 15:59:59 UTC. Its figures are unusually useful because they separate the gross balance from what can actually be distributed."
+      },
+      {
+        "tag": "caption",
+        "text": "November 1 capital assessment — USDS, Phoenix Labs proposal action 5"
+      },
+      {
+        "tag": "p",
+        "text": "Target = max(three-month maximum required risk capital ÷ 0.90 + 5M, operating expense reserve). Eligible value = gross balance − depositor liabilities."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Where the $49 million was committedNovember 1 assessment, calculated from Phoenix Labs’ submission. Percentages of gross USDS."
+      },
+      {
+        "tag": "p",
+        "text": "Liabilities $9.828M (20.06%); required reserves $28.441M (58.05%); retained excess $8.045M (16.42%); buyback funding $2.682M (5.47%)."
+      },
+      {
+        "tag": "p",
+        "text": "Almost 78% of the gross balance was tied to obligations or required capital. Only 5.47% qualified for the immediate allocation. The available records do not establish the current December balance at a finalized block."
+      },
+      {
+        "tag": "p",
+        "text": "More importantly, the previously reported three-month risk-capital maximum was approximately $27.48 million. The November assessment brought it to $21.10 million. Holding all other factors constant, the $6.38 million decline, adjusted for the 90% encumbrance ratio and multiplied by the 25% allocation rate, implies $1.77 million of additional buyback eligibility. That is approximately 76% of the $2.34 million increase between October’s and December’s allocations. The earlier risk-capital figure comes from a secondary governance reconstruction; this decomposition is conditional, not a verified causal bridge."
+      },
+      {
+        "tag": "blockquote",
+        "text": "Capital released from a reserve is economically valuable. It is not recurring income."
+      },
+      {
+        "tag": "p",
+        "text": "Lower capital requirements may reflect genuine improvement in efficiency, rather than financial weakness. The risk is extrapolation: once capital is released and spent, the same reserve cannot be released again unless the balance is replenished or the target falls further."
+      },
+      {
+        "tag": "p",
+        "text": "Illustrative band model, millions of USDS. The defaults use the November assessment. Standard 25%; enhanced 100% above twice target, assumed separate bands. Not a current balance."
+      },
+      {
+        "tag": "p",
+        "text": "Default scenario shown. Enable JavaScript to change assumptions."
+      },
+      {
+        "tag": "p",
+        "text": "Governance proposals identify nine allocations between February and December. These are proposal-date amounts, not independently reconciled transfers or executed purchases. April and a separate November proposal remain unresolved; the November 1 assessment belongs to the December spell."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Proposed buyback funding, 2026USDS by executive proposal date. Missing months are unknown, not zero. Source: Sky governance executive records."
+      },
+      {
+        "tag": "p",
+        "text": "The nine known allocations sum to 7,793,035 USDS. The July-to-December ratio is 41.7. If the 25% standard band applied throughout the later proposals, implied excess was $0.257M in July, $7.025M in August, $3.890M in September, $1.368M in October and $10.726M for the November assessment. These reverse calculations are not measured historical balances."
+      },
+      {
+        "tag": "p",
+        "text": "Spark’s reported Q2 and Q3 financial results are a stronger starting point for assessing recurring earning power than a single governance allocation. The quarterly reports describe positive net protocol surplus in every month of both quarters. Net protocol returns rose 33%, while net surplus rose approximately 300% from a low base."
+      },
+      {
+        "tag": "caption",
+        "text": "Spark quarterly financial reports; Q2 returns and surplus approximated from reported Q3 growth"
+      },
+      {
+        "tag": "figcaption",
+        "text": "Accounting surplus and reported buyback expenditureUSD millions, Q2 and Q3 2026. Both series use a common scale."
+      },
+      {
+        "tag": "p",
+        "text": "Across six months the combined surplus was approximately $3.19 million against $3.31 million of executed buybacks, a coverage ratio of 0.96. That is encouraging: the program has actual reported purchases, and spending roughly matched accounting surplus over this period. Q3 alone covered its reported buybacks 1.28 times. But settlement delays from Sky, capital transfers and differences between accrual accounting and liquid surplus prevent a direct cash-flow reconciliation. Blockworks’ reported Q2 net income of $3 million also differs materially from Spark’s implied $638,000 net protocol surplus; they cannot be treated as the same measure without reconciling accounting definitions."
+      },
+      {
+        "tag": "p",
+        "text": "Six months of positive results are meaningful, not conclusive. The recent TVL drawdown, changes in stablecoin rates and credit losses could reshape the next six months. I see a genuine business here, but not yet a proven through-cycle distribution engine."
+      },
+      {
+        "tag": "p",
+        "text": "SAEP-26 adds a separate variable. December reporting describes a 5 million USDS transfer to Spark Assets Foundation for a strategic forward SKY purchase involving Galaxy, alongside the 2,681,519 USDS buyback allocation. The transfers were reported on December 9 UTC, December 10 in the reporting source’s local time. The same reporting identified 600 million SPK associated with collateral that had not yet returned to the foundation at its cutoff. Settlement status, control and restrictions are not established here. This is not evidence of a forced sale or wrongdoing, but the 600 million represents 6% of genesis supply and warrants scrutiny."
+      },
+      {
+        "tag": "p",
+        "text": "In a deliberately static illustration, subtracting both outflows from the November excess of $10.726 million leaves $3.045 million. At the 25% standard rate, that would fund a subsequent allocation of $761,139 — approximately 72% less than December. The calculation holds intervening income, liabilities, target changes and other transfers fixed. It is not a prediction of December’s closing balance, and the SKY investment may eventually generate income."
+      },
+      {
+        "tag": "p",
+        "text": "Under the proposed policy, 70% of eligible repurchased SPK would be distributed as liquid staking rewards through Merkl, and 30% would be permanently burned. Previous repurchases were held in treasury. The new approach therefore offers direct benefits to participating stakers, but returns most newly repurchased tokens to recipients who may sell them. The mechanism is still conditional on capital surplus."
+      },
+      {
+        "tag": "p",
+        "text": "The December reward figure of approximately 19.57 million SPK was reported against roughly 27.95 million eligible November repurchases. A separate supplied figure of 29.1 million total November repurchases may reflect a different scope; it has not been reconciled. Spark’s December 10 approval announcement was reported, while retrieved governance trackers still showed an active proposal. Final approval was not independently confirmed. December 17 executive authorization and December 21 execution were prospective as of this article’s cutoff."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Proposed route for future repurchased SPKSAEP-27: conditional on eligible capital and actual purchases."
+      },
+      {
+        "tag": "p",
+        "text": "Eligible capital above target → new USDS allocation → market repurchases over 90 days → distribution."
+      },
+      {
+        "tag": "p",
+        "text": "70% liquid staker rewards · 30% permanent retirement. No new allocation need not mean earlier tranches stop buying."
+      },
+      {
+        "tag": "p",
+        "text": "The proposed one-time burn of 203,814,464 SPK would remove about 2.04% of genesis supply, notionally $2.405 million at $0.0118. The tokens are reportedly already in treasury. Their destruction removes potential future supply rather than necessarily reducing the current circulating float by 4.9%. At fixed fully diluted valuation, removing 2.04% of total supply would imply only about 2.08% more value per remaining token. The actual market response could be very different."
+      },
+      {
+        "tag": "p",
+        "text": "Gross token-denominated scenario; assumes a constant participating balance and recurring monthly rewards. Not a forecast or promised yield."
+      },
+      {
+        "tag": "p",
+        "text": "Default scenario shown. Enable JavaScript to change assumptions."
+      },
+      {
+        "tag": "p",
+        "text": "Ten billion SPK were allocated at genesis. Official token documentation distinguishes the 4.55 billion scheduled farming program from the 1.95 billion discretionary Sky rewards reserve. Ecosystem and team allocations are another 2.3 billion and 1.2 billion respectively. The reported team schedule is a 25% cliff after 12 months followed by three years of linear vesting. These are allocations and releases, not necessarily new minting or immediate sales. The reported restriction on future minting is not an independent contract audit."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Genesis allocationPercentages of 10 billion SPK; official Spark token documentation."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Scheduled farming by program yearMillions of SPK; program years, not calendar years. Rounded amounts; claims and sales not established."
+      },
+      {
+        "tag": "p",
+        "text": "Using the second farming year as an illustrative annualized benchmark, the farming schedule releases 94.79 million SPK per month and team vesting another 25 million. Combined, that is 119.79 million per month or 1.4375 billion per year, before discretionary allocations. A 12-month projection must account for the transition to lower farming rates; the constant-rate benchmark deliberately does not model that calendar transition."
+      },
+      {
+        "tag": "p",
+        "text": "At $0.0118, the December tranche would purchase around 227.25 million SPK over 90 days, assuming USDS parity, unchanged average price and even execution. Monthly equivalents are 75.75 million purchases, 53.02 million staking rewards and 22.72 million permanent burns. The latter matches about 19% of scheduled monthly releases in token quantities."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Monthly token quantities: December tranche scenarioMillions of SPK; assumed 90-day budget $2.681519M, price $0.0118, 30% burn; rounded."
+      },
+      {
+        "tag": "p",
+        "text": "Hypothetical monthly token-quantity comparison. Releases are not sales; permanent burns are not necessarily reductions in circulating float. Does not model overlapping tranches."
+      },
+      {
+        "tag": "p",
+        "text": "Default scenario shown. Enable JavaScript to change assumptions."
+      },
+      {
+        "tag": "p",
+        "text": "The reported address concentration is also material: roughly 86% in the ten largest addresses, with a Sky Pause Proxy label near 46%, and other large balances attributed to proxies, vesting and exchanges. Holder-count estimates of 18,000–22,000 and the concentration figures have not been reconstructed at a common finalized block. Contract custody is not beneficial ownership, and absence of documented non-contract accumulation does not establish an absence of buyers."
+      },
+      {
+        "tag": "p",
+        "text": "A simplified treasury recurrence helps separate the stock of capital from its monthly replenishment. Let E represent eligible excess above target, S recurring eligible net cash generation, I extraordinary outflows, and ΔT increases in the reserve target. Under the standard band, new funding B is 25% of positive E. The next period’s excess equals the old excess minus new funding plus S minus I minus ΔT."
+      },
+      {
+        "tag": "p",
+        "text": "B = 0.25 × max(E, 0)E(next) = E − B + S − I − ΔT"
+      },
+      {
+        "tag": "p",
+        "text": "If S is constant and positive, the target remains unchanged, and extraordinary spending is zero, the equilibrium excess becomes four times S. Monthly funding converges to S itself. The 25% rate governs the speed of distribution from accumulated capital; it does not mean that long-run buybacks are always 25% of monthly profits. Accounting surplus is only a scenario proxy for cash generation, not a validated equivalent."
+      },
+      {
+        "tag": "p",
+        "text": "Standard band only; funding, not executed purchases. Starting excess is the static bridge after both December outflows. $0.85M monthly cash generation is a scenario based on Q3 average accounting surplus. Ignores enhanced rates, overlapping purchase tranches and settlement delays."
+      },
+      {
+        "tag": "p",
+        "text": "Default scenario shown. Enable JavaScript to change assumptions."
+      },
+      {
+        "tag": "p",
+        "text": "In a steady state, three cash-generation assumptions illustrate the possible economic scale. None has a calibrated probability. The 70/30 distribution is applied only as a scenario under unchanged policy and complete deployment of eligible funding."
+      },
+      {
+        "tag": "caption",
+        "text": "Steady-state annual funding scenarios, constant $0.0118 average SPK price"
+      },
+      {
+        "tag": "figcaption",
+        "text": "Permanent burns versus constant-rate scheduled releasesMillions of SPK annually, illustrative scenarios; not net circulating-supply estimates."
+      },
+      {
+        "tag": "p",
+        "text": "At that reference price, the 30% burn portion would require around $56.54 million in annual buyback funding to match the constant-rate release benchmark. The base scenario of $10.2 million is economically plausible if Q3-like profits become cash eligible for distribution, but is nowhere near that hurdle. Lower future farming rates could narrow the gap, while higher SPK prices would buy fewer tokens per USDS. The base scenario corresponds to gross funding of 20.7% of the supplied $49.2 million market cap, not a dividend yield."
+      },
+      {
+        "tag": "p",
+        "text": "SPK’s December 10 CMC snapshot was $0.011678, with reported 24-hour volume of $5.58 million and a 5.8% daily decline. The July 23, 2025 high was $0.1865 and the December 4, 2026 low $0.0106. A roughly 94% peak-to-current drawdown may signal excessive original valuation or deterioration in expectations, not automatic cheapness. Reported turnover is not executable liquidity. Venue-specific spot depth, derivatives positioning, wash-trade screening and market impact remain unestablished."
+      },
+      {
+        "tag": "p",
+        "text": "Relative valuation becomes more sensitive when future float expands. The following examples divide a hypothetical future circulating market cap by 5.5 billion SPK. They are deliberately not discounted cash-flow estimates: no defensible fraction of protocol earnings payable to token holders or justified multiple has been established."
+      },
+      {
+        "tag": "caption",
+        "text": "Illustrative 6–12 month relative valuation scenarios"
+      },
+      {
+        "tag": "p",
+        "text": "Hypothetical market cap = annual protocol revenue × assumed multiple. Excludes staking, execution costs and probability weights. Not intrinsic value."
+      },
+      {
+        "tag": "p",
+        "text": "Default scenario shown. Enable JavaScript to change assumptions."
+      },
+      {
+        "tag": "p",
+        "text": "The range makes the bull case look asymmetric, but without outcome probabilities, liquidity and defensible valuation assumptions there is no established positive expected return. I would not attach a numerical setup score to this analysis without a calibrated scoring methodology."
+      },
+      {
+        "tag": "p",
+        "text": "My bullish case is sustained growth in recurring surplus, continued access to Sky capital, cash-covered allocations, and a successful transition to revenue-funded staking. My bearish case is an intermittent distribution program financed substantially by reserve releases, while falling TVL, a rising capital target, strategic investments and scheduled releases compete for value. Neither case is established by the token’s price alone."
+      },
+      {
+        "tag": "p",
+        "text": "The decisive evidence is the next monthly SubProxy assessment: the eligible balance, accrued savings liabilities, risk-capital maximum, operational reserve and cash receipts. I would want three successive profitable, cash-covered monthly buyback cycles following the December capital events. The December 17 authorization and subsequent burn receipt should also be checked, including the actual token supply change; the $5 million SKY investment and collateral need settlement reconciliation. Staking participation, claims and actual rewards must be separated from theoretical APR. Future circulating supply estimates need a common definition."
+      },
+      {
+        "tag": "p",
+        "text": "Failure to execute the burn, two months at or below the target, sustained deterioration in surplus, loss of favorable Sky capital terms or a deepening TVL decline would weaken the thesis. These are proposed monitoring conditions, not calibrated trading rules. The more persuasive positive evidence would be steady cash generation after removing nonrecurring transfers and reserve releases."
+      },
+      {
+        "tag": "p",
+        "text": "My verdict is conditional. Spark has a credible economic engine, but SPK’s durable claim on its output remains unproven. The burn could eliminate a meaningful treasury overhang. Yet it is the surplus generated after that burn — not the spectacle of the burn itself — that will decide whether the token has a lasting economic foundation."
+      },
+      {
+        "tag": "p",
+        "text": "Research cutoff December 10, 2026. USDS is treated as approximately USD only in stated illustrative calculations. Market data are historical provider snapshots, not synchronized executable quotes. Governance proposals, reported execution, observed accounting surplus and hypothetical models are distinguished throughout. Exact transaction reconciliation, independently verified current balances and comparable peer income statements remain outstanding."
+      },
+      {
+        "tag": "li",
+        "text": "Phoenix Labs, December 3, 2026 proposed changes to Spark, published November 23; action 5, November 1 valuation block and capital arithmetic."
+      },
+      {
+        "tag": "li",
+        "text": "Spark official website and Spark token documentation: genesis allocation, farming schedule, staking and governance mechanics. Official Spark Q2 and Q3 2026 financial reports supply the quarterly results. Individual report URLs were not established in the available source record."
+      },
+      {
+        "tag": "li",
+        "text": "Sky governance forum: executive proposals dated February 26, March 26, May 7, June 4, July 16, August 13, September 24, October 22 and December 3; SAEP-23, SAEP-26 and SAEP-27. Individual proposal URLs except December 3 are not reproduced here."
+      },
+      {
+        "tag": "li",
+        "text": "DefiLlama, Spark protocol metrics, December 9–10, 2026; CoinMarketCap, Spark (SPK) market snapshot, December 10. Values use provider-specific supply definitions. Exact snapshot URLs and times are not established here."
+      },
+      {
+        "tag": "li",
+        "text": "BlockPinned, December governance reconstruction; secondary reporting on December transfers and SAEP-26 collateral. The prior $27.48M risk-capital figure and collateral status are reported, not independently reconstructed. Blockworks, Q2 net-income comparison; accounting basis differs or remains unresolved. Exact article URLs not established."
+      },
+      {
+        "tag": "p",
+        "text": "Independent research and hypothetical analysis; no execution or expected-return claim."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Metric",
+          "CMC / supplied snapshot",
+          "DefiLlama snapshot"
+        ],
+        [
+          "Price",
+          "$0.011678 (CMC); $0.0118 reference",
+          "~$0.012"
+        ],
+        [
+          "Market capitalization",
+          "$49.2M (supplied)",
+          "$42.49M"
+        ],
+        [
+          "Circulating SPK",
+          "4.164B",
+          "3.506B"
+        ],
+        [
+          "Genesis supply",
+          "10B",
+          "10B"
+        ],
+        [
+          "FDV",
+          "$118M",
+          "$121.19M"
+        ],
+        [
+          "TVL",
+          "$3.65B (supplied)",
+          "$3.725B"
+        ],
+        [
+          "30-day fees",
+          "$17.4M (supplied)",
+          "$17.68M"
+        ],
+        [
+          "30-day revenue",
+          "$1.17M (supplied)",
+          "$1.25M"
+        ],
+        [
+          "Trailing-year revenue",
+          "$6.57M (supplied)",
+          "$6.63M"
+        ]
+      ],
+      [
+        [
+          "Component",
+          "Amount"
+        ],
+        [
+          "Gross SubProxy USDS",
+          "48,995,094"
+        ],
+        [
+          "Accrued Spark Savings liabilities",
+          "−9,827,709"
+        ],
+        [
+          "Eligible value",
+          "39,167,385"
+        ],
+        [
+          "Highest three-month required risk capital",
+          "21,097,180"
+        ],
+        [
+          "Risk capital divided by 0.90",
+          "23,441,311"
+        ],
+        [
+          "Product backstop",
+          "5,000,000"
+        ],
+        [
+          "Risk-adjusted requirement",
+          "28,441,311"
+        ],
+        [
+          "Operating expense reserve",
+          "19,830,000"
+        ],
+        [
+          "Applicable target",
+          "28,441,311"
+        ],
+        [
+          "Excess",
+          "10,726,074"
+        ],
+        [
+          "25% funding (rounded)",
+          "2,681,519"
+        ]
+      ],
+      [
+        [
+          "Metric",
+          "Q2 2026",
+          "Q3 2026"
+        ],
+        [
+          "Net protocol returns",
+          "$4.23M",
+          "$5.63M"
+        ],
+        [
+          "Net protocol surplus",
+          "$0.638M",
+          "$2.55M"
+        ],
+        [
+          "Executed buybacks",
+          "$1.31M",
+          "$2.00M"
+        ],
+        [
+          "SPK repurchased",
+          "58.26M",
+          "106.89M"
+        ],
+        [
+          "Average purchase price",
+          "$0.02249",
+          "$0.01871"
+        ],
+        [
+          "Surplus / buyback spend",
+          "0.49×",
+          "1.28×"
+        ],
+        [
+          "Monthly surplus range",
+          "$45K–$417K",
+          "$399K–$1.69M"
+        ]
+      ],
+      [
+        [
+          "Metric",
+          "Bear",
+          "Base",
+          "Bull"
+        ],
+        [
+          "Monthly eligible cash generation",
+          "$0.20M",
+          "$0.85M",
+          "$1.50M"
+        ],
+        [
+          "Annual funding",
+          "$2.40M",
+          "$10.20M",
+          "$18.00M"
+        ],
+        [
+          "Staker reward allocation",
+          "$1.68M",
+          "$7.14M",
+          "$12.60M"
+        ],
+        [
+          "Burn allocation",
+          "$0.72M",
+          "$3.06M",
+          "$5.40M"
+        ],
+        [
+          "SPK burned annually",
+          "61.0M",
+          "259.3M",
+          "457.6M"
+        ],
+        [
+          "Genesis supply equivalent",
+          "0.61%",
+          "2.59%",
+          "4.58%"
+        ],
+        [
+          "Scheduled release equivalent offset",
+          "4.2%",
+          "18.0%",
+          "31.8%"
+        ]
+      ],
+      [
+        [
+          "Assumption",
+          "Bear",
+          "Base",
+          "Bull"
+        ],
+        [
+          "Annual protocol revenue",
+          "$4M",
+          "$10M",
+          "$18M"
+        ],
+        [
+          "Assumed revenue multiple",
+          "4×",
+          "7×",
+          "12×"
+        ],
+        [
+          "Future circulating supply",
+          "5.5B",
+          "5.5B",
+          "5.5B"
+        ],
+        [
+          "Implied capitalization",
+          "$16M",
+          "$70M",
+          "$216M"
+        ],
+        [
+          "Implied SPK price",
+          "$0.00291",
+          "$0.01273",
+          "$0.03927"
+        ],
+        [
+          "Change vs $0.0118",
+          "−75.3%",
+          "+7.9%",
+          "+232.8%"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 0,
+    "svgSha256": [],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 1,
+    "scriptSha256": [
+      "af78d2f4e3d1e676b36c136307b38b9e4ed905f2d9074a7483f12a1cefcf6855"
+    ]
+  },
   "xten-scarcity-custody-demand": {
     "text": "Skip to articleIndependent Market Notes / TokenomicsExtended’s XTEN: The 500 Million Token Custody QuestionA buyback and a promising trading platform are not the same thing as enforceable scarcity. The evidence behind XTEN’s supply, custody and demand tells a more complicated story.Research dated December 10, 2026 · Historical observations through December 10, 2026; timed market quotes around 13:40 UTC. Some same-day snapshots lack exact observation times. Five hundred million XTEN tokens sit at a single address on Arc that is not identified as a smart contract. The balance corresponds exactly to the combined team and investor allocation. At a reference price of $0.16, its notional value is $80 million. The important question is not whether its controllers intend to sell. It is whether the restrictions on selling are enforceable, and where that enforcement actually resides. [1] [2] [3] Extended has a real trading business, a token with potentially useful economic benefits and an announced $7.5 million repurchase budget. But I do not think the evidence available on December 10 establishes that the token is durably scarce. An intended fixed issuance, a promise to vest and a rally during issuer purchases are three different kinds of evidence. Confusing them is a costly mistake. 500MXTEN in the largest Arc address, December 1098.01%Arc supply held by ten addresses$6.253MRemaining discretionary repurchase budget$0.16245CoinMarketCap quote, December 10, 13:39:57 UTC A visible balance is not a verified lock The token contract is 0x10dedcbc9601aec2a941edbb4d13fca7fc820f38. On Arc, Blockscout’s address record for 0x411f…ed1c identified is_contract=false, with no creation transaction or proxy implementation listed, at indexed balance-update block 35,444,588. GeckoTerminal separately reported exactly 500 million XTEN at that address at 13:37:12 UTC on December 10. Those two observations corroborate a distinction that matters: the address holding the balance is not itself identified as a deployed vesting contract. [1] [2] The observation does not prove that the account is controlled by a single individual, nor that its tokens are unrestricted. A token-level transfer rule, institutional custodian, multiparty key management or legally enforceable agreement could provide restrictions outside the holding address. None was established in the available evidence. The missing evidence concerns enforcement, not the existence of an issuer schedule. An independent Japanese-language investigation reconstructed the original Arc distribution and identified the 500 million balance as insider custody. It also alleged that a proxy administrator has a 24-hour timelock and that some peripheral contracts have single-account ownership. The author includes a referral link, and the specific governance allegations have not been reproduced. The Blockscout classification supports the custody-type observation; it does not authenticate all of the external report’s claims. [3] Arc concentration by address, December 10GeckoTerminal, 13:37:12 UTC. Common 0–100% scale; percentages of local supply, not beneficial ownership.Rank 1 — 0x411f…ed1c50.28%Rank 2 — 0x86a9…484815.08%Rank 3 — 0x8910…67a213.23%Rank 4 — 0x9c63…1b0f9.33%Rank 5 — 0x9704…64a25.56%Rank 6 — 0xadf7…f8392.03%Rank 7 — 0xd10d…f5811.13%Rank 8 — 0xc882…f0710.73%Rank 9 — 0xab78…e1bc0.43%Rank 10 — 0xd2dd…869f0.21%All remaining addresses1.99% Inspect the ten largest addresses and attribution limits Arc XTEN holders — December 10, 13:37 UTCAddressXTEN balance (rounded)Local shareRole hypothesis0x411f…ed1c500,000,00050.2761%Insider allocation candidate0x86a9…4848150,000,00015.0828%Rewards reserve candidate0x8910…67a2131,546,24613.2273%Extended-associated custody0x9c63…1b0f92,805,1709.3318%Possible staking-related custody0x9704…64a255,303,4665.5609%Possible ecosystem inventory0xadf7…f83920,235,3022.0347%Unknown0xd10d…f58111,269,8141.1332%Possible exchange custody; low confidence0xc882…f0717,230,0340.7270%Unknown0xab78…e1bc4,242,9950.4266%Unknown0xd2dd…869f2,126,7830.2139%Unknown The ten addresses account for 98.0143% of local supply among 1,733 reported Arc holders; the top two alone account for 65.36%. All ten labels were null in the holder data. Numerical correspondence makes the 500M and 150M allocations plausible identifications, not proof of beneficial ownership. The third-largest wallet contains about 131.55M XTEN and reportedly also holds substantial wrapped USDC, cirBTC and WETH. A public Dune query associated it with Extended. The issuer’s documented staking contract is a different address, 0x10De…8cf1; the numerical similarity to the estimated amount staked is not enough to identify the third wallet as the staking contract. [1] [3] [4] Concentration outside Arc is not uniform. Arbitrum reported 1,139 holders and top-ten concentration of 67.268%; its tenth-largest holder was labeled PoolManager. On Ethereum, a PoolManager held 203,005 XTEN, 27.87% of local supply. Those are examples of why a blockchain address is not equivalent to one investor. GeckoTerminal’s mint and freeze authority fields were null, and the honeypot assessment was unknown on Arc and Arbitrum. These are missing security determinations, not proof of safety. [1] A transparent balance is not the same thing as a transparent restriction on that balance. One billion tokens, several chains, several supply definitions Extended announced a migration from Starknet to Arc on October 22, 2026, and describes native cross-chain transfers rather than conventional wrapped tokens. The original intended global issuance is one billion XTEN. Its allocation is straightforward on paper: 300M for community distribution, 251.4M for founders and team, 248.6M for investors and 200M for the ecosystem, including the 150M rewards reserve and 50M ecosystem fund. [4] Original allocation (million XTEN)Issuer allocation schedule; original benchmark 1B XTEN, not independently verified immutable supply.Community300.00MFounders and team251.40MInvestors248.60MRewards reserve150.00MOther ecosystem fund50.00M On-chain deployment observations place the Arc proxy first, followed by Ethereum and Arbitrum on October 29. All three were identified as EIP-1967 proxies with six decimals, the same creator and the same implementation address. An external reconstruction reports an initial 1B mint to an Arc address ending in 71f1 and subsequent allocation transfers, but dates its deployment October 28. The mismatch and original mint receipt remain unresolved. [2] [3] Indexed deployments (UTC, October 29, 2026)ChainBlockTimeCreation transactionArc28,492,42014:45:440x0bc3…5990Ethereum26,299,13314:55:590x6a6a…3399Arbitrum519,409,20316:20:320xba58…c6b The same implementation was reported at 0x93445D58937F1e0caD9b630cef299ef6f759374f, with creator 0x9D3ACC46a86983dd1ba21f14ce0352ed6c28b056. A native burn-and-mint transfer mechanism is consistent with the published architecture and observed balances. Burning a token on one chain to mint its equivalent on another is not permanent economic destruction. A local cap does not by itself prove enforcement of the global cap; the cross-chain manager’s mint permissions and upgrade controls remain material unknowns. [2] [4] Cross-chain supply observations, December 10 (not synchronized)NetworkLocal XTEN supplyArc994,509,134.688996Ethereum728,421.029284Arbitrum4,760,189.971720Three-chain sum999,997,745.690000Difference from 1B−2,254.310000BaseNot established The three-chain sum is just 2,254.31 tokens short of one billion. That is encouraging evidence of a near-conserved issuance, but not a synchronized audit. An earlier separate set of Codex Scan balances summed to 1,000,035,383.42. CoinMarketCap reported total supply of 996,052,213.377 at 13:39:57 UTC on December 10, with no demonstrated reconciliation to those chain balances. I cannot interpret the difference as a burn, missing bridge backing or new issuance. [2] [5] [6] Competing supply definitions — valuation at illustrative $0.16DefinitionXTENImplied value — UNVERIFIEDIssuer-reported claimed community tokens, December 9279.50M$44.72MCoinGecko / CoinMarketCap circulating figure300.00M$48.00MTokenomist reported unlocked328.59M$52.57MOriginal global issuance benchmark1,000M$160.00M The 20.5M gap between claimed tokens and the aggregator’s 300M figure corresponds to unclaimed community tokens. The Tokenomist figure also includes 28.59M attributed to ecosystem unlocking. Claimed, circulating, unlocked and freely sellable supply are not interchangeable. All of these supply-based valuations remain unverified pending a full reconciliation. The claim window is reported to close December 31. [4] [5] [7] The buyback is real policy, not a permanent revenue stream Extended reported that its first acquisition program purchased ten million XTEN for $1,247,437.72, at an average price of $0.124743772, for validator staking. Those tokens remain part of total issuance. The remaining $6,252,562.28 is a discretionary budget for a second program intended to burn purchased tokens. Independent reporting on December 10 described a 25% venue-volume participation limit, no minimum purchase commitment and an endpoint up to three months from the first purchase, no later than April 30, 2027. Weekly updates are promised. At the evidence cutoff, no reconciled permanent burn transaction had been established. [4] [8] Repurchase budget (USD millions)Issuer disclosures, December 9; second budget discretionary.Validator staking acquisition1.25MRemaining proposed burn purchases6.25M At $0.16, spending the entire remaining budget would purchase approximately 39.08M XTEN, or 3.91% of the intended original global supply. That is 13.98% of the reported 279.5M claimed-token denominator. It is a scenario, not a completed supply reduction. Buying into staking removes transferable inventory for a time; permanent burns reduce outstanding issuance. A dollar budget cannot be translated into a guaranteed number of tokens because the purchase price and actual participation vary. Transferable supply sensitivity — hypotheticalAssumes all repurchased tokens are permanently burned, new claims become transferable and release categories do not overlap. Excludes other emissions, new stakes and discretionary inventory sales. The supply denominator is unverified. Average repurchase price (USD) 0.16 Remaining budget executed (%) 100 Remaining community tokens claimed (%) 50 Net staking withdrawals (million XTEN) 10 Rewards reserve released (million XTEN) 0 Potential burn: 39.08M XTEN. Potential additional transferable supply: 20.25M. Net change: −18.83M (−6.74% of 279.5M claimed).Reset assumptionsJavaScript is disabled. The default scenario above and the surrounding evidence remain readable; interactive updates are unavailable. There is a more demanding question: could the trading business pay for this repeatedly? At the latest reported DefiLlama snapshot, 30-day gross fees were $930,798 on $4.052B of perpetual turnover, a blended rate of about 2.30 basis points. Annualized gross fees were $11.325M; the remaining repurchase budget is equivalent to about 55% of that run rate, or 6.72 months of recent gross fees. Gross fees are not profit, and neither fee ownership nor a binding allocation of profit to burns has been established. [9] Recurring buyback capacity — hypotheticalUses the 2.3 bps observed blended gross fee rate; assumes a sustained margin, allocation of profit and permanent burns. Actual net operating margin and burn policy are unknown. Daily protocol trading volume (USD millions) 150 Net operating margin (%) 30 Profit allocated to burns (%) 50 Average XTEN repurchase price (USD) 0.16 Annual gross fees: $12.59M. Hypothetical net profit: $3.78M. Annual repurchase capacity: $1.89M. Potential global supply reduction: 1.18%.Reset assumptionsJavaScript is disabled. The default scenario above and the surrounding evidence remain readable; interactive updates are unavailable. At the reference staking level of 150M XTEN, the issuer describes a target 3% APR funded from its existing 150M-token reserve, with daily rewards and a seven-day unstaking delay. That would distribute 4.5M tokens per year, or 12,329 per day, and the reserve would last 33.3 years at a constant rate. It is 0.45% of original issuance and 1.61% of the reported claimed denominator. No new economic issuance is intended by this mechanism. At $0.16, purchasing and burning an equivalent quantity would cost $720,000 per year, about 6.36% of the latest annualized gross fees. Actual emissions depend on the staking level and vault design. [4] In isolation, the reference staking emissions look manageable. The much larger dilution hurdle is the insider schedule. The cliff is larger than the remaining burn budget The revised November 28 whitepaper describes a twelve-month lock followed by monthly team vesting, while investors receive 25% at month twelve and vest the remainder over the next 36 months. The stated first investor cliff is November 30, 2027. The schedule is documented policy; the 500M custody observation is why the enforcement question cannot be skipped. [4] Illustrative scheduled release arithmeticComponentMillion XTENValue at $0.16Initial investor cliff62.150$9.944MMonthly investor vesting thereafter5.179$0.829MMonthly team vesting thereafter6.983$1.117MCombined regular monthly release12.163$1.946MCombined regular annual release145.950$23.352M Potential release versus repurchase quantitiesDifferent horizons; hypothetical purchases and scheduled releases, not executed burns or sales.Regular annual insider vesting145.95M XTENInitial investor cliff62.15M XTENRemaining burn budget at $0.1639.08M XTENAnnual reference staking emissions4.50M XTEN At an unchanged $0.16 price, offsetting a year of regular insider releases would cost about $23.35M, over twice the latest annualized gross-fee run rate. There is no requirement for the issuer to buy every released token; unlocked supply is capacity to sell, not evidence of intent to sell. But the arithmetic makes the scale clear. A finite treasury budget is not a substitute for recurring demand. A rally in a market that was collapsing There is a genuine bullish counterweight. On December 10, CoinMarketCap quoted XTEN at $0.162450, up 18.45% over 24 hours and 27.32% over seven days. In the same snapshot BTC was $48,103.43 (−3.26% and −6.86%) and ETH $1,471.26 (−0.54% and −3.85%). CoinGecko independently quoted about $0.1624 around the same time. The Federal Reserve’s December 9 rate increase of 25 basis points, effective December 10, and a reported crypto Fear & Greed reading of 5/100 were consistent with a severe risk-off backdrop. These are historical observations, not live market conditions. [5] [10] [11] Crypto Fear & Greed Index (0–100)Fin-Data daily sentiment observations, December 1–10, 2026. Scores are index values, not probabilities.Dec 112.00Dec 212.00Dec 313.00Dec 46.00Dec 59.00Dec 68.00Dec 76.00Dec 87.00Dec 95.00Dec 105.00 Normalized price performance (Nov 30 = 100)CoinGecko matched daily UTC observations, Nov 30–Dec 10. The first observation precedes spot launch; partial-day Dec 10 excluded.Scroll horizontally if needed; exact values are available in the accompanying table.607590105120Nov 30Dec 5Dec 10XTENBTC — dashedETH — dotted Daily prices underlying the performance chart Matched CoinGecko UTC observationsDateXTEN (USD)BTC (USD)ETH (USD)Nov 300.12965559,962.541,654.84Dec 10.13298659,551.731,663.67Dec 20.13958559,632.821,661.87Dec 30.12879258,890.491,645.41Dec 40.12969352,885.581,614.50Dec 50.11625145,365.091,412.19Dec 60.09614643,042.391,328.51Dec 70.09970546,403.461,431.28Dec 80.11657647,418.041,443.47Dec 90.13259447,300.281,428.58Dec 100.14386050,425.161,510.00 Over ten matched daily log returns, XTEN gained 10.96%, BTC lost 15.91% and ETH lost 8.75%. On a price-ratio basis, XTEN outperformed BTC by 31.94% and ETH by 21.60%. The sample includes a prelaunch November 30 observation, however, so it cannot establish clean post-launch spot alpha. It also overlaps issuer buying and trading incentives. Daily volatility was 10.82%, about 1.53 times BTC’s and 1.87 times ETH’s. The earlier daily price series fell approximately 31.12% peak to trough; a subsequent $0.16256 snapshot was 69% above the daily low. [10] Provisional ten-return estimates (November 30–December 10, UTC)MetricXTENBTCETHCumulative return+10.96%−15.91%−8.75%Daily log-return volatility10.82%7.09%5.78%Annualized volatility (√365)206.80%135.52%110.50%Correlation with XTEN1.0000.5750.624XTEN beta to benchmark—0.8771.168 A direct institutional BTC candle series broadly corroborated the benchmark path, but did not return records for the requested XTEN USD pair. Correlation and beta estimates based on ten observations are not durable hedge ratios. The quoted price histories also disagree on historical extremes: CoinMarketCap reported $0.2998 dated October 27, before the November 30 spot launch; an earlier Coinbase reading was $0.1827; CoinGecko reported around $0.1617 in one snapshot. Different instruments, coverage and timestamps prevent a verified full-history spot maximum. I would not compare the current quote to an asserted universal historical high. [5] [10] [12] The derivatives evidence is more nuanced than the price chart Hyperliquid data provides a cleaner view of what happened inside one perpetual market. It shows an initial build in token-denominated open interest, a contraction in the selloff and a recovery in price without a proportional increase in contract quantity. From December 6 to 9, average marks rose 41.75%, token-denominated open interest rose only 2.02%, and one-sided dollar open interest increased 44.62%. Much of the latter was repricing rather than new exposure. [13] Hyperliquid daily token-denominated open interest (million XTEN)0xArchive, Nov 30–Dec 9 UTC. Daily aggregate observations; not market-wide.Scroll horizontally if needed; exact values are available in the accompanying table.2030405060Nov 30Dec 5Dec 9Open interest Hyperliquid daily one-sided dollar open interest (USD millions)0xArchive, same daily observations; one-sided definition is not interchangeable with two-sided or aggregate metrics.Scroll horizontally if needed; exact values are available in the accompanying table.0.001.002.003.004.00Nov 30Dec 5Dec 9One-sided USD OI Daily XTEN perpetual candles (USD)Hyperliquid, 0xArchive, November 30–December 9 UTC. Hollow body = close at or above open; solid body = close below open.Scroll horizontally if needed; exact values are available in the accompanying table.0.080.100.120.140.16Nov 30Dec 3Dec 6Dec 9 Daily perpetual prices, volume and open interest Hyperliquid perpetual data, UTCDateOpenHighLowCloseQuote volume ($M)OI (M XTEN)Average markOne-sided OI ($M)Nov 300.1505000.1592000.1071200.13817014.26928.4310.142542.026Dec 10.1383300.1630000.1316600.14091012.47440.3200.145902.941Dec 20.1409100.1411600.1228400.1293403.15340.5360.130432.644Dec 30.1293500.1388300.1110000.1306804.69743.7910.125842.755Dec 40.1305800.1354800.1040000.1172504.11548.7830.128393.132Dec 50.1170800.1180300.0870720.0971822.20942.5770.102602.184Dec 60.0973650.1066000.0878730.1005101.15340.9210.099222.030Dec 70.1004700.1224000.0998800.1173401.43041.3520.107882.231Dec 80.1173900.1465700.1141300.1341903.22640.4180.132372.675Dec 90.1335700.1550000.1273200.1445801.65141.7470.140652.936 The highest returned perpetual candle price during this ten-day window was $0.163 on December 1, and the lowest was $0.087072 on December 5. Those are venue-specific derivative extremes, not verified historical spot records. A later Liquid mark of $0.16295 was very close to the window high. A reported earlier intraday spot low of $0.0882 has not been independently established from complete native spot history. [13] [14] Hyperliquid funding observations, December 9 (percent)0xArchive, UTC. Observed rate per record, not a measured cumulative settlement payment.Scroll horizontally if needed; exact values are available in the accompanying table.0.00000.01250.02500.03750.050000:0012:0023:00Funding rate All 24 hourly funding observations Funding rates, December 9 UTCHourRate (%)00:000.00125001:000.00125002:000.00125003:000.00370404:000.00125005:000.00205306:000.00161807:000.00212508:000.02342409:000.04726310:000.02045911:000.02583812:000.00530613:000.00125014:000.00125015:000.00125016:000.00163817:000.00425618:000.03173019:000.00125020:000.00124921:000.00125022:000.00125023:000.010747 All 24 hourly funding observations on December 9 were positive. The mean was 0.008080%, sample standard deviation 0.012363%, and peak 0.047263% at 09:00 UTC — 3.17 sample standard deviations above the mean. The final observation was 0.010747%, only 0.216 standard deviations above the mean. The provider cautions that observation frequency does not necessarily define settlement cadence. These rates cannot be summed into verified funding payments. A newer Liquid snapshot reported 0.0013% funding, while other aggregate snapshots reported +0.0529% and +0.3854% on eight-hour bases at different times. Those figures cannot be normalized without matching definitions and timestamps. [13] [14] [15] Liquid’s December 10 snapshot reported $6.870M open interest, $1.866M 24-hour notional volume and a $0.16295 mark, up 17.39%. That open-interest definition is not reconciled to Hyperliquid’s one-sided daily aggregates. The provider classified profitable traders as 46% long versus 55% among losing traders. This nine-percentage-point divergence is mildly unfavorable for chasing the rally, but proprietary trader categories are not independently audited spot-wallet profitability. [14] Liquid position-size cohorts, December 10, 13:26:49 UTCPosition sizeCountTotal notionalLong shareUnder $1K800$102,27048.2%$1K–$10K124$472,08136.2%$10K–$25K36$579,53151.6%$25K–$50K19$663,46629.4%$50K–$100K9$593,71834.0%$100K–$250K13$2,156,93823.7%$250K–$500K5$1,420,38279.9%$500K–$1M1$862,967100.0% The $100K–$250K cohort was heavily short, whereas the six positions above $250K were predominantly long, including a single $863K long. This creates two-sided squeeze risk. It does not identify the next direction. It also does not justify treating the rebound as entirely leverage-led: the direct token-denominated series shows relatively stable exposure during much of the recovery. Volume can disappear faster than a market cap The historical order book illustrates the practical problem. At 23:59:55.500 UTC on December 9, Hyperliquid’s XTEN perpetual showed a best bid of $0.14440 and ask of $0.14473, a 22.83 basis point spread around the $0.144565 midpoint. The first twenty levels on either side contained only about $4,057 of bids and $3,070 of asks. Within 1% of midpoint, there was approximately $3,654 bid-side and $1,982 ask-side depth. [13] Historical cumulative displayed book depth (USD notional by book level)Hyperliquid, December 9, 23:59:55.500 UTC. Each side accumulated in price priority; levels, not elapsed time.Scroll horizontally if needed; exact values are available in the accompanying table.0125025003750500011120BidsAsks — dashed Inspect the twenty bid and ask levels Historical order-book levelsLevelBid priceBid XTENAsk priceAsk XTEN10.144402,1340.1447352420.144213990.1447713830.144015000.1448047040.144001140.1451375050.143975000.1451450060.143961,9500.145152,13470.143875000.1454550080.143865730.1454634390.143853470.14551152100.143785000.14554500110.1437711,5740.14555359120.143545720.14557500130.143512,1340.145583,000140.14347730.14559500150.14324760.14560470160.143233,0000.14569543170.143224700.145822,134180.14308730.14600111190.143072,1340.146076,846200.142956140.14611600 Hypothetical fills against that historical bookTarget midpoint notionalBuy impactSell impact$5000.313%0.204%$1,0000.447%0.324%$2,5000.697%0.459%$5,00060.9% quantity covered81.6% quantity covered The fill model consumes actual displayed orders in price priority, fixes token quantity at target notional divided by midpoint, and compares VWAP to that midpoint. It excludes fees, cancellation, latency and hidden liquidity. A $5,000 request cannot be fully priced from the returned twenty levels. One historical derivatives book cannot establish current spot exit capacity, but it demonstrates how little executable liquidity may coexist with millions in reported turnover. GeckoTerminal’s leading-pool subset on Arc, Ethereum and Arbitrum contained roughly $384,268 of reserves. Arc accounted for $303,587, Ethereum $58,816 and Arbitrum $21,865. The largest Arc XTEN/USDC pool, created November 28, held $262,303 and reported $328,252 of 24-hour volume. It accounted for 68.3% of this subset. The largest Ethereum pool held approximately $57,136, and the largest Arbitrum XTEN/USDT pool $15,769. Pool reserves are not executable price depth; concentrated-liquidity tick distribution and real swap quotes remain unknown. [1] Tracked leading DEX pools by chain (USD reserves)GeckoTerminal, December 10; leading-five-pool subset per chain, not global liquidity.Arc303,587.47Ethereum58,815.51Arbitrum21,865.13 A CoinGlass snapshot at 22:34 UTC on December 9 found $2.41M in reported spot turnover across two tracked centralized markets. Gate represented 89.64%, Kraken 10.36%. The resulting two-market concentration index was about 8,143 on a 10,000 scale. Native Extended spot and other venues were not included, so this is not a global exchange concentration index. [15] Two tracked spot markets, December 9, 22:34 UTCVenuePrice24h turnoverShareGate XTEN/USDT$0.1427$2.16M89.64%Kraken XTEN/USD$0.1418$249,88010.36% Who is buying when trading is subsidized? Gate’s December 2–10 campaign offered 354,426 XTEN in total rewards, including 248,100 tokens for spot trading. The reported eligibility threshold counted at least $1,000 of buy-plus-sell turnover, with a separate $500 referral requirement; market makers and institutional accounts were excluded. At the illustrative $0.16 price, the total rewards were worth about $56,708. The campaign ended at 07:00 UTC on December 10. Turnover incentives can reward repeated trading without net accumulation. That is not proof of wash trading, but it complicates the inference that rising volume represents fresh investor demand. [16] The end of the campaign offers a useful natural experiment, but the new issuer repurchase program is an overlapping catalyst. A comparison of Gate against non-incentivized venues over December 11–17 would be more informative than a simple before-and-after aggregate. Even that would not isolate issuer-related arbitrage without transaction and participant attribution. The selected DEX trader records add a cautionary signal. The five Arc addresses ranked highly by the provider’s reported trading profitability all sold more XTEN than they bought in the returned DEX records. The cohort’s observed net sales totaled about 3.36M XTEN, with sales roughly 2.18 times purchases. Two addresses had no recorded purchases. Airdrops, bridges, treasury transfers and other acquisition routes can create zero recorded cost basis, so reported sale proceeds cannot safely be called genuine profits. [1] Selected Arc DEX trader records, December 10 (window start unspecified)AddressBought XTENSold XTENNet sold0xf07d…873601,193,6451,193,6450x2f42…f99d2,741,9113,440,457698,5460x542d…5ecb0548,884548,8840xe948…bdcb1,715498,892497,1760xd4a2…ec1f115,922538,939423,017 The five selected Arbitrum traders likewise showed net selling of roughly 342,000 XTEN, with four recording no DEX purchases. The samples are selected by reported profitability, not random draws of all holders, and do not establish overall net capital outflows. An external launch-period reconstruction also reported roughly 274M distributed tokens, 57.34M staking-related transfers, 45M withdrawals to personal wallets, 14.34M centralized exchange deposits and 19.67M redeposits to exchange accounts. These are gross movements, may overlap, and cannot be equated with sales. Its reported bridge net of 5.05M conflicts with 21.65M outbound minus 15.20M inbound, which equals 6.45M. [1] [3] There is also evidence on the other side. A Codex Scan Arc rolling-day snapshot on December 10 showed $166,540 buy-side swap volume versus $126,050 sell-side, a $40,490 difference. It recorded 578 buys from 44 reported buyers and 404 sells from 55 reported sellers. The volume ratio was 1.32, and the average buy was $288 versus an average sell of $312. This is positive external-venue activity, not verified independent capital inflow; the same participant may trade both ways, and arbitrage can transmit issuer demand across venues. [6] Arc DEX swap volume (USD)Codex Scan, rolling 24-hour snapshot on Dec 10; precise time not established. Not net deposits.Buy-side166,540.00Sell-side126,050.00 There is a business here — and a reason to hold the token The strongest argument for Extended is that this is not simply a token seeking a reason to exist. The exchange offers a large menu of perpetual markets spanning crypto and traditional assets, uses USDC collateral and offers a community vault whose shares can serve as collateral. The founders previously worked at Revolut; reported financing totals $19M across a $6.5M round in April 2024 and a $12.5M round in July 2026. Its migration to Arc and Circle relationship may provide strategic distribution, but also create ecosystem dependency. [4] [9] The broader protocol reported roughly $80.78M TVL on December 10, down from $98.72M on November 11 and $218.21M on February 4. Almost all tracked TVL was on Arc. An earlier December 10 DefiLlama snapshot reported $3.943B of 30-day perpetual volume, $908,800 gross fees, $30.12M protocol open interest and lifetime turnover and fees of $215.97B and $36.89M. Seven-day average volume of $149.43M per day exceeded the 30-day average of $131.43M, and the comparable fee averages were $36,860 versus $30,293. A newer snapshot reported $4.052B and $930,798. These are rolling snapshots, not a synchronized series. The more recent annualized gross-fee run rate was still below the reported trailing-year $29.18M in fees. [9] Protocol TVL at selected observations (USD millions)DefiLlama selected snapshots, 2026. Not a pure capital-flow measure; prices and migrations can affect TVL.Feb 4218.21MNov 1198.72MDec 1080.78M Extended Spot TVL at selected observations (USD millions)DefiLlama separately tracked spot product. Growth of 81.5% from November 29; collateral valuation, not necessarily net deposits.Nov 292.22MDec 73.30MDec 94.03M The new spot product’s TVL rose from $2.22M on November 29 to $4.03M on December 9, an 81.5% increase, even as overall protocol TVL contracted. That is a constructive early adoption signal, but internal collateral migration and asset repricing remain alternative explanations. The competition is formidable: in an earlier 30-day comparison Hyperliquid recorded $345.237B, Lighter $88.95B, Variational $67.44B and Aster $63.287B against Extended’s $3.943B, about 0.48% of the provider’s tracked sector. A relatively small share leaves room for growth but not a guarantee of capture. [9] Selected perpetual venues, reported 30-day volume (USD billions)DefiLlama, earlier December 10 snapshot. Selected venues, not the full denominator.Hyperliquid345.24BLighter88.95BVariational67.44BAster63.29BExtended3.94B At a reference price of $0.16, an unverified $160M maximum-supply valuation would be 14.47 times the earlier annualized gross fees of about $11.06M, or 14.13 times the newer $11.325M run rate. Those are gross-fee multiples, not earnings multiples. XTEN is not equity and carries no established dividend or profit-distribution right. Its economic argument instead rests on discounts, staking, enhanced affiliate payouts, validator economics and vault yield benefits. [4] [9] The fee discount is the most direct example. At a base 2.5 basis point eligible taker fee and a maximum 30% discount, a trader with $10M of eligible monthly turnover could save $9,000 per year; $100M monthly turnover could save $90,000. Actual savings depend on the applicable fee schedule and staking tier. A token that can reduce a recurring operating cost has a source of demand other than speculation. Issuer-reported annualized vault yields, November 30–December 8Issuer observations annualized from nine days; variable, unaudited and not a forward yield guarantee.Base5.75%Pawn6.89%Knight8.04%Rook10.32%Queen14.90%King17.18% The issuer’s short observation window put base vault yield at 5.75% annualized and King-tier yield at 17.18%. The difference is 11.43 percentage points. The King tier requires five million XTEN, worth $800,000 at the reference price. On a hypothetical qualifying $2M deposit, that yield difference would be worth $228,600 annually, or 28.58% of the token capital required. The reported yield differential may not persist, the deposit may not fully qualify, and vault principal and token value can both decline. The following sensitivity makes that last point concrete. [4] King-tier utility economics — hypotheticalAssumes five million staked XTEN, 30% discount on eligible 2.5 bps taker fees and a sustained incremental yield. Excludes opportunity cost, taxes, staking rewards, other trading losses and vault principal risk. XTEN acquisition price (USD) 0.16 Qualifying vault deposit (USD) 1000000 Sustained additional annual vault yield (%) 5 Eligible monthly trading volume (USD millions) 10 Token depreciation stress (%) 30 XTEN capital: $800,000. Annual utility benefit: $59,000 (7.38%). Token depreciation loss: $240,000. Benefit less depreciation: −$181,000.Reset assumptionsJavaScript is disabled. The default scenario above and the surrounding evidence remain readable; interactive updates are unavailable. This is the bullish case I take most seriously: a professional trader or capital provider may hold XTEN because it improves the economics of using Extended. It is not yet proof that a large cohort of unrelated users pays market prices for tokens, stakes them and retains those positions through a drawdown. The source of yield enhancements and the persistence of the underlying vault returns also matter. The other side: a plausible investment thesis is not proof The strongest optimistic interpretation is that Extended’s growth, Circle relationship and user economics can create genuine demand, while early distribution and thin markets temporarily exaggerate volatility. The relative-strength evidence and near-stable token-denominated open interest during the rebound support that interpretation. The near-billion-token cross-chain sum and reserve-funded rewards likewise fit the intended scarcity design. The strongest skeptical interpretation is that the market has not yet had to clear without subsidies. The issuer’s purchases, Gate’s turnover incentives, concentrated inventory and shallow executable books can make a small float appear more liquid and more valuable than it will be under stress. The available evidence does not distinguish these explanations decisively. I give more weight to the independently corroborated custody issue than to either interpretation of the latest price rise: if the restrictions are not enforceable, the effective supply distribution can change materially even if the original issuance cap is respected. What would change my view Three tests matter more than another rally. First, establish the custody controls: verify token transfer restrictions and the signer or custody arrangement, document the emissions reserve permissions, and inspect the proxy administrator and token manager. Second, reconcile the original mint, every deployed chain’s synchronized supply and matched bridge messages; identify permanent burn receipts and connect the actual spending to the issuer’s funding source. Third, show retention of capital and sustained non-incentivized user demand, ideally through matched venue activity, net staking flows, real spot depth and fee benefits claimed by independently attributed users. Research checkpoints, not trading signalsWindowEvidence that would matterDec 11–17, 2026Gate post-campaign turnover, spreads and independent venue demandWeekly buyback updatesActual purchases, burn transaction receipts, global supply changeDec 31, 2026Claimed supply and allocation of unclaimed tokensJan 2027Post-launch user retention, unstaking and recurring fee economicsBy Apr 30, 2027Demand persistence after the latest permitted repurchase endpointNov 30, 2027Stated investor cliff; evidence of enforceable restrictions and actual transfers An unexplained transfer from the 500M address, an unreconciled mint, a proxy upgrade or a reserve release would warrant reassessment. So would an independently verified sustained rise in organic trading volume and fee generation alongside deeper executable spot markets. No precise support level or portfolio hedge can resolve these structural questions; short-history correlations, hypothetical scenarios and isolated historical books are inadequate substitutes. Scarcity must survive the incentives My conclusion is conditional. The project has the beginnings of an economic argument for holding XTEN, and its reported staking emissions are modest relative to the original issuance. Yet the durability of independent demand, global cap enforcement and permanent burns has not been demonstrated. The most important outstanding custody question is now sharper, not smaller: a half-billion-token balance can be located, but the mechanism that enforces its published restrictions remains unverified. I would classify XTEN as an event-driven special situation that merits continued investigation rather than a proven scarce digital asset. This is not an allegation that insiders will break their commitments. It is a distinction between a commitment and the evidence of how it is enforced. The real test of Extended’s token will come when customers want to hold it for the business it supports, not because someone else is paying them to trade it. Sources and methodologyThe evidence is historical and scoped to observations available through December 10, 2026. Dates are UTC unless otherwise stated. Direct observations are attributed to the data provider; issuer disclosures and third-party accounts are reported rather than treated as independently established facts. Provider home pages are offered where the exact original article URL is not available; they are not substitute citations for an individual dated report. GeckoTerminal / CoinGecko on-chain data. GeckoTerminal — December 10 holder, trader, token metadata and pool observations; Arc holder timestamp 13:37:12 UTC; Arbitrum 13:37:19 UTC; Ethereum 13:19:27 UTC. Arc top-holder labels were null. Returned top-trader window start unspecified; selected rather than representative cohort. Base results unavailable. Blockscout and EVM explorer records. Blockscout — indexed chain deployment records and local supply, December 10; principal Arc custody address classification, balance-update block 35,444,588. Exact transaction and address links appear in the text. Original mint, synchronized multi-chain accounting, transfer controls and full manager inspection remain unestablished. Independent launch-period Arc forensic account. Japanese-language investigation — reported mint, allocations, wallet roles, transfer categories and administrative controls; includes a referral link. Deployment date and net bridge arithmetic conflict with other evidence. Governance allegations and original mint not independently reproduced. Extended issuer disclosures. Extended — October 22 migration announcement; revised November 28 whitepaper; November 30 spot launch; published contracts, staking emissions, fee and vault utility and December 9 buyback disclosures. Specific archived document URLs are not available in this article’s evidence record. Contract identity is linked in the text. Issuer claims are not independent audits. CoinMarketCap market and supply observations. CoinMarketCap, Extended (ID 42688) — direct quote, supply and returns December 10, 13:39:57 UTC; BTC/ETH observations around 13:40 UTC. Historical maximum not reconciled across instruments. Codex Scan. December 10 Arc token snapshot and earlier unsynchronized chain balances; exact observation time and source-page URL not preserved. Gross swaps are not net wallet or capital flows. Tokenomist. Reported unlocked supply of 328.59M, including 28.59M ecosystem tokens; original page URL and exact snapshot time not preserved. Unlocked supply is not the same as circulating supply. The Defiant. The Defiant — December 10 reporting on repurchase discretion, participation limit and deadline. Exact article URL not preserved; issuer terms remain reported. DefiLlama. DefiLlama — Extended and Extended Spot TVL, volumes, gross fees, protocol open interest and comparison venues; selected dates and different rolling snapshots as labeled. Gross fees do not establish earnings or holder value capture. Reported funding rounds and product scope are contextual issuer/aggregator descriptions, not audited financials. CoinGecko market reference. CoinGecko — asset ID extended-2; daily USD observations for XTEN, BTC and ETH at 00:00 UTC Nov 30–Dec 10; later partial-day quotes excluded from the ten-return calculations. Sample standard deviation of daily log returns × √365; correlation and covariance-based beta from the same sample; relative performance from price ratios. The initial observation precedes native spot launch. Macro and sentiment records. December 9 Federal Reserve rate decision, contemporaneous Reuters market reporting and December 10 crypto Fear & Greed reading (5/100), also reported by Fin-Data. Exact article links not preserved. CoinPaprika global observation December 10 around 13:35 UTC: $1.836T capitalization, −1.65% daily, $111.79B turnover and 53.05% BTC dominance. Massive and other price references. Massive — ten BTC/USD daily candles Nov 30–Dec 9, UTC; requested XTEN/USD series empty. Coinbase historical price snapshot and CoinMarketCap earlier extreme remain unreconciled with spot launch history. 0xArchive Hyperliquid market data. 0xArchive — ten daily XTEN perpetual candles and aggregate OI observations Nov 30–Dec 9; 24 hourly funding observations Dec 9; twenty levels each side of the book at 23:59:55.500 UTC Dec 9. Exact series shown above. No current-day historical series used. One-sided USD OI not directly comparable to other definitions. Liquid / Co-Invest positioning. Liquid — XTEN mark, reported OI, funding, volume, and position cohort breakdown on December 10, size-cohort timestamp 13:26:49 UTC. Profitable and losing trader classifications are proprietary and not an independently audited measure. CoinGlass and Blockmetric. CoinGlass — December 9, 22:34 UTC spot venue snapshot; other derivatives observations differ by coverage and time. Blockmetric December 10 snapshot reported rising price/OI, positive funding and negative taker CVD, but underlying synchronized series were not established. Gate campaign disclosure. Gate — reported December 2–10 XTEN reward campaign with turnover eligibility; exact announcement URL not preserved. No post-event data available at the evidence cutoff. Method note: Calculators are scenario arithmetic, not forecasts. All supply-based valuations are unverified. Selected wallet cohorts and order-book snapshots are nonrepresentative. No claim of a global historical spot price maximum, audited profit, misconduct, or independently verified future vesting is made.Independent Market Notes — Evidence before conviction.",
     "headings": [
