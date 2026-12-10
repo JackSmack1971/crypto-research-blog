@@ -1,298 +1,4 @@
 {
-  "gamestop-bitcoin-exit-loss-claims": {
-    "text": "Bitcoin · Investigative analysis · BTC, GMEWhich GameStop Bitcoin Loss Number Holds Up?GameStop's filings support a pre-tax loss near $150 million on its bitcoin position. They do not support $300 million, and the $81 million and $20.8 million figures answer narrower questions.By Bret Tousignant, Lead Quant Researcher · December 9, 2026Filings dated December 8, 2026 and earlier; bitcoin price snapshot 19:07 UTC, December 9, 2026. Research status: conditional. GameStop sold or settled all of its bitcoin in the quarter ended October 31, 2026, and the headlines gave five different loss figures within a day. Reconstructed from the company's own filings, the pre-tax loss on the position is about $150 million, roughly 30% of the $500 million paid. That number is my calculation, not a figure GameStop reports, and it rests on one assumption about premiums that the filings do not fully settle. What the filing reports In its Form 10-Q filed December 8, GameStop reports that it bought 4,710 bitcoin in fiscal 2025 for $500 million, an average of about $106,157 per coin. In the third quarter it sold approximately 3,858.0 bitcoin for $328.7 million in cash, delivered approximately 863.598 bitcoin to settle covered call options, and delivered about 10.950 and received about 23.545 bitcoin in option rollovers. It held no bitcoin or related receivables at October 31. The filing gives no sale dates, no individual prices, and no reason for the sale. Dividing proceeds by coins gives an implied average of about $85,200, which is 19.7% below average cost. That is a calculation by the press and by me, not a reported price, and it covers only the coins sold for cash. Five numbers, five questions Headline figures and what each one measuresFigureWhere it appearedWhat it measuresVerdict $300M+ lossA viral social post, as described by investingLive; I did not locate the original postAppears to treat sale proceeds as the lossNot supported by any filing line About $81MLookonchain, as quoted by Base Camp; CoinDesk gives the inputs3,858 coins at average cost ($409.6M) minus $328.7M proceedsCorrect arithmetic, partial scope: excludes the 864 coins settled through options $20.8Mcrypto.newsNine-month fiscal 2026 gain of $32.8M on digital assets minus $53.6M covered-call lossCorrect arithmetic, wrong window: starts after the $131.6M loss booked in fiscal 2025 $148M to $153MKuCoin citing Odaily; Bitcoin Treasuries, as quoted by Base CampWhole-position loss including optionsConsistent with the rebuild below, which is a derived figure About $150M, 30%BlockWest, citing CryptoSlateFiscal 2025 plus nine-month fiscal 2026 loss linesMatches the rebuild, with the caveats below Rebuilding the whole-position loss Two filings cover the full life of the position. The fiscal 2025 Form 10-K reports a $131.6 million loss on digital assets and related receivables. That figure checks against the balance sheet: $500.0 million cost minus the $368.4 million carrying value at January 31, 2026 is $131.6 million. The 10-K also reports a roughly $2.3 million unrealized gain on the covered calls. The December 8 earnings release reports a $32.8 million nine-month gain on digital assets and a $53.6 million covered-call loss. The quarterly pieces are internally consistent: the 10-Qs show a $1.1 million gain in the first quarter, a $75.0 million loss in the second, and $106.7 million gain in the third, which sum to $32.8 million. Pre-tax reconstruction, $ millions (calculated from filings)LineFiscal 2025Nine months, fiscal 2026Total Digital assets and related receivables−131.6+32.8−98.8 Covered calls+2.3−53.6−51.3 Combined−129.3−20.8−150.1 A cash-flow cross-check lands nearby. Paying $500.0 million, receiving $328.7 million from sales and $18.2 million in written-option proceeds gives −$153.1 million. The two methods differ by about $3 million, which is small against the $150 million result but not nothing. The cash view omits any fiscal 2025 premiums and anything paid for the 864 delivered coins, and I did not retrieve the fiscal 2025 cash-flow line. The \"gain\" in the headline filing line is real, but it is a recovery from a written-down base. A $32.8 million nine-month gain sits on top of a $131.6 million loss that preceded it. Do the coins add up? Almost. Sales plus option deliveries plus net rollover movement equal 4,709.003 bitcoin, against 4,709 bitcoin pledged to Coinbase Credit. The rollovers matter: without them, sales and deliveries total 4,721.598, more than was pledged, because GameStop received more coins back in rollovers than it delivered. One further bitcoin was held outside the pledge at January 31 and August 1 and is gone by October 31. The filing does not say whether it is inside the 3,858.0 figure. At roughly $85,000 per coin, that gap is immaterial to the dollar result but is an open reconciliation item. What the evidence does not establish The consideration, if any, for the 863.598 bitcoin delivered on calls. The filing calls the deliveries noncash and does not say what Coinbase paid or how it was netted.Sale dates and prices. The $85,200 figure averages an unknown path, and the 10-Q does not say which coins went where.Why GameStop sold. The filing gives no reason, so forced selling, a rule-based exit, and a discretionary decision remain untested.After-tax or opportunity-cost results. Every figure here is pre-tax and ignores what the cash earned or could have earned. For context, CoinMarketCap showed bitcoin at $49,747 at 19:07 UTC on December 9. At that price, 4,710 coins would be worth about $234 million, or about $266 million below cost. That is a hypothetical, from one price provider, and says nothing about whether the timing of the sale was skill, luck, or constraint. What would change my conclusion I would revise the $150 million figure if GameStop's next annual report or an amended filing breaks out consideration for the delivered coins, shows that fiscal 2025 premiums sit outside the $2.3 million call line, or restates either loss line. A different treatment of the unpledged bitcoin would move the result by about $0.1 million, not the conclusion. The bounded finding The $300 million figure fails. The roughly 20% below-cost headline is true for the coins sold, and the $81 million and $20.8 million figures are accurate answers to narrower questions than \"how much did GameStop lose?\" The SEC filings support a pre-tax loss near $150 million, or about 30% of cost, on the whole position. I treat that as a well-supported derived estimate rather than a reported result. Sources and method GameStop Form 10-Q, quarter ended October 31, 2026, sec.gov, filed December 8, 2026. Read in extracted excerpts on December 9, 2026, not as a complete document.GameStop earnings release (Exhibit 99.1 to the December 8 Form 8-K), sec.gov. Read in full; source of the statements of operations and cash flows.GameStop Form 10-K for fiscal 2025 and Form 10-Qs for the quarters ended May 2 and August 1, 2026, read in extracted excerpts.Press figures as linked in the table. They are reported claims, not primary records.Bitcoin price: CoinMarketCap, single provider, 19:07 UTC, December 9, 2026. Not an executable price.Method: arithmetic from the filings' printed figures, with average cost of $500.0 million ÷ 4,710 coins. The script and output are kept with the research notes. The SEC site was not reachable directly from the research environment, so filing text came through a web-extraction service, not a raw EDGAR download. Independent Market Notes publishes independent research and historical analysis. This article is not investment, legal or tax advice. Figures are dated snapshots, not live quotes.Methodology and editorial standards",
-    "headings": [
-      {
-        "tag": "h1",
-        "text": "Which GameStop Bitcoin Loss Number Holds Up?"
-      },
-      {
-        "tag": "h2",
-        "text": "What the filing reports"
-      },
-      {
-        "tag": "h2",
-        "text": "Five numbers, five questions"
-      },
-      {
-        "tag": "h2",
-        "text": "Rebuilding the whole-position loss"
-      },
-      {
-        "tag": "h2",
-        "text": "Do the coins add up?"
-      },
-      {
-        "tag": "h2",
-        "text": "What the evidence does not establish"
-      },
-      {
-        "tag": "h2",
-        "text": "What would change my conclusion"
-      },
-      {
-        "tag": "h2",
-        "text": "The bounded finding"
-      },
-      {
-        "tag": "h2",
-        "text": "Sources and method"
-      }
-    ],
-    "links": [
-      {
-        "href": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000075/gme-20261031.htm",
-        "text": "Form 10-Q filed December 8"
-      },
-      {
-        "href": "https://investinglive.com/cryptocurrency/gamestop-dumps-bitcoin-about-20-below-cost-but-the-viral-300m-loss-claim-is-wrong/",
-        "text": "investingLive"
-      },
-      {
-        "href": "https://basecamp.markets/gamestop-sells-bitcoin/",
-        "text": "Base Camp"
-      },
-      {
-        "href": "https://www.coindesk.com/business/2026/12/08/gamestop-exits-all-of-its-bitcoin-position-at-nearly-20-below-purchase-price",
-        "text": "CoinDesk"
-      },
-      {
-        "href": "https://crypto.news/gamestop-exits-bitcoin-holdings-328-million-sale/",
-        "text": "crypto.news"
-      },
-      {
-        "href": "https://www.kucoin.com/news/flash/gamestop-reports-over-148m-loss-in-bitcoin-investment-and-options-trading",
-        "text": "KuCoin"
-      },
-      {
-        "href": "https://blockwest.co/gamestop-liquidates-entire-bitcoin-position-realizing-150-million-loss/",
-        "text": "BlockWest"
-      },
-      {
-        "href": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000013/gme-20260131.htm",
-        "text": "fiscal 2025 Form 10-K"
-      },
-      {
-        "href": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000074/a991-fy26q3earningsrelease.htm",
-        "text": "December 8 earnings release"
-      },
-      {
-        "href": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000075/gme-20261031.htm",
-        "text": "sec.gov"
-      },
-      {
-        "href": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000074/a991-fy26q3earningsrelease.htm",
-        "text": "sec.gov"
-      },
-      {
-        "href": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000013/gme-20260131.htm",
-        "text": "Form 10-K for fiscal 2025"
-      },
-      {
-        "href": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000025/gme-20260502.htm",
-        "text": "May 2"
-      },
-      {
-        "href": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000055/gme-20260801.htm",
-        "text": "August 1, 2026"
-      },
-      {
-        "href": "https://coinmarketcap.com/currencies/bitcoin/",
-        "text": "CoinMarketCap"
-      },
-      {
-        "href": "../methodology/",
-        "text": "Methodology and editorial standards"
-      }
-    ],
-    "blocks": [
-      {
-        "tag": "p",
-        "text": "Bitcoin · Investigative analysis · BTC, GME"
-      },
-      {
-        "tag": "p",
-        "text": "GameStop's filings support a pre-tax loss near $150 million on its bitcoin position. They do not support $300 million, and the $81 million and $20.8 million figures answer narrower questions."
-      },
-      {
-        "tag": "p",
-        "text": "By Bret Tousignant, Lead Quant Researcher · December 9, 2026"
-      },
-      {
-        "tag": "p",
-        "text": "Filings dated December 8, 2026 and earlier; bitcoin price snapshot 19:07 UTC, December 9, 2026. Research status: conditional."
-      },
-      {
-        "tag": "p",
-        "text": "GameStop sold or settled all of its bitcoin in the quarter ended October 31, 2026, and the headlines gave five different loss figures within a day. Reconstructed from the company's own filings, the pre-tax loss on the position is about $150 million, roughly 30% of the $500 million paid. That number is my calculation, not a figure GameStop reports, and it rests on one assumption about premiums that the filings do not fully settle."
-      },
-      {
-        "tag": "p",
-        "text": "In its Form 10-Q filed December 8, GameStop reports that it bought 4,710 bitcoin in fiscal 2025 for $500 million, an average of about $106,157 per coin. In the third quarter it sold approximately 3,858.0 bitcoin for $328.7 million in cash, delivered approximately 863.598 bitcoin to settle covered call options, and delivered about 10.950 and received about 23.545 bitcoin in option rollovers. It held no bitcoin or related receivables at October 31. The filing gives no sale dates, no individual prices, and no reason for the sale."
-      },
-      {
-        "tag": "p",
-        "text": "Dividing proceeds by coins gives an implied average of about $85,200, which is 19.7% below average cost. That is a calculation by the press and by me, not a reported price, and it covers only the coins sold for cash."
-      },
-      {
-        "tag": "caption",
-        "text": "Headline figures and what each one measures"
-      },
-      {
-        "tag": "p",
-        "text": "Two filings cover the full life of the position. The fiscal 2025 Form 10-K reports a $131.6 million loss on digital assets and related receivables. That figure checks against the balance sheet: $500.0 million cost minus the $368.4 million carrying value at January 31, 2026 is $131.6 million. The 10-K also reports a roughly $2.3 million unrealized gain on the covered calls. The December 8 earnings release reports a $32.8 million nine-month gain on digital assets and a $53.6 million covered-call loss. The quarterly pieces are internally consistent: the 10-Qs show a $1.1 million gain in the first quarter, a $75.0 million loss in the second, and $106.7 million gain in the third, which sum to $32.8 million."
-      },
-      {
-        "tag": "caption",
-        "text": "Pre-tax reconstruction, $ millions (calculated from filings)"
-      },
-      {
-        "tag": "p",
-        "text": "A cash-flow cross-check lands nearby. Paying $500.0 million, receiving $328.7 million from sales and $18.2 million in written-option proceeds gives −$153.1 million. The two methods differ by about $3 million, which is small against the $150 million result but not nothing. The cash view omits any fiscal 2025 premiums and anything paid for the 864 delivered coins, and I did not retrieve the fiscal 2025 cash-flow line."
-      },
-      {
-        "tag": "p",
-        "text": "The \"gain\" in the headline filing line is real, but it is a recovery from a written-down base. A $32.8 million nine-month gain sits on top of a $131.6 million loss that preceded it."
-      },
-      {
-        "tag": "p",
-        "text": "Almost. Sales plus option deliveries plus net rollover movement equal 4,709.003 bitcoin, against 4,709 bitcoin pledged to Coinbase Credit. The rollovers matter: without them, sales and deliveries total 4,721.598, more than was pledged, because GameStop received more coins back in rollovers than it delivered. One further bitcoin was held outside the pledge at January 31 and August 1 and is gone by October 31. The filing does not say whether it is inside the 3,858.0 figure. At roughly $85,000 per coin, that gap is immaterial to the dollar result but is an open reconciliation item."
-      },
-      {
-        "tag": "li",
-        "text": "The consideration, if any, for the 863.598 bitcoin delivered on calls. The filing calls the deliveries noncash and does not say what Coinbase paid or how it was netted."
-      },
-      {
-        "tag": "li",
-        "text": "Sale dates and prices. The $85,200 figure averages an unknown path, and the 10-Q does not say which coins went where."
-      },
-      {
-        "tag": "li",
-        "text": "Why GameStop sold. The filing gives no reason, so forced selling, a rule-based exit, and a discretionary decision remain untested."
-      },
-      {
-        "tag": "li",
-        "text": "After-tax or opportunity-cost results. Every figure here is pre-tax and ignores what the cash earned or could have earned."
-      },
-      {
-        "tag": "p",
-        "text": "For context, CoinMarketCap showed bitcoin at $49,747 at 19:07 UTC on December 9. At that price, 4,710 coins would be worth about $234 million, or about $266 million below cost. That is a hypothetical, from one price provider, and says nothing about whether the timing of the sale was skill, luck, or constraint."
-      },
-      {
-        "tag": "p",
-        "text": "I would revise the $150 million figure if GameStop's next annual report or an amended filing breaks out consideration for the delivered coins, shows that fiscal 2025 premiums sit outside the $2.3 million call line, or restates either loss line. A different treatment of the unpledged bitcoin would move the result by about $0.1 million, not the conclusion."
-      },
-      {
-        "tag": "p",
-        "text": "The $300 million figure fails. The roughly 20% below-cost headline is true for the coins sold, and the $81 million and $20.8 million figures are accurate answers to narrower questions than \"how much did GameStop lose?\" The SEC filings support a pre-tax loss near $150 million, or about 30% of cost, on the whole position. I treat that as a well-supported derived estimate rather than a reported result."
-      },
-      {
-        "tag": "li",
-        "text": "GameStop Form 10-Q, quarter ended October 31, 2026, sec.gov, filed December 8, 2026. Read in extracted excerpts on December 9, 2026, not as a complete document."
-      },
-      {
-        "tag": "li",
-        "text": "GameStop earnings release (Exhibit 99.1 to the December 8 Form 8-K), sec.gov. Read in full; source of the statements of operations and cash flows."
-      },
-      {
-        "tag": "li",
-        "text": "GameStop Form 10-K for fiscal 2025 and Form 10-Qs for the quarters ended May 2 and August 1, 2026, read in extracted excerpts."
-      },
-      {
-        "tag": "li",
-        "text": "Press figures as linked in the table. They are reported claims, not primary records."
-      },
-      {
-        "tag": "li",
-        "text": "Bitcoin price: CoinMarketCap, single provider, 19:07 UTC, December 9, 2026. Not an executable price."
-      },
-      {
-        "tag": "li",
-        "text": "Method: arithmetic from the filings' printed figures, with average cost of $500.0 million ÷ 4,710 coins. The script and output are kept with the research notes. The SEC site was not reachable directly from the research environment, so filing text came through a web-extraction service, not a raw EDGAR download."
-      },
-      {
-        "tag": "p",
-        "text": "Independent Market Notes publishes independent research and historical analysis. This article is not investment, legal or tax advice. Figures are dated snapshots, not live quotes."
-      },
-      {
-        "tag": "p",
-        "text": "Methodology and editorial standards"
-      }
-    ],
-    "tables": [
-      [
-        [
-          "Figure",
-          "Where it appeared",
-          "What it measures",
-          "Verdict"
-        ],
-        [
-          "$300M+ loss",
-          "A viral social post, as described by investingLive; I did not locate the original post",
-          "Appears to treat sale proceeds as the loss",
-          "Not supported by any filing line"
-        ],
-        [
-          "About $81M",
-          "Lookonchain, as quoted by Base Camp; CoinDesk gives the inputs",
-          "3,858 coins at average cost ($409.6M) minus $328.7M proceeds",
-          "Correct arithmetic, partial scope: excludes the 864 coins settled through options"
-        ],
-        [
-          "$20.8M",
-          "crypto.news",
-          "Nine-month fiscal 2026 gain of $32.8M on digital assets minus $53.6M covered-call loss",
-          "Correct arithmetic, wrong window: starts after the $131.6M loss booked in fiscal 2025"
-        ],
-        [
-          "$148M to $153M",
-          "KuCoin citing Odaily; Bitcoin Treasuries, as quoted by Base Camp",
-          "Whole-position loss including options",
-          "Consistent with the rebuild below, which is a derived figure"
-        ],
-        [
-          "About $150M, 30%",
-          "BlockWest, citing CryptoSlate",
-          "Fiscal 2025 plus nine-month fiscal 2026 loss lines",
-          "Matches the rebuild, with the caveats below"
-        ]
-      ],
-      [
-        [
-          "Line",
-          "Fiscal 2025",
-          "Nine months, fiscal 2026",
-          "Total"
-        ],
-        [
-          "Digital assets and related receivables",
-          "−131.6",
-          "+32.8",
-          "−98.8"
-        ],
-        [
-          "Covered calls",
-          "+2.3",
-          "−53.6",
-          "−51.3"
-        ],
-        [
-          "Combined",
-          "−129.3",
-          "−20.8",
-          "−150.1"
-        ]
-      ]
-    ],
-    "alts": [],
-    "svgCount": 0,
-    "svgSha256": [],
-    "imageCount": 0,
-    "imageSha256": [],
-    "scriptCount": 0,
-    "scriptSha256": []
-  },
   "xten-scarcity-custody-demand": {
     "text": "Skip to articleIndependent Market Notes / TokenomicsExtended’s XTEN: The 500 Million Token Custody QuestionA buyback and a promising trading platform are not the same thing as enforceable scarcity. The evidence behind XTEN’s supply, custody and demand tells a more complicated story.Research dated December 10, 2026 · Historical observations through December 10, 2026; timed market quotes around 13:40 UTC. Some same-day snapshots lack exact observation times. Five hundred million XTEN tokens sit at a single address on Arc that is not identified as a smart contract. The balance corresponds exactly to the combined team and investor allocation. At a reference price of $0.16, its notional value is $80 million. The important question is not whether its controllers intend to sell. It is whether the restrictions on selling are enforceable, and where that enforcement actually resides. [1] [2] [3] Extended has a real trading business, a token with potentially useful economic benefits and an announced $7.5 million repurchase budget. But I do not think the evidence available on December 10 establishes that the token is durably scarce. An intended fixed issuance, a promise to vest and a rally during issuer purchases are three different kinds of evidence. Confusing them is a costly mistake. 500MXTEN in the largest Arc address, December 1098.01%Arc supply held by ten addresses$6.253MRemaining discretionary repurchase budget$0.16245CoinMarketCap quote, December 10, 13:39:57 UTC A visible balance is not a verified lock The token contract is 0x10dedcbc9601aec2a941edbb4d13fca7fc820f38. On Arc, Blockscout’s address record for 0x411f…ed1c identified is_contract=false, with no creation transaction or proxy implementation listed, at indexed balance-update block 35,444,588. GeckoTerminal separately reported exactly 500 million XTEN at that address at 13:37:12 UTC on December 10. Those two observations corroborate a distinction that matters: the address holding the balance is not itself identified as a deployed vesting contract. [1] [2] The observation does not prove that the account is controlled by a single individual, nor that its tokens are unrestricted. A token-level transfer rule, institutional custodian, multiparty key management or legally enforceable agreement could provide restrictions outside the holding address. None was established in the available evidence. The missing evidence concerns enforcement, not the existence of an issuer schedule. An independent Japanese-language investigation reconstructed the original Arc distribution and identified the 500 million balance as insider custody. It also alleged that a proxy administrator has a 24-hour timelock and that some peripheral contracts have single-account ownership. The author includes a referral link, and the specific governance allegations have not been reproduced. The Blockscout classification supports the custody-type observation; it does not authenticate all of the external report’s claims. [3] Arc concentration by address, December 10GeckoTerminal, 13:37:12 UTC. Common 0–100% scale; percentages of local supply, not beneficial ownership.Rank 1 — 0x411f…ed1c50.28%Rank 2 — 0x86a9…484815.08%Rank 3 — 0x8910…67a213.23%Rank 4 — 0x9c63…1b0f9.33%Rank 5 — 0x9704…64a25.56%Rank 6 — 0xadf7…f8392.03%Rank 7 — 0xd10d…f5811.13%Rank 8 — 0xc882…f0710.73%Rank 9 — 0xab78…e1bc0.43%Rank 10 — 0xd2dd…869f0.21%All remaining addresses1.99% Inspect the ten largest addresses and attribution limits Arc XTEN holders — December 10, 13:37 UTCAddressXTEN balance (rounded)Local shareRole hypothesis0x411f…ed1c500,000,00050.2761%Insider allocation candidate0x86a9…4848150,000,00015.0828%Rewards reserve candidate0x8910…67a2131,546,24613.2273%Extended-associated custody0x9c63…1b0f92,805,1709.3318%Possible staking-related custody0x9704…64a255,303,4665.5609%Possible ecosystem inventory0xadf7…f83920,235,3022.0347%Unknown0xd10d…f58111,269,8141.1332%Possible exchange custody; low confidence0xc882…f0717,230,0340.7270%Unknown0xab78…e1bc4,242,9950.4266%Unknown0xd2dd…869f2,126,7830.2139%Unknown The ten addresses account for 98.0143% of local supply among 1,733 reported Arc holders; the top two alone account for 65.36%. All ten labels were null in the holder data. Numerical correspondence makes the 500M and 150M allocations plausible identifications, not proof of beneficial ownership. The third-largest wallet contains about 131.55M XTEN and reportedly also holds substantial wrapped USDC, cirBTC and WETH. A public Dune query associated it with Extended. The issuer’s documented staking contract is a different address, 0x10De…8cf1; the numerical similarity to the estimated amount staked is not enough to identify the third wallet as the staking contract. [1] [3] [4] Concentration outside Arc is not uniform. Arbitrum reported 1,139 holders and top-ten concentration of 67.268%; its tenth-largest holder was labeled PoolManager. On Ethereum, a PoolManager held 203,005 XTEN, 27.87% of local supply. Those are examples of why a blockchain address is not equivalent to one investor. GeckoTerminal’s mint and freeze authority fields were null, and the honeypot assessment was unknown on Arc and Arbitrum. These are missing security determinations, not proof of safety. [1] A transparent balance is not the same thing as a transparent restriction on that balance. One billion tokens, several chains, several supply definitions Extended announced a migration from Starknet to Arc on October 22, 2026, and describes native cross-chain transfers rather than conventional wrapped tokens. The original intended global issuance is one billion XTEN. Its allocation is straightforward on paper: 300M for community distribution, 251.4M for founders and team, 248.6M for investors and 200M for the ecosystem, including the 150M rewards reserve and 50M ecosystem fund. [4] Original allocation (million XTEN)Issuer allocation schedule; original benchmark 1B XTEN, not independently verified immutable supply.Community300.00MFounders and team251.40MInvestors248.60MRewards reserve150.00MOther ecosystem fund50.00M On-chain deployment observations place the Arc proxy first, followed by Ethereum and Arbitrum on October 29. All three were identified as EIP-1967 proxies with six decimals, the same creator and the same implementation address. An external reconstruction reports an initial 1B mint to an Arc address ending in 71f1 and subsequent allocation transfers, but dates its deployment October 28. The mismatch and original mint receipt remain unresolved. [2] [3] Indexed deployments (UTC, October 29, 2026)ChainBlockTimeCreation transactionArc28,492,42014:45:440x0bc3…5990Ethereum26,299,13314:55:590x6a6a…3399Arbitrum519,409,20316:20:320xba58…c6b The same implementation was reported at 0x93445D58937F1e0caD9b630cef299ef6f759374f, with creator 0x9D3ACC46a86983dd1ba21f14ce0352ed6c28b056. A native burn-and-mint transfer mechanism is consistent with the published architecture and observed balances. Burning a token on one chain to mint its equivalent on another is not permanent economic destruction. A local cap does not by itself prove enforcement of the global cap; the cross-chain manager’s mint permissions and upgrade controls remain material unknowns. [2] [4] Cross-chain supply observations, December 10 (not synchronized)NetworkLocal XTEN supplyArc994,509,134.688996Ethereum728,421.029284Arbitrum4,760,189.971720Three-chain sum999,997,745.690000Difference from 1B−2,254.310000BaseNot established The three-chain sum is just 2,254.31 tokens short of one billion. That is encouraging evidence of a near-conserved issuance, but not a synchronized audit. An earlier separate set of Codex Scan balances summed to 1,000,035,383.42. CoinMarketCap reported total supply of 996,052,213.377 at 13:39:57 UTC on December 10, with no demonstrated reconciliation to those chain balances. I cannot interpret the difference as a burn, missing bridge backing or new issuance. [2] [5] [6] Competing supply definitions — valuation at illustrative $0.16DefinitionXTENImplied value — UNVERIFIEDIssuer-reported claimed community tokens, December 9279.50M$44.72MCoinGecko / CoinMarketCap circulating figure300.00M$48.00MTokenomist reported unlocked328.59M$52.57MOriginal global issuance benchmark1,000M$160.00M The 20.5M gap between claimed tokens and the aggregator’s 300M figure corresponds to unclaimed community tokens. The Tokenomist figure also includes 28.59M attributed to ecosystem unlocking. Claimed, circulating, unlocked and freely sellable supply are not interchangeable. All of these supply-based valuations remain unverified pending a full reconciliation. The claim window is reported to close December 31. [4] [5] [7] The buyback is real policy, not a permanent revenue stream Extended reported that its first acquisition program purchased ten million XTEN for $1,247,437.72, at an average price of $0.124743772, for validator staking. Those tokens remain part of total issuance. The remaining $6,252,562.28 is a discretionary budget for a second program intended to burn purchased tokens. Independent reporting on December 10 described a 25% venue-volume participation limit, no minimum purchase commitment and an endpoint up to three months from the first purchase, no later than April 30, 2027. Weekly updates are promised. At the evidence cutoff, no reconciled permanent burn transaction had been established. [4] [8] Repurchase budget (USD millions)Issuer disclosures, December 9; second budget discretionary.Validator staking acquisition1.25MRemaining proposed burn purchases6.25M At $0.16, spending the entire remaining budget would purchase approximately 39.08M XTEN, or 3.91% of the intended original global supply. That is 13.98% of the reported 279.5M claimed-token denominator. It is a scenario, not a completed supply reduction. Buying into staking removes transferable inventory for a time; permanent burns reduce outstanding issuance. A dollar budget cannot be translated into a guaranteed number of tokens because the purchase price and actual participation vary. Transferable supply sensitivity — hypotheticalAssumes all repurchased tokens are permanently burned, new claims become transferable and release categories do not overlap. Excludes other emissions, new stakes and discretionary inventory sales. The supply denominator is unverified. Average repurchase price (USD) 0.16 Remaining budget executed (%) 100 Remaining community tokens claimed (%) 50 Net staking withdrawals (million XTEN) 10 Rewards reserve released (million XTEN) 0 Potential burn: 39.08M XTEN. Potential additional transferable supply: 20.25M. Net change: −18.83M (−6.74% of 279.5M claimed).Reset assumptionsJavaScript is disabled. The default scenario above and the surrounding evidence remain readable; interactive updates are unavailable. There is a more demanding question: could the trading business pay for this repeatedly? At the latest reported DefiLlama snapshot, 30-day gross fees were $930,798 on $4.052B of perpetual turnover, a blended rate of about 2.30 basis points. Annualized gross fees were $11.325M; the remaining repurchase budget is equivalent to about 55% of that run rate, or 6.72 months of recent gross fees. Gross fees are not profit, and neither fee ownership nor a binding allocation of profit to burns has been established. [9] Recurring buyback capacity — hypotheticalUses the 2.3 bps observed blended gross fee rate; assumes a sustained margin, allocation of profit and permanent burns. Actual net operating margin and burn policy are unknown. Daily protocol trading volume (USD millions) 150 Net operating margin (%) 30 Profit allocated to burns (%) 50 Average XTEN repurchase price (USD) 0.16 Annual gross fees: $12.59M. Hypothetical net profit: $3.78M. Annual repurchase capacity: $1.89M. Potential global supply reduction: 1.18%.Reset assumptionsJavaScript is disabled. The default scenario above and the surrounding evidence remain readable; interactive updates are unavailable. At the reference staking level of 150M XTEN, the issuer describes a target 3% APR funded from its existing 150M-token reserve, with daily rewards and a seven-day unstaking delay. That would distribute 4.5M tokens per year, or 12,329 per day, and the reserve would last 33.3 years at a constant rate. It is 0.45% of original issuance and 1.61% of the reported claimed denominator. No new economic issuance is intended by this mechanism. At $0.16, purchasing and burning an equivalent quantity would cost $720,000 per year, about 6.36% of the latest annualized gross fees. Actual emissions depend on the staking level and vault design. [4] In isolation, the reference staking emissions look manageable. The much larger dilution hurdle is the insider schedule. The cliff is larger than the remaining burn budget The revised November 28 whitepaper describes a twelve-month lock followed by monthly team vesting, while investors receive 25% at month twelve and vest the remainder over the next 36 months. The stated first investor cliff is November 30, 2027. The schedule is documented policy; the 500M custody observation is why the enforcement question cannot be skipped. [4] Illustrative scheduled release arithmeticComponentMillion XTENValue at $0.16Initial investor cliff62.150$9.944MMonthly investor vesting thereafter5.179$0.829MMonthly team vesting thereafter6.983$1.117MCombined regular monthly release12.163$1.946MCombined regular annual release145.950$23.352M Potential release versus repurchase quantitiesDifferent horizons; hypothetical purchases and scheduled releases, not executed burns or sales.Regular annual insider vesting145.95M XTENInitial investor cliff62.15M XTENRemaining burn budget at $0.1639.08M XTENAnnual reference staking emissions4.50M XTEN At an unchanged $0.16 price, offsetting a year of regular insider releases would cost about $23.35M, over twice the latest annualized gross-fee run rate. There is no requirement for the issuer to buy every released token; unlocked supply is capacity to sell, not evidence of intent to sell. But the arithmetic makes the scale clear. A finite treasury budget is not a substitute for recurring demand. A rally in a market that was collapsing There is a genuine bullish counterweight. On December 10, CoinMarketCap quoted XTEN at $0.162450, up 18.45% over 24 hours and 27.32% over seven days. In the same snapshot BTC was $48,103.43 (−3.26% and −6.86%) and ETH $1,471.26 (−0.54% and −3.85%). CoinGecko independently quoted about $0.1624 around the same time. The Federal Reserve’s December 9 rate increase of 25 basis points, effective December 10, and a reported crypto Fear & Greed reading of 5/100 were consistent with a severe risk-off backdrop. These are historical observations, not live market conditions. [5] [10] [11] Crypto Fear & Greed Index (0–100)Fin-Data daily sentiment observations, December 1–10, 2026. Scores are index values, not probabilities.Dec 112.00Dec 212.00Dec 313.00Dec 46.00Dec 59.00Dec 68.00Dec 76.00Dec 87.00Dec 95.00Dec 105.00 Normalized price performance (Nov 30 = 100)CoinGecko matched daily UTC observations, Nov 30–Dec 10. The first observation precedes spot launch; partial-day Dec 10 excluded.Scroll horizontally if needed; exact values are available in the accompanying table.607590105120Nov 30Dec 5Dec 10XTENBTC — dashedETH — dotted Daily prices underlying the performance chart Matched CoinGecko UTC observationsDateXTEN (USD)BTC (USD)ETH (USD)Nov 300.12965559,962.541,654.84Dec 10.13298659,551.731,663.67Dec 20.13958559,632.821,661.87Dec 30.12879258,890.491,645.41Dec 40.12969352,885.581,614.50Dec 50.11625145,365.091,412.19Dec 60.09614643,042.391,328.51Dec 70.09970546,403.461,431.28Dec 80.11657647,418.041,443.47Dec 90.13259447,300.281,428.58Dec 100.14386050,425.161,510.00 Over ten matched daily log returns, XTEN gained 10.96%, BTC lost 15.91% and ETH lost 8.75%. On a price-ratio basis, XTEN outperformed BTC by 31.94% and ETH by 21.60%. The sample includes a prelaunch November 30 observation, however, so it cannot establish clean post-launch spot alpha. It also overlaps issuer buying and trading incentives. Daily volatility was 10.82%, about 1.53 times BTC’s and 1.87 times ETH’s. The earlier daily price series fell approximately 31.12% peak to trough; a subsequent $0.16256 snapshot was 69% above the daily low. [10] Provisional ten-return estimates (November 30–December 10, UTC)MetricXTENBTCETHCumulative return+10.96%−15.91%−8.75%Daily log-return volatility10.82%7.09%5.78%Annualized volatility (√365)206.80%135.52%110.50%Correlation with XTEN1.0000.5750.624XTEN beta to benchmark—0.8771.168 A direct institutional BTC candle series broadly corroborated the benchmark path, but did not return records for the requested XTEN USD pair. Correlation and beta estimates based on ten observations are not durable hedge ratios. The quoted price histories also disagree on historical extremes: CoinMarketCap reported $0.2998 dated October 27, before the November 30 spot launch; an earlier Coinbase reading was $0.1827; CoinGecko reported around $0.1617 in one snapshot. Different instruments, coverage and timestamps prevent a verified full-history spot maximum. I would not compare the current quote to an asserted universal historical high. [5] [10] [12] The derivatives evidence is more nuanced than the price chart Hyperliquid data provides a cleaner view of what happened inside one perpetual market. It shows an initial build in token-denominated open interest, a contraction in the selloff and a recovery in price without a proportional increase in contract quantity. From December 6 to 9, average marks rose 41.75%, token-denominated open interest rose only 2.02%, and one-sided dollar open interest increased 44.62%. Much of the latter was repricing rather than new exposure. [13] Hyperliquid daily token-denominated open interest (million XTEN)0xArchive, Nov 30–Dec 9 UTC. Daily aggregate observations; not market-wide.Scroll horizontally if needed; exact values are available in the accompanying table.2030405060Nov 30Dec 5Dec 9Open interest Hyperliquid daily one-sided dollar open interest (USD millions)0xArchive, same daily observations; one-sided definition is not interchangeable with two-sided or aggregate metrics.Scroll horizontally if needed; exact values are available in the accompanying table.0.001.002.003.004.00Nov 30Dec 5Dec 9One-sided USD OI Daily XTEN perpetual candles (USD)Hyperliquid, 0xArchive, November 30–December 9 UTC. Hollow body = close at or above open; solid body = close below open.Scroll horizontally if needed; exact values are available in the accompanying table.0.080.100.120.140.16Nov 30Dec 3Dec 6Dec 9 Daily perpetual prices, volume and open interest Hyperliquid perpetual data, UTCDateOpenHighLowCloseQuote volume ($M)OI (M XTEN)Average markOne-sided OI ($M)Nov 300.1505000.1592000.1071200.13817014.26928.4310.142542.026Dec 10.1383300.1630000.1316600.14091012.47440.3200.145902.941Dec 20.1409100.1411600.1228400.1293403.15340.5360.130432.644Dec 30.1293500.1388300.1110000.1306804.69743.7910.125842.755Dec 40.1305800.1354800.1040000.1172504.11548.7830.128393.132Dec 50.1170800.1180300.0870720.0971822.20942.5770.102602.184Dec 60.0973650.1066000.0878730.1005101.15340.9210.099222.030Dec 70.1004700.1224000.0998800.1173401.43041.3520.107882.231Dec 80.1173900.1465700.1141300.1341903.22640.4180.132372.675Dec 90.1335700.1550000.1273200.1445801.65141.7470.140652.936 The highest returned perpetual candle price during this ten-day window was $0.163 on December 1, and the lowest was $0.087072 on December 5. Those are venue-specific derivative extremes, not verified historical spot records. A later Liquid mark of $0.16295 was very close to the window high. A reported earlier intraday spot low of $0.0882 has not been independently established from complete native spot history. [13] [14] Hyperliquid funding observations, December 9 (percent)0xArchive, UTC. Observed rate per record, not a measured cumulative settlement payment.Scroll horizontally if needed; exact values are available in the accompanying table.0.00000.01250.02500.03750.050000:0012:0023:00Funding rate All 24 hourly funding observations Funding rates, December 9 UTCHourRate (%)00:000.00125001:000.00125002:000.00125003:000.00370404:000.00125005:000.00205306:000.00161807:000.00212508:000.02342409:000.04726310:000.02045911:000.02583812:000.00530613:000.00125014:000.00125015:000.00125016:000.00163817:000.00425618:000.03173019:000.00125020:000.00124921:000.00125022:000.00125023:000.010747 All 24 hourly funding observations on December 9 were positive. The mean was 0.008080%, sample standard deviation 0.012363%, and peak 0.047263% at 09:00 UTC — 3.17 sample standard deviations above the mean. The final observation was 0.010747%, only 0.216 standard deviations above the mean. The provider cautions that observation frequency does not necessarily define settlement cadence. These rates cannot be summed into verified funding payments. A newer Liquid snapshot reported 0.0013% funding, while other aggregate snapshots reported +0.0529% and +0.3854% on eight-hour bases at different times. Those figures cannot be normalized without matching definitions and timestamps. [13] [14] [15] Liquid’s December 10 snapshot reported $6.870M open interest, $1.866M 24-hour notional volume and a $0.16295 mark, up 17.39%. That open-interest definition is not reconciled to Hyperliquid’s one-sided daily aggregates. The provider classified profitable traders as 46% long versus 55% among losing traders. This nine-percentage-point divergence is mildly unfavorable for chasing the rally, but proprietary trader categories are not independently audited spot-wallet profitability. [14] Liquid position-size cohorts, December 10, 13:26:49 UTCPosition sizeCountTotal notionalLong shareUnder $1K800$102,27048.2%$1K–$10K124$472,08136.2%$10K–$25K36$579,53151.6%$25K–$50K19$663,46629.4%$50K–$100K9$593,71834.0%$100K–$250K13$2,156,93823.7%$250K–$500K5$1,420,38279.9%$500K–$1M1$862,967100.0% The $100K–$250K cohort was heavily short, whereas the six positions above $250K were predominantly long, including a single $863K long. This creates two-sided squeeze risk. It does not identify the next direction. It also does not justify treating the rebound as entirely leverage-led: the direct token-denominated series shows relatively stable exposure during much of the recovery. Volume can disappear faster than a market cap The historical order book illustrates the practical problem. At 23:59:55.500 UTC on December 9, Hyperliquid’s XTEN perpetual showed a best bid of $0.14440 and ask of $0.14473, a 22.83 basis point spread around the $0.144565 midpoint. The first twenty levels on either side contained only about $4,057 of bids and $3,070 of asks. Within 1% of midpoint, there was approximately $3,654 bid-side and $1,982 ask-side depth. [13] Historical cumulative displayed book depth (USD notional by book level)Hyperliquid, December 9, 23:59:55.500 UTC. Each side accumulated in price priority; levels, not elapsed time.Scroll horizontally if needed; exact values are available in the accompanying table.0125025003750500011120BidsAsks — dashed Inspect the twenty bid and ask levels Historical order-book levelsLevelBid priceBid XTENAsk priceAsk XTEN10.144402,1340.1447352420.144213990.1447713830.144015000.1448047040.144001140.1451375050.143975000.1451450060.143961,9500.145152,13470.143875000.1454550080.143865730.1454634390.143853470.14551152100.143785000.14554500110.1437711,5740.14555359120.143545720.14557500130.143512,1340.145583,000140.14347730.14559500150.14324760.14560470160.143233,0000.14569543170.143224700.145822,134180.14308730.14600111190.143072,1340.146076,846200.142956140.14611600 Hypothetical fills against that historical bookTarget midpoint notionalBuy impactSell impact$5000.313%0.204%$1,0000.447%0.324%$2,5000.697%0.459%$5,00060.9% quantity covered81.6% quantity covered The fill model consumes actual displayed orders in price priority, fixes token quantity at target notional divided by midpoint, and compares VWAP to that midpoint. It excludes fees, cancellation, latency and hidden liquidity. A $5,000 request cannot be fully priced from the returned twenty levels. One historical derivatives book cannot establish current spot exit capacity, but it demonstrates how little executable liquidity may coexist with millions in reported turnover. GeckoTerminal’s leading-pool subset on Arc, Ethereum and Arbitrum contained roughly $384,268 of reserves. Arc accounted for $303,587, Ethereum $58,816 and Arbitrum $21,865. The largest Arc XTEN/USDC pool, created November 28, held $262,303 and reported $328,252 of 24-hour volume. It accounted for 68.3% of this subset. The largest Ethereum pool held approximately $57,136, and the largest Arbitrum XTEN/USDT pool $15,769. Pool reserves are not executable price depth; concentrated-liquidity tick distribution and real swap quotes remain unknown. [1] Tracked leading DEX pools by chain (USD reserves)GeckoTerminal, December 10; leading-five-pool subset per chain, not global liquidity.Arc303,587.47Ethereum58,815.51Arbitrum21,865.13 A CoinGlass snapshot at 22:34 UTC on December 9 found $2.41M in reported spot turnover across two tracked centralized markets. Gate represented 89.64%, Kraken 10.36%. The resulting two-market concentration index was about 8,143 on a 10,000 scale. Native Extended spot and other venues were not included, so this is not a global exchange concentration index. [15] Two tracked spot markets, December 9, 22:34 UTCVenuePrice24h turnoverShareGate XTEN/USDT$0.1427$2.16M89.64%Kraken XTEN/USD$0.1418$249,88010.36% Who is buying when trading is subsidized? Gate’s December 2–10 campaign offered 354,426 XTEN in total rewards, including 248,100 tokens for spot trading. The reported eligibility threshold counted at least $1,000 of buy-plus-sell turnover, with a separate $500 referral requirement; market makers and institutional accounts were excluded. At the illustrative $0.16 price, the total rewards were worth about $56,708. The campaign ended at 07:00 UTC on December 10. Turnover incentives can reward repeated trading without net accumulation. That is not proof of wash trading, but it complicates the inference that rising volume represents fresh investor demand. [16] The end of the campaign offers a useful natural experiment, but the new issuer repurchase program is an overlapping catalyst. A comparison of Gate against non-incentivized venues over December 11–17 would be more informative than a simple before-and-after aggregate. Even that would not isolate issuer-related arbitrage without transaction and participant attribution. The selected DEX trader records add a cautionary signal. The five Arc addresses ranked highly by the provider’s reported trading profitability all sold more XTEN than they bought in the returned DEX records. The cohort’s observed net sales totaled about 3.36M XTEN, with sales roughly 2.18 times purchases. Two addresses had no recorded purchases. Airdrops, bridges, treasury transfers and other acquisition routes can create zero recorded cost basis, so reported sale proceeds cannot safely be called genuine profits. [1] Selected Arc DEX trader records, December 10 (window start unspecified)AddressBought XTENSold XTENNet sold0xf07d…873601,193,6451,193,6450x2f42…f99d2,741,9113,440,457698,5460x542d…5ecb0548,884548,8840xe948…bdcb1,715498,892497,1760xd4a2…ec1f115,922538,939423,017 The five selected Arbitrum traders likewise showed net selling of roughly 342,000 XTEN, with four recording no DEX purchases. The samples are selected by reported profitability, not random draws of all holders, and do not establish overall net capital outflows. An external launch-period reconstruction also reported roughly 274M distributed tokens, 57.34M staking-related transfers, 45M withdrawals to personal wallets, 14.34M centralized exchange deposits and 19.67M redeposits to exchange accounts. These are gross movements, may overlap, and cannot be equated with sales. Its reported bridge net of 5.05M conflicts with 21.65M outbound minus 15.20M inbound, which equals 6.45M. [1] [3] There is also evidence on the other side. A Codex Scan Arc rolling-day snapshot on December 10 showed $166,540 buy-side swap volume versus $126,050 sell-side, a $40,490 difference. It recorded 578 buys from 44 reported buyers and 404 sells from 55 reported sellers. The volume ratio was 1.32, and the average buy was $288 versus an average sell of $312. This is positive external-venue activity, not verified independent capital inflow; the same participant may trade both ways, and arbitrage can transmit issuer demand across venues. [6] Arc DEX swap volume (USD)Codex Scan, rolling 24-hour snapshot on Dec 10; precise time not established. Not net deposits.Buy-side166,540.00Sell-side126,050.00 There is a business here — and a reason to hold the token The strongest argument for Extended is that this is not simply a token seeking a reason to exist. The exchange offers a large menu of perpetual markets spanning crypto and traditional assets, uses USDC collateral and offers a community vault whose shares can serve as collateral. The founders previously worked at Revolut; reported financing totals $19M across a $6.5M round in April 2024 and a $12.5M round in July 2026. Its migration to Arc and Circle relationship may provide strategic distribution, but also create ecosystem dependency. [4] [9] The broader protocol reported roughly $80.78M TVL on December 10, down from $98.72M on November 11 and $218.21M on February 4. Almost all tracked TVL was on Arc. An earlier December 10 DefiLlama snapshot reported $3.943B of 30-day perpetual volume, $908,800 gross fees, $30.12M protocol open interest and lifetime turnover and fees of $215.97B and $36.89M. Seven-day average volume of $149.43M per day exceeded the 30-day average of $131.43M, and the comparable fee averages were $36,860 versus $30,293. A newer snapshot reported $4.052B and $930,798. These are rolling snapshots, not a synchronized series. The more recent annualized gross-fee run rate was still below the reported trailing-year $29.18M in fees. [9] Protocol TVL at selected observations (USD millions)DefiLlama selected snapshots, 2026. Not a pure capital-flow measure; prices and migrations can affect TVL.Feb 4218.21MNov 1198.72MDec 1080.78M Extended Spot TVL at selected observations (USD millions)DefiLlama separately tracked spot product. Growth of 81.5% from November 29; collateral valuation, not necessarily net deposits.Nov 292.22MDec 73.30MDec 94.03M The new spot product’s TVL rose from $2.22M on November 29 to $4.03M on December 9, an 81.5% increase, even as overall protocol TVL contracted. That is a constructive early adoption signal, but internal collateral migration and asset repricing remain alternative explanations. The competition is formidable: in an earlier 30-day comparison Hyperliquid recorded $345.237B, Lighter $88.95B, Variational $67.44B and Aster $63.287B against Extended’s $3.943B, about 0.48% of the provider’s tracked sector. A relatively small share leaves room for growth but not a guarantee of capture. [9] Selected perpetual venues, reported 30-day volume (USD billions)DefiLlama, earlier December 10 snapshot. Selected venues, not the full denominator.Hyperliquid345.24BLighter88.95BVariational67.44BAster63.29BExtended3.94B At a reference price of $0.16, an unverified $160M maximum-supply valuation would be 14.47 times the earlier annualized gross fees of about $11.06M, or 14.13 times the newer $11.325M run rate. Those are gross-fee multiples, not earnings multiples. XTEN is not equity and carries no established dividend or profit-distribution right. Its economic argument instead rests on discounts, staking, enhanced affiliate payouts, validator economics and vault yield benefits. [4] [9] The fee discount is the most direct example. At a base 2.5 basis point eligible taker fee and a maximum 30% discount, a trader with $10M of eligible monthly turnover could save $9,000 per year; $100M monthly turnover could save $90,000. Actual savings depend on the applicable fee schedule and staking tier. A token that can reduce a recurring operating cost has a source of demand other than speculation. Issuer-reported annualized vault yields, November 30–December 8Issuer observations annualized from nine days; variable, unaudited and not a forward yield guarantee.Base5.75%Pawn6.89%Knight8.04%Rook10.32%Queen14.90%King17.18% The issuer’s short observation window put base vault yield at 5.75% annualized and King-tier yield at 17.18%. The difference is 11.43 percentage points. The King tier requires five million XTEN, worth $800,000 at the reference price. On a hypothetical qualifying $2M deposit, that yield difference would be worth $228,600 annually, or 28.58% of the token capital required. The reported yield differential may not persist, the deposit may not fully qualify, and vault principal and token value can both decline. The following sensitivity makes that last point concrete. [4] King-tier utility economics — hypotheticalAssumes five million staked XTEN, 30% discount on eligible 2.5 bps taker fees and a sustained incremental yield. Excludes opportunity cost, taxes, staking rewards, other trading losses and vault principal risk. XTEN acquisition price (USD) 0.16 Qualifying vault deposit (USD) 1000000 Sustained additional annual vault yield (%) 5 Eligible monthly trading volume (USD millions) 10 Token depreciation stress (%) 30 XTEN capital: $800,000. Annual utility benefit: $59,000 (7.38%). Token depreciation loss: $240,000. Benefit less depreciation: −$181,000.Reset assumptionsJavaScript is disabled. The default scenario above and the surrounding evidence remain readable; interactive updates are unavailable. This is the bullish case I take most seriously: a professional trader or capital provider may hold XTEN because it improves the economics of using Extended. It is not yet proof that a large cohort of unrelated users pays market prices for tokens, stakes them and retains those positions through a drawdown. The source of yield enhancements and the persistence of the underlying vault returns also matter. The other side: a plausible investment thesis is not proof The strongest optimistic interpretation is that Extended’s growth, Circle relationship and user economics can create genuine demand, while early distribution and thin markets temporarily exaggerate volatility. The relative-strength evidence and near-stable token-denominated open interest during the rebound support that interpretation. The near-billion-token cross-chain sum and reserve-funded rewards likewise fit the intended scarcity design. The strongest skeptical interpretation is that the market has not yet had to clear without subsidies. The issuer’s purchases, Gate’s turnover incentives, concentrated inventory and shallow executable books can make a small float appear more liquid and more valuable than it will be under stress. The available evidence does not distinguish these explanations decisively. I give more weight to the independently corroborated custody issue than to either interpretation of the latest price rise: if the restrictions are not enforceable, the effective supply distribution can change materially even if the original issuance cap is respected. What would change my view Three tests matter more than another rally. First, establish the custody controls: verify token transfer restrictions and the signer or custody arrangement, document the emissions reserve permissions, and inspect the proxy administrator and token manager. Second, reconcile the original mint, every deployed chain’s synchronized supply and matched bridge messages; identify permanent burn receipts and connect the actual spending to the issuer’s funding source. Third, show retention of capital and sustained non-incentivized user demand, ideally through matched venue activity, net staking flows, real spot depth and fee benefits claimed by independently attributed users. Research checkpoints, not trading signalsWindowEvidence that would matterDec 11–17, 2026Gate post-campaign turnover, spreads and independent venue demandWeekly buyback updatesActual purchases, burn transaction receipts, global supply changeDec 31, 2026Claimed supply and allocation of unclaimed tokensJan 2027Post-launch user retention, unstaking and recurring fee economicsBy Apr 30, 2027Demand persistence after the latest permitted repurchase endpointNov 30, 2027Stated investor cliff; evidence of enforceable restrictions and actual transfers An unexplained transfer from the 500M address, an unreconciled mint, a proxy upgrade or a reserve release would warrant reassessment. So would an independently verified sustained rise in organic trading volume and fee generation alongside deeper executable spot markets. No precise support level or portfolio hedge can resolve these structural questions; short-history correlations, hypothetical scenarios and isolated historical books are inadequate substitutes. Scarcity must survive the incentives My conclusion is conditional. The project has the beginnings of an economic argument for holding XTEN, and its reported staking emissions are modest relative to the original issuance. Yet the durability of independent demand, global cap enforcement and permanent burns has not been demonstrated. The most important outstanding custody question is now sharper, not smaller: a half-billion-token balance can be located, but the mechanism that enforces its published restrictions remains unverified. I would classify XTEN as an event-driven special situation that merits continued investigation rather than a proven scarce digital asset. This is not an allegation that insiders will break their commitments. It is a distinction between a commitment and the evidence of how it is enforced. The real test of Extended’s token will come when customers want to hold it for the business it supports, not because someone else is paying them to trade it. Sources and methodologyThe evidence is historical and scoped to observations available through December 10, 2026. Dates are UTC unless otherwise stated. Direct observations are attributed to the data provider; issuer disclosures and third-party accounts are reported rather than treated as independently established facts. Provider home pages are offered where the exact original article URL is not available; they are not substitute citations for an individual dated report. GeckoTerminal / CoinGecko on-chain data. GeckoTerminal — December 10 holder, trader, token metadata and pool observations; Arc holder timestamp 13:37:12 UTC; Arbitrum 13:37:19 UTC; Ethereum 13:19:27 UTC. Arc top-holder labels were null. Returned top-trader window start unspecified; selected rather than representative cohort. Base results unavailable. Blockscout and EVM explorer records. Blockscout — indexed chain deployment records and local supply, December 10; principal Arc custody address classification, balance-update block 35,444,588. Exact transaction and address links appear in the text. Original mint, synchronized multi-chain accounting, transfer controls and full manager inspection remain unestablished. Independent launch-period Arc forensic account. Japanese-language investigation — reported mint, allocations, wallet roles, transfer categories and administrative controls; includes a referral link. Deployment date and net bridge arithmetic conflict with other evidence. Governance allegations and original mint not independently reproduced. Extended issuer disclosures. Extended — October 22 migration announcement; revised November 28 whitepaper; November 30 spot launch; published contracts, staking emissions, fee and vault utility and December 9 buyback disclosures. Specific archived document URLs are not available in this article’s evidence record. Contract identity is linked in the text. Issuer claims are not independent audits. CoinMarketCap market and supply observations. CoinMarketCap, Extended (ID 42688) — direct quote, supply and returns December 10, 13:39:57 UTC; BTC/ETH observations around 13:40 UTC. Historical maximum not reconciled across instruments. Codex Scan. December 10 Arc token snapshot and earlier unsynchronized chain balances; exact observation time and source-page URL not preserved. Gross swaps are not net wallet or capital flows. Tokenomist. Reported unlocked supply of 328.59M, including 28.59M ecosystem tokens; original page URL and exact snapshot time not preserved. Unlocked supply is not the same as circulating supply. The Defiant. The Defiant — December 10 reporting on repurchase discretion, participation limit and deadline. Exact article URL not preserved; issuer terms remain reported. DefiLlama. DefiLlama — Extended and Extended Spot TVL, volumes, gross fees, protocol open interest and comparison venues; selected dates and different rolling snapshots as labeled. Gross fees do not establish earnings or holder value capture. Reported funding rounds and product scope are contextual issuer/aggregator descriptions, not audited financials. CoinGecko market reference. CoinGecko — asset ID extended-2; daily USD observations for XTEN, BTC and ETH at 00:00 UTC Nov 30–Dec 10; later partial-day quotes excluded from the ten-return calculations. Sample standard deviation of daily log returns × √365; correlation and covariance-based beta from the same sample; relative performance from price ratios. The initial observation precedes native spot launch. Macro and sentiment records. December 9 Federal Reserve rate decision, contemporaneous Reuters market reporting and December 10 crypto Fear & Greed reading (5/100), also reported by Fin-Data. Exact article links not preserved. CoinPaprika global observation December 10 around 13:35 UTC: $1.836T capitalization, −1.65% daily, $111.79B turnover and 53.05% BTC dominance. Massive and other price references. Massive — ten BTC/USD daily candles Nov 30–Dec 9, UTC; requested XTEN/USD series empty. Coinbase historical price snapshot and CoinMarketCap earlier extreme remain unreconciled with spot launch history. 0xArchive Hyperliquid market data. 0xArchive — ten daily XTEN perpetual candles and aggregate OI observations Nov 30–Dec 9; 24 hourly funding observations Dec 9; twenty levels each side of the book at 23:59:55.500 UTC Dec 9. Exact series shown above. No current-day historical series used. One-sided USD OI not directly comparable to other definitions. Liquid / Co-Invest positioning. Liquid — XTEN mark, reported OI, funding, volume, and position cohort breakdown on December 10, size-cohort timestamp 13:26:49 UTC. Profitable and losing trader classifications are proprietary and not an independently audited measure. CoinGlass and Blockmetric. CoinGlass — December 9, 22:34 UTC spot venue snapshot; other derivatives observations differ by coverage and time. Blockmetric December 10 snapshot reported rising price/OI, positive funding and negative taker CVD, but underlying synchronized series were not established. Gate campaign disclosure. Gate — reported December 2–10 XTEN reward campaign with turnover eligibility; exact announcement URL not preserved. No post-event data available at the evidence cutoff. Method note: Calculators are scenario arithmetic, not forecasts. All supply-based valuations are unverified. Selected wallet cohorts and order-book snapshots are nonrepresentative. No claim of a global historical spot price maximum, audited profit, misconduct, or independently verified future vesting is made.Independent Market Notes — Evidence before conviction.",
     "headings": [
@@ -2011,6 +1717,300 @@
     "scriptSha256": [
       "67483ae5e4bf89315cf17a52a4a26ca0038f6f30b22ef70d160facffd703b687"
     ]
+  },
+  "gamestop-bitcoin-exit-loss-claims": {
+    "text": "Bitcoin · Investigative analysis · BTC, GMEWhich GameStop Bitcoin Loss Number Holds Up?GameStop's filings support a pre-tax loss near $150 million on its bitcoin position. They do not support $300 million, and the $81 million and $20.8 million figures answer narrower questions.By Bret Tousignant, Lead Quant Researcher · December 9, 2026Filings dated December 8, 2026 and earlier; bitcoin price snapshot 19:07 UTC, December 9, 2026. Research status: conditional. GameStop sold or settled all of its bitcoin in the quarter ended October 31, 2026, and the headlines gave five different loss figures within a day. Reconstructed from the company's own filings, the pre-tax loss on the position is about $150 million, roughly 30% of the $500 million paid. That number is my calculation, not a figure GameStop reports, and it rests on one assumption about premiums that the filings do not fully settle. What the filing reports In its Form 10-Q filed December 8, GameStop reports that it bought 4,710 bitcoin in fiscal 2025 for $500 million, an average of about $106,157 per coin. In the third quarter it sold approximately 3,858.0 bitcoin for $328.7 million in cash, delivered approximately 863.598 bitcoin to settle covered call options, and delivered about 10.950 and received about 23.545 bitcoin in option rollovers. It held no bitcoin or related receivables at October 31. The filing gives no sale dates, no individual prices, and no reason for the sale. Dividing proceeds by coins gives an implied average of about $85,200, which is 19.7% below average cost. That is a calculation by the press and by me, not a reported price, and it covers only the coins sold for cash. Five numbers, five questions Headline figures and what each one measuresFigureWhere it appearedWhat it measuresVerdict $300M+ lossA viral social post, as described by investingLive; I did not locate the original postAppears to treat sale proceeds as the lossNot supported by any filing line About $81MLookonchain, as quoted by Base Camp; CoinDesk gives the inputs3,858 coins at average cost ($409.6M) minus $328.7M proceedsCorrect arithmetic, partial scope: excludes the 864 coins settled through options $20.8Mcrypto.newsNine-month fiscal 2026 gain of $32.8M on digital assets minus $53.6M covered-call lossCorrect arithmetic, wrong window: starts after the $131.6M loss booked in fiscal 2025 $148M to $153MKuCoin citing Odaily; Bitcoin Treasuries, as quoted by Base CampWhole-position loss including optionsConsistent with the rebuild below, which is a derived figure About $150M, 30%BlockWest, citing CryptoSlateFiscal 2025 plus nine-month fiscal 2026 loss linesMatches the rebuild, with the caveats below Rebuilding the whole-position loss Two filings cover the full life of the position. The fiscal 2025 Form 10-K reports a $131.6 million loss on digital assets and related receivables. That figure checks against the balance sheet: $500.0 million cost minus the $368.4 million carrying value at January 31, 2026 is $131.6 million. The 10-K also reports a roughly $2.3 million unrealized gain on the covered calls. The December 8 earnings release reports a $32.8 million nine-month gain on digital assets and a $53.6 million covered-call loss. The quarterly pieces are internally consistent: the 10-Qs show a $1.1 million gain in the first quarter, a $75.0 million loss in the second, and $106.7 million gain in the third, which sum to $32.8 million. Pre-tax reconstruction, $ millions (calculated from filings)LineFiscal 2025Nine months, fiscal 2026Total Digital assets and related receivables−131.6+32.8−98.8 Covered calls+2.3−53.6−51.3 Combined−129.3−20.8−150.1 A cash-flow cross-check lands nearby. Paying $500.0 million, receiving $328.7 million from sales and $18.2 million in written-option proceeds gives −$153.1 million. The two methods differ by about $3 million, which is small against the $150 million result but not nothing. The cash view omits any fiscal 2025 premiums and anything paid for the 864 delivered coins, and I did not retrieve the fiscal 2025 cash-flow line. The \"gain\" in the headline filing line is real, but it is a recovery from a written-down base. A $32.8 million nine-month gain sits on top of a $131.6 million loss that preceded it. Do the coins add up? Almost. Sales plus option deliveries plus net rollover movement equal 4,709.003 bitcoin, against 4,709 bitcoin pledged to Coinbase Credit. The rollovers matter: without them, sales and deliveries total 4,721.598, more than was pledged, because GameStop received more coins back in rollovers than it delivered. One further bitcoin was held outside the pledge at January 31 and August 1 and is gone by October 31. The filing does not say whether it is inside the 3,858.0 figure. At roughly $85,000 per coin, that gap is immaterial to the dollar result but is an open reconciliation item. What the evidence does not establish The consideration, if any, for the 863.598 bitcoin delivered on calls. The filing calls the deliveries noncash and does not say what Coinbase paid or how it was netted.Sale dates and prices. The $85,200 figure averages an unknown path, and the 10-Q does not say which coins went where.Why GameStop sold. The filing gives no reason, so forced selling, a rule-based exit, and a discretionary decision remain untested.After-tax or opportunity-cost results. Every figure here is pre-tax and ignores what the cash earned or could have earned. For context, CoinMarketCap showed bitcoin at $49,747 at 19:07 UTC on December 9. At that price, 4,710 coins would be worth about $234 million, or about $266 million below cost. That is a hypothetical, from one price provider, and says nothing about whether the timing of the sale was skill, luck, or constraint. What would change my conclusion I would revise the $150 million figure if GameStop's next annual report or an amended filing breaks out consideration for the delivered coins, shows that fiscal 2025 premiums sit outside the $2.3 million call line, or restates either loss line. A different treatment of the unpledged bitcoin would move the result by about $0.1 million, not the conclusion. The bounded finding The $300 million figure fails. The roughly 20% below-cost headline is true for the coins sold, and the $81 million and $20.8 million figures are accurate answers to narrower questions than \"how much did GameStop lose?\" The SEC filings support a pre-tax loss near $150 million, or about 30% of cost, on the whole position. I treat that as a well-supported derived estimate rather than a reported result. Sources and method GameStop Form 10-Q, quarter ended October 31, 2026, sec.gov, filed December 8, 2026. Read in extracted excerpts on December 9, 2026, not as a complete document.GameStop earnings release (Exhibit 99.1 to the December 8 Form 8-K), sec.gov. Read in full; source of the statements of operations and cash flows.GameStop Form 10-K for fiscal 2025 and Form 10-Qs for the quarters ended May 2 and August 1, 2026, read in extracted excerpts.Press figures as linked in the table. They are reported claims, not primary records.Bitcoin price: CoinMarketCap, single provider, 19:07 UTC, December 9, 2026. Not an executable price.Method: arithmetic from the filings' printed figures, with average cost of $500.0 million ÷ 4,710 coins. The script and output are kept with the research notes. The SEC site was not reachable directly from the research environment, so filing text came through a web-extraction service, not a raw EDGAR download. Independent Market Notes publishes independent research and historical analysis. This article is not investment, legal or tax advice. Figures are dated snapshots, not live quotes.Methodology and editorial standards",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Which GameStop Bitcoin Loss Number Holds Up?"
+      },
+      {
+        "tag": "h2",
+        "text": "What the filing reports"
+      },
+      {
+        "tag": "h2",
+        "text": "Five numbers, five questions"
+      },
+      {
+        "tag": "h2",
+        "text": "Rebuilding the whole-position loss"
+      },
+      {
+        "tag": "h2",
+        "text": "Do the coins add up?"
+      },
+      {
+        "tag": "h2",
+        "text": "What the evidence does not establish"
+      },
+      {
+        "tag": "h2",
+        "text": "What would change my conclusion"
+      },
+      {
+        "tag": "h2",
+        "text": "The bounded finding"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources and method"
+      }
+    ],
+    "links": [
+      {
+        "href": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000075/gme-20261031.htm",
+        "text": "Form 10-Q filed December 8"
+      },
+      {
+        "href": "https://investinglive.com/cryptocurrency/gamestop-dumps-bitcoin-about-20-below-cost-but-the-viral-300m-loss-claim-is-wrong/",
+        "text": "investingLive"
+      },
+      {
+        "href": "https://basecamp.markets/gamestop-sells-bitcoin/",
+        "text": "Base Camp"
+      },
+      {
+        "href": "https://www.coindesk.com/business/2026/12/08/gamestop-exits-all-of-its-bitcoin-position-at-nearly-20-below-purchase-price",
+        "text": "CoinDesk"
+      },
+      {
+        "href": "https://crypto.news/gamestop-exits-bitcoin-holdings-328-million-sale/",
+        "text": "crypto.news"
+      },
+      {
+        "href": "https://www.kucoin.com/news/flash/gamestop-reports-over-148m-loss-in-bitcoin-investment-and-options-trading",
+        "text": "KuCoin"
+      },
+      {
+        "href": "https://blockwest.co/gamestop-liquidates-entire-bitcoin-position-realizing-150-million-loss/",
+        "text": "BlockWest"
+      },
+      {
+        "href": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000013/gme-20260131.htm",
+        "text": "fiscal 2025 Form 10-K"
+      },
+      {
+        "href": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000074/a991-fy26q3earningsrelease.htm",
+        "text": "December 8 earnings release"
+      },
+      {
+        "href": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000075/gme-20261031.htm",
+        "text": "sec.gov"
+      },
+      {
+        "href": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000074/a991-fy26q3earningsrelease.htm",
+        "text": "sec.gov"
+      },
+      {
+        "href": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000013/gme-20260131.htm",
+        "text": "Form 10-K for fiscal 2025"
+      },
+      {
+        "href": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000025/gme-20260502.htm",
+        "text": "May 2"
+      },
+      {
+        "href": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000055/gme-20260801.htm",
+        "text": "August 1, 2026"
+      },
+      {
+        "href": "https://coinmarketcap.com/currencies/bitcoin/",
+        "text": "CoinMarketCap"
+      },
+      {
+        "href": "../methodology/",
+        "text": "Methodology and editorial standards"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Bitcoin · Investigative analysis · BTC, GME"
+      },
+      {
+        "tag": "p",
+        "text": "GameStop's filings support a pre-tax loss near $150 million on its bitcoin position. They do not support $300 million, and the $81 million and $20.8 million figures answer narrower questions."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher · December 9, 2026"
+      },
+      {
+        "tag": "p",
+        "text": "Filings dated December 8, 2026 and earlier; bitcoin price snapshot 19:07 UTC, December 9, 2026. Research status: conditional."
+      },
+      {
+        "tag": "p",
+        "text": "GameStop sold or settled all of its bitcoin in the quarter ended October 31, 2026, and the headlines gave five different loss figures within a day. Reconstructed from the company's own filings, the pre-tax loss on the position is about $150 million, roughly 30% of the $500 million paid. That number is my calculation, not a figure GameStop reports, and it rests on one assumption about premiums that the filings do not fully settle."
+      },
+      {
+        "tag": "p",
+        "text": "In its Form 10-Q filed December 8, GameStop reports that it bought 4,710 bitcoin in fiscal 2025 for $500 million, an average of about $106,157 per coin. In the third quarter it sold approximately 3,858.0 bitcoin for $328.7 million in cash, delivered approximately 863.598 bitcoin to settle covered call options, and delivered about 10.950 and received about 23.545 bitcoin in option rollovers. It held no bitcoin or related receivables at October 31. The filing gives no sale dates, no individual prices, and no reason for the sale."
+      },
+      {
+        "tag": "p",
+        "text": "Dividing proceeds by coins gives an implied average of about $85,200, which is 19.7% below average cost. That is a calculation by the press and by me, not a reported price, and it covers only the coins sold for cash."
+      },
+      {
+        "tag": "caption",
+        "text": "Headline figures and what each one measures"
+      },
+      {
+        "tag": "p",
+        "text": "Two filings cover the full life of the position. The fiscal 2025 Form 10-K reports a $131.6 million loss on digital assets and related receivables. That figure checks against the balance sheet: $500.0 million cost minus the $368.4 million carrying value at January 31, 2026 is $131.6 million. The 10-K also reports a roughly $2.3 million unrealized gain on the covered calls. The December 8 earnings release reports a $32.8 million nine-month gain on digital assets and a $53.6 million covered-call loss. The quarterly pieces are internally consistent: the 10-Qs show a $1.1 million gain in the first quarter, a $75.0 million loss in the second, and $106.7 million gain in the third, which sum to $32.8 million."
+      },
+      {
+        "tag": "caption",
+        "text": "Pre-tax reconstruction, $ millions (calculated from filings)"
+      },
+      {
+        "tag": "p",
+        "text": "A cash-flow cross-check lands nearby. Paying $500.0 million, receiving $328.7 million from sales and $18.2 million in written-option proceeds gives −$153.1 million. The two methods differ by about $3 million, which is small against the $150 million result but not nothing. The cash view omits any fiscal 2025 premiums and anything paid for the 864 delivered coins, and I did not retrieve the fiscal 2025 cash-flow line."
+      },
+      {
+        "tag": "p",
+        "text": "The \"gain\" in the headline filing line is real, but it is a recovery from a written-down base. A $32.8 million nine-month gain sits on top of a $131.6 million loss that preceded it."
+      },
+      {
+        "tag": "p",
+        "text": "Almost. Sales plus option deliveries plus net rollover movement equal 4,709.003 bitcoin, against 4,709 bitcoin pledged to Coinbase Credit. The rollovers matter: without them, sales and deliveries total 4,721.598, more than was pledged, because GameStop received more coins back in rollovers than it delivered. One further bitcoin was held outside the pledge at January 31 and August 1 and is gone by October 31. The filing does not say whether it is inside the 3,858.0 figure. At roughly $85,000 per coin, that gap is immaterial to the dollar result but is an open reconciliation item."
+      },
+      {
+        "tag": "li",
+        "text": "The consideration, if any, for the 863.598 bitcoin delivered on calls. The filing calls the deliveries noncash and does not say what Coinbase paid or how it was netted."
+      },
+      {
+        "tag": "li",
+        "text": "Sale dates and prices. The $85,200 figure averages an unknown path, and the 10-Q does not say which coins went where."
+      },
+      {
+        "tag": "li",
+        "text": "Why GameStop sold. The filing gives no reason, so forced selling, a rule-based exit, and a discretionary decision remain untested."
+      },
+      {
+        "tag": "li",
+        "text": "After-tax or opportunity-cost results. Every figure here is pre-tax and ignores what the cash earned or could have earned."
+      },
+      {
+        "tag": "p",
+        "text": "For context, CoinMarketCap showed bitcoin at $49,747 at 19:07 UTC on December 9. At that price, 4,710 coins would be worth about $234 million, or about $266 million below cost. That is a hypothetical, from one price provider, and says nothing about whether the timing of the sale was skill, luck, or constraint."
+      },
+      {
+        "tag": "p",
+        "text": "I would revise the $150 million figure if GameStop's next annual report or an amended filing breaks out consideration for the delivered coins, shows that fiscal 2025 premiums sit outside the $2.3 million call line, or restates either loss line. A different treatment of the unpledged bitcoin would move the result by about $0.1 million, not the conclusion."
+      },
+      {
+        "tag": "p",
+        "text": "The $300 million figure fails. The roughly 20% below-cost headline is true for the coins sold, and the $81 million and $20.8 million figures are accurate answers to narrower questions than \"how much did GameStop lose?\" The SEC filings support a pre-tax loss near $150 million, or about 30% of cost, on the whole position. I treat that as a well-supported derived estimate rather than a reported result."
+      },
+      {
+        "tag": "li",
+        "text": "GameStop Form 10-Q, quarter ended October 31, 2026, sec.gov, filed December 8, 2026. Read in extracted excerpts on December 9, 2026, not as a complete document."
+      },
+      {
+        "tag": "li",
+        "text": "GameStop earnings release (Exhibit 99.1 to the December 8 Form 8-K), sec.gov. Read in full; source of the statements of operations and cash flows."
+      },
+      {
+        "tag": "li",
+        "text": "GameStop Form 10-K for fiscal 2025 and Form 10-Qs for the quarters ended May 2 and August 1, 2026, read in extracted excerpts."
+      },
+      {
+        "tag": "li",
+        "text": "Press figures as linked in the table. They are reported claims, not primary records."
+      },
+      {
+        "tag": "li",
+        "text": "Bitcoin price: CoinMarketCap, single provider, 19:07 UTC, December 9, 2026. Not an executable price."
+      },
+      {
+        "tag": "li",
+        "text": "Method: arithmetic from the filings' printed figures, with average cost of $500.0 million ÷ 4,710 coins. The script and output are kept with the research notes. The SEC site was not reachable directly from the research environment, so filing text came through a web-extraction service, not a raw EDGAR download."
+      },
+      {
+        "tag": "p",
+        "text": "Independent Market Notes publishes independent research and historical analysis. This article is not investment, legal or tax advice. Figures are dated snapshots, not live quotes."
+      },
+      {
+        "tag": "p",
+        "text": "Methodology and editorial standards"
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Figure",
+          "Where it appeared",
+          "What it measures",
+          "Verdict"
+        ],
+        [
+          "$300M+ loss",
+          "A viral social post, as described by investingLive; I did not locate the original post",
+          "Appears to treat sale proceeds as the loss",
+          "Not supported by any filing line"
+        ],
+        [
+          "About $81M",
+          "Lookonchain, as quoted by Base Camp; CoinDesk gives the inputs",
+          "3,858 coins at average cost ($409.6M) minus $328.7M proceeds",
+          "Correct arithmetic, partial scope: excludes the 864 coins settled through options"
+        ],
+        [
+          "$20.8M",
+          "crypto.news",
+          "Nine-month fiscal 2026 gain of $32.8M on digital assets minus $53.6M covered-call loss",
+          "Correct arithmetic, wrong window: starts after the $131.6M loss booked in fiscal 2025"
+        ],
+        [
+          "$148M to $153M",
+          "KuCoin citing Odaily; Bitcoin Treasuries, as quoted by Base Camp",
+          "Whole-position loss including options",
+          "Consistent with the rebuild below, which is a derived figure"
+        ],
+        [
+          "About $150M, 30%",
+          "BlockWest, citing CryptoSlate",
+          "Fiscal 2025 plus nine-month fiscal 2026 loss lines",
+          "Matches the rebuild, with the caveats below"
+        ]
+      ],
+      [
+        [
+          "Line",
+          "Fiscal 2025",
+          "Nine months, fiscal 2026",
+          "Total"
+        ],
+        [
+          "Digital assets and related receivables",
+          "−131.6",
+          "+32.8",
+          "−98.8"
+        ],
+        [
+          "Covered calls",
+          "+2.3",
+          "−53.6",
+          "−51.3"
+        ],
+        [
+          "Combined",
+          "−129.3",
+          "−20.8",
+          "−150.1"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 0,
+    "svgSha256": [],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 0,
+    "scriptSha256": []
   },
   "ai-power-demand-bitcoin-miners": {
     "text": "Market structure · Investigative analysis · BTCBitcoin Miners Are Becoming AI Companies. Is Bitcoin Losing Its Miners?Mining revenue has collapsed while network hashrate has risen. The battle for electricity is real, but corporate exits do not establish a global mining retreat.By Bret Tousignant, Lead Quant Researcher · December 9, 2026 Bitcoin mining is confronting an uncomfortable paradox. The companies that built their businesses around securing the network are increasingly interested in selling computing infrastructure to artificial intelligence customers. Yet the network itself is still hashing at close to one zettahash per second. What stands out to me is the divergence. Between September 8 and December 6, 2026, reported network hashrate rose 13.3%, while subsidy-only hashprice fell 50.3%. Meanwhile, five publicly listed miners reportedly produced 47% less bitcoin through mid-October than in the comparable 2025 period. Those numbers describe a changing industry, but they do not tell us how much mining AI has displaced. To answer that question, I think we need to follow the megawatts rather than the corporate headlines. Two businesses competing for the same infrastructure A mining facility and an AI data center both need electricity, grid connections and cooling. They do not necessarily need the same buildings, hardware, reliability guarantees or network connectivity. A mining site may be valuable to an AI operator without being ready to host AI workloads. The economic pressure is plausible. A Dallas Fed working paper, revised October 9, 2026, models data center demand as raising US wholesale electricity prices by 6.9% across 23 markets in 2025, with a 15% effect in northern Virginia. These are modeled effects of data centers generally, not AI alone, and not observed increases in miners’ electricity bills. Contracts and hedges can change how much wholesale price pressure reaches individual operators. There are two different mechanisms here. An outside customer can compete for scarce power or a grid connection. Alternatively, a miner can voluntarily redirect power it already controls toward a more attractive business. Both involve opportunity cost, but only the first necessarily involves direct competition with an external bidder. The mining revenue squeeze Bitcoin traded at $49,814 at 14:34 UTC on December 9, according to CoinMarketCap. The reported decline was 33.1% over 30 days and 44.8% over a year. A lower bitcoin price directly reduces the dollar value of mining rewards, even if electricity costs never change. Reported evidence, December 2026 investigationMeasureValuePeriod and source Daily network hashrate881.3 → 998.6 EH/sSept. 8–Dec. 6; Blockchainreporter, citing mempool.spaceSubsidy-only hashprice$40.39 → $20.08 per PH/s/daySame dates and reportDifficulty adjustments−9.13%, +7.61%Nov. 14 and 27; same reportFive listed miners’ output−47%Through mid-Oct. vs. 2025; MarketMinute, citing CryptoQuantIREN fiscal Q3 production402 vs. 2,039 BTC2026 vs. prior year; Blockhead, citing company resultsMarathon Q3 sales vs. production17,488 vs. 2,247 BTC2026; same Blockhead report Hashrate — September 8: 100Hashrate — December 6: 113.3Hashprice — September 8: 100Hashprice — December 6: 49.7Two reported endpoints, indexed to September 8 = 100. Bars share a zero baseline. No intervening observations are implied. Calculated from the Blockchainreporter figures above. Hashprice is expected daily mining revenue per unit of computing power. At a fixed difficulty, the expected subsidy revenue depends on the bitcoin price and block reward. Over difficulty-adjusted equilibrium periods, more competing hashrate generally means less revenue per unit of hashrate, all else equal. Transaction fees add another variable to total revenue. That relationship matters because hashrate and hashprice are not independent signals. Rising hashrate can itself contribute to falling hashprice. Their divergence is not a clean experiment that isolates electricity competition. What a megawatt earns is not what it keeps Reports in MarketMinute and CoinDesk put AI hosting revenue at roughly three times mining revenue per megawatt, with conversion costs of $8 million to $15 million per megawatt. These are reported estimates, not comparable audited project returns. More than $70 billion in reported AI and high-performance computing deals also mixes announced, contracted and conditional amounts. Revenue is not profit. The conversion investment, financing costs, utilization, operating expenses, contract duration and customer credit risk determine whether a project actually creates value. A headline contract value does not tell me how many megawatts are energized today. Mining economics can be illustrated more directly. At a subsidy-only hashprice of $20.08 per PH/s/day, a hypothetical fleet using 20 joules per terahash and a power usage effectiveness (PUE) of 1.05 consumes 504 kWh per PH/s each day. Its electricity-only break-even price is approximately 3.98 cents per kWh. At five cents, the daily contribution after electricity is negative $5.12 per PH/s, before all other costs. Explore electricity-only mining economicsHypothetical scenario, not a live quote or a company forecast. PUE includes facility overhead. Fees, capital costs, maintenance and other expenses are excluded.Hashprice ($/PH/s/day)ASIC efficiency (J/TH)PUE (at least 1)Electricity price ($/kWh)Break-even: 3.98¢/kWh. Daily contribution: −$5.12 per PH/s.Interactive updates require JavaScript. The default scenario and formulas remain available.Daily energy = 24 × efficiency × PUE. Break-even = hashprice ÷ daily energy. Contribution = hashprice − daily energy × electricity price. Follow the megawatts, not just the bitcoin IREN’s reported quarterly production fell 80.3%, while Marathon sold about 7.8 times the bitcoin it mined in its reported third quarter. Blockhead describes Core Scientific and IREN shifting toward AI. MarketMinute reports that IREN expects its mining exit to be substantially complete by the end of December. These figures indicate corporate change, not a measurement of global mining capacity or proof of the reason for every treasury sale. Bitcoin output is not the same as installed hashrate. A company can produce fewer coins because its share of network computing power declines, even if its own machines continue operating. To establish displacement, I would want site-level records of operational EH/s, energized mining megawatts, retired mining capacity and activated AI capacity. Announced AI megawatts should be tracked separately from operational ones. Where did the computing power go? The network’s reported 13.3% increase does not disprove AI displacement. Without the AI pivot, hashrate might have grown faster. Nor does the increase prove that used machines moved from listed miners to private operators. MarketMinute reports such purchases without a named source; its underlying industry reporting includes a business with mining and hosting interests. I regard the migration claim as a hypothesis. Other explanations deserve equal attention: more efficient ASICs, expansion by unrelated operators, geographic redistribution and ordinary capital reallocation. The reported network hashrate was roughly flat over the 30 days to December 6, but short windows can conceal changes in ownership and regional capacity. The measurements do not agree The October 2025 peak appears as roughly 1,150 EH/s in MarketMinute, 1,160 EH/s in CoinDesk and 1,305.7 EH/s in Blockchainreporter’s cited daily series. The latter implies a 23.5% decline to December 6, 2026. Other reported drawdowns, including 6.5% and 15%, cannot be reconciled without matching dates and averaging conventions. Early December hashprice also ranges from $20.08 to about $26 across Blockchainreporter and Bitcoin Magazine’s reported trackers. Whether the other series include transaction fees remains unconfirmed. I use matched endpoints from one report for the percentage calculations rather than combining incompatible series. The network and corporate figures rely on secondary reporting, and the price is a single-provider snapshot. No causal test establishes how much of the change is attributable to AI. What would change my conclusion? I would give the power-competition explanation more weight if comparable mining sites exposed to nearby data center expansion showed higher renewal prices, reduced energized capacity or slower expansion than otherwise similar sites. The comparison would need to account for bitcoin price, difficulty, ASIC efficiency, contract terms and regional power conditions. The rival profitability explanation would gain support if capacity changes tracked lagged mining economics across regions regardless of local AI demand. A recovery in mining revenue without a corresponding capacity recovery would warrant further investigation, but would not by itself establish AI as the cause. There is also a security question. A stable aggregate hashrate can coexist with changing geographic, operator or mining-pool concentration. Those are separate dimensions of network risk. The current evidence does not measure them, and I would not infer decentralization or security deterioration from corporate exits alone. The battle for Bitcoin’s megawatts My conclusion is narrower than the popular narrative. The reported corporate pivots support a shift in the allocation of mining infrastructure, and data center demand provides a plausible source of power competition. Falling bitcoin prices and rising competition for block rewards already explain substantial pressure on mining revenue. The available evidence cannot isolate the incremental effect of AI on global mining capacity. The distinction matters. Bitcoin can lose familiar mining companies without losing the same amount of computing power. It can also retain a formidable hashrate while losing growth it otherwise would have achieved. Until we can measure those missing megawatts, I would treat the AI displacement story as a credible hypothesis rather than an established network-wide outcome. Independent Market Notes publishes independent research and historical analysis. This article is not investment, legal or tax advice. Figures are dated snapshots, not live quotes.Methodology and editorial standards",
