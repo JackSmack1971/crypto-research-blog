@@ -9,7 +9,7 @@
 
 | WP | Title | Status | Done / Total | Gate run | Branch | Commit(s) | Owner sign-off |
 |---|---|---|---|---|---|---|---|
-| [WP-0](#wp-0-preflight-baseline-capture--repo-sync) | Preflight, Baseline Capture & Repo Sync | [!] paused for owner | 17 / 18 | report: 5 PASS / 6 FAIL / 5 SKIP | imn/wp-0-preflight | @@WP0@@ | needed (Q1) |
+| [WP-0](#wp-0-preflight-baseline-capture--repo-sync) | Preflight, Baseline Capture & Repo Sync | [!] paused for owner | 17 / 18 | report: 5 PASS / 6 FAIL / 5 SKIP | imn/wp-0-preflight | 46cbdf7 | needed (Q1) |
 | [WP-1](#wp-1-live-site-hygiene--trust-fixes) | Live Site Hygiene & Trust Fixes | [ ] not started | 0 / 24 | — | — | — | — |
 | [WP-2](#wp-2-unified-design-system--shared-stylesheet) | Unified Design System & Shared Stylesheet | [ ] not started | 0 / 16 | — | — | — | — |
 | [WP-3](#wp-3-standardized-data-visualization--chart-color-system) | Standardized Data Visualization & Chart Color System | [ ] not started | 0 / 24 | — | — | — | — |
@@ -217,41 +217,41 @@ Order follows dependency and ROI: hygiene (cheap, high trust) → shared design 
 
 **Checklist** (18 items)
 - [x] **WP0-01** Read AGENTS.md and CLAUDE.md fully; conflicts with this roadmap logged in §4\
-  Evidence: §4.1–4.2 record the conflicts and which authority applies · Commit: @@WP0@@
+  Evidence: §4.1–4.2 record the conflicts and which authority applies · Commit: 46cbdf7
 - [x] **WP0-02** Tree clean and on main; no foreign uncommitted work disturbed\
-  Evidence: `git status --short` empty; `git switch main` exit 0 (evidence/wp0-notes.md, Repo state) · Commit: @@WP0@@
+  Evidence: `git status --short` empty; `git switch main` exit 0 (evidence/wp0-notes.md, Repo state) · Commit: 46cbdf7
 - [x] **WP0-03** `git pull --ff-only` done; HEAD recorded (expected ≥ d30f722)\
-  Evidence: `git pull --ff-only` exit 0, 042d9a0→3c91b7e; d30f722 is an ancestor · Commit: @@WP0@@
+  Evidence: `git pull --ff-only` exit 0, 042d9a0→3c91b7e; d30f722 is an ancestor · Commit: 46cbdf7
 - [x] **WP0-04** Catalog count verified (expected 97); if different, §2 updated in place\
-  Evidence: catalog length 97; §2 counts unchanged · Commit: @@WP0@@
+  Evidence: catalog length 97; §2 counts unchanged · Commit: 46cbdf7
 - [x] **WP0-05** Live sitemap re-scanned; catalog vs live slug diff recorded (expected: none)\
-  Evidence: live sitemap 105 URLs; 0 article slugs differ either way (evidence/wp0-notes.md) · Commit: @@WP0@@
+  Evidence: live sitemap 105 URLs; 0 article slugs differ either way (evidence/wp0-notes.md) · Commit: 46cbdf7
 - [x] **WP0-06** Baseline `python3 build.py` exit code recorded\
-  Evidence: `python3 build.py` exit 1 (cp1252 print) · `PYTHONUTF8=1 python3 build.py` exit 0 · Commit: @@WP0@@
+  Evidence: `python3 build.py` exit 1 (cp1252 print) · `PYTHONUTF8=1 python3 build.py` exit 0 · Commit: 46cbdf7
 - [x] **WP0-07** Baseline unittest run: exit code + non-zero test count recorded\
-  Evidence: `PYTHONUTF8=1 python3 -m unittest discover -s tests -p 'test_*.py'` exit 0, Ran 124 tests, OK · Commit: @@WP0@@
+  Evidence: `PYTHONUTF8=1 python3 -m unittest discover -s tests -p 'test_*.py'` exit 0, Ran 124 tests, OK · Commit: 46cbdf7
 - [x] **WP0-08** Pre-existing failures (if any) listed as pre-existing, not fixed silently\
-  Evidence: evidence/wp0-notes.md, Newly discovered (3 items; none fixed) · Commit: @@WP0@@
+  Evidence: evidence/wp0-notes.md, Newly discovered (3 items; none fixed) · Commit: 46cbdf7
 - [x] **WP0-09** `evidence/baseline.json` written with all per-article metrics\
-  Evidence: `python3 tools/imn_quality_gate.py --write-baseline` exit 0 → evidence/baseline.json · Commit: @@WP0@@
+  Evidence: `python3 tools/imn_quality_gate.py --write-baseline` exit 0 → evidence/baseline.json · Commit: 46cbdf7
 - [x] **WP0-10** Baseline sitemap URL list saved (`evidence/sitemap-baseline.txt`)\
-  Evidence: evidence/sitemap-baseline.txt (105 URLs) · Commit: @@WP0@@
+  Evidence: evidence/sitemap-baseline.txt (105 URLs) · Commit: 46cbdf7
 - [x] **WP0-11** SVG data fingerprint saved (`evidence/svg-data-fingerprint.json`)\
-  Evidence: evidence/svg-data-fingerprint.json (117 SVGs; G12 PASS) · Commit: @@WP0@@
+  Evidence: evidence/svg-data-fingerprint.json (117 SVGs; G12 PASS) · Commit: 46cbdf7
 - [x] **WP0-12** Baseline counts reproduced: 97 articles, 75 with ≥1 figure, 22 with none, 14 visible bylines, 7 takeaway-style openers, 0 reading times, 37 articles / 106 paragraphs ≥90 words (differences explained)\
-  Evidence: bylines 14, openers 7, reading times 0, long-paragraph articles 37 match; figures 83/14 and paragraphs 104 differ, explained in evidence/wp0-notes.md · Commit: @@WP0@@
+  Evidence: bylines 14, openers 7, reading times 0, long-paragraph articles 37 match; figures 83/14 and paragraphs 104 differ, explained in evidence/wp0-notes.md · Commit: 46cbdf7
 - [x] **WP0-13** Baseline distinct chart colour count recorded with the counting method (review reported 329; a 3-digit-hex-inclusive recount gave 333)\
-  Evidence: 333 SVG colours (3+6 hex) reproduced; 325 six-digit; 350 with CSS paint (evidence/wp0-notes.md) · Commit: @@WP0@@
+  Evidence: 333 SVG colours (3+6 hex) reproduced; 325 six-digit; 350 with CSS paint (evidence/wp0-notes.md) · Commit: 46cbdf7
 - [x] **WP0-14** `tools/imn_quality_gate.py` created (stdlib only) in report mode; sha256 recorded\
-  Evidence: `sha256sum tools/imn_quality_gate.py` → evidence/gate-hashes.txt; negative test FAIL 3/3, exit 1 · Commit: @@WP0@@
+  Evidence: `sha256sum tools/imn_quality_gate.py` → evidence/gate-hashes.txt; negative test FAIL 3/3, exit 1 · Commit: 46cbdf7
 - [x] **WP0-15** Gate run on baseline; output saved to `evidence/gate-WP-0.txt`\
-  Evidence: `… --mode report --out …/gate-WP-0.txt` exit 0: PASS 5, FAIL 6, SKIP 5 · Commit: @@WP0@@
+  Evidence: `… --mode report --out …/gate-WP-0.txt` exit 0: PASS 5, FAIL 6, SKIP 5 · Commit: 46cbdf7
 - [x] **WP0-16** Optional: local Playwright screenshots of home + the 7 standout articles at 390/768/1440 saved, or marked not_run with reason\
-  Evidence: not_run: optional; browser capture is reproducible from 3c91b7e if WP-2 needs before/after images · Commit: @@WP0@@
+  Evidence: not_run: optional; browser capture is reproducible from 3c91b7e if WP-2 needs before/after images · Commit: 46cbdf7
 - [!] **WP0-17** Two consecutive builds byte-identical (`diff -r`) recorded\
-  Evidence: two builds + `diff -r`: feed.xml `<lastBuildDate>` differs (build.py:1307). Needs owner decision Q1 (§4.2) · Commit: @@WP0@@
+  Evidence: two builds + `diff -r`: feed.xml `<lastBuildDate>` differs (build.py:1307). Needs owner decision Q1 (§4.2) · Commit: 46cbdf7
 - [x] **WP0-18** Master Progress Tracker updated; WP-0 commit hash recorded\
-  Evidence: §0 tracker and run log updated; commit hash recorded · Commit: @@WP0@@
+  Evidence: §0 tracker and run log updated; commit hash recorded · Commit: 46cbdf7
 
 **Verification command / acceptance criteria.**
 ```bash
