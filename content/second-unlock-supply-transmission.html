@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARB’s 92.6 Million Scheduled Unlock Stops at Stage 1</title>
+<meta name="description" content="Arbitrum’s December 16 unlock is scheduled at 92.6 million ARB, but the pre-event public record cannot yet establish release, sale, or absorption.">
+<meta name="author" content="Bret Tousignant">
+<style>
+:root{color-scheme:light;--paper:#faf9f7;--ink:#211b30;--muted:#595364;--line:#d8d2df;--accent:#6c36c9;--teal:#286f71;--ochre:#8a6635}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.66 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}main{max-width:860px;margin:auto;padding:clamp(18px,5vw,56px)}article{min-width:0}header{border-top:5px solid var(--accent);padding-top:1.1rem;margin-bottom:2rem}h1{font-size:clamp(2.05rem,5vw,3.55rem);line-height:1.06;letter-spacing:-.035em;margin:.65rem 0 1rem}h2{font-size:clamp(1.45rem,3vw,1.9rem);line-height:1.2;letter-spacing:-.02em;margin:2.25rem 0 .8rem}p{margin:0 0 1.05rem}.eyebrow,.scope,.byline,.sources,footer,table{font-family:system-ui,sans-serif}.eyebrow{font-size:.78rem;letter-spacing:.11em;text-transform:uppercase;font-weight:750;color:var(--accent)}.dek{font-size:1.2rem;line-height:1.48;color:var(--muted)}.byline{font-size:.92rem;font-weight:650}.scope{font-size:.84rem;color:var(--muted);line-height:1.55}.bottom-line{border-left:4px solid var(--teal);padding:1rem 1.15rem;background:#f1f5f4;margin:1.4rem 0}.boundary{border:1px solid var(--line);border-radius:.35rem;padding:1rem 1.1rem;background:#fff}.sources li{margin:.6rem 0}.revision{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.35rem 0}table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.84rem;line-height:1.45}caption{text-align:left;font-weight:700;margin-bottom:.55rem}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:.55rem .45rem}th{color:var(--muted)}a{color:var(--accent);text-underline-offset:.15em;overflow-wrap:anywhere}a:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}code{font-size:.88em;overflow-wrap:anywhere}footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1.25rem;font-size:.88rem;color:var(--muted)}@media(max-width:520px){body{font-size:17px}main{padding:18px}h1{font-size:2.2rem}table{font-size:.76rem}}
+</style>
+</head>
+<body><main><article>
+<header>
+<p class="eyebrow">Tokenomics · Unlock analysis · ARB</p>
+<h1>ARB’s 92.6 Million Scheduled Unlock Stops at Stage 1</h1>
+<p class="dek">The December 16 schedule is reproducible, but public evidence cannot yet establish release, mobilization, execution, or market absorption for this ARB installment.</p>
+<p class="byline">By Bret Tousignant, Lead Quant Researcher</p>
+<p class="scope">December 4, 2026 · Data as of December 3, 2026, 04:58 UTC · Pre-event snapshot, not a live quote</p>
+</header>
+
+<h2>Bottom line</h2>
+<div class="bottom-line"><p>Arbitrum’s records support a scheduled installment of about 92.6 million ARB on December 16. This snapshot was taken before the event, so the public record reaches only the first step of the proposed five-stage supply-transmission ladder: scheduled. The null was not falsified and cannot be supported or rejected from the pre-event record.</p></div>
+<p>I read this as a useful boundary, not an empty result. A dated calendar entry can be checked before an event, while release, mobilization, execution, and absorption require different evidence after it. That distinction is the point of this case.</p>
+<p>For readers using an unlock calendar, the practical result is a stop rule: do not treat a schedule as evidence of later supply movement.</p>
+
+<h2>The schedule supports stage 1</h2>
+<p>The Arbitrum Foundation says tokens allocated to the Offchain Labs team, future team, advisors, and investors follow a four-year schedule that began on March 16, 2023. After a 25% cliff on March 16, 2024, the remaining 75% unlocks monthly over 36 months. Applying those terms to the stated allocations gives 92,645,833.333 ARB for the December installment. <a href="https://docs.arbitrum.foundation/token-supply">The Foundation’s schedule</a> supplies the inputs; the arithmetic is reproduced in the method below.</p>
+<p>Counting monthly anniversaries after the cliff makes December 16, 2026 the thirty-third installment date: April 2024 is the first, December 2024 the ninth, December 2025 the twenty-first, and December 2026 the thirty-third. The remaining three anniversaries end in March 2027. The exact UTC release time remains unknown.</p>
+<p>This is the first stage of the framework used in the earlier <a href="../monad-scheduled-release-market-absorption/">Monad case review</a>: scheduled supply. That framework is proposed, not validated. Evidence that establishes one step cannot be promoted into a later one.</p>
+<p>The date is less precise than the amount. The Foundation documents a monthly cadence, but the source record does not provide an exact UTC release time for this installment. The frozen test therefore treats December 16 as a full UTC day and reserves December 15–17 as the wider sensitivity window.</p>
+
+<h2>The denominator does not settle circulating supply</h2>
+<p>The limitation matters because Arbitrum’s own records use conflicting supply constructs. The token-supply page estimates circulation from allocations and vesting. The <a href="https://docs.arbitrum.foundation/dao-faqs">DAO FAQ</a> says canonical contract supply represents total circulating supply. The <a href="https://docs.arbitrum.foundation/assets/ArbitrumFoundationBiannualReport2026H1.pdf">Foundation’s first-half report</a> from 2026 describes unlocked supply as including both circulating tokens and the DAO treasury.</p>
+<p>Those definitions are not economically interchangeable. The earlier <a href="../stablecoin-dry-powder-what-supply-measures/">stablecoin supply audit</a> made the same broader point: a supply label does not reveal location, encumbrance, or intent. For this ARB event, the economically circulating share remains unknown.</p>
+
+<h2>Release cannot be observed before the event</h2>
+<p>Stage 2 asks whether scheduled tokens were actually released. At the December 3 cutoff, the selected event was still ahead. A missing release transaction before the event is not evidence of zero release; it is simply too early to run the test.</p>
+<p>The <a href="../token-unlock-price-impact/">unlock explainer</a> separates a calendar from what happens afterward. It also explains why “unlock” should not be treated as a synonym for selling. The current case applies that discipline prospectively: establish the schedule now, then test release only after the complete event window is available.</p>
+
+<h2>Wallet movement would still stop short of execution</h2>
+<p>The mobilized stage requires more than a token becoming transferable. The Foundation publishes a DAO treasury and a vesting-budget address, but the present record does not map this specific installment to a complete set of source and recipient wallets. Even a finalized transfer would show movement between addresses, not beneficial ownership or a sale.</p>
+<p>That distinction is consistent with the earlier explainer on <a href="../token-unlocks-cliff-vesting-versus-linear-vesting/">cliff and linear vesting</a>. Timing can be measured from a schedule; selling pressure cannot be read directly from the schedule itself.</p>
+<p>The execution stage would require venue evidence linking eligible mobilized tokens to executions. A retrievable public spot-book route existed at the cutoff, but it cannot connect a trade to scheduled ARB.</p>
+<p>The absorption stage would require attributable executions aligned with executable depth and measured cost. DexPaprika returned pool-level liquidity and volume summaries, not executable quote curves. Reported liquidity, volume, price changes, and total value locked cannot substitute for an absorption measurement.</p>
+
+<table>
+<caption>Supply-transmission evidence at the pre-event cutoff. Source: frozen issuer records and the stage-sufficiency register; cutoff at 04:58 UTC on December 3, 2026.</caption>
+<thead><tr><th>Stage</th><th>Status</th><th>What the record establishes</th><th>What would be needed next</th></tr></thead>
+<tbody>
+<tr><td>Scheduled</td><td>Supported</td><td>Issuer terms reproduce the dated installment</td><td>Check for an issuer correction</td></tr>
+<tr><td>Released</td><td>Not testable</td><td>The event had not occurred</td><td>A direct release record in the frozen window</td></tr>
+<tr><td>Mobilized</td><td>Not testable</td><td>No complete installment-specific wallet map</td><td>Primary-mapped source and recipient transfers</td></tr>
+<tr><td>Executed</td><td>Not testable</td><td>Public market access is not attribution</td><td>Fills linked to eligible mobilized tokens</td></tr>
+<tr><td>Absorbed</td><td>Not testable</td><td>Summary liquidity is not realized cost</td><td>Attributable fills aligned with executable depth</td></tr>
+</tbody>
+</table>
+
+<h2>The other side</h2>
+<p><strong>Operational routine.</strong> A recurring monthly installment may already be anticipated by recipients and market makers. If so, the scheduled date may add little new information about market behavior.</p>
+<p><strong>Off-chain incompleteness.</strong> Tokens could move through internal or off-chain systems that public chain records cannot identify. The public record could therefore remain incomplete even after the event.</p>
+<p><strong>Attribution failure.</strong> A primary address map and a direct release record could make stages 2 and 3 observable. That would not establish stages 4 or 5, because wallet movement still would not identify an execution or its market cost.</p>
+
+<h2>What the record does not show</h2>
+<div class="boundary">
+<p>The record does not show an exact release time, an economically consistent circulating-supply denominator, a complete recipient map, attributable exchange or decentralized-exchange fills, or realized absorption cost. Proxy administration, derivatives positioning, return response, and beneficial-owner concentration were outside this test.</p>
+<p>The market observations are a pre-event route check, not an event study. The captured book and recent trades are not a continuous event log, and neither can establish what happens on December 16.</p>
+</div>
+
+<h2>What would change my view</h2>
+<div class="revision">
+<p>I would revise the stage-1-only conclusion after a post-event review shows a direct release record in the frozen December 15–17 window. A later stage would require its own evidence: primary-mapped recipients for mobilization, attributable fills for execution, and executable depth plus measured cost for absorption.</p>
+<p>A Foundation correction to the allocations, cadence, or December 16 date would also change the schedule result. If the release route cannot be tied to this installment, the correct endpoint remains unresolved rather than zero.</p>
+</div>
+
+<h2>Sources and method</h2>
+<ol class="sources">
+<li><a href="https://docs.arbitrum.foundation/token-supply">Arbitrum Foundation — Token supply</a>, re-retrieved as exact page bytes December 4, 2026, 01:58 UTC. Allocation and vesting inputs remain reported issuer statements.</li>
+<li><a href="https://docs.arbitrum.foundation/dao-faqs">Arbitrum Foundation — DAO FAQs</a> and <a href="https://docs.arbitrum.foundation/deployment-addresses">deployment addresses</a>, re-retrieved as exact page bytes December 4, 2026, 01:58 UTC.</li>
+<li><a href="https://docs.arbitrum.foundation/assets/ArbitrumFoundationBiannualReport2026H1.pdf">Arbitrum Foundation — 2026 first-half report</a>, retrieved as exact PDF bytes December 4, 2026, 01:58 UTC; used only to compare the issuer’s supply definitions.</li>
+<li>Blockscout — Arbitrum One contract <code>0x912CE59144191C1204E64559FE8253a0e49E6548</code>, observed December 3, 2026, 04:24 UTC; used to confirm contract identity, not an economic supply denominator. A later refresh returned an error.</li>
+<li>Crypto.com Exchange — ARB-USDT public order book and recent trades, observed December 3, 2026, 04:43–04:50 UTC. DexPaprika pool summaries and CoinGecko market context were checked but excluded from later-stage attribution.</li>
+</ol>
+<p><strong>Method.</strong> The scheduled amount is <code>(2.694 billion + 1.753 billion) × 75% ÷ 36</code>. The research froze each ladder stage separately and prohibited a transfer, public trade, price move, reported volume, or pool-liquidity total from standing in for a later stage.</p>
+
+<footer>
+<p><em>Independent Market Notes — Evidence before conviction.</em></p>
+<p><em>Independent Market Notes publishes independent research and historical analysis. It is not investment, legal or tax advice, and nothing here is a recommendation to buy, sell or hold any asset. Figures are dated snapshots, not live quotes.</em></p>
+<p><a href="../methodology/">Read the standing independence and conflicts policy</a>.</p>
+</footer>
+</article></main></body></html>

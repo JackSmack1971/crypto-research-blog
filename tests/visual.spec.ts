@@ -116,7 +116,7 @@ test.describe("layout", () => {
       expect(box!.x).toBeGreaterThanOrEqual(-1);
       expect(box!.x + box!.width).toBeLessThanOrEqual(392);
       const background = await bar.evaluate((element) => getComputedStyle(element).backgroundColor);
-      expect(background).toBe("rgb(23, 36, 32)");
+      expect(background).toBe("rgb(33, 24, 50)");
     });
   }
 });
@@ -368,7 +368,7 @@ test("shared tokens load without changing paint", async ({ page }) => {
         accent: style.getPropertyValue("--cr-accent").trim(),
       };
     });
-    expect(tokens, route).toEqual({ bg: "#f6f3ec", ink: "#1b2422", accent: "#1d5c55" });
+    expect(tokens, route).toEqual({ bg: "#f6f4fa", ink: "#211b30", accent: "#6c36c9" });
   }
 });
 

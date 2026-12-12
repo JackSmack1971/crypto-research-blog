@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Bret Tousignant">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Quiet 75%: How P=U55Y’s Dormant Supply Became a Two-Second Exit</title>
+<meta name="description" content="Funding traces tied most of P=U55Y’s volume and about 75% of its supply to one wallet network. On Dec 5, 2026, those wallets sold it all into a thin pool in two waves.">
+<style>
+:root{color-scheme:light;--bg:#f6f3ec;--ink:#1b2422;--muted:#4b5d55;--green:#1c594c;--ox:#8a2b2b;--gold:#9c6834;--rule:#d6ddd6}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.skip-link{position:absolute;z-index:10;top:.5rem;left:.5rem;padding:.7rem 1rem;background:var(--ink);color:#fff;transform:translateY(-160%)}
+.skip-link:focus{transform:none;outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.essay{width:min(calc(100% - 2rem),760px);margin:auto;padding:2rem 0 5rem}
+.essay h1{font-size:clamp(2.2rem,5.6vw,3.9rem);line-height:1.08;letter-spacing:-.03em;margin:.7rem 0 1.1rem}
+.essay h2{font-size:clamp(1.5rem,3vw,2.05rem);line-height:1.22;margin:3.2rem 0 1rem}
+.essay h3{font-size:1.2rem;margin:2rem 0 .6rem}
+.essay p,.essay li{font-size:1.09rem;line-height:1.75}
+/* Keep prose within a readable measure without narrowing data figures. */
+.essay article > p,.essay article > header p,.essay article > section > p{max-width:70ch}
+.essay article > ul,.essay article > ol{max-width:72ch;padding-left:1.6rem}
+.essay li{overflow-wrap:break-word}
+.essay a{color:var(--green);text-underline-offset:.2em}
+.essay a:focus-visible,.essay button:focus-visible,.essay input:focus-visible,.essay summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+code{font:.86em/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.kicker,.meta,.byline,figcaption,.small,.sources,table,.calc,.stat,.pull cite{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.kicker{text-transform:uppercase;letter-spacing:.12em;font-size:.76rem;color:var(--ox);font-weight:750;margin:0}
+.dek{font-size:clamp(1.12rem,2.3vw,1.36rem);line-height:1.52;color:#34463e}
+.byline{font-size:.86rem;color:var(--ink);margin:.2rem 0;font-weight:650}
+.meta{font-size:.82rem;color:var(--muted);margin:.2rem 0 0}
+.hero{margin:2rem 0 2.4rem}.hero img{width:100%;height:auto;display:block;border-radius:3px;background:#e4e1d8}
+figcaption{font-size:.83rem;line-height:1.6;color:#44584f;margin-top:.7rem}
+.lead{font-size:1.24rem!important}
+.figure{margin:2.6rem 0;padding:1.2rem;background:#fff;border:1px solid var(--rule);border-radius:4px}
+.figure h3{margin:.1rem 0 .9rem;font-family:system-ui,sans-serif;font-size:1rem;letter-spacing:.01em}
+.chart-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.chart-scroll:focus-visible,.table-scroll:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.figure svg{display:block;width:100%;height:auto;min-width:620px;background:#fbfbf8}
+.figure svg .ax{font:12px system-ui,sans-serif;fill:#44584f}.figure svg .lab{font:13px system-ui,sans-serif;fill:#1b2422}
+.figure svg .note{font:italic 12.5px system-ui,sans-serif;fill:#44584f}.figure svg .wv{font:600 12.5px system-ui,sans-serif;fill:#8a2b2b}
+.figure svg .seg{font:700 15px system-ui,sans-serif}
+.table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain}
+table{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.5}
+caption{text-align:left;padding:.4rem 0 .6rem;font-weight:700}
+th,td{padding:.6rem .55rem;text-align:left;vertical-align:top;border-bottom:1px solid #dde3dc}
+thead th{background:#ecf1eb}td{font-variant-numeric:tabular-nums}
+.verdict-yes{color:#7a1f1f;font-weight:700}.verdict-no{color:#1c594c;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:2.2rem 0}
+.stat{background:#fff;padding:1rem}.stat b{display:block;font:700 1.55rem/1.15 Georgia,serif;color:var(--ox)}.stat span{font-size:.82rem;color:var(--muted);line-height:1.45;display:block;margin-top:.3rem}
+.pull{margin:2.4rem 0;padding:.4rem 0 .4rem 1.3rem;border-left:4px solid var(--ox)}
+.pull p{font-size:1.38rem!important;line-height:1.45;margin:0;font-style:italic}
+.method{background:#e9eee7;border-left:4px solid var(--green);padding:1rem 1.3rem;margin:2rem 0}
+.method p,.method li{font-size:.96rem}
+.calc{background:#fff;border:1px solid var(--rule);border-top:4px solid var(--green);padding:1.2rem 1.3rem;margin:2.6rem 0;border-radius:4px}
+.calc h3{margin:.1rem 0 .4rem;font-family:system-ui,sans-serif;font-size:1.05rem}
+.calc p{font-size:.92rem!important;line-height:1.55}
+.calc .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.9rem 0}
+.calc label{display:block;font-size:.82rem;font-weight:650;margin-bottom:.3rem}
+.calc input[type=number]{width:100%;font:1rem system-ui,sans-serif;padding:.45rem .5rem;border:1px solid #9fb0a7;border-radius:3px;background:#fbfbf8}
+.calc input[type=range]{width:100%;accent-color:#8a2b2b;min-height:2.75rem;cursor:pointer}
+.calc input[aria-invalid=true]{border-color:var(--ox);outline-color:var(--ox)}
+.calc-error{color:#7a1f1f;font-size:.88rem!important;font-weight:650;margin:.5rem 0}
+.presets{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1rem}
+.presets button{font:600 .82rem system-ui,sans-serif;padding:.45rem .7rem;border:1px solid var(--green);background:#f3f7f2;color:var(--green);border-radius:3px;cursor:pointer;min-height:2.4rem}
+.presets button:hover{background:#e3ece2}
+.presets button:focus-visible,.calc input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.7rem;margin-top:.6rem}
+.out div{background:#f4f6f2;padding:.7rem .8rem;border-radius:3px}.out b{display:block;font:700 1.3rem/1.2 Georgia,serif;color:var(--ink)}.out span{font-size:.78rem;color:var(--muted)}
+.timeline td:first-child{white-space:nowrap;font-weight:650}
+details{margin-top:.8rem;font-family:system-ui,sans-serif;font-size:.88rem}summary{cursor:pointer;font-weight:650;color:var(--green)}
+.sources li{font-size:.9rem;line-height:1.6;overflow-wrap:anywhere;margin-bottom:.4rem}
+.small{font-size:.85rem;line-height:1.6;color:#4f6059}
+.end{border-top:2px solid #27483e;padding-top:1.4rem;margin-top:2.6rem}
+.disclaimer{font-weight:650}
+@media(max-width:600px){.essay{width:calc(100% - 1.4rem)}.figure{padding:.6rem}.calc{padding:1rem .8rem}.calc .row{grid-template-columns:1fr}th,td{font-size:.78rem;padding:.5rem .35rem}.essay p,.essay li{font-size:1.02rem}.pull p{font-size:1.18rem!important}.figure svg .ax{font-size:14px}.figure svg .lab{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{.calc,.presets{display:none}.chart-scroll,.table-scroll{overflow:visible}.figure svg{min-width:0}.skip-link{display:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to article</a>
+<main class="essay" id="main-content">
+<article>
+<header>
+<p class="kicker">Risk verification · Solana · Launch forensics</p>
+<h1>The Quiet 75%: How P=U55Y’s Dormant Supply Became a Two-Second Exit</h1>
+<p class="dek">On December 5, 2026, most of a Solana meme token’s trading volume and three-quarters of its supply traced back to one funding network. That supply sat still for hours, and the stillness was the warning. Then 162 wallets sold in two seconds.</p>
+<p class="byline">By Bret Tousignant, Lead Quant Researcher</p>
+<p class="meta"><time datetime="2026-12-05">December 5, 2026</time> · Times are Eastern (ET) · Every price, balance and liquidity figure is a historical reading from that day, not live data</p>
+</header>
+
+<figure class="hero"><img src="../assets/featured/pu55y-dormant-supply-two-second-exit.jpg" width="1200" height="630" alt="Editorial photograph of a long, orderly row of identical charcoal tiles standing on a pale limestone ledge, each tied by a fine oxblood-red thread to a single brass ring on the wall at left, with the tiles at the right end tipping toward a wide, shallow stone basin that holds only a thin film of water. Conceptual artwork, not market data." loading="eager" fetchpriority="high" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><p class="small" hidden>Illustration unavailable. The original image file is required at the referenced asset path.</p><figcaption>Editorial illustration. It depicts the article’s argument, not actual wallets, transactions or prices.</figcaption></figure>
+
+<p class="lead">Around 12:15 PM on December 5, 2026, I was watching a Solana meme token called P=U55Y print something close to a thousand percent. The pool’s own record puts the move at roughly 10.7 times its first trade: from about $0.0000479 at launch to a one-minute high near $0.000512 at 12:17 PM, less than an hour after the token existed. The chart looked like a crowd discovering something. The wallets told a different story.</p>
+
+<p>By early afternoon my working theory was that an organized network was quietly walking out the door, selling a little at a time into whoever was still buying. That theory turned out to be half right, and the half that was wrong is the more useful lesson. The network was real. The slow exit was not happening. Instead, roughly three-quarters of the token’s supply sat in wallets funded from a single hub, and it was not moving at all. At 6:47 PM, nearly all of it was sold in two seconds.</p>
+
+<p>My argument here is narrow, but I think it matters beyond one dead meme coin. In P=U55Y’s case, the absence of selling was itself the signal. Manufactured volume and manufactured holders built the look of a market on top of a thin pool, while the supply that mattered stayed parked. An exit that doesn’t show up as a slow bleed hasn’t necessarily been ruled out. It may simply not have started.</p>
+
+<div class="stats" role="list" aria-label="Key figures, December 5, 2026">
+<div class="stat" role="listitem"><b>74.6%</b><span>of supply in 165 wallets funded through one hub, confirmed by on-chain balances at about 2:44 PM</span></div>
+<div class="stat" role="listitem"><b>≈3%</b><span>of pool volume from wallets with no traceable link to that network, launch to 2:19 PM</span></div>
+<div class="stat" role="listitem"><b>2 seconds</b><span>for 162 sales at 6:47 PM that emptied every watched wallet still holding tokens</span></div>
+<div class="stat" role="listitem"><b>372.08 SOL</b><span>taken from the pool across both sell waves; 2.22 SOL remained afterward</span></div>
+</div>
+
+<h2>A launch that passed the usual checks</h2>
+
+<p>On the checks most traders run first, P=U55Y looked clean. It launched through pump.fun and moved to a PumpSwap pool, a path that burns the liquidity-provider tokens. The pool’s LP supply read zero, so there was no liquidity position anyone could pull. The mint and freeze authorities were both null, so nobody could print new tokens or freeze holders. The token is a Token-2022 mint whose only extensions are a metadata pointer and the metadata itself: no transfer hook, no transfer fee, no permanent delegate. RugCheck’s report listed no risks and detected no insider wallets. A scanner account posting on X at 11:45 AM called it “10/10 LOW RISK, No Bundle.”</p>
+
+<p>Every one of those statements was accurate, and none of them addressed the risk that played out. They describe what the contract can do. They say nothing about who owns the supply or who is generating the trades.</p>
+
+<p>The story wrapped around the token was thin from the start. The name riffed on a viral early-morning “rumour” post playing on the P versus NP problem, and copycats arrived almost instantly: a search the same day returned 34 pairs named P=U55Y or PU55Y, 29 of them on Solana, the first created within a minute of that post. This one came late. Its website domain was registered at 9:15 AM, about two hours and ten minutes before its pool existed, and its X account was created at 9:39 AM. The site’s visible page said the contract address was “TBA,” while a script on the same site already hard-coded this exact mint and pool. When I first read the site, it struck me as a lot of nonsense. That turned out to be the least of it.</p>
+
+<p>Promotion followed a tidy sequence. The token’s X account announced it was live at 11:39 AM. A DexScreener profile was paid for at 11:43 AM and a tenfold boost at 12:02 PM. Between 12:37 PM and 1:24 PM, a run of posts built from near-identical templates claimed “called early” gains measured from conflicting starting market caps, and a promotional post on X from a large account landed at 12:40 PM. The token’s own account also quote-posted a reply from a widely followed figure with a caption implying an endorsement that the reply itself does not make. Beyond the DexScreener orders, I can’t establish what was paid for. The timing and the templating are consistent with coordination.</p>
+
+<h2>One hub, many hands</h2>
+
+<p>The structure becomes visible when you follow the SOL instead of the token.</p>
+
+<p>In the <a href="https://solscan.io/tx/4HqcFUfpwJTzHLs49MHBgJo2MABbXkDrMeKaxwot41krvm9bpam6NpdvdCPocWJwQwwnfaPjjSQ73kPFj8wvH2D">transaction that created P=U55Y</a> at 11:25:08 AM, a single wallet, <a href="https://solscan.io/account/HJXpepHiwE1GTNyzjMwWf46JHY1v5kf3F7iJjjyQUwwf"><code>HJXpep…</code></a>, bought 792.7 million tokens, 79.3% of the original one-billion supply, for about 86.9 SOL. One second earlier, that wallet had received about 90.9 SOL from a hub wallet, <a href="https://solscan.io/account/Fpucq2CjD2wmHm4kVbBNxgmo6yJUTo63coPm3jTDqmNR"><code>Fpucq2…</code></a>. The same slot held a second hub-funded purchase of about 110 million tokens, 11.1% of supply, for 97.4 SOL. The creator wallet was brand new, partly funded by the same hub, sold into the pool 19 seconds after launch and sent 0.69 SOL back to the hub a second after that.</p>
+
+<p>Then came the cluster. Between 11:26 and 11:30 AM, the hub sent roughly 37.5 SOL to each of 19 fresh wallets, 711.9 SOL in all. Each one bought within the same few minutes, and fourteen of them spent an identical 30.01 SOL. Together they took 38.2% of supply. At 11:31:31 to 11:31:33 AM, all 19 returned their unspent SOL to the hub inside a three-second window. Over the same minutes, the creation-transaction wallet sold out its 79% stake, finishing at 11:31:17 AM with about 1,232 SOL in gross proceeds, much of it paid by the cluster and by other wallets funded from the same network.</p>
+
+<div class="pull"><p>The opening “demand” that lifted the price was, to a large extent, the network buying from itself.</p></div>
+
+<p>Downstream, the funding fans out. The launch hub fed a treasury-like wallet, <a href="https://solscan.io/account/DQr9PFEyN9wpHEBkG2cTyBhGCn9Jo2c4LBFPZhy85VRx"><code>DQr9PF…</code></a>, which in turn funded a seller hub, <a href="https://solscan.io/account/eHfFs3aXY87tQLTGZHc4uTJ27XMp6iGvLGT77amyYV7"><code>eHfFs3…</code></a>, and two micro-buy funders. eHfFs3 funded 401 wallets between 11:32:18 and 11:32:20 AM with about 4 to 4.7 SOL each, and 196 of the 200 largest net sellers after noon later sent SOL back to it. Starting around 11:51 AM, the micro-buy funders seeded thousands of throwaway wallets with roughly 0.02 or 0.08 SOL apiece.</p>
+
+<p>None of these links names a person, and common funding does not by itself prove common control. But batch timing measured in seconds, repeated identical amounts, a shared habit of leaving exactly 0.01 SOL behind, and SOL cycling back to the hubs make independent participants an implausible explanation, in my view.</p>
+
+<p>There is one more pattern worth stating carefully. Seconds before each of four earlier token launches that same day, at 8:56, 9:38, 10:18 and 10:47 AM, the same hub funded a similar pair of wallets, and in each case a wallet funded with about 90.9 SOL created and bought in the creation transaction. Three of those earlier tokens carried the same P=U55Y symbol and showed an identical top-buyer share. By the afternoon they were effectively dead, with market caps around $1,000 to $1,200. The funding pattern is on chain. That one operator ran all five launches is my inference.</p>
+
+<figure class="figure" aria-labelledby="fig2cap">
+<h3>Who held P=U55Y at about 2:44 PM ET</h3>
+<div class="chart-scroll" role="region" aria-label="Supply by funding group; scroll horizontally for full chart" tabindex="0"><svg viewBox="0 0 800 190" role="img" aria-labelledby="f2t f2d" xmlns="http://www.w3.org/2000/svg">
+<title id="f2t">Share of P=U55Y supply by funding group, about 2:44 PM ET, December 5, 2026</title>
+<desc id="f2d">The 19-wallet launch cluster held 32.05% and 146 other hub-funded wallets held 42.56%, together 74.6%, verified by on-chain balances. The eHfFs3-funded cohort held an estimated 18 to 19% by trade accounting. Everything else, including the pool and unlinked wallets, was roughly 6 to 7%.</desc>
+<defs><pattern id="hatch2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#e3b9a6"/><line x1="0" y1="0" x2="0" y2="7" stroke="#b4533f" stroke-width="2.2"/></pattern></defs>
+<rect x="20.0" y="40" width="243.6" height="56" fill="#7a1f1f" stroke="#f6f3ec" stroke-width="1.5"/>
+<text x="28.0" y="73" class="seg" fill="#fff">32.05%</text>
+<rect x="263.6" y="40" width="323.5" height="56" fill="#b4533f" stroke="#f6f3ec" stroke-width="1.5"/>
+<text x="271.6" y="73" class="seg" fill="#fff">42.56%</text>
+<rect x="587.0" y="40" width="144.0" height="56" fill="url(#hatch2)" stroke="#f6f3ec" stroke-width="1.5"/>
+<text x="595.0" y="73" class="seg" fill="#1b2422">≈18–19%*</text>
+<rect x="731.1" y="40" width="48.9" height="56" fill="#c9d0c9" stroke="#f6f3ec" stroke-width="1.5"/>
+<path d="M20,32 L20,24 L587.0,24 L587.0,32" fill="none" stroke="#1b2422"/><text x="303.5" y="18" text-anchor="middle" class="lab">165 hub-funded wallets: 74.6% of supply, verified on chain</text>
+<rect x="20" y="113" width="13" height="13" fill="#7a1f1f"/><text x="39" y="124" class="ax">19-wallet launch cluster</text>
+<rect x="220" y="113" width="13" height="13" fill="#b4533f"/><text x="239" y="124" class="ax">146 other hub-funded wallets</text>
+<rect x="420" y="113" width="13" height="13" fill="url(#hatch2)"/><text x="439" y="124" class="ax">eHfFs3-funded cohort</text>
+<rect x="620" y="113" width="13" height="13" fill="#c9d0c9"/><text x="639" y="124" class="ax">Everything else</text>
+<text x="20" y="152" class="ax">* Estimated from the cohort's trading, not from balance checks. Segments are drawn to scale.</text>
+</svg></div>
+<figcaption id="fig2cap">Figure 1. Share of the 990.1 million-token supply by funding group. The two hub-funded groups (74.6% combined) are verified by token balances; the eHfFs3 cohort figure is estimated from its trading. Source: Solana token balances and pool swaps, December 5, 2026.</figcaption>
+</figure>
+
+<p>That chart is the heart of the case. Top-holder lists showed 19 similar wallets with about 32% of supply, which was alarming enough. Following the funding, rather than ranking balances, roughly doubled the visible stack: another 146 hub-funded wallets held 42.56%, and the cohort funded by eHfFs3 held an estimated 18 to 19% more.</p>
+
+<h2>Volume that mostly met itself</h2>
+
+<p>By 2:19 PM the pool had processed 9,510 swaps worth about $398,000, from 6,603 signing wallets. Sorting every wallet by where its SOL came from produces a lopsided picture. The launch group accounted for 29.3% of volume, other hub-funded wallets 20.5%, the eHfFs3-funded cohort 46.1% and the dust wallets 1.0%. Wallets with no traceable link to the network contributed about 3%, roughly $11,800 from 303 wallets.</p>
+
+<figure class="figure" aria-labelledby="fig3cap">
+<h3>Volume share versus wallet share, by funding group</h3>
+<div class="chart-scroll" role="region" aria-label="Volume versus wallet share; scroll horizontally for full chart" tabindex="0"><svg viewBox="0 0 800 330" role="img" aria-labelledby="f3t f3d" xmlns="http://www.w3.org/2000/svg">
+<title id="f3t">Share of P=U55Y pool volume versus share of trading wallets, by funding group, launch to 2:19 PM ET</title>
+<desc id="f3d">Launch group 29.3% of volume from 0.3% of wallets; other hub-funded 20.5% from 2.2%; eHfFs3 cohort 46.1% from 14.1%; dust wallets 1.0% of volume from 78.8% of wallets; wallets with no traceable link 3.0% of volume from 4.6% of wallets.</desc>
+<rect x="190" y="12" width="12" height="12" fill="#1c594c"/><text x="208" y="23" class="ax">Share of $398k volume</text><rect x="390" y="12" width="12" height="12" fill="#c9a26b"/><text x="408" y="23" class="ax">Share of 6,603 trading wallets</text>
+<text x="180" y="67" text-anchor="end" class="lab">Launch group</text>
+<rect x="190" y="48" width="169.9" height="16" fill="#1c594c"/><text x="365.9" y="61" class="ax">29.3%</text>
+<rect x="190" y="67" width="1.8" height="16" fill="#c9a26b"/><text x="197.8" y="80" class="ax">0.3% (21 wallets)</text>
+<text x="180" y="119" text-anchor="end" class="lab">Other hub-funded</text>
+<rect x="190" y="100" width="118.9" height="16" fill="#1c594c"/><text x="314.9" y="113" class="ax">20.5%</text>
+<rect x="190" y="119" width="12.8" height="16" fill="#c9a26b"/><text x="208.8" y="132" class="ax">2.2% (146 wallets)</text>
+<text x="180" y="171" text-anchor="end" class="lab">eHfFs3-funded cohort</text>
+<rect x="190" y="152" width="267.4" height="16" fill="#1c594c"/><text x="463.4" y="165" class="ax">46.1%</text>
+<rect x="190" y="171" width="81.5" height="16" fill="#c9a26b"/><text x="277.5" y="184" class="ax">14.1% (928 wallets)</text>
+<text x="180" y="223" text-anchor="end" class="lab">Dust wallets</text>
+<rect x="190" y="204" width="5.8" height="16" fill="#1c594c"/><text x="201.8" y="217" class="ax">1.0%</text>
+<rect x="190" y="223" width="457.2" height="16" fill="#c9a26b"/><text x="653.2" y="236" class="ax">78.8% (5,205 wallets)</text>
+<text x="180" y="275" text-anchor="end" class="lab">No traceable link</text>
+<rect x="190" y="256" width="17.4" height="16" fill="#1c594c"/><text x="213.4" y="269" class="ax">3.0%</text>
+<rect x="190" y="275" width="26.6" height="16" fill="#c9a26b"/><text x="222.6" y="288" class="ax">4.6% (303 wallets)</text>
+<line x1="190" x2="190" y1="40" y2="308" stroke="#44584f"/>
+<text x="20" y="322" class="ax">Groups assigned by where each wallet's SOL came from. 9,510 swaps, 11:25 AM–2:19 PM ET.</text></svg></div>
+<figcaption id="fig3cap">Figure 2. Each group’s share of pool volume and of trading wallets, 11:25 AM to 2:19 PM ET. Source: all 9,510 swaps in the P=U55Y PumpSwap pool and the SOL transfers that funded each signing wallet.</figcaption>
+</figure>
+
+<p>The dust wallets explain the holder count. They were 5,205 of the 6,603 trading wallets, 79%, yet they produced about 1% of volume and held under 1% of supply. Holders rose from 589 at 11:45 AM to around 4,000 by early afternoon, and RugCheck later listed 6,282. A DexScreener panel showing 4,920 buyers against 794 sellers reads like enthusiasm. Here it mostly measured how many wallets a script could create. In one sample of 243 buys, 147 were under a dollar and totaled about $58 between them.</p>
+
+<p>Estimating wash trading on an automated market maker takes some honesty about definitions, because pool swaps have no named counterparty. You can’t prove that a given buyer traded with a given seller. You can bound it.</p>
+
+<figure class="figure">
+<div class="table-scroll" role="region" aria-label="Wash-trading bounds; scroll horizontally for all columns" tabindex="0">
+<table>
+<caption>How much of P=U55Y’s $398k volume was artificial? Three bounds</caption>
+<thead><tr><th scope="col">Bound</th><th scope="col">Definition</th><th scope="col">Share of volume</th></tr></thead>
+<tbody>
+<tr><td>Floor</td><td>Provable self-trading: the same wallet bought and sold within 10 minutes</td><td>≈15.8%</td></tr>
+<tr><td>Central</td><td>Network buys and sells offsetting each other within the same minute (an inference, not an observed counterparty)</td><td>≈79%</td></tr>
+<tr><td>Ceiling</td><td>All volume from wallets funded by the network</td><td>≈97%</td></tr>
+</tbody></table></div>
+<figcaption>Figure 3. Wash-share bounds, launch to 2:19 PM ET. Only the floor is provable trade by trade; the central figure depends on its definition. Wallets with no traceable link to the network supplied about 3% of volume and, on net, put about 36 SOL into the pool.</figcaption>
+</figure>
+
+<p>I lean toward the central figure as the most honest single number, but the range is the finding. Even the floor is high for a token a few hours old, and the ceiling leaves almost nothing that looks like an independent market.</p>
+
+<p>Some figures that circulated about P=U55Y that afternoon don’t survive this kind of accounting. The claim that 79.3% of supply was bought in the first ten seconds checks out exactly: it was one wallet, in the creation transaction. The claims that five bot wallets produced 44% of volume and that 80% of volume was round-tripping do not reproduce from the full trade record. The top five wallets account for 24.5%, and round-trip shares range from 15.8% to 65.2% depending on the definition. A $6.6 million volume figure and a list of 50 “insider” wallets attached to P=U55Y in some discussion actually belonged to a sibling meme token, P=NIS. P=U55Y’s whole pool lifetime, up to mid-afternoon, was about $398,000.</p>
+
+<h2>The afternoon the slow-exit theory failed</h2>
+
+<p>An organized slow exit makes predictions, and that is what makes it testable. If insiders were bleeding out, tokens would leave the cluster wallets, either sold directly or shuffled to fresh wallets to be sold there. Linked wallets would be pulling more SOL out of the pool than they put in. And the selling would bunch up around the promotional bursts, when fresh buyers were arriving. Here is how each prediction fared against the record as of about 2:45 PM.</p>
+
+<figure class="figure">
+<div class="table-scroll" role="region" aria-label="Slow-exit hypothesis checks; scroll horizontally for all columns" tabindex="0">
+<table>
+<caption>Testing “an organized network doing a slow exit,” as of about 2:45 PM ET</caption>
+<thead><tr><th scope="col">Claim</th><th scope="col">What would support it</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td>Sellers are linked to the launch hub or creator</td><td>Funding paths within three hops, plus shared destinations or batch timing</td><td class="verdict-yes">Supported</td></tr>
+<tr><td>The network buys its own volume with micro-wallets</td><td>Micro-buy funders traceable to the launch hub</td><td class="verdict-yes">Supported</td></tr>
+<tr><td>Cluster tokens are moved to fresh wallets and sold there</td><td>Cluster balances falling without pool sales; sellers holding tokens they never bought</td><td class="verdict-no">Not supported</td></tr>
+<tr><td>Linked wallets are extracting SOL from the pool</td><td>Network net SOL out of the pool greater than zero</td><td class="verdict-no">Not supported (pool level)</td></tr>
+<tr><td>Selling concentrates in promotion waves</td><td>Sell volume in those windows well above baseline</td><td class="verdict-no">Not supported</td></tr>
+</tbody></table></div>
+<figcaption>Figure 4. The criteria were fixed before each result was examined. Network: yes. Slow exit: no.</figcaption>
+</figure>
+
+<p>The reconciliation is unusually clean. The 19 cluster wallets bought 378.57 million tokens, sold 61.28 million, and held 317.29 million: zero left over, so nothing had been transferred out. For the other 146 hub-funded wallets, every balance matched the wallet’s own trading. Of the 174.6 million tokens sold after 12:15 PM, only about 0.3% exceeded what the sellers had themselves bought in the pool. People were selling tokens they had bought, not tokens delivered by insiders.</p>
+
+<p>The SOL ran the other way from what an exit predicts. The launch group was up about 935 SOL at the pool level, driven by that creation-transaction wallet’s sales. The rest of the network was down about 1,186 SOL. Net, the network had put roughly 251 SOL into the pool. HJXpep…’s windfall had been absorbed mostly by network-funded buyers, so the SOL largely circulated rather than leaving.</p>
+
+<p>The one cluster sale after 11:53 AM was small and telling. At 2:03:22 PM, wallet <a href="https://solscan.io/account/3srqnDsZpHgbWjHjBDbCs5MqA9EfouSFEnv36rBshJKs"><code>3srqnD…</code></a> <a href="https://solscan.io/tx/4dhHaXWwKezCvzvF52vw8gtL8BaKdMW7VnkbaxpdyyQCNFgnSDtsLxV39VY5w9KyziCWRiMSJGfQ7hapcEeT5yTk">sold 1.25 million tokens for 9.56 SOL</a>, about 7% of its balance, and <a href="https://solscan.io/tx/5xFvKB4Jx3KEFDDpJqeNXfpJVzfXjYXXcCTttW1gLjCiVrvFdYnJNrYcnPur5RL2G1ZET1yuEqGrnoEhYddb69EA">three seconds later</a> the full 9.56 SOL went to the launch hub. It was the largest single net sale after noon. It was also the only one from the cluster. The 1:50 to 2:15 PM stretch, where the chart’s volume oscillator appeared to turn, was flat to slightly below average in dollar terms, and 91% of its sell flow came from the eHfFs3 cohort, the same churn that ran all session.</p>
+
+<p>So the honest midday conclusion was: organized network, yes; slow exit, no.</p>
+
+<h2>Why the quiet was the warning</h2>
+
+<p>This is where I think the analysis earns its keep. Set the dormant stack against the pool. At about 2:44 PM, 165 hub-funded wallets held 74.6% of supply, while the pool held roughly 374 SOL against about 49.7 million tokens. A constant-product pool keeps the product of its two reserves fixed, so selling T tokens into a pool holding B tokens and Q SOL returns Q × T ÷ (B + T). Plug in the cluster’s 317 million tokens and the answer is about 323 SOL, 86% of the pool’s SOL. Plug in the whole hub-funded stack, about 739 million tokens, and it is about 350 SOL, 94%.</p>
+
+<p>That arithmetic changes how you read the quiet. A slow bleed works against a holder this large: every partial sale lowers the price the remaining tokens can fetch, and in a thin pool that discount compounds quickly. A stack this concentrated, facing a pool this small, points toward one exit, all at once. Meanwhile the network kept the chart alive. It was a net buyer, the micro-buy script ran at a steady 130 to 143 tiny trades every five minutes, and between 1:26 and 2:48 PM the pool’s SOL side rose from 312.6 to 359.9 SOL while the price climbed about 25%, from $0.0003403 to $0.0004252.</p>
+
+<p>I want to be careful not to dress hindsight as foresight. At 2:45 PM the dormant stack was a capability, not an exit, and a capability is not an intention. But the shape of the risk had changed. The question was no longer whether the network was leaking. It was when, if ever, it would drain the pool.</p>
+
+<section class="calc" aria-labelledby="calc-h">
+<h3 id="calc-h">Illustrative: how much SOL does a dump take from a thin pool?</h3>
+<p>Constant-product arithmetic only. It ignores swap fees and any other trades, and it is not a reconstruction of what happened. The defaults are the pool reserves at about 2:44 PM ET on December 5, 2026, and P=U55Y’s 990.1 million-token supply.</p>
+<form id="calc-form" novalidate>
+<div class="row">
+<div><label for="pool-sol">Pool SOL reserve</label><input id="pool-sol" type="number" min="0.01" step="any" value="374" aria-describedby="calc-error" inputmode="decimal"></div>
+<div><label for="pool-tok">Pool token reserve (millions)</label><input id="pool-tok" type="number" min="0.000001" step="any" value="49.7" aria-describedby="calc-error" inputmode="decimal"></div>
+</div>
+<label for="pct">Share of supply sold in one go: <output id="pct-val" for="pct">74.60%</output></label>
+<input id="pct" type="range" min="0" max="80" step="0.01" value="74.60">
+<p class="calc-error" id="calc-error" role="alert" hidden>Enter positive, finite pool reserves to calculate the result.</p>
+<div class="presets" role="group" aria-label="Presets">
+<button type="button" data-pct="4.31">Wave 1 size (4.31%)</button>
+<button type="button" data-pct="32.05">19-wallet cluster (32.05%)</button>
+<button type="button" data-pct="74.60">All 165 wallets (74.60%)</button>
+</div>
+</form>
+<div id="calc-live" aria-live="polite" hidden>
+<div class="out">
+<div><span>Tokens sold</span><b id="o-tok">—</b></div>
+<div><span>SOL returned</span><b id="o-sol">—</b></div>
+<div><span>Share of pool SOL taken</span><b id="o-share">—</b></div>
+<div><span>Price fall after the sale</span><b id="o-drop">—</b></div>
+<div><span>SOL per 1% of supply</span><b id="o-per">—</b></div>
+</div>
+</div>
+<noscript><p>With scripts disabled: at the defaults, selling 32.05% of supply returns about 323 SOL (86% of pool SOL), and selling 74.60% returns about 350 SOL (94%).</p></noscript>
+</section>
+
+<h2>Two waves: 5:44 PM and 6:47 PM</h2>
+
+<p>The stack held through 3:12 PM, when every balance was rechecked and nothing had moved since 2:44 PM. It held for another two and a half hours after that.</p>
+
+<p>At 5:44:44 PM, three of the 19 cluster wallets sold into the pool in the same second: 42,722,865 tokens, 4.31% of supply, for 194.37 SOL. Two of them sold their entire balances. Even within that single second the price decay is visible: the first sale fetched about 6.4 SOL per million tokens and the weakest about 2.9.</p>
+
+<figure class="figure">
+<div class="table-scroll" role="region" aria-label="First sell wave transactions; scroll horizontally for all columns" tabindex="0">
+<table>
+<caption>Wave 1: three cluster wallets, 5:44:44 PM ET</caption>
+<thead><tr><th scope="col">Wallet</th><th scope="col">Tokens sold</th><th scope="col">Share of supply</th><th scope="col">SOL received</th><th scope="col">Note</th><th scope="col">Transaction</th></tr></thead>
+<tbody>
+<tr><td><a href="https://solscan.io/account/3bWVWxtVnrMWXqvStBVSRt5NSxSoSWUduxmqTrvqxBLk"><code>3bWVWx…</code></a></td><td>17.10 million</td><td>1.73%</td><td>109.00</td><td>entire balance</td><td><a href="https://solscan.io/tx/KDfSBfBbYpRmm1S1UGyAyUqBUKv4Pmb6HjoU6TyfrpWtZMGMPXVA1vpkBT7CrP96rXvTTifEgEeLKn2MAQQvWoj">View</a></td></tr>
+<tr><td><a href="https://solscan.io/account/67ha8aFfw5SDZUziu6DVLnTxw6gduwdYQfACz2qLnb4s"><code>67ha8a…</code></a></td><td>17.06 million</td><td>1.72%</td><td>50.11</td><td>entire balance</td><td><a href="https://solscan.io/tx/4CiJVFi22TXeMbdxczygNw43Rvc2zy9tmUKGcWvdb1rCabCDYpaYSd7mJr9W6snuhSW61a6P2fWctXauzLedCzCs">View</a></td></tr>
+<tr><td><a href="https://solscan.io/account/ffkBzAfcPQtjNEjKar8BLqe4CajzwkRF8tQhnvLjHST"><code>ffkBzA…</code></a></td><td>8.57 million</td><td>0.87%</td><td>35.26</td><td>about half; the rest went at 6:47 PM</td><td><a href="https://solscan.io/tx/3s1Z5Bz3yawXXCM18Rd8sZxucwvh6KQ9JNPjxF3h9noHkjtfAoWK33rVzcm7nKmLreSPMQZ4PojbHshWYL1YXDih">View</a></td></tr>
+</tbody></table></div>
+<figcaption>Figure 5. All three sales went directly into the P=U55Y PumpSwap pool. Total: 42,722,865 tokens (4.31%) for 194.37 SOL.</figcaption>
+</figure>
+
+<p>At 6:47:22 PM the rest went. Across that second and the next, 162 more sales hit the pool. The remaining 16 cluster wallets emptied, the third wave-one wallet sold the rest of its balance, and all 145 of the other hub-funded wallets that still held tokens sold out. That was 695,933,630 tokens, 70.29% of supply, for just 177.71 SOL. In the first second, 95 sales took 153.5 SOL between them. In the second, 67 sales shared 24.3 SOL.</p>
+
+<figure class="figure" aria-labelledby="fig6cap">
+<h3>Wave 2: what each of the 162 sales received</h3>
+<div class="chart-scroll" role="region" aria-label="Wave-two sale proceeds; scroll horizontally for full chart" tabindex="0"><svg viewBox="0 0 800 330" role="img" aria-labelledby="f5t f5d" xmlns="http://www.w3.org/2000/svg">
+<title id="f5t">SOL received per million tokens for each of the 162 wave-two sales, 6:47 PM ET, December 5, 2026</title>
+<desc id="f5d">Sorted from best to worst price received. The best sale got about 2.09 SOL per million tokens; the worst got about 0.031. Most sales received well under 0.5 SOL per million tokens.</desc>
+<line x1="70" x2="780" y1="272.0" y2="272.0" stroke="#d6ddd6"/><text x="64" y="276.0" text-anchor="end" class="ax">0</text>
+<line x1="70" x2="780" y1="218.2" y2="218.2" stroke="#d6ddd6"/><text x="64" y="222.2" text-anchor="end" class="ax">0.5</text>
+<line x1="70" x2="780" y1="164.4" y2="164.4" stroke="#d6ddd6"/><text x="64" y="168.4" text-anchor="end" class="ax">1</text>
+<line x1="70" x2="780" y1="110.7" y2="110.7" stroke="#d6ddd6"/><text x="64" y="114.7" text-anchor="end" class="ax">1.5</text>
+<line x1="70" x2="780" y1="56.9" y2="56.9" stroke="#d6ddd6"/><text x="64" y="60.9" text-anchor="end" class="ax">2</text>
+<rect x="70.00" y="47.1" width="3.51" height="224.9" fill="#8a2b2b"/>
+<rect x="74.38" y="51.7" width="3.51" height="220.3" fill="#8a2b2b"/>
+<rect x="78.77" y="84.5" width="3.51" height="187.5" fill="#8a2b2b"/>
+<rect x="83.15" y="122.7" width="3.51" height="149.3" fill="#8a2b2b"/>
+<rect x="87.53" y="133.8" width="3.51" height="138.2" fill="#8a2b2b"/>
+<rect x="91.91" y="135.3" width="3.51" height="136.7" fill="#8a2b2b"/>
+<rect x="96.30" y="137.0" width="3.51" height="135.0" fill="#8a2b2b"/>
+<rect x="100.68" y="138.3" width="3.51" height="133.7" fill="#8a2b2b"/>
+<rect x="105.06" y="139.2" width="3.51" height="132.8" fill="#8a2b2b"/>
+<rect x="109.44" y="140.4" width="3.51" height="131.6" fill="#8a2b2b"/>
+<rect x="113.83" y="156.2" width="3.51" height="115.8" fill="#8a2b2b"/>
+<rect x="118.21" y="170.4" width="3.51" height="101.6" fill="#8a2b2b"/>
+<rect x="122.59" y="171.6" width="3.51" height="100.4" fill="#8a2b2b"/>
+<rect x="126.98" y="172.9" width="3.51" height="99.1" fill="#8a2b2b"/>
+<rect x="131.36" y="174.4" width="3.51" height="97.6" fill="#8a2b2b"/>
+<rect x="135.74" y="175.8" width="3.51" height="96.2" fill="#8a2b2b"/>
+<rect x="140.12" y="186.2" width="3.51" height="85.8" fill="#8a2b2b"/>
+<rect x="144.51" y="195.0" width="3.51" height="77.0" fill="#8a2b2b"/>
+<rect x="148.89" y="195.7" width="3.51" height="76.3" fill="#8a2b2b"/>
+<rect x="153.27" y="196.4" width="3.51" height="75.6" fill="#8a2b2b"/>
+<rect x="157.65" y="196.9" width="3.51" height="75.1" fill="#8a2b2b"/>
+<rect x="162.04" y="197.7" width="3.51" height="74.3" fill="#8a2b2b"/>
+<rect x="166.42" y="198.6" width="3.51" height="73.4" fill="#8a2b2b"/>
+<rect x="170.80" y="205.4" width="3.51" height="66.6" fill="#8a2b2b"/>
+<rect x="175.19" y="211.6" width="3.51" height="60.4" fill="#8a2b2b"/>
+<rect x="179.57" y="212.3" width="3.51" height="59.7" fill="#8a2b2b"/>
+<rect x="183.95" y="212.7" width="3.51" height="59.3" fill="#8a2b2b"/>
+<rect x="188.33" y="213.1" width="3.51" height="58.9" fill="#8a2b2b"/>
+<rect x="192.72" y="217.8" width="3.51" height="54.2" fill="#8a2b2b"/>
+<rect x="197.10" y="222.1" width="3.51" height="49.9" fill="#8a2b2b"/>
+<rect x="201.48" y="222.3" width="3.51" height="49.7" fill="#8a2b2b"/>
+<rect x="205.86" y="226.2" width="3.51" height="45.8" fill="#8a2b2b"/>
+<rect x="210.25" y="229.7" width="3.51" height="42.3" fill="#8a2b2b"/>
+<rect x="214.63" y="230.2" width="3.51" height="41.8" fill="#8a2b2b"/>
+<rect x="219.01" y="230.6" width="3.51" height="41.4" fill="#8a2b2b"/>
+<rect x="223.40" y="230.8" width="3.51" height="41.2" fill="#8a2b2b"/>
+<rect x="227.78" y="231.1" width="3.51" height="40.9" fill="#8a2b2b"/>
+<rect x="232.16" y="231.5" width="3.51" height="40.5" fill="#8a2b2b"/>
+<rect x="236.54" y="231.9" width="3.51" height="40.1" fill="#8a2b2b"/>
+<rect x="240.93" y="232.1" width="3.51" height="39.9" fill="#8a2b2b"/>
+<rect x="245.31" y="234.9" width="3.51" height="37.1" fill="#8a2b2b"/>
+<rect x="249.69" y="239.7" width="3.51" height="32.3" fill="#8a2b2b"/>
+<rect x="254.07" y="241.8" width="3.51" height="30.2" fill="#8a2b2b"/>
+<rect x="258.46" y="241.9" width="3.51" height="30.1" fill="#8a2b2b"/>
+<rect x="262.84" y="242.0" width="3.51" height="30.0" fill="#8a2b2b"/>
+<rect x="267.22" y="242.2" width="3.51" height="29.8" fill="#8a2b2b"/>
+<rect x="271.60" y="242.5" width="3.51" height="29.5" fill="#8a2b2b"/>
+<rect x="275.99" y="242.7" width="3.51" height="29.3" fill="#8a2b2b"/>
+<rect x="280.37" y="242.9" width="3.51" height="29.1" fill="#8a2b2b"/>
+<rect x="284.75" y="243.1" width="3.51" height="28.9" fill="#8a2b2b"/>
+<rect x="289.14" y="243.3" width="3.51" height="28.7" fill="#8a2b2b"/>
+<rect x="293.52" y="243.5" width="3.51" height="28.5" fill="#8a2b2b"/>
+<rect x="297.90" y="245.2" width="3.51" height="26.8" fill="#8a2b2b"/>
+<rect x="302.28" y="246.8" width="3.51" height="25.2" fill="#8a2b2b"/>
+<rect x="306.67" y="246.9" width="3.51" height="25.1" fill="#8a2b2b"/>
+<rect x="311.05" y="247.0" width="3.51" height="25.0" fill="#8a2b2b"/>
+<rect x="315.43" y="247.2" width="3.51" height="24.8" fill="#8a2b2b"/>
+<rect x="319.81" y="247.4" width="3.51" height="24.6" fill="#8a2b2b"/>
+<rect x="324.20" y="247.5" width="3.51" height="24.5" fill="#8a2b2b"/>
+<rect x="328.58" y="247.7" width="3.51" height="24.3" fill="#8a2b2b"/>
+<rect x="332.96" y="247.9" width="3.51" height="24.1" fill="#8a2b2b"/>
+<rect x="337.35" y="248.0" width="3.51" height="24.0" fill="#8a2b2b"/>
+<rect x="341.73" y="248.1" width="3.51" height="23.9" fill="#8a2b2b"/>
+<rect x="346.11" y="248.2" width="3.51" height="23.8" fill="#8a2b2b"/>
+<rect x="350.49" y="248.2" width="3.51" height="23.8" fill="#8a2b2b"/>
+<rect x="354.88" y="248.4" width="3.51" height="23.6" fill="#8a2b2b"/>
+<rect x="359.26" y="248.5" width="3.51" height="23.5" fill="#8a2b2b"/>
+<rect x="363.64" y="248.6" width="3.51" height="23.4" fill="#8a2b2b"/>
+<rect x="368.02" y="248.8" width="3.51" height="23.2" fill="#8a2b2b"/>
+<rect x="372.41" y="248.9" width="3.51" height="23.1" fill="#8a2b2b"/>
+<rect x="376.79" y="250.2" width="3.51" height="21.8" fill="#8a2b2b"/>
+<rect x="381.17" y="251.4" width="3.51" height="20.6" fill="#8a2b2b"/>
+<rect x="385.56" y="251.4" width="3.51" height="20.6" fill="#8a2b2b"/>
+<rect x="389.94" y="251.5" width="3.51" height="20.5" fill="#8a2b2b"/>
+<rect x="394.32" y="251.6" width="3.51" height="20.4" fill="#8a2b2b"/>
+<rect x="398.70" y="251.6" width="3.51" height="20.4" fill="#8a2b2b"/>
+<rect x="403.09" y="252.7" width="3.51" height="19.3" fill="#8a2b2b"/>
+<rect x="407.47" y="253.7" width="3.51" height="18.3" fill="#8a2b2b"/>
+<rect x="411.85" y="253.8" width="3.51" height="18.2" fill="#8a2b2b"/>
+<rect x="416.23" y="253.8" width="3.51" height="18.2" fill="#8a2b2b"/>
+<rect x="420.62" y="253.9" width="3.51" height="18.1" fill="#8a2b2b"/>
+<rect x="425.00" y="254.0" width="3.51" height="18.0" fill="#8a2b2b"/>
+<rect x="429.38" y="254.1" width="3.51" height="17.9" fill="#8a2b2b"/>
+<rect x="433.77" y="254.2" width="3.51" height="17.8" fill="#8a2b2b"/>
+<rect x="438.15" y="254.3" width="3.51" height="17.7" fill="#8a2b2b"/>
+<rect x="442.53" y="254.3" width="3.51" height="17.7" fill="#8a2b2b"/>
+<rect x="446.91" y="254.4" width="3.51" height="17.6" fill="#8a2b2b"/>
+<rect x="451.30" y="255.3" width="3.51" height="16.7" fill="#8a2b2b"/>
+<rect x="455.68" y="256.1" width="3.51" height="15.9" fill="#8a2b2b"/>
+<rect x="460.06" y="256.2" width="3.51" height="15.8" fill="#8a2b2b"/>
+<rect x="464.44" y="256.2" width="3.51" height="15.8" fill="#8a2b2b"/>
+<rect x="468.83" y="256.3" width="3.51" height="15.7" fill="#8a2b2b"/>
+<rect x="473.21" y="257.0" width="3.51" height="15.0" fill="#8a2b2b"/>
+<rect x="477.59" y="258.2" width="3.51" height="13.8" fill="#8a2b2b"/>
+<rect x="481.98" y="258.8" width="3.51" height="13.2" fill="#8a2b2b"/>
+<rect x="486.36" y="258.8" width="3.51" height="13.2" fill="#8a2b2b"/>
+<rect x="490.74" y="259.4" width="3.51" height="12.6" fill="#8a2b2b"/>
+<rect x="495.12" y="259.9" width="3.51" height="12.1" fill="#8a2b2b"/>
+<rect x="499.51" y="260.4" width="3.51" height="11.6" fill="#8a2b2b"/>
+<rect x="503.89" y="261.3" width="3.51" height="10.7" fill="#8a2b2b"/>
+<rect x="508.27" y="261.7" width="3.51" height="10.3" fill="#8a2b2b"/>
+<rect x="512.65" y="261.7" width="3.51" height="10.3" fill="#8a2b2b"/>
+<rect x="517.04" y="262.1" width="3.51" height="9.9" fill="#8a2b2b"/>
+<rect x="521.42" y="262.4" width="3.51" height="9.6" fill="#8a2b2b"/>
+<rect x="525.80" y="262.5" width="3.51" height="9.5" fill="#8a2b2b"/>
+<rect x="530.19" y="262.5" width="3.51" height="9.5" fill="#8a2b2b"/>
+<rect x="534.57" y="262.6" width="3.51" height="9.4" fill="#8a2b2b"/>
+<rect x="538.95" y="262.9" width="3.51" height="9.1" fill="#8a2b2b"/>
+<rect x="543.33" y="263.2" width="3.51" height="8.8" fill="#8a2b2b"/>
+<rect x="547.72" y="263.3" width="3.51" height="8.7" fill="#8a2b2b"/>
+<rect x="552.10" y="263.3" width="3.51" height="8.7" fill="#8a2b2b"/>
+<rect x="556.48" y="263.3" width="3.51" height="8.7" fill="#8a2b2b"/>
+<rect x="560.86" y="263.4" width="3.51" height="8.6" fill="#8a2b2b"/>
+<rect x="565.25" y="263.4" width="3.51" height="8.6" fill="#8a2b2b"/>
+<rect x="569.63" y="263.7" width="3.51" height="8.3" fill="#8a2b2b"/>
+<rect x="574.01" y="263.9" width="3.51" height="8.1" fill="#8a2b2b"/>
+<rect x="578.40" y="264.0" width="3.51" height="8.0" fill="#8a2b2b"/>
+<rect x="582.78" y="264.0" width="3.51" height="8.0" fill="#8a2b2b"/>
+<rect x="587.16" y="264.0" width="3.51" height="8.0" fill="#8a2b2b"/>
+<rect x="591.54" y="264.1" width="3.51" height="7.9" fill="#8a2b2b"/>
+<rect x="595.93" y="264.1" width="3.51" height="7.9" fill="#8a2b2b"/>
+<rect x="600.31" y="264.3" width="3.51" height="7.7" fill="#8a2b2b"/>
+<rect x="604.69" y="264.6" width="3.51" height="7.4" fill="#8a2b2b"/>
+<rect x="609.07" y="264.6" width="3.51" height="7.4" fill="#8a2b2b"/>
+<rect x="613.46" y="264.8" width="3.51" height="7.2" fill="#8a2b2b"/>
+<rect x="617.84" y="265.1" width="3.51" height="6.9" fill="#8a2b2b"/>
+<rect x="622.22" y="265.5" width="3.51" height="6.5" fill="#8a2b2b"/>
+<rect x="626.60" y="265.7" width="3.51" height="6.3" fill="#8a2b2b"/>
+<rect x="630.99" y="265.7" width="3.51" height="6.3" fill="#8a2b2b"/>
+<rect x="635.37" y="265.8" width="3.51" height="6.2" fill="#8a2b2b"/>
+<rect x="639.75" y="265.9" width="3.51" height="6.1" fill="#8a2b2b"/>
+<rect x="644.14" y="266.3" width="3.51" height="5.7" fill="#8a2b2b"/>
+<rect x="648.52" y="266.4" width="3.51" height="5.6" fill="#8a2b2b"/>
+<rect x="652.90" y="266.6" width="3.51" height="5.4" fill="#8a2b2b"/>
+<rect x="657.28" y="266.9" width="3.51" height="5.1" fill="#8a2b2b"/>
+<rect x="661.67" y="267.0" width="3.51" height="5.0" fill="#8a2b2b"/>
+<rect x="666.05" y="267.0" width="3.51" height="5.0" fill="#8a2b2b"/>
+<rect x="670.43" y="267.0" width="3.51" height="5.0" fill="#8a2b2b"/>
+<rect x="674.81" y="267.0" width="3.51" height="5.0" fill="#8a2b2b"/>
+<rect x="679.20" y="267.1" width="3.51" height="4.9" fill="#8a2b2b"/>
+<rect x="683.58" y="267.2" width="3.51" height="4.8" fill="#8a2b2b"/>
+<rect x="687.96" y="267.4" width="3.51" height="4.6" fill="#8a2b2b"/>
+<rect x="692.35" y="267.5" width="3.51" height="4.5" fill="#8a2b2b"/>
+<rect x="696.73" y="267.7" width="3.51" height="4.3" fill="#8a2b2b"/>
+<rect x="701.11" y="267.8" width="3.51" height="4.2" fill="#8a2b2b"/>
+<rect x="705.49" y="267.9" width="3.51" height="4.1" fill="#8a2b2b"/>
+<rect x="709.88" y="268.0" width="3.51" height="4.0" fill="#8a2b2b"/>
+<rect x="714.26" y="268.1" width="3.51" height="3.9" fill="#8a2b2b"/>
+<rect x="718.64" y="268.2" width="3.51" height="3.8" fill="#8a2b2b"/>
+<rect x="723.02" y="268.2" width="3.51" height="3.8" fill="#8a2b2b"/>
+<rect x="727.41" y="268.2" width="3.51" height="3.8" fill="#8a2b2b"/>
+<rect x="731.79" y="268.2" width="3.51" height="3.8" fill="#8a2b2b"/>
+<rect x="736.17" y="268.2" width="3.51" height="3.8" fill="#8a2b2b"/>
+<rect x="740.56" y="268.2" width="3.51" height="3.8" fill="#8a2b2b"/>
+<rect x="744.94" y="268.2" width="3.51" height="3.8" fill="#8a2b2b"/>
+<rect x="749.32" y="268.2" width="3.51" height="3.8" fill="#8a2b2b"/>
+<rect x="753.70" y="268.2" width="3.51" height="3.8" fill="#8a2b2b"/>
+<rect x="758.09" y="268.3" width="3.51" height="3.7" fill="#8a2b2b"/>
+<rect x="762.47" y="268.4" width="3.51" height="3.6" fill="#8a2b2b"/>
+<rect x="766.85" y="268.4" width="3.51" height="3.6" fill="#8a2b2b"/>
+<rect x="771.23" y="268.5" width="3.51" height="3.5" fill="#8a2b2b"/>
+<rect x="775.62" y="268.6" width="3.51" height="3.4" fill="#8a2b2b"/>
+<line x1="70" x2="780" y1="272.0" y2="272.0" stroke="#44584f"/>
+<text x="18" y="18" class="ax">SOL per 1M tokens</text>
+<text x="70" y="290" class="ax">Best price received</text><text x="780" y="290" text-anchor="end" class="ax">Worst price received</text>
+<text x="70" y="318" class="ax">Each bar is one sale (162 total), ordered by price received, not by confirmed position within the two seconds.</text></svg></div>
+<figcaption id="fig6cap">Figure 6. SOL received per million tokens for each wave-two sale, 6:47:22–6:47:23 PM ET. The best got about 2.09 SOL per million tokens (<a href="https://solscan.io/tx/64SsnTSxkXJnEXNQ6zdUNTTpx6bQt4fbqQRzN3Eg18HZyVbu8esRGCEXGkWcaXLktDKPYj4hTaX46HTAA6qDdXxz">example</a>); the worst about 0.031 (<a href="https://solscan.io/tx/3KyDQmhUJEoCzc3K6QXPEXBFBo2BAgraXftgDRQM2rQcMbC2Jnz9AiKn5uEm6hMwLyQUSn1PRYDYCHsNPCofGQjM">example</a>). Source: the 162 pool-sale transactions.</figcaption>
+</figure>
+
+<p>Put the two waves side by side and the economics of the drain are stark. Wave one realized about 45.1 SOL for every 1% of supply sold. Wave two realized about 2.5 SOL per 1%. Combined, the 165 wallets sold 738,656,495 tokens, 74.60% of supply, for 372.08 SOL. The cluster’s 32.05% brought in 260.09 SOL. The other hub-funded wallets’ 42.56% brought in only 111.99 SOL, because so much of it sold after the pool was nearly dry.</p>
+
+<figure class="figure" aria-labelledby="fig1cap">
+<h3>P=U55Y price, December 5, 2026 (ET)</h3>
+<div class="chart-scroll" role="region" aria-label="Intraday token price; scroll horizontally for full chart" tabindex="0"><svg viewBox="0 0 800 400" role="img" aria-labelledby="f1t f1d" xmlns="http://www.w3.org/2000/svg">
+<title id="f1t">P=U55Y price in US dollars, December 5, 2026, Eastern time, logarithmic scale</title>
+<desc id="f1d">Price rose from about $0.0001 at launch to a peak near $0.0005 around 12:15 PM, drifted between roughly $0.00034 and $0.00047 through 2:48 PM, and was $0.000001143 at about 6:54 PM after two sell waves at 5:44 PM and 6:47 PM. No price readings are shown between 2:48 PM and 6:54 PM.</desc>
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#c9d0c9" stroke-width="2"/></pattern></defs>
+<line x1="70" x2="780" y1="311.7" y2="311.7" stroke="#d6ddd6"/><text x="64" y="315.7" text-anchor="end" class="ax">$0.000001</text>
+<line x1="70" x2="780" y1="217.8" y2="217.8" stroke="#d6ddd6"/><text x="64" y="221.8" text-anchor="end" class="ax">$0.00001</text>
+<line x1="70" x2="780" y1="123.9" y2="123.9" stroke="#d6ddd6"/><text x="64" y="127.9" text-anchor="end" class="ax">$0.0001</text>
+<line x1="70" x2="780" y1="30.0" y2="30.0" stroke="#d6ddd6"/><text x="64" y="34.0" text-anchor="end" class="ax">$0.001</text>
+<line x1="138.0" x2="138.0" y1="30" y2="340" stroke="#ebefea"/><text x="138.0" y="358" text-anchor="middle" class="ax">12 PM</text>
+<line x1="228.6" x2="228.6" y1="30" y2="340" stroke="#ebefea"/><text x="228.6" y="358" text-anchor="middle" class="ax">1 PM</text>
+<line x1="319.3" x2="319.3" y1="30" y2="340" stroke="#ebefea"/><text x="319.3" y="358" text-anchor="middle" class="ax">2 PM</text>
+<line x1="409.9" x2="409.9" y1="30" y2="340" stroke="#ebefea"/><text x="409.9" y="358" text-anchor="middle" class="ax">3 PM</text>
+<line x1="500.5" x2="500.5" y1="30" y2="340" stroke="#ebefea"/><text x="500.5" y="358" text-anchor="middle" class="ax">4 PM</text>
+<line x1="591.2" x2="591.2" y1="30" y2="340" stroke="#ebefea"/><text x="591.2" y="358" text-anchor="middle" class="ax">5 PM</text>
+<line x1="681.8" x2="681.8" y1="30" y2="340" stroke="#ebefea"/><text x="681.8" y="358" text-anchor="middle" class="ax">6 PM</text>
+<line x1="772.4" x2="772.4" y1="30" y2="340" stroke="#ebefea"/><text x="772.4" y="358" text-anchor="middle" class="ax">7 PM</text>
+<rect x="392.8" y="30" width="370.6" height="310" fill="url(#hatch)" opacity=".55"/>
+<text x="578.1" y="48" text-anchor="middle" class="note">No price readings in this record, 2:48–6:54 PM</text>
+<line x1="658.7" x2="658.7" y1="58" y2="340" stroke="#8a2b2b" stroke-width="2" stroke-dasharray="5 4"/><text x="653.7" y="74" text-anchor="end" class="wv">Wave 1, 5:44 PM</text>
+<line x1="753.4" x2="753.4" y1="58" y2="340" stroke="#8a2b2b" stroke-width="2" stroke-dasharray="5 4"/><text x="748.4" y="92" text-anchor="end" class="wv">Wave 2, 6:47 PM</text>
+<path d="M88.9,125.4 L96.4,114.3 L104.0,95.3 L111.5,87.6 L119.1,83.2 L126.6,80.6 L134.2,78.6 L141.8,77.7 L149.3,72.9 L156.9,70.0 L164.4,60.4 L172.0,64.2 L179.5,65.9 L187.1,66.8 L194.6,63.8 L202.2,66.5 L209.7,71.9 L217.3,66.4 L224.8,61.3 L232.4,65.0 L239.9,65.9 L247.5,70.6 L255.1,69.7 L262.6,73.2 L270.2,74.2 L277.7,71.7 L285.3,71.3 L292.8,70.3 L300.4,69.9 L307.9,66.7 L315.5,64.3 L323.0,63.1 L330.6,65.7 L338.1,65.4 L345.7,65.8" fill="none" stroke="#1c594c" stroke-width="2.4"/>
+<path d="M345.7,65.8 L350.4,66.2 L351.9,65.7 L353.4,66.3 L355.0,67.3 L356.5,65.3 L358.0,65.4 L359.5,66.3 L361.0,64.5 L362.5,65.8 L364.0,64.5 L365.6,63.5 L367.1,63.6 L368.6,62.3 L370.1,61.5 L371.6,60.7 L373.1,63.0 L374.6,63.7 L376.2,63.1 L377.7,60.9 L379.2,60.8 L380.7,62.2 L382.2,62.7 L383.7,65.0 L385.2,65.2 L386.8,65.1 L388.3,64.8 L389.8,64.8 L391.3,63.0 L392.8,64.9" fill="none" stroke="#1c594c" stroke-width="2.4" stroke-dasharray="1 0"/>
+<circle cx="163.7" cy="57.3" r="4" fill="#9c6834"/><text x="171.7" y="51.3" class="lab">12:17 PM one-minute high ≈ $0.000512</text>
+<circle cx="85.1" cy="153.9" r="4" fill="#9c6834"/><text x="93.1" y="169.9" class="lab">First pool print ≈ $0.0000479, 11:25 AM</text>
+<circle cx="392.8" cy="64.9" r="4" fill="#1c594c"/><text x="388.8" y="84.9" text-anchor="end" class="lab">2:48 PM: $0.0004252</text>
+<circle cx="763.4" cy="306.3" r="5" fill="#8a2b2b"/><text x="755.4" y="296.3" text-anchor="end" class="lab">≈6:54 PM: $0.000001143</text>
+<line x1="70" x2="780" y1="340" y2="340" stroke="#44584f"/>
+<text x="70" y="386" class="ax">Line: 5-minute median swap price to 2:15 PM, then market-data readings to 2:48 PM. Log scale: each gridline is 10×.</text>
+</svg></div>
+<figcaption id="fig1cap">Figure 7. Pool swap prices from launch to 2:15 PM, DexScreener and GeckoTerminal readings to 2:48 PM, and one DexScreener reading at about 6:54 PM. Hatched area: no price readings in this record. Logarithmic scale, so the final drop is larger than it looks.</figcaption>
+</figure>
+
+<p>By about 6:54 PM, DexScreener showed a price of $0.000001143 and a market cap of about $1,144, against $0.0004252 and $425,283 at 2:48 PM, a fall of about 99.7%. The pool’s SOL side was down to 2.22 SOL from 359.92. DexScreener’s total liquidity figure, about $1,243, mostly reflects the token side valued at its collapsed price. Its five-minute counter showed 1,228 sells and one buy.</p>
+
+<p>The 2:44 PM arithmetic had projected about 350 SOL for the full stack. The actual take was 372.08 SOL. The gap is not a contradiction. Since 372.08 SOL came out and 2.22 SOL remained, the pool must have taken in roughly 14 SOL more, net, after 2:48 PM, ignoring fees. Whatever happened in those three hours, the stack was sold into a pool that was, if anything, slightly fuller than at the midday check.</p>
+
+<h2>What the record does not show</h2>
+
+<p>The exit is documented. Several things around it are not, and they matter for anyone tempted to treat this as a solved case.</p>
+
+<ul>
+<li><strong>Where the 372 SOL went.</strong> The proceeds landed in the selling wallets. Where they moved afterward has not been traced, so I can’t say whether they returned to the hubs, reached an exchange or went somewhere else.</li>
+<li><strong>Who runs any of this.</strong> No wallet here is tied to an identity. The hubs’ upstream funding is only partly mapped; the treasury wallet received about 1,409 SOL from an address whose own source was not traced.</li>
+<li><strong>Whether the network made money.</strong> On the arithmetic alone, 372 SOL more than offsets the roughly 251 SOL the network had put into the pool, net, by 2:19 PM. I can’t close that ledger. Trading between 2:19 PM and 5:44 PM isn’t in the accounting, the eHfFs3 cohort’s estimated 18 to 19% wasn’t part of the watched stack, and fees and promotion costs are unknown. Looked at alone, the 19-wallet cluster’s pool-side trading doesn’t even appear profitable: about 575 SOL in, about 537 SOL out across all its sales, before fees. That is why I distrust wallet-by-wallet accounting in a structure like this. The creation-transaction wallet alone took out about 1,232 SOL gross in its first six minutes.</li>
+<li><strong>Why those times.</strong> Nothing in the record explains why the first wave came at 5:44 PM or the second at 6:47 PM.</li>
+<li><strong>A small burn.</strong> About 9.9 million tokens of supply were burned (supply stood at 990.1 million against a one-billion launch figure), and the burner has not been identified.</li>
+</ul>
+
+<h2>The strongest case against my reading</h2>
+
+<p>I’d rather argue with this thesis myself than have someone else do it for me, so here are the best objections I can construct.</p>
+
+<h3>Common funding is not common control</h3>
+<p>Shared hubs and a shared 0.01 SOL leave-behind habit could come from shared launch tooling or a service acting for several clients, not one operator. That is a fair objection to the “one operator” inference, and I can’t rule it out. It doesn’t rescue the market, though. Sales from 162 wallets landing within two seconds required coordination by someone. Whether that was one person or a service acting for many, outside buyers faced the same thing.</p>
+
+<h3>Maybe it was market-making</h3>
+<p>Projects sometimes fund wallets to supply two-sided flow. Nothing disclosed any such arrangement here, and a market maker’s job is to keep a market functioning, not to liquidate its entire inventory into the pool in two seconds. I don’t find this persuasive, but it is the reading that would have been hardest to exclude at midday.</p>
+
+<h3>The wash figures depend on definitions</h3>
+<p>True. Only the 15.8% floor is provable trade by trade. The central 79% assumes that network buys and sells in the same minute offset each other. If you reject that assumption, the defensible claim shrinks to this: most volume came from network-funded wallets, and about 3% did not.</p>
+
+<h3>Funding-based grouping can misclassify</h3>
+<p>Wallets were grouped by funding paths within a few hops. A genuine trader who happened to receive SOL from a network-linked address could be misfiled as an insider, and network wallets funded through routes not followed could be misfiled as outsiders. The 3% outside share could therefore be somewhat too high or too low. It is hard to see it being large.</p>
+
+<h3>This was not a “rug pull” in the narrow sense</h3>
+<p>Liquidity was burned and no authority was abused. Nobody pulled the pool. Holders sold into it. I think the distinction matters, because it is exactly why contract-level checks came back clean. For the people left holding the token, the outcome looks the same.</p>
+
+<h3>Hindsight flatters the midday read</h3>
+<p>A dormant stack does not have to be sold. If those wallets had stayed idle while liquidity deepened, or turned out to belong to a disclosed party, the midday read would have been wrong. That the exit happened doesn’t prove the method predicts exits. It shows the method identified the right risk in this case.</p>
+
+<h2>What this says about how tokens get screened</h2>
+
+<p>The wider lesson is about which numbers deserve trust. Mint authority, freeze authority and LP burns tell you what a contract can do, and on launches like this one they are table stakes. Holder counts and buyer-to-seller ratios are cheap to manufacture. Here, the dust wallets’ combined net spending in the pool came to about 57 SOL, and it turned a few hundred real participants into a crowd of thousands. Volume can be produced the same way. Even insider detection that works from top-holder lists missed most of the stack: one scanner found zero insiders, and the top-twenty view showed 32% of supply where funding analysis found 74.6%.</p>
+
+<p>What held up was boring. It came from following the SOL into wallets, reconciling each wallet’s balance against its own trading, and setting the size of the stack against the depth of the pool. The warning signs were concrete: concentrated supply that doesn’t trade while volume stays busy, linked wallets that are net buyers rather than sellers, and a pool small enough that the stack can drain it in one go. None of these requires predicting intent. Together, they describe what a holder could do and what the pool could absorb.</p>
+
+<h2>Where I land</h2>
+
+<p>I came into the afternoon expecting to catch a network leaking out slowly. What the record showed was more disciplined than that, and more revealing: a market built to look busy, a supply built to sit still, and a pool kept just full enough to be worth emptying. My slow-exit theory was wrong in a way that pointed straight at the real risk.</p>
+
+<p>The number from December 5 that stays with me isn’t the thousand-percent candle. It’s how little 165 wallets holding three-quarters of the supply sold for nearly six hours, right up until they sold all of it.</p>
+
+<section aria-labelledby="timeline-h">
+<h2 id="timeline-h">Timeline, December 5, 2026 (ET)</h2>
+<div class="table-scroll" role="region" aria-label="Token event timeline; scroll horizontally for all columns" tabindex="0">
+<table class="timeline">
+<caption>Key events. On-chain times are to the second where available.</caption>
+<thead><tr><th scope="col">Time (ET)</th><th scope="col">Event</th></tr></thead>
+<tbody>
+<tr><td>Early morning</td><td>A viral “rumour” post sparks the P=U55Y meme; dozens of copycat pairs follow, 29 on Solana.</td></tr>
+<tr><td>8:56–10:47 AM</td><td>The same hub funds create-and-buy wallets for four earlier launches; three carry the P=U55Y symbol and are near-dead by afternoon.</td></tr>
+<tr><td>9:15 AM</td><td>The project website’s domain is registered.</td></tr>
+<tr><td>9:39 AM</td><td>The token’s X account is created.</td></tr>
+<tr><td>11:25:08 AM</td><td>Token and pool created; one hub-funded wallet buys 79.3% of supply in the creation transaction.</td></tr>
+<tr><td>11:26–11:30 AM</td><td>Hub funds 19 cluster wallets (711.9 SOL); they buy 38.2% of supply.</td></tr>
+<tr><td>11:31:17 AM</td><td>Creation-transaction wallet finishes selling, about 1,232 SOL gross.</td></tr>
+<tr><td>11:31:31–33 AM</td><td>All 19 cluster wallets return unspent SOL to the hub.</td></tr>
+<tr><td>11:32:18–20 AM</td><td>Seller hub eHfFs3 funds 401 wallets.</td></tr>
+<tr><td>11:35–11:53 AM</td><td>Cluster sells 58.9 million tokens in 1–1.2 million-token clips, sweeping proceeds to the hub; then goes quiet.</td></tr>
+<tr><td>11:39 AM</td><td>Token’s X account posts that it is live.</td></tr>
+<tr><td>11:43 AM / 12:02 PM</td><td>DexScreener profile paid; tenfold boost paid.</td></tr>
+<tr><td>12:15–12:17 PM</td><td>Price peaks, about 10.7× the first pool print.</td></tr>
+<tr><td>12:37–1:24 PM</td><td>Wave of templated promotional posts; a large account’s promotional post at 12:40 PM.</td></tr>
+<tr><td>2:03:22 PM</td><td>Only post-noon cluster sale: 1.25 million tokens for 9.56 SOL, swept to the hub three seconds later.</td></tr>
+<tr><td>≈2:44 PM</td><td>165 hub-funded wallets confirmed holding 74.6% of supply.</td></tr>
+<tr><td>2:48 PM</td><td>Price $0.0004252; market cap $425,283; pool SOL side 359.92 SOL.</td></tr>
+<tr><td>3:12 PM</td><td>Balances rechecked; nothing has moved since 2:44 PM.</td></tr>
+<tr><td>5:44:44 PM</td><td>Wave 1: three cluster wallets sell 4.31% of supply for 194.37 SOL.</td></tr>
+<tr><td>6:47:22–23 PM</td><td>Wave 2: 162 sales, 70.29% of supply, for 177.71 SOL.</td></tr>
+<tr><td>≈6:54 PM</td><td>Price $0.000001143; market cap about $1,144; pool SOL side 2.22 SOL.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="end" aria-labelledby="sources-h">
+<div class="method">
+<p><strong>How the figures were built.</strong> Everything here comes from the public Solana record and public market pages: every swap in the P=U55Y pool from creation through 2:19 PM ET (9,510 swaps by 6,603 signing wallets); the SOL transfers that funded those wallets; token balances for the 165 hub-funded wallets checked at about 2:44 PM and again at 3:12 PM; and the 165 pool sales from those wallets between 5:44 PM and 6:47 PM. Market readings come from DexScreener and GeckoTerminal at the times stated. Funding links show common funding, not ownership. Wallet addresses are given as on-chain facts and do not identify any person.</p>
+</div>
+<h2 id="sources-h">Sources</h2>
+<p class="small">All accessed December 5, 2026 (ET). The Solana explorer links show the primary on-chain records; market pages are aggregators that change over time and will not show the readings quoted above.</p>
+<ol class="sources">
+<li><strong>Primary, on-chain:</strong> <a href="https://solscan.io/token/4wTwrFaVzQbDPbnb3W68G9dA4YZBCURbt2QHEGPQpump">P=U55Y mint <code>4wTwrFaVzQbDPbnb3W68G9dA4YZBCURbt2QHEGPQpump</code></a>, Token-2022, null mint and freeze authority.</li>
+<li><strong>Primary, on-chain:</strong> <a href="https://solscan.io/account/2hEL6YSTCoL8HCa8uSMY6TKPjAN5GQZY9UqSFGPZeYGt">PumpSwap pool <code>2hEL6YSTCoL8HCa8uSMY6TKPjAN5GQZY9UqSFGPZeYGt</code></a>.</li>
+<li><strong>Primary, on-chain:</strong> <a href="https://solscan.io/tx/4HqcFUfpwJTzHLs49MHBgJo2MABbXkDrMeKaxwot41krvm9bpam6NpdvdCPocWJwQwwnfaPjjSQ73kPFj8wvH2D">Creation transaction, 11:25:08 AM ET</a> (79.3% buy by <a href="https://solscan.io/account/HJXpepHiwE1GTNyzjMwWf46JHY1v5kf3F7iJjjyQUwwf"><code>HJXpep…</code></a>).</li>
+<li><strong>Primary, on-chain:</strong> launch hub <a href="https://solscan.io/account/Fpucq2CjD2wmHm4kVbBNxgmo6yJUTo63coPm3jTDqmNR"><code>Fpucq2…</code></a>; treasury wallet <a href="https://solscan.io/account/DQr9PFEyN9wpHEBkG2cTyBhGCn9Jo2c4LBFPZhy85VRx"><code>DQr9PF…</code></a>; seller hub <a href="https://solscan.io/account/eHfFs3aXY87tQLTGZHc4uTJ27XMp6iGvLGT77amyYV7"><code>eHfFs3…</code></a>.</li>
+<li><strong>Primary, on-chain:</strong> 2:03 PM cluster sale <a href="https://solscan.io/tx/4dhHaXWwKezCvzvF52vw8gtL8BaKdMW7VnkbaxpdyyQCNFgnSDtsLxV39VY5w9KyziCWRiMSJGfQ7hapcEeT5yTk">transaction</a> and <a href="https://solscan.io/tx/5xFvKB4Jx3KEFDDpJqeNXfpJVzfXjYXXcCTttW1gLjCiVrvFdYnJNrYcnPur5RL2G1ZET1yuEqGrnoEhYddb69EA">sweep to the hub</a>.</li>
+<li><strong>Primary, on-chain:</strong> wave-one sales: <a href="https://solscan.io/tx/KDfSBfBbYpRmm1S1UGyAyUqBUKv4Pmb6HjoU6TyfrpWtZMGMPXVA1vpkBT7CrP96rXvTTifEgEeLKn2MAQQvWoj">3bWVWx…</a>, <a href="https://solscan.io/tx/4CiJVFi22TXeMbdxczygNw43Rvc2zy9tmUKGcWvdb1rCabCDYpaYSd7mJr9W6snuhSW61a6P2fWctXauzLedCzCs">67ha8a…</a>, <a href="https://solscan.io/tx/3s1Z5Bz3yawXXCM18Rd8sZxucwvh6KQ9JNPjxF3h9noHkjtfAoWK33rVzcm7nKmLreSPMQZ4PojbHshWYL1YXDih">ffkBzA…</a>; wave-two examples: <a href="https://solscan.io/tx/64SsnTSxkXJnEXNQ6zdUNTTpx6bQt4fbqQRzN3Eg18HZyVbu8esRGCEXGkWcaXLktDKPYj4hTaX46HTAA6qDdXxz">best-priced sale</a>, <a href="https://solscan.io/tx/3KyDQmhUJEoCzc3K6QXPEXBFBo2BAgraXftgDRQM2rQcMbC2Jnz9AiKn5uEm6hMwLyQUSn1PRYDYCHsNPCofGQjM">worst-priced sale</a>.</li>
+<li><strong>Aggregator:</strong> <a href="https://dexscreener.com/solana/2hel6ystcol8hca8usmy6tkpjan5gqzy9uqsfgpzeygt">DexScreener, P=U55Y/SOL pair</a> (price, market cap, liquidity, transaction counts, profile and boost orders).</li>
+<li><strong>Aggregator:</strong> <a href="https://www.geckoterminal.com/solana/pools/2hEL6YSTCoL8HCa8uSMY6TKPjAN5GQZY9UqSFGPZeYGt">GeckoTerminal, P=U55Y/SOL pool</a> (one-minute candles: first print and 12:17 PM high).</li>
+<li><strong>Third-party scanner:</strong> <a href="https://rugcheck.xyz/tokens/4wTwrFaVzQbDPbnb3W68G9dA4YZBCURbt2QHEGPQpump">RugCheck, P=U55Y report</a> (no listed risks, zero detected insiders, holder count).</li>
+<li><strong>Domain record:</strong> registration time for the project’s website domain from its public RDAP record (registrant redacted).</li>
+</ol>
+<p class="small">This article analyzes public on-chain activity. It does not accuse any identified person of wrongdoing, and it makes no claim about anyone’s intent. Inferences are labeled as such.</p>
+<p class="disclaimer">This is not financial advice. Microcap tokens can go to zero. Do your own research and never risk more than you can afford to lose.</p>
+</section>
+</article>
+</main>
+<script>
+(function(){
+  var SUPPLY=990103455.8;
+  var f=document.getElementById('calc-form'); if(!f) return;
+  var q=document.getElementById('pool-sol'), b=document.getElementById('pool-tok'), p=document.getElementById('pct'), pv=document.getElementById('pct-val');
+  function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+  function run(){
+    var Q=parseFloat(q.value), B=parseFloat(b.value)*1e6, pct=parseFloat(p.value);
+    pv.textContent=Number.isFinite(pct)?fmt(pct,2)+'%':'—';
+    var invalid=!(Number.isFinite(Q)&&Q>0&&Number.isFinite(B)&&B>0&&Number.isFinite(pct)&&pct>=0);
+    document.getElementById('calc-error').hidden=!invalid;
+    q.setAttribute('aria-invalid',String(!(Number.isFinite(Q)&&Q>0)));
+    b.setAttribute('aria-invalid',String(!(Number.isFinite(B)&&B>0)));
+    if(invalid){
+      ['o-tok','o-sol','o-share','o-drop','o-per'].forEach(function(id){document.getElementById(id).textContent='—';});
+      return;
+    }
+    var T=SUPPLY*pct/100, out=Q*T/(B+T), share=out/Q*100, ratio=Math.pow(B/(B+T),2), drop=(1-ratio)*100;
+    document.getElementById('o-tok').textContent=fmt(T/1e6,1)+'M';
+    document.getElementById('o-sol').textContent=fmt(out,1)+' SOL';
+    document.getElementById('o-share').textContent=fmt(share,1)+'%';
+    document.getElementById('o-drop').textContent=fmt(drop,drop>99.9?3:1)+'%';
+    document.getElementById('o-per').textContent=(pct>0?fmt(out/pct,2):'—')+' SOL';
+  }
+  [q,b,p].forEach(function(el){el.addEventListener('input',run);});
+  Array.prototype.forEach.call(document.querySelectorAll('.presets button'),function(btn){
+    btn.addEventListener('click',function(){p.value=btn.getAttribute('data-pct');run();});
+  });
+  f.addEventListener('submit',function(e){e.preventDefault();});
+  document.getElementById('calc-live').hidden=false;
+  run();
+})();
+</script>
+</body>
+</html>

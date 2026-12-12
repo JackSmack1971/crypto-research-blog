@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Espresso’s Bitcoin Breakthrough Meets a 450M Unlock</title>
+  <meta name="description" content="Espresso’s quantum-safe Bitcoin research is real but unaudited. I examine ESP’s rally, disputed float, shallow liquidity and its 450.5M-token February unlock.">
+  <meta property="og:type" content="article">
+  <!-- The repository generator supplies the canonical URL, absolute social-image URLs and BlogPosting JSON-LD. -->
+  <style>
+    :root {
+      --paper: #f5f0e7;
+      --surface: #fffdf8;
+      --ink: #28231f;
+      --muted: #665e56;
+      --espresso: #4a2d20;
+      --oxblood: #8c3030;
+      --brass: #9c7650;
+      --line: #d8cfc3;
+      --soft: #ebe3d8;
+      --green: #315f52;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 18px/1.72 Georgia, "Times New Roman", serif;
+      text-rendering: optimizeLegibility;
+    }
+    img, svg { max-width: 100%; }
+    a { color: #76332c; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--oxblood); }
+    a:focus-visible, input:focus-visible { outline: 3px solid var(--oxblood); outline-offset: 3px; }
+    .skip-link {
+      position: fixed;
+      left: 16px;
+      top: -80px;
+      z-index: 20;
+      padding: 10px 14px;
+      background: var(--ink);
+      color: #fff;
+      font: 700 14px/1.2 system-ui, sans-serif;
+    }
+    .skip-link:focus { top: 12px; }
+    .mast {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 15px clamp(18px, 5vw, 82px);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 253, 248, .78);
+      font: 700 12px/1.4 system-ui, sans-serif;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .mast span:last-child { color: var(--muted); }
+    main { max-width: var(--max); margin: auto; padding: 0 24px 90px; }
+    .hero { max-width: 1030px; margin: 70px auto 58px; }
+    .kicker {
+      color: var(--oxblood);
+      font: 800 12px/1.4 system-ui, sans-serif;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.12; letter-spacing: -.034em; }
+    h1 { max-width: 1000px; margin: 17px 0 21px; font-size: clamp(43px, 6.4vw, 81px); }
+    h2 { margin: 64px 0 18px; font-size: clamp(30px, 3.4vw, 45px); }
+    h3 { margin: 32px 0 12px; font-size: clamp(23px, 2.4vw, 29px); }
+    .dek { max-width: 820px; margin: 0; color: var(--muted); font-size: clamp(21px, 2.4vw, 27px); line-height: 1.45; }
+    .meta { margin: 25px 0 30px; color: var(--muted); font: 500 13px/1.65 system-ui, sans-serif; }
+    figure { margin: 38px 0; }
+    .cover { display: block; width: 100%; height: auto; aspect-ratio: 1200/630; object-fit: cover; border-radius: 4px; box-shadow: 0 18px 50px rgba(44, 32, 25, .11); }
+    figcaption, .note, .source-note { color: var(--muted); font: 400 13px/1.58 system-ui, sans-serif; }
+    .story { max-width: 770px; margin: auto; }
+    .story p { margin: 20px 0; }
+    .lead::first-letter { float: left; padding: 10px 12px 0 0; color: var(--oxblood); font: 86px/.74 Georgia, serif; }
+    .pullquote {
+      margin: 34px 0;
+      padding: 19px 25px;
+      border-left: 4px solid var(--oxblood);
+      background: #eee3dc;
+      color: #432720;
+      font-size: 23px;
+      line-height: 1.46;
+    }
+    .wide { max-width: 1090px; margin: 58px auto; }
+    .section-intro { max-width: 770px; }
+    .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin: 38px 0 18px; }
+    .metric { min-height: 128px; padding: 18px 20px; border-top: 3px solid var(--oxblood); background: var(--surface); font: 650 13px/1.45 system-ui, sans-serif; }
+    .metric b { display: block; color: var(--espresso); font: 700 clamp(28px, 3vw, 39px)/1.26 Georgia, serif; }
+    .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
+    table { width: 100%; min-width: 690px; border-collapse: collapse; font: 14px/1.5 system-ui, sans-serif; }
+    caption { padding: 13px 15px; color: var(--muted); text-align: left; font-size: 12px; }
+    th { padding: 13px 14px; background: #39271f; color: #fff; text-align: left; font-size: 12px; letter-spacing: .035em; }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tr:nth-child(even) td { background: #f1ebe2; }
+    tr:last-child td { border-bottom: 0; }
+    .visual { margin: 42px auto; padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+    .visual svg { display: block; width: 100%; height: auto; }
+    .tag { display: inline-block; padding: 3px 8px; border-radius: 999px; background: var(--soft); color: var(--espresso); font: 750 11px/1.4 system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+    .contract-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 30px 0; }
+    .contract { padding: 19px; border: 1px solid var(--line); background: var(--surface); }
+    .contract h3 { margin: 8px 0 12px; font-size: 24px; }
+    .contract code { word-break: break-all; color: var(--muted); font: 12px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .calculator { padding: clamp(20px, 4vw, 34px); border: 1px solid #bca58f; background: #ece0d3; }
+    .calculator h2 { margin-top: 0; }
+    .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 19px 24px; }
+    label { display: block; color: #49372e; font: 700 13px/1.45 system-ui, sans-serif; }
+    input[type="number"] { width: 100%; margin-top: 6px; padding: 11px 12px; border: 1px solid #ab9480; border-radius: 3px; background: #fffdf9; color: var(--ink); font: 16px/1.3 system-ui, sans-serif; }
+    .outputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 23px; }
+    .output { padding: 16px; background: #fffaf3; border-top: 3px solid var(--brass); font: 650 12px/1.4 system-ui, sans-serif; }
+    .output output { display: block; margin-top: 4px; color: var(--espresso); font: 700 clamp(23px, 3vw, 33px)/1.3 Georgia, serif; }
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); align-items: stretch; gap: 8px; margin: 32px 0; }
+    .stage { position: relative; min-height: 112px; padding: 15px 13px; background: var(--surface); border: 1px solid var(--line); font: 600 13px/1.45 system-ui, sans-serif; }
+    .stage:not(:last-child)::after { content: "→"; position: absolute; z-index: 2; right: -12px; top: 40%; color: var(--oxblood); font-size: 22px; }
+    .stage b { display: block; margin-bottom: 7px; color: var(--espresso); font-family: Georgia, serif; font-size: 18px; }
+    .endnote { margin-top: 56px; padding-top: 22px; border-top: 2px solid var(--ink); }
+    footer { margin-top: 65px; padding-top: 30px; border-top: 1px solid var(--line); color: var(--muted); font: 13px/1.75 system-ui, sans-serif; }
+    footer ul { padding-left: 20px; }
+    @media (max-width: 820px) {
+      .contract-list { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr; }
+      .stage:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -20px; }
+    }
+    @media (max-width: 680px) {
+      body { font-size: 17px; }
+      main { padding: 0 17px 65px; }
+      .hero { margin: 44px auto 38px; }
+      .mast { padding: 12px 17px; }
+      .metrics, .outputs, .controls { grid-template-columns: 1fr; }
+      .metric { min-height: auto; }
+      .wide { margin: 44px 0; }
+      h2 { margin-top: 50px; }
+      .pullquote { font-size: 20px; }
+      .visual { padding: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <header class="mast"><span>Independent Market Notes</span><span>Tokenomics / Protocol Research</span></header>
+  <main id="article">
+    <article>
+      <header class="hero">
+        <div class="kicker">Investigative analysis · December 7, 2026 evidence window</div>
+        <h1>Espresso’s Quantum-Safe Bitcoin Breakthrough Meets a 450 Million Token Cliff</h1>
+        <p class="dek">ESP rallied on real but unaudited post-quantum research. The harder question is whether that story can outrun a February release equal to roughly 61% of today’s credible float.</p>
+        <div class="meta">Market observations: December 7, 2026, approximately 19:24 UTC · Unlock date examined: February 12, 2027</div>
+        <figure>
+          <img class="cover" src="../assets/featured/espresso-quantum-safe-bitcoin-unlock-risk.jpg" width="1200" height="630" loading="eager" alt="Editorial still life of an experimental glass apparatus and open cryptography notebook facing three locked transparent vaults filled with dark rectangular tokens.">
+          <figcaption>Conceptual editorial artwork. The image represents the tension between experimental research and locked token supply; it is not market or on-chain evidence.</figcaption>
+        </figure>
+      </header>
+
+      <div class="story">
+        <p class="lead">Espresso gave the market exactly the kind of story it knows how to chase: a small-cap infrastructure token, a dramatic technological claim and evidence that something unusual had happened on Bitcoin itself. The project published <em>Practical Quantum Safe Bitcoin</em>, disclosed mainnet transactions and argued that Bitcoin holders could use hash-based protections without waiting for a protocol upgrade. ESP surged while reported turnover exploded.</p>
+
+        <p>The story is not empty. That is what makes the trade more interesting—and more dangerous. Espresso’s work appears to advance a real cryptographic construction. It also remains experimental, unaudited and split across variants whose best properties do not all coexist. More importantly for ESP holders, the research does not yet establish a direct economic bridge from quantum-safe Bitcoin activity to demand for the ESP token.</p>
+
+        <p>Then there is the calendar. On February 12, 2027, the cliff-bound contributor, investor and launchpad allocations are scheduled to make roughly 392 million ESP transferable. Espresso’s own cumulative unlock file implies a larger total increase at that monthly boundary: <strong>450.50 million ESP</strong> after routine community, foundation and staking releases are included. Against the more credible current circulation estimate, that is approximately 61% of the float.</p>
+
+        <aside class="pullquote">The technology can be genuine while the token trade remains overstretched. A breakthrough for Bitcoin is not automatically a demand mechanism for ESP.</aside>
+      </div>
+
+      <section class="wide" aria-labelledby="snapshot-heading">
+        <h2 id="snapshot-heading">The rally arrived inside a measurement problem</h2>
+        <p class="section-intro">An earlier December 7 screen showed a $63.3 million market capitalization, $59.6 million in reported volume and a 35% daily gain. By approximately 19:24 UTC, two major aggregators still agreed on price but disagreed sharply on market capitalization, turnover and circulating supply.</p>
+        <div class="scroll">
+          <table>
+            <caption>Historical market snapshot, December 7, 2026, approximately 19:24 UTC. Values were not live after that timestamp.</caption>
+            <thead><tr><th scope="col">Metric</th><th scope="col">CoinMarketCap</th><th scope="col">CoinGecko</th><th scope="col">Interpretation</th></tr></thead>
+            <tbody>
+              <tr><td>Price</td><td>$0.11177</td><td>$0.11205</td><td>Close agreement</td></tr>
+              <tr><td>24-hour change</td><td>+19.70%</td><td>+20.23%</td><td>Different from the earlier +35% observation because time and cutoffs moved</td></tr>
+              <tr><td>Market capitalization</td><td>$58.18M</td><td>$82.77M</td><td>Difference driven mainly by circulation definitions</td></tr>
+              <tr><td>24-hour volume</td><td>$71.69M</td><td>$40.58M</td><td>Provider and venue aggregation conflict</td></tr>
+              <tr><td>Circulating supply</td><td>520.55M ESP</td><td>738.61M ESP</td><td>The smaller number still resembles the TGE float</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="metrics">
+          <div class="metric">CoinGecko volume versus prior 14-observation median<b>18.95×</b>directionally confirms an extreme turnover anomaly</div>
+          <div class="metric">ESP from Dec. 4 disclosure window to Dec. 7, 16:00 UTC<b>+51.2%</b>while BTC declined approximately 6.9%</div>
+          <div class="metric">ESP below its Dec. 7 intraday high at the later snapshot<b>~13.8%</b>evidence that momentum had already begun retracing</div>
+        </div>
+        <p class="note">The 18.95× comparison uses CoinGecko’s then-current 24-hour total against the median of the previous 14 daily observations. A different provider and cutoff produced the earlier 14.8× estimate. Neither figure measures executable liquidity.</p>
+      </section>
+
+      <div class="story">
+        <h2>The research is real—but the headline compresses two different systems</h2>
+        <p>Espresso’s public <a href="https://github.com/EspressoSystems/PQSB">PQSB repository</a> contains the paper, implementation, benchmark records and Lean formalization. The authors describe mainnet spends and a SegWit-compatible construction that fits ordinary P2WSH relay rules. Independent reporting linked Espresso to the unusual Bitcoin transaction that drew developer attention in early December.</p>
+
+        <p>The crucial distinction is between the legacy and SegWit constructions. The legacy version carries the stronger advertised in-flight security settings and can sign quickly at selected levels, but its transactions are nonstandard and require direct miner submission. The SegWit version travels through the ordinary public network, but its available security levels top out lower and its signing cost rises sharply as the target increases.</p>
+      </div>
+
+      <section class="wide" aria-labelledby="variants-heading">
+        <h2 id="variants-heading">What the two PQSB variants actually offer</h2>
+        <div class="scroll">
+          <table>
+            <caption>Properties described in Espresso’s December 2026 paper and repository.</caption>
+            <thead><tr><th scope="col">Property</th><th scope="col">Legacy PQSB</th><th scope="col">SegWit PQSB</th></tr></thead>
+            <tbody>
+              <tr><td>Advertised classical forgery levels</td><td>Approximately 92–140 bits</td><td>Approximately 64–95 bits</td></tr>
+              <tr><td>Ordinary node relay</td><td>No; nonstandard legacy script</td><td>Yes; fits standard P2WSH limits</td></tr>
+              <tr><td>Fast signing</td><td>Yes at selected levels and hardware configurations</td><td>Primarily at lower security targets</td></tr>
+              <tr><td>Mainnet demonstrations</td><td>Reported</td><td>Reported</td></tr>
+              <tr><td>Independent audit</td><td>None reported</td><td>None reported</td></tr>
+              <tr><td>Operational model</td><td>One-time locks and fresh secret material</td><td>One-time locks and fresh secret material</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">The repository warns that the software is experimental, unaudited and unsuitable for coins users cannot afford to lose. It also states that the Lean work checks mathematical arguments rather than the Bitcoin scripts themselves.</p>
+      </section>
+
+      <div class="story">
+        <p>That makes “quantum-safe Bitcoin in seconds through the normal network” an incomplete synthesis. The strongest, fastest and normally relayed properties do not all belong to one configuration. This does not erase the advance. It defines it more honestly.</p>
+
+        <p>The protection is also opt-in. Existing bitcoin does not become quantum-resistant because the paper exists. Coins must first move into a purpose-built lock, each payment requires fresh secret material, and implementation mistakes can destroy access. The public demonstration proves that the construction can fit within Bitcoin’s existing rules. It does not prove production custody safety or broad commercial adoption.</p>
+
+        <h2>The missing economic bridge to ESP</h2>
+        <p>The <a href="https://paragraph.com/@espressofndn/esp-introducing-the-espresso-token">Espresso Foundation’s token description</a> gives ESP two principal roles: securing Espresso’s proof-of-stake consensus and paying network data-processing fees. The PQSB research and proposed “Bunker Mode” custody product may improve Espresso Systems’ reputation, attract partners or create a new business line. None of the disclosed material establishes that Bitcoin users must buy ESP, that custody revenue flows to ESP holders, or that PQSB activity burns or locks the token.</p>
+
+        <p>What stands out to me is the gap between technological attribution and economic capture. Markets frequently award a token the full narrative value of work performed by the organization around it. Sometimes adoption eventually closes that gap. Sometimes the company, foundation, developers or customers capture the value while the token remains a speculative proxy.</p>
+
+        <p>The bullish case therefore requires an additional step: PQSB or related products must increase demand for Espresso settlement, validator security or fee payment. Until that transmission mechanism appears in contracts, fees or disclosed product economics, the connection remains an inference.</p>
+      </div>
+
+      <section class="wide" aria-labelledby="unlock-heading">
+        <h2 id="unlock-heading">The 392 million headline understates the full February boundary</h2>
+        <p class="section-intro">The familiar 392 million figure is not wrong. It captures the cliff-bound contributor, investor and launchpad tranches. Espresso’s official cumulative schedule includes other releases on the same date.</p>
+        <figure class="visual">
+          <svg viewBox="0 0 940 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="unlock-chart-title unlock-chart-desc">
+            <title id="unlock-chart-title">Components of Espresso’s February 12, 2027 scheduled token increase</title>
+            <desc id="unlock-chart-desc">Contributors approximately 245.54 million ESP, investors 128.48 million, community launchpad 17.94 million, and approximately 58.54 million in other scheduled community, foundation and staking releases, totaling 450.50 million ESP.</desc>
+            <style>.lbl{font:700 18px system-ui;fill:#2c2521}.sub{font:500 14px system-ui;fill:#6d625a}.num{font:700 17px Georgia,serif;fill:#fff}.total{font:700 30px Georgia,serif;fill:#4a2d20}</style>
+            <text x="30" y="42" class="lbl">February 12 scheduled increase</text>
+            <text x="30" y="70" class="sub">Token quantities, not projected sales</text>
+            <rect x="30" y="112" width="482" height="74" fill="#4a2d20" rx="3"/>
+            <rect x="512" y="112" width="252" height="74" fill="#76503c"/>
+            <rect x="764" y="112" width="36" height="74" fill="#9c7650"/>
+            <rect x="800" y="112" width="115" height="74" fill="#8c3030" rx="3"/>
+            <text x="48" y="154" class="num">Contributors 245.54M</text>
+            <text x="526" y="154" class="num">Investors 128.48M</text>
+            <text x="30" y="220" class="lbl">Cliff-bound subtotal: approximately 391.96M ESP</text>
+            <text x="30" y="248" class="sub">Launchpad adds ~17.94M; the narrow segment is labeled in the accessible description.</text>
+            <text x="30" y="302" class="total">Official monthly increase: 450.50M ESP</text>
+            <text x="670" y="302" class="lbl">≈61.0% of 738.61M float</text>
+          </svg>
+          <figcaption>Calculated from the cliff allocations and Espresso’s cumulative unlock schedule. The chart depicts scheduled transferability, not holder intent or executed selling.</figcaption>
+        </figure>
+        <div class="scroll">
+          <table>
+            <caption>February 12, 2027 unlock arithmetic.</caption>
+            <thead><tr><th scope="col">Component</th><th scope="col">ESP</th><th scope="col">Share of 738.61M float</th><th scope="col">Value at $0.11205</th></tr></thead>
+            <tbody>
+              <tr><td>Contributor cliff</td><td>~245.54M</td><td>33.2%</td><td>~$27.51M</td></tr>
+              <tr><td>Investor cliff</td><td>~128.48M</td><td>17.4%</td><td>~$14.40M</td></tr>
+              <tr><td>Community launchpad cliff</td><td>~17.94M</td><td>2.4%</td><td>~$2.01M</td></tr>
+              <tr><td>Other scheduled releases at boundary</td><td>~58.54M</td><td>7.9%</td><td>~$6.56M</td></tr>
+              <tr><td><strong>Total monthly increase</strong></td><td><strong>450.50M</strong></td><td><strong>61.0%</strong></td><td><strong>~$50.48M</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Price is the historical December 7 reference, not a February forecast. ESP has no fixed maximum supply because staking rewards can add issuance beyond the original 3.59 billion tokens.</p>
+      </section>
+
+      <div class="story">
+        <p>The official schedule moves from 748,095,638 cumulatively unlocked ESP on January 12 to 1,198,597,668 on February 12. The difference is 450,502,030. At a constant token price, the market would need to support roughly 61% more circulating capitalization merely to absorb that increase without repricing. That is arithmetic, not a prediction.</p>
+
+        <p>Nor is an unlock a sale. Contributors can hold, delegate or stake. Investors can transfer to custodians or market makers. Launchpad participants may already have hedged elsewhere. The event creates capacity to sell; it does not reveal intent.</p>
+
+        <h2>Reported volume is not the exit</h2>
+        <p>The December 7 turnover looked enormous beside ESP’s capitalization, but venue-level evidence was far less comforting. Approximately 65% of CoinGecko’s valid reported ESP volume came from Binance pairs. In the contemporaneous Binance ESP/USDT snapshot, only about $126,000 of asks and $129,000 of bids sat within 2% of the market.</p>
+
+        <p>Displayed orders can replenish, cancel or move. A single snapshot cannot predict February execution. It can still expose the category error in treating tens of millions of dollars of daily turnover as tens of millions of dollars of immediately usable exit capacity. Even 1% of the complete February release would represent about 4.51 million ESP, worth roughly $505,000 at the historical reference price—almost four times that observed 2% bid depth.</p>
+
+        <p>This is why I would call the event a clear <em>potential-supply overhang</em>, not confirmed exit liquidity. The stronger phrase becomes justified only when tokens leave vesting contracts and approach venues where they can be sold.</p>
+      </div>
+
+      <section class="wide calculator" aria-labelledby="calculator-heading">
+        <h2 id="calculator-heading">Unlock-pressure scenario calculator</h2>
+        <p class="section-intro">This calculator applies user-selected assumptions to the scheduled 450.50 million ESP increase. It is a scenario tool, not a forecast or live quote.</p>
+        <div class="controls">
+          <label>ESP reference price, USD
+            <input id="price" type="number" min="0" step="0.00001" value="0.11205" inputmode="decimal">
+          </label>
+          <label>Estimated share sold, % of unlock
+            <input id="saleShare" type="number" min="0" max="100" step="0.1" value="1" inputmode="decimal">
+          </label>
+          <label>Circulating supply before event, ESP
+            <input id="float" type="number" min="1" step="1000000" value="738613306" inputmode="numeric">
+          </label>
+          <label>Observed bids within 2%, USD
+            <input id="depth" type="number" min="1" step="1000" value="129018" inputmode="numeric">
+          </label>
+        </div>
+        <div class="outputs" aria-live="polite">
+          <div class="output">Scenario tokens sold<output id="tokensOut">4.51M ESP</output></div>
+          <div class="output">Scenario notional<output id="notionalOut">$504.78K</output></div>
+          <div class="output">Notional / observed 2% bids<output id="depthOut">3.91×</output></div>
+        </div>
+        <p class="note">Default market inputs reproduce the December 7, 2026 snapshot. Order books change continuously, displayed bids are not guaranteed fills, and a venue snapshot cannot be extrapolated to February.</p>
+        <noscript><p class="note">With the default assumptions, 1% of the unlock equals about 4.51 million ESP, approximately $504,800, or 3.91 times the observed $129,018 of bids within 2%.</p></noscript>
+      </section>
+
+      <div class="story">
+        <h2>The three contracts that can turn the calendar into market supply</h2>
+        <p>The cliff-bound allocations are administered through three Ethereum <code>MerkleVester</code> contracts. Their structure matters because a falling contract balance can represent several different events: a beneficiary withdrawal, a defund to the benefactor, a revoked allocation, a canceled schedule or a transfer through an approved post-claim handler.</p>
+      </div>
+
+      <section class="wide" aria-label="Cliff-bound vesting contracts">
+        <div class="contract-list">
+          <article class="contract">
+            <span class="tag">Contributors</span>
+            <h3>Team and contributor vester</h3>
+            <code>0x5dE7aC8b6b390308fb7A1258b462AB8178e4897a</code>
+            <p>Approximately 982.15 million ESP originally associated with the contributor pool; about 25% becomes eligible at the first anniversary.</p>
+            <a href="https://etherscan.io/address/0x5dE7aC8b6b390308fb7A1258b462AB8178e4897a">View contract</a>
+          </article>
+          <article class="contract">
+            <span class="tag">Investors</span>
+            <h3>Investor vester</h3>
+            <code>0x463e616ccB0E92284297039fDB1317d192acCA2F</code>
+            <p>Approximately 513.93 million ESP was initially indexed as funded; the subsequent balance history requires reconciliation before the cliff.</p>
+            <a href="https://routescan.io/address/0x463e616ccB0E92284297039fDB1317d192acCA2F/tokentxns?tokenaddresses=0x031De51F3E8016514Bd0963d0B2AB825A591Db9A">View indexed transfers</a>
+          </article>
+          <article class="contract">
+            <span class="tag">Launchpad</span>
+            <h3>Community launchpad vester</h3>
+            <code>0x6136B406D912b9866F405dBb247AE98E1953531C</code>
+            <p>Approximately 35.88 million ESP, with 50% scheduled at the one-year cliff and the remainder vesting thereafter.</p>
+            <a href="https://etherscan.io/address/0x6136B406D912b9866F405dBb247AE98E1953531C">View contract</a>
+          </article>
+        </div>
+      </section>
+
+      <div class="story">
+        <h3>The investor contract is already the key unresolved ledger question</h3>
+        <p>Indexed explorer history reports that the investor vester received approximately 513.93 million ESP and later sent roughly 279.43 million ESP back to the constructor-designated benefactor address across three transactions. Those transfers occurred before the scheduled cliff. Because the recipient is the benefactor rather than a documented exchange, the safest interpretation is not “investors sold.” The movements may represent defunding, schedule cancellation, treasury management or a reconfiguration that preserved beneficiary claims elsewhere.</p>
+
+        <p>But the discrepancy cannot be ignored. A headline allocation is not enough when the administering contract no longer appears to hold the full nominal amount. Before February, the investor ledger needs a transaction-by-transaction reconciliation: method calls, receipts, Merkle roots, funded amounts, cumulative withdrawals and the eventual destination of every returned token.</p>
+
+        <h2>What I would monitor as February approaches</h2>
+        <p>The calendar is only the first stage. The evidence becomes progressively more meaningful as tokens move through the following chain:</p>
+      </div>
+
+      <section class="wide" aria-label="Unlock evidence stages">
+        <div class="flow">
+          <div class="stage"><b>1. Eligibility</b>The date arrives and tokens may become claimable.</div>
+          <div class="stage"><b>2. Withdrawal</b>ESP leaves a vesting contract for a beneficiary address.</div>
+          <div class="stage"><b>3. Redistribution</b>Tokens split among EOAs, multisigs, custodians, stakers or market makers.</div>
+          <div class="stage"><b>4. Venue approach</b>ESP reaches a documented exchange address or DEX route.</div>
+          <div class="stage"><b>5. Execution</b>A DEX swap is visible, or matched exchange evidence supports a sale.</div>
+        </div>
+        <p class="note">A transfer to an exchange is potential selling capacity, not proof of a sale. Internal custody, collateral, market making and staking remain alternative explanations.</p>
+      </section>
+
+      <div class="story">
+        <p>The monitoring set should include the ESP balance of each vester, cumulative withdrawals, incoming refunds, decoded calls and first- and second-hop destinations. Administrative events matter too: beneficiary transfers, schedule cancellations, revocations, role changes, new allocation roots and changes to approved post-claim handlers can redirect supply without altering the public headline calendar.</p>
+
+        <p>I would increase observation frequency during the final two weeks before February 12, then trace every material withdrawal for at least fourteen days. The most informative bearish sequence would be synchronized claims from multiple vesters, consolidation into a small number of wallets, deposits into documented exchange infrastructure, weakening bid depth and aggressive spot selling. The strongest counterevidence would be limited claims, continued custody, delegation or staking, and resilient bids after transfers become possible.</p>
+
+        <h2>The bull case is not irrational</h2>
+        <p>A genuine cryptographic advance can change how the market values a small infrastructure network. Espresso has public code, formalized arguments, benchmark records and mainnet demonstrations. If independent reviewers validate the construction, custodians adopt a production version and Espresso’s network captures the resulting fees or security demand, today’s research could become the start of a durable economic story.</p>
+
+        <p>The rally also showed notable relative strength during a weak Bitcoin window. From the December 4 disclosure reference to December 7 at 16:00 UTC, ESP rose approximately 51.2% while BTC fell about 6.9%. That divergence is difficult to dismiss as simple market beta.</p>
+
+        <p>It still does not prove causation. ESP declined approximately 7.8% during the first 24 hours after the selected disclosure window before rallying later. Short covering, thin-float momentum, promotion and post-quantum speculation can coexist with a legitimate technical catalyst.</p>
+
+        <h2>What would invalidate the overhang thesis?</h2>
+        <p>The supply-risk case would weaken if the February schedules are modified transparently, if returned investor-contract funds are shown to remain equivalently locked, or if beneficiaries keep the released tokens out of tradable circulation. It would weaken further if network fee demand, validator staking or a disclosed PQSB product mechanism creates persistent token demand large enough to offset new float.</p>
+
+        <p>The case would strengthen if the three vesters begin transferring in concert, if recipient wallets converge on exchanges or DEX routers, or if price appreciation continues while visible depth deteriorates. A rising price does not eliminate the overhang; it can improve the terms under which recipients distribute.</p>
+
+        <p class="endnote"><strong>My bottom line:</strong> Espresso’s quantum-safe Bitcoin work deserves serious attention. The market’s leap from technical achievement to ESP value capture deserves equal skepticism. February does not guarantee a sell-off, but it creates a measurable test: whether a real research breakthrough can generate enough durable token demand to absorb one of the largest near-term increases in ESP’s tradable supply. Until the contracts, destinations and bids answer that question, the technology is more proven than the token thesis.</p>
+      </div>
+
+      <footer class="wide">
+        <p><strong>Primary and supporting sources:</strong></p>
+        <ul>
+          <li><a href="https://github.com/EspressoSystems/PQSB">EspressoSystems/PQSB repository</a>, including the paper, implementation, benchmarks and stated experimental-software limitations.</li>
+          <li><a href="https://github.com/EspressoSystems/PQSB/blob/main/Paper/introspection-pqsb.tex">Practical Quantum Safe Bitcoin paper source</a>, December 2026.</li>
+          <li><a href="https://medium.com/@espressosys/the-first-practical-path-to-quantum-safe-bitcoin-1b07632c5bbc">Espresso Systems: The First Practical Path to Quantum-Safe Bitcoin</a>.</li>
+          <li><a href="https://www.theblock.co/news/ecosystems/2026-12-04-espresso-reveals-quantum-safe-bitcoin-method-behind-unusual-mainnet-transaction-450625">The Block: Espresso reveals quantum-safe Bitcoin method</a>, December 4, 2026.</li>
+          <li><a href="https://paragraph.com/@espressofndn/esp-introducing-the-espresso-token">Espresso Foundation: Introducing the ESP token</a>, allocation, utility and vesting terms.</li>
+          <li><a href="https://github.com/EspressoSystems/espresso-network/blob/main/data/token-unlock-schedule.toml">Espresso network cumulative unlock schedule</a>.</li>
+          <li><a href="https://defillama.com/universal-token-rating/token/espresso">DefiLlama Universal Token Rating: Espresso</a>, contract mapping and vesting description.</li>
+          <li><a href="https://www.coingecko.com/en/coins/espresso">CoinGecko: Espresso</a>, historical market and venue snapshot context.</li>
+        </ul>
+        <p><strong>Scope and limitations:</strong> Prices, market capitalization, volume, circulating supply and order-book depth are historical observations from December 7, 2026, not live values. Aggregators disagreed materially on supply and turnover. Unlocks create transfer capacity, not proof of selling. Explorer-indexed transfers require receipt-level reconciliation before they can establish contract purpose or economic intent. This article is independent market research, not financial advice.</p>
+      </footer>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const unlock = 450502030;
+      const price = document.getElementById('price');
+      const saleShare = document.getElementById('saleShare');
+      const floatInput = document.getElementById('float');
+      const depth = document.getElementById('depth');
+      const tokensOut = document.getElementById('tokensOut');
+      const notionalOut = document.getElementById('notionalOut');
+      const depthOut = document.getElementById('depthOut');
+      const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 });
+      const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 2 });
+
+      function update() {
+        const p = Math.max(0, Number(price.value) || 0);
+        const share = Math.min(100, Math.max(0, Number(saleShare.value) || 0)) / 100;
+        const floatValue = Math.max(1, Number(floatInput.value) || 1);
+        const depthValue = Math.max(1, Number(depth.value) || 1);
+        const tokens = unlock * share;
+        const notional = tokens * p;
+        tokensOut.value = `${compact.format(tokens)} ESP (${(tokens / floatValue * 100).toFixed(2)}% of float)`;
+        notionalOut.value = money.format(notional);
+        depthOut.value = `${(notional / depthValue).toFixed(2)}×`;
+      }
+
+      [price, saleShare, floatInput, depth].forEach((input) => input.addEventListener('input', update));
+      update();
+    })();
+  </script>
+</body>
+</html>
