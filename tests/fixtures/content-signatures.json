@@ -1,4 +1,289 @@
 {
+  "bitcoin-exchange-outflow-custody": {
+    "text": "Bitcoin · Investigation · BTCBitcoin’s Exchange Outflow: What the Wallet Trail Can Actually ShowA very large address movement makes a custody explanation worth investigating, but neither the provider’s address mapping nor the destination’s beneficial owner is known.By Bret Tousignant, Lead Quant ResearcherData as of December 12, 2026, 14:00 UTC. The market window runs from December 9, 14:00 UTC, through December 12, 14:00 UTC; the exchange-flow figures cover two separate UTC calendar days. This is a historical snapshot, 70 minutes old at the December 12, 15:10 UTC Coin Metrics refresh and 88 minutes old at 15:28 UTC. Bottom line: Coin Metrics reported roughly 393,339 bitcoin of net outflow from labeled exchanges over December 10 and 11. A very large address movement makes a custody explanation worth investigating, but neither the provider’s address mapping nor the destination’s beneficial owner is known. The same evidence leaves open real customer withdrawals. Binance’s aggressive spot and perpetual flow diverged during the rebound, but those measurements do not establish which market caused it. Two days, one provisional number Coin Metrics’ community data reported 232,317.96 BTC leaving and 26,186.96 BTC entering its labeled exchange universe on December 10. On December 11, it reported 216,557.15 BTC out and 29,349.62 BTC in. Subtracting outflow from inflow on each day and adding them gives net flow of approximately −393,339 BTC. Both days were marked flash, the provider’s provisional status. A refresh around 15:10 UTC on December 12 returned the same numbers. Agreement over that short interval says little about later revisions. The aggregate depends on the provider’s exchange address labels; it does not directly record customers’ intentions or purchases. An exchange outflow can reflect coins moving to self-custody. It can also reflect a change in custody arrangements or an incomplete boundary between labeled addresses. The aggregate alone cannot distinguish these cases. A withdrawal may be made by a long-time holder, so even a genuine move to personal custody would not necessarily indicate fresh buying. The address and the missing link An address publicly attributed to Binance, 3M219K…xRP6, had a zero confirmed balance in the saved explorer snapshot. Its latest 25 confirmed transactions show a net address balance change of −19,013.877 BTC on December 10 and −164,069.391 BTC on December 11. Those sums cover only the latest 25 transactions, not its full daily history. The address had 738 historical transactions in the saved response. Several large spends appear in Bitcoin block 979,677, with a block-header time of 11:32 UTC on December 11. One transaction is visible through an explorer. The two saved explorer views agree on the selected transaction data and balances, though both index the same Bitcoin chain and neither independently verifies ownership. One receiving address still held 100,000 BTC at the snapshot; another examined recipient had no confirmed balance remaining. Two of the block’s spends contain outputs of 50,000 and 30,000 BTC to the funded recipient, alongside other inputs. Bitcoin transactions do not assign a particular input to a particular output, so the full recipient balance cannot simply be attributed to the source address. The funded balance does not tell us who controls it. The critical gap is between this address trace and Coin Metrics’ aggregate. The provider’s historical label membership for the source and recipients was unavailable. I cannot say that this address contributed a particular share of the 393,339 BTC, or that its recipients were internal exchange wallets. The timing and scale make custody reorganization a serious hypothesis, not a measured explanation of the total. A blockchain transfer does not by itself establish a sale or identify a beneficial owner. The same distinction is examined in this note on wallet ownership. Spot selling and perpetual buying The market record presents another split. Over the 72 completed hours ending December 12 at 14:00 UTC, Binance BTCUSDT spot cumulative volume delta was approximately −272.9 million USDT, while its BTCUSDT USD-M perpetual was +548.9 million USDT. The calculation sums aggressive buyer-initiated quote volume less aggressive seller-initiated quote volume using the exchange’s hourly data. Binance’s public archive supplies the underlying venue data. The sign difference is informative, but the magnitudes have different denominators: about 4.47 billion USDT of spot turnover versus 41.71 billion in perpetual turnover. A negative spot delta still has buyers: it says more of the measured volume was initiated by sellers. Passive buyers may have absorbed it. Perpetual buyers may have opened positions, closed shorts, or hedged other exposures; the data do not identify their motives. For the final 24 hours of the window, Coinbase BTC-USD rose approximately 2.75%, while the Binance spot delta was −81.5 million USDT and the perpetual delta was +114.7 million. Across the full 72 hours, Coinbase’s price fell approximately 3.54%. A previous Bitcoin rebound analysis examined the limits of spot-demand evidence in a different episode. The shorter rebound and the longer decline are different observations. Their coexistence with the flow split does not prove which market led price or caused the bounce. Coinbase candle documentation A cross-check makes the venue distinction clearer. Over the 58 hours from December 9 at 14:00 UTC to December 12 at 00:00 UTC, Binance perpetual delta was approximately +433.7 million USDT, while Bybit’s BTCUSDT perpetual trade archive yielded +44.8 million USDT. The Bybit record does not cover the final 14 hours of the 72-hour window, and an independent check of 12,010,930 archived trade rows found no duplicate trade IDs; that check cannot prove the archive contains every trade. It supports a positive reading at a second venue over the common span, not an equally strong or market-wide causal impulse. Losses and option prices in context Short-term-holder measures add context without resolving custody. CoinGlass’s December 10 STH-SOPR reading was 0.93221; Black Almanak’s December 12 partial-day reading was 0.9945 as of its 07:30 UTC update. Below one, this cohort measure is consistent with coins being spent at an aggregate loss under the provider’s method. The two readings use different dates, clocks, and providers, so they are not a synchronized series. CoinGlass · Black Almanak For December 11, CoinGlass reported short-term-holder MVRV of 0.7599 and Black Almanak 0.7603. These provider-specific estimates suggest the cohort’s market value was below its modeled realized value, but definitions and vintages differ. They describe a loss context, not a count of investors accumulating. CoinGlass · Black Almanak Deribit option marks also showed downside protection priced above comparable upside: the estimated 25-delta put-minus-call skew was 11.9 volatility points for December 18 and 14.5 for December 25. Interpolated ten-day implied volatility was 61.8% annualized. These are model-derived prices at the snapshot, not a forecast of direction or evidence of dealer positioning. Deribit option market data The other side Real customer withdrawals are a strong alternative. Customers might have moved coins into new self-custody or third-party custody while the exchange reorganized other reserves. Both mechanisms could occur at once. A funded recipient alone cannot distinguish them, and a withdrawal by an existing holder need not be a new purchase. The market alternative is equally material: spot buyers on Binance could have provided passive liquidity while aggressive spot orders sold, and purchases on other venues or outside the observed markets could have supported the move. Perpetual demand could have led, followed, or hedged it. The hourly observations do not separate these mechanisms. What would change my view A revision exceeding 10% in Coin Metrics’ two-day net figure would warrant rebuilding the calculation and checking historical labels on both sides of the transfers. A completed STH-SOPR reading crossing one would change the observed profit-or-loss context for the relevant cohort, with its own clock. Sustained positive spot taker flow across independently checked venues would weaken the negative-spot-flow reading. None of these changes alone proves accumulation or price causation. The most decisive custody test is provider-confirmed historical label membership combined with complete transaction pagination and reliable evidence of who controls the relevant destinations. For price formation, synchronized trades and event-sequenced order books across venues would be needed to test whether one market consistently led the other. Sources and method Coin Metrics exchange flows: daily UTC inflows and outflows, provisional flash values and a December 12 refresh. Net flow is inflow less outflow; the two daily values are summed.Blockstream address record and mempool.space transaction: saved Bitcoin mainnet indexer views, sampled address history and recipient balances. Labels and beneficial ownership remain unverified.Binance and Bybit: venue-specific signed quote notional. The Binance panel contains 72 completed hourly rows; the comparison with Bybit contains 58. The Bybit archive’s trade identifiers were checked for duplicates across that matched span; archive completeness remains unverified.Coinbase, CoinGlass, Black Almanak, and Deribit: price, cohort and options context on the distinct clocks stated above. Independent Market Notes publishes independent research and historical analysis. It is not investment, legal or tax advice, and nothing here is a recommendation to buy, sell or hold any asset. Figures are dated snapshots, not live quotes. Methodology and editorial standards",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Bitcoin’s Exchange Outflow: What the Wallet Trail Can Actually Show"
+      },
+      {
+        "tag": "h2",
+        "text": "Two days, one provisional number"
+      },
+      {
+        "tag": "h2",
+        "text": "The address and the missing link"
+      },
+      {
+        "tag": "h2",
+        "text": "Spot selling and perpetual buying"
+      },
+      {
+        "tag": "h2",
+        "text": "Losses and option prices in context"
+      },
+      {
+        "tag": "h2",
+        "text": "The other side"
+      },
+      {
+        "tag": "h2",
+        "text": "What would change my view"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources and method"
+      }
+    ],
+    "links": [
+      {
+        "href": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=FlowInExNtv%2CFlowOutExNtv&start_time=2026-12-10&page_size=100",
+        "text": "Coin Metrics’ community data"
+      },
+      {
+        "href": "https://satoshis.watch/3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6",
+        "text": "publicly attributed to Binance"
+      },
+      {
+        "href": "https://blockstream.info/address/3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6",
+        "text": "3M219K…xRP6"
+      },
+      {
+        "href": "https://mempool.space/tx/fde8467ec1265e8753c09d8853a9adafffed9808688f9ba64bf1c331a8287e98",
+        "text": "transaction"
+      },
+      {
+        "href": "https://blockstream.info/address/bc1q5kvqgze3ryd78xw0txfluk8qpk4yklfrzag2wd",
+        "text": "receiving address"
+      },
+      {
+        "href": "https://mempool.space/tx/b768c460112c9f19ecab07844b5c649f7ccdb2ec4f3a2589cfaa863cc3539dd0",
+        "text": "50,000"
+      },
+      {
+        "href": "https://mempool.space/tx/c7cb16859b95b1019c86edff02332013919792bb28719b706e2c2976d3107e47",
+        "text": "30,000 BTC"
+      },
+      {
+        "href": "../wallet-ownership-custodial-wallets-and-false-whale-claims/",
+        "text": "this note on wallet ownership"
+      },
+      {
+        "href": "https://data.binance.vision/",
+        "text": "Binance’s public archive"
+      },
+      {
+        "href": "../bitcoin-rebound-spot-demand/",
+        "text": "previous Bitcoin rebound analysis"
+      },
+      {
+        "href": "https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductcandles",
+        "text": "Coinbase candle documentation"
+      },
+      {
+        "href": "https://public.bybit.com/trading/BTCUSDT/",
+        "text": "Bybit’s BTCUSDT perpetual trade archive"
+      },
+      {
+        "href": "https://www.coinglass.com/pro/onchain/bitcoin-short-term-holder-sopr",
+        "text": "CoinGlass"
+      },
+      {
+        "href": "https://blackalmanak.com/bitcoin/sth-sopr/",
+        "text": "Black Almanak"
+      },
+      {
+        "href": "https://www.coinglass.com/pro/onchain/bitcoin-short-term-holder-mvrv",
+        "text": "CoinGlass"
+      },
+      {
+        "href": "https://blackalmanak.com/bitcoin/sth-regimes/",
+        "text": "Black Almanak"
+      },
+      {
+        "href": "https://www.deribit.com/api/v2/public/get_book_summary_by_currency?currency=BTC&kind=option",
+        "text": "Deribit option market data"
+      },
+      {
+        "href": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=FlowInExNtv%2CFlowOutExNtv&start_time=2026-12-10&page_size=100",
+        "text": "Coin Metrics exchange flows"
+      },
+      {
+        "href": "https://blockstream.info/address/3M219KR5vEneNb47ewrPfWyb5jQ2DjxRP6",
+        "text": "Blockstream address record"
+      },
+      {
+        "href": "https://mempool.space/tx/fde8467ec1265e8753c09d8853a9adafffed9808688f9ba64bf1c331a8287e98",
+        "text": "mempool.space transaction"
+      },
+      {
+        "href": "https://data.binance.vision/",
+        "text": "Binance"
+      },
+      {
+        "href": "https://public.bybit.com/trading/BTCUSDT/",
+        "text": "Bybit"
+      },
+      {
+        "href": "https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductcandles",
+        "text": "Coinbase"
+      },
+      {
+        "href": "https://www.coinglass.com/pro/onchain/bitcoin-short-term-holder-sopr",
+        "text": "CoinGlass"
+      },
+      {
+        "href": "https://blackalmanak.com/bitcoin/sth-sopr/",
+        "text": "Black Almanak"
+      },
+      {
+        "href": "https://www.deribit.com/api/v2/public/get_book_summary_by_currency?currency=BTC&kind=option",
+        "text": "Deribit"
+      },
+      {
+        "href": "../methodology/",
+        "text": "Methodology and editorial standards"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Bitcoin · Investigation · BTC"
+      },
+      {
+        "tag": "p",
+        "text": "A very large address movement makes a custody explanation worth investigating, but neither the provider’s address mapping nor the destination’s beneficial owner is known."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher"
+      },
+      {
+        "tag": "p",
+        "text": "Data as of December 12, 2026, 14:00 UTC. The market window runs from December 9, 14:00 UTC, through December 12, 14:00 UTC; the exchange-flow figures cover two separate UTC calendar days. This is a historical snapshot, 70 minutes old at the December 12, 15:10 UTC Coin Metrics refresh and 88 minutes old at 15:28 UTC."
+      },
+      {
+        "tag": "p",
+        "text": "Bottom line: Coin Metrics reported roughly 393,339 bitcoin of net outflow from labeled exchanges over December 10 and 11. A very large address movement makes a custody explanation worth investigating, but neither the provider’s address mapping nor the destination’s beneficial owner is known. The same evidence leaves open real customer withdrawals. Binance’s aggressive spot and perpetual flow diverged during the rebound, but those measurements do not establish which market caused it."
+      },
+      {
+        "tag": "p",
+        "text": "Coin Metrics’ community data reported 232,317.96 BTC leaving and 26,186.96 BTC entering its labeled exchange universe on December 10. On December 11, it reported 216,557.15 BTC out and 29,349.62 BTC in. Subtracting outflow from inflow on each day and adding them gives net flow of approximately −393,339 BTC."
+      },
+      {
+        "tag": "p",
+        "text": "Both days were marked flash, the provider’s provisional status. A refresh around 15:10 UTC on December 12 returned the same numbers. Agreement over that short interval says little about later revisions. The aggregate depends on the provider’s exchange address labels; it does not directly record customers’ intentions or purchases."
+      },
+      {
+        "tag": "p",
+        "text": "An exchange outflow can reflect coins moving to self-custody. It can also reflect a change in custody arrangements or an incomplete boundary between labeled addresses. The aggregate alone cannot distinguish these cases. A withdrawal may be made by a long-time holder, so even a genuine move to personal custody would not necessarily indicate fresh buying."
+      },
+      {
+        "tag": "p",
+        "text": "An address publicly attributed to Binance, 3M219K…xRP6, had a zero confirmed balance in the saved explorer snapshot. Its latest 25 confirmed transactions show a net address balance change of −19,013.877 BTC on December 10 and −164,069.391 BTC on December 11. Those sums cover only the latest 25 transactions, not its full daily history. The address had 738 historical transactions in the saved response."
+      },
+      {
+        "tag": "p",
+        "text": "Several large spends appear in Bitcoin block 979,677, with a block-header time of 11:32 UTC on December 11. One transaction is visible through an explorer. The two saved explorer views agree on the selected transaction data and balances, though both index the same Bitcoin chain and neither independently verifies ownership."
+      },
+      {
+        "tag": "p",
+        "text": "One receiving address still held 100,000 BTC at the snapshot; another examined recipient had no confirmed balance remaining. Two of the block’s spends contain outputs of 50,000 and 30,000 BTC to the funded recipient, alongside other inputs. Bitcoin transactions do not assign a particular input to a particular output, so the full recipient balance cannot simply be attributed to the source address. The funded balance does not tell us who controls it."
+      },
+      {
+        "tag": "p",
+        "text": "The critical gap is between this address trace and Coin Metrics’ aggregate. The provider’s historical label membership for the source and recipients was unavailable. I cannot say that this address contributed a particular share of the 393,339 BTC, or that its recipients were internal exchange wallets."
+      },
+      {
+        "tag": "p",
+        "text": "The timing and scale make custody reorganization a serious hypothesis, not a measured explanation of the total. A blockchain transfer does not by itself establish a sale or identify a beneficial owner. The same distinction is examined in this note on wallet ownership."
+      },
+      {
+        "tag": "p",
+        "text": "The market record presents another split. Over the 72 completed hours ending December 12 at 14:00 UTC, Binance BTCUSDT spot cumulative volume delta was approximately −272.9 million USDT, while its BTCUSDT USD-M perpetual was +548.9 million USDT. The calculation sums aggressive buyer-initiated quote volume less aggressive seller-initiated quote volume using the exchange’s hourly data. Binance’s public archive supplies the underlying venue data."
+      },
+      {
+        "tag": "p",
+        "text": "The sign difference is informative, but the magnitudes have different denominators: about 4.47 billion USDT of spot turnover versus 41.71 billion in perpetual turnover. A negative spot delta still has buyers: it says more of the measured volume was initiated by sellers. Passive buyers may have absorbed it. Perpetual buyers may have opened positions, closed shorts, or hedged other exposures; the data do not identify their motives."
+      },
+      {
+        "tag": "p",
+        "text": "For the final 24 hours of the window, Coinbase BTC-USD rose approximately 2.75%, while the Binance spot delta was −81.5 million USDT and the perpetual delta was +114.7 million. Across the full 72 hours, Coinbase’s price fell approximately 3.54%."
+      },
+      {
+        "tag": "p",
+        "text": "A previous Bitcoin rebound analysis examined the limits of spot-demand evidence in a different episode. The shorter rebound and the longer decline are different observations. Their coexistence with the flow split does not prove which market led price or caused the bounce. Coinbase candle documentation"
+      },
+      {
+        "tag": "p",
+        "text": "A cross-check makes the venue distinction clearer. Over the 58 hours from December 9 at 14:00 UTC to December 12 at 00:00 UTC, Binance perpetual delta was approximately +433.7 million USDT, while Bybit’s BTCUSDT perpetual trade archive yielded +44.8 million USDT."
+      },
+      {
+        "tag": "p",
+        "text": "The Bybit record does not cover the final 14 hours of the 72-hour window, and an independent check of 12,010,930 archived trade rows found no duplicate trade IDs; that check cannot prove the archive contains every trade. It supports a positive reading at a second venue over the common span, not an equally strong or market-wide causal impulse."
+      },
+      {
+        "tag": "p",
+        "text": "Short-term-holder measures add context without resolving custody. CoinGlass’s December 10 STH-SOPR reading was 0.93221; Black Almanak’s December 12 partial-day reading was 0.9945 as of its 07:30 UTC update. Below one, this cohort measure is consistent with coins being spent at an aggregate loss under the provider’s method. The two readings use different dates, clocks, and providers, so they are not a synchronized series. CoinGlass · Black Almanak"
+      },
+      {
+        "tag": "p",
+        "text": "For December 11, CoinGlass reported short-term-holder MVRV of 0.7599 and Black Almanak 0.7603. These provider-specific estimates suggest the cohort’s market value was below its modeled realized value, but definitions and vintages differ. They describe a loss context, not a count of investors accumulating. CoinGlass · Black Almanak"
+      },
+      {
+        "tag": "p",
+        "text": "Deribit option marks also showed downside protection priced above comparable upside: the estimated 25-delta put-minus-call skew was 11.9 volatility points for December 18 and 14.5 for December 25. Interpolated ten-day implied volatility was 61.8% annualized. These are model-derived prices at the snapshot, not a forecast of direction or evidence of dealer positioning. Deribit option market data"
+      },
+      {
+        "tag": "p",
+        "text": "Real customer withdrawals are a strong alternative. Customers might have moved coins into new self-custody or third-party custody while the exchange reorganized other reserves. Both mechanisms could occur at once. A funded recipient alone cannot distinguish them, and a withdrawal by an existing holder need not be a new purchase."
+      },
+      {
+        "tag": "p",
+        "text": "The market alternative is equally material: spot buyers on Binance could have provided passive liquidity while aggressive spot orders sold, and purchases on other venues or outside the observed markets could have supported the move. Perpetual demand could have led, followed, or hedged it. The hourly observations do not separate these mechanisms."
+      },
+      {
+        "tag": "p",
+        "text": "A revision exceeding 10% in Coin Metrics’ two-day net figure would warrant rebuilding the calculation and checking historical labels on both sides of the transfers. A completed STH-SOPR reading crossing one would change the observed profit-or-loss context for the relevant cohort, with its own clock. Sustained positive spot taker flow across independently checked venues would weaken the negative-spot-flow reading. None of these changes alone proves accumulation or price causation."
+      },
+      {
+        "tag": "p",
+        "text": "The most decisive custody test is provider-confirmed historical label membership combined with complete transaction pagination and reliable evidence of who controls the relevant destinations. For price formation, synchronized trades and event-sequenced order books across venues would be needed to test whether one market consistently led the other."
+      },
+      {
+        "tag": "li",
+        "text": "Coin Metrics exchange flows: daily UTC inflows and outflows, provisional flash values and a December 12 refresh. Net flow is inflow less outflow; the two daily values are summed."
+      },
+      {
+        "tag": "li",
+        "text": "Blockstream address record and mempool.space transaction: saved Bitcoin mainnet indexer views, sampled address history and recipient balances. Labels and beneficial ownership remain unverified."
+      },
+      {
+        "tag": "li",
+        "text": "Binance and Bybit: venue-specific signed quote notional. The Binance panel contains 72 completed hourly rows; the comparison with Bybit contains 58. The Bybit archive’s trade identifiers were checked for duplicates across that matched span; archive completeness remains unverified."
+      },
+      {
+        "tag": "li",
+        "text": "Coinbase, CoinGlass, Black Almanak, and Deribit: price, cohort and options context on the distinct clocks stated above."
+      },
+      {
+        "tag": "p",
+        "text": "Independent Market Notes publishes independent research and historical analysis. It is not investment, legal or tax advice, and nothing here is a recommendation to buy, sell or hold any asset. Figures are dated snapshots, not live quotes."
+      },
+      {
+        "tag": "p",
+        "text": "Methodology and editorial standards"
+      }
+    ],
+    "tables": [],
+    "alts": [],
+    "svgCount": 0,
+    "svgSha256": [],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 0,
+    "scriptSha256": []
+  },
   "iren-ai-funding-gap": {
     "text": "Risk & Verification · Investigation · IREN What IREN’s Filings Say About the $50 Billion AI Funding Gap IREN’s November guidance leaves about $6 billion to fund through June 2027. The June headline used a construction-start window and credited only cash. By Bret Tousignant, Lead Quant Researcher December 12, 2026 · Data as of December 12, 2026, 08:52 UTC Bottom line. IREN Limited (IREN) put the remaining cost of its fiscal 2027 plan at about $15 billion in November. It credited about $9 billion of cash, committed GPU financing, and contracted customer prepayments. That leaves about $6 billion to arrange. The reported $21.1 billion comes from a June analyst model with different projects, dates, and funding credits. A project-level spending and financing schedule would be needed to reconcile the two. IREN’s November results · VanEck’s June model VanEck modeled projects set to start construction Griffin MacMaster and Matthew Sigel published the original VanEck framework on June 16, 2026, using a snapshot dated June 4. Their near-term category included sites expected to start construction in roughly 12–18 months. A start date can bring a project into that estimate even when completion and payment extend well beyond it. The table deducted cash and cash equivalents, and the authors excluded future operating and Bitcoin-driven cash generation. VanEck’s June framework · Original balance sheet table VanEck modeled outlays and cash in US dollars. Source: VanEck’s balance-sheet snapshot, dated June 4, 2026, inspected December 12 UTC.June 4 snapshotModeled near-term capexCash and equivalentsCapex less cashLong-term capex column12-company group$59.990B$10.085B$49.905B$220.694BIREN$23.374B$2.213B$21.161B$74.189BRiot Platforms (RIOT)$7.446B$0.206B$7.240B$9.754BHIVE Digital Technologies (HIVE)$4.695B$0.033B$4.662B$8.888B The $50 billion headline rounds VanEck’s $49.905 billion group total. BlocksBridge’s Miner Weekly carried the figures on June 18, and Cointelegraph’s coverage called IREN’s estimate $21.1 billion. Its accompanying chart prints $21.161 billion, which rounds to $21.2 billion at one decimal place. The displayed company rows sum to $49.906 billion, $1 million above VanEck’s printed total. Both totals round to $50 billion. Miner Weekly’s June account · Cointelegraph’s story and chart · VanEck table VanEck kept the $220.694 billion long-term column out of the subtraction. The broader scope enters through the projects it assigned to the near-term column. VanEck singled out GPU deployment at Sweetwater as a driver for IREN. VanEck methodology Its $2.213 billion cash input matches IREN’s March 31 unrestricted cash figure at table precision. IREN had already signed a Microsoft-linked GPU facility by the model cutoff. That facility finances Childress equipment, and the June table gives undrawn facilities no separate deduction. March Form 10-Q · May financing Form 8-K IREN’s commitments rose as spending guidance fell The same March filing that supplies the cash comparison also lists $11.902 billion in commitments. VanEck’s $23.374 billion modeled spend exceeds that by about $11.47 billion. The filing total measures commitments in place at quarter-end. VanEck projects site spending across its construction-start window. The spread measures the difference between those published inputs without identifying which costs are optional. March Form 10-Q, Note 21 · VanEck balance sheet table IREN’s FY2026 ended June 30, 2026. The annual cash flow statement records $4.33 billion in payments for computer hardware and other property, plant, and equipment. The annual report separately records $13.810 billion of outstanding commitments at June 30, including $13.611 billion payable within 12 months. Those commitments included equipment and site work at Childress, Sweetwater, and in British Columbia. FY2026 Form 10-K, cash flows and Note 29 IREN’s November 2025 filing put the Microsoft agreement at about $9.7 billion over its term, with 20% of each tranche’s value payable ahead of delivery and credited against later fees. The associated Dell order was about $5.8 billion for GPUs and related equipment. The order was a spending commitment. The Microsoft advance was a source of funding timed to the tranches. Microsoft and Dell Form 8-K By September 30, commitments had risen to $18.947 billion. They covered projects including Horizons 1–6 at Childress, Sweetwater 1 and 2, and conversions in Texas and British Columbia. Some purchase commitments can be canceled under terms that may require payments to suppliers. The filing gives no September maturity split comparable with June’s. The two balances overlap, and parts of Sweetwater already appear among the disclosed commitments. Q1 FY2027 Form 10-Q, Note 24 and Item 2 August guidance called for $25–$30 billion of capex for all of FY2027. Management included both contracted work and later builds. August earnings call By November it reported about $5 billion spent in the first quarter and guided to $15 billion for the remaining nine months, implying about $20 billion for the full year at its disclosed precision. The November call attributed the cut to pacing data center and GPU spending. The funding calculation changed as the spending plan changed. November earnings call · November results Cash and committed sources cover about $9 billion IREN’s remaining spending and credited sources, in US dollars. Source: November guidance and September quarter-end balance sheet, inspected December 12 UTC.IREN’s November bridgeUSDTreatmentRemaining FY2027 data center and GPU capexAbout $15BPlanned from September 30 through June 30, 2027Cash and cash equivalents$3.522BQuarter-end balanceRestricted cash$2.256BQuarter-end balance, including funds subject to release conditionsUndrawn committed GPU financing and unreceived contracted prepaymentsAbout $3.2BTiming and eligibility depend on each agreementTotal cash and committed sourcesAbout $9BManagement’s rounded funding creditAdditional financing targetedAbout $6BResidual subject to market conditions The cash lines sum to $5.778 billion, which rounds to the $5.8 billion shown on IREN’s funding slide. IREN’s cash waterfall already includes received customer advances, funded GPU borrowing, and equity proceeds from the quarter. Netting full facility limits or the full Microsoft advance a second time would count part of the same funding twice. The distinction also matters when reconciling gross assets and residual claims in a balance sheet. IREN funding presentation, slide 18 · September balance sheet The $3.645 billion Microsoft-linked package had $1.657 billion undrawn at September 30. Another $1.050 billion of issued note proceeds sat in restricted escrow. The October 1 release of $525 million from escrow moved existing cash, while the $388 million term-loan draw used existing capacity. Neither transaction added a new commitment. Q1 FY2027 Form 10-Q, Note 19 and Item 2 In British Columbia, the $2.447 billion Mackenzie facility had funded $947 million, leaving $1.500 billion conditionally available through December 31. Prince George’s $363 million facility was fully funded by September 30. Q1 FY2027 Form 10-Q, Note 19 The identified undrawn Microsoft and Mackenzie commitments sum to $3.157 billion. That is consistent with the rounded funding bucket, but the public bridge does not give an exact allocation between undrawn facilities and unreceived prepayments. Q1 FY2027 Form 10-Q, Note 19 and Item 2 · IREN funding presentation, slide 18 IREN described its initial 300-megawatt program supporting over $4 billion in annualized run-rate revenue as funded, subject to meeting borrowing and escrow conditions. For the broader fiscal plan, it still targeted fresh GPU financing, customer advances, data center financing, and corporate funding. November results, footnotes 5, 11, and 12 The September 10-Q also records roughly $630 million of gross equity proceeds after quarter-end through October 30. An updated residual would require an updated spending and cash bridge. Q1 FY2027 Form 10-Q, Item 2 Riot and HIVE put different costs on their books Riot. The calendar-year company estimated $89.8 million of capex for its initial AMD retrofit in January. Its November presentation, after more capacity had been leased, estimated $7.7–$7.9 billion across AMD and Anthropic projects through July 2028. January AMD announcement · November presentation At Corsicana, Anthropic funds and owns the compute. Riot funds site infrastructure and can owe up to $4 million per delivered IT megawatt in module reimbursements, subject to financing on acceptable terms. The lease provides for rent credits if that financing cannot be obtained after commercially reasonable efforts. November presentation · September Form 10-Q, Note 3 and Item 5 The $573 million Rockdale bridge was signed, with $20.8 million drawn at September 30 and a December 31 maturity. The $6.1–$7.0 billion of project debt shown in Riot’s November presentation was illustrative. Riot’s June modeled shortfall and its November gross capex estimate are close in dollar terms. They cover different spending schedules, equipment costs, and funding assumptions. September Form 10-Q · November presentation HIVE. Its March 31 FY2026 annual report records Toronto-area land acquired with cash and a seller mortgage. Its September FY2027 filing describes a C$3.5 billion estimate for the Toronto Gigafactory at full build. The November presentation still lists a tenant lease as a milestone. That estimate is in Canadian dollars, while VanEck’s modeled HIVE gap is in US dollars. FY2026 Form 10-K · Q2 FY2027 Form 10-Q · November presentation, PDF page 49 At Merritt, HIVE had a binding US$186.9 million GB300 order and paid a US$18.7 million supplier deposit. The customer separately agreed to make an advance. HIVE also disclosed a signed US$128.9 million equipment facility after September 30 for a different GB200 project, with releases tied to equipment acceptance. Q2 FY2027 Form 10-Q, commitments and subsequent events The earlier miner-to-AI analysis describes the sector pivot. HIVE’s filings show that its equipment financing attaches to individual projects. The other side A construction-start model can capture genuine spending beyond an annual budget, especially when a phased build begins before orders for later phases are placed. IREN’s commitment disclosures already include some Sweetwater work, and its November guidance reflects a slower pace than management described in August. The June model and November guidance also credit different kinds of financing. Those differences leave several plausible explanations for the spread. VanEck’s June methodology · IREN’s annual filing · November call VanEck itself published a different estimate on November 4. Its October 30 analysis put IREN’s potential gap at about $1–$6 billion for contracted FY2027 deployments and additional capacity, after crediting GPU financing and advances. That is a closer comparison to management’s figure. It still comes from a separate model with a different date and spending scope. VanEck’s November funding analysis What the record does not show The public figures allow an arithmetic comparison. VanEck modeled about $8.4 billion more spending than the amount remaining in IREN’s November plan and credited about $6.8 billion less funding. These differences explain the numerical spread between $21.161 billion and about $6 billion. The disclosures leave the contribution of each project, spending deferral, and financing agreement unresolved. VanEck’s June table · IREN’s November results I found no replacement for the November bridge in IREN’s filings through the research cutoff. Its December 1 filing reported shareholder votes. IREN filing index · December Form 8-K What would change my view A project-by-project payment schedule showing cash due through June 2027 would establish how much of IREN’s reported commitments falls inside the guidance window. A matching schedule of advances received, eligible facility draws, and escrow releases would show how much of that spending still requires new funding. A site-level schedule from VanEck would identify which Sweetwater phases drove its estimate and when their costs entered the model. Sources and method VanEck’s June 16 framework and June 4 balance-sheet table, with the June 18 reporting chain checked against Miner Weekly and Cointelegraph. Original table · Miner WeeklyIREN filings for March 31, June 30, and September 30, 2026, with its November 5 results and slide 18. IREN’s FY2027 ends June 30, 2027. March filing · Annual filing · September EDGAR filing index · Issuer presentationRiot’s quarter ended September 30, 2026, and its November 4 presentation. HIVE’s FY2026 ended March 31, 2026, and its FY2027 second quarter ended September 30, 2026. Riot filing · Riot presentation · HIVE annual filing · HIVE quarterly filing The calculation subtracts the funding each source credits from the capex it includes. For actual cash capex, it sums payments for computer hardware and other property, plant, and equipment. That definition excludes separately classified deposit and intangible cash payments. The amounts are in US dollars unless marked C$. Observation dates are the source dates shown above, and the records were inspected on December 12, 2026 UTC. Independent Market Notes publishes independent research and historical analysis. It is not investment, legal or tax advice, and nothing here is a recommendation to buy, sell or hold any asset. Figures are dated snapshots, not live quotes. Methodology and editorial standards",
     "headings": [
