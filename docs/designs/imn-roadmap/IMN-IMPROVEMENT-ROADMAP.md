@@ -9,19 +9,19 @@
 
 | WP | Title | Status | Done / Total | Gate run | Branch | Commit(s) | Owner sign-off |
 |---|---|---|---|---|---|---|---|
-| [WP-0](#wp-0-preflight-baseline-capture--repo-sync) | Preflight, Baseline Capture & Repo Sync | [ ] not started | 0 / 18 | — | — | — | — |
+| [WP-0](#wp-0-preflight-baseline-capture--repo-sync) | Preflight, Baseline Capture & Repo Sync | [!] paused for owner | 17 / 18 | report: 5 PASS / 6 FAIL / 5 SKIP | imn/wp-0-preflight | @@WP0@@ | needed (Q1) |
 | [WP-1](#wp-1-live-site-hygiene--trust-fixes) | Live Site Hygiene & Trust Fixes | [ ] not started | 0 / 24 | — | — | — | — |
 | [WP-2](#wp-2-unified-design-system--shared-stylesheet) | Unified Design System & Shared Stylesheet | [ ] not started | 0 / 16 | — | — | — | — |
 | [WP-3](#wp-3-standardized-data-visualization--chart-color-system) | Standardized Data Visualization & Chart Color System | [ ] not started | 0 / 24 | — | — | — | — |
 | [WP-4](#wp-4-editorial-scannability--general-audience-accessibility) | Editorial Scannability & General-Audience Accessibility | [ ] not started | 0 / 21 | — | — | — | — |
 | [WP-5](#wp-5-site-ux-discovery--reader-navigation) | Site UX, Discovery & Reader Navigation | [ ] not started | 0 / 17 | — | — | — | — |
 | [WP-6](#wp-6-automated-regression-suite--anti-gaming-verification-gate) | Automated Regression Suite & Anti-Gaming Verification Gate | [ ] not started | 0 / 24 | — | — | — | — |
-| **Total** | | | **0 / 144** | | | | |
+| **Total** | | | **17 / 144** | | | | |
 
 Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) · `[!]` blocked / needs owner. Update this table and the item checkboxes after **every** item.
 
 **Run log** (append one line per session): `YYYY-MM-DD HH:MM EST · agent · WP · items moved · gate result · HEAD`
-- _empty_
+- 2026-12-12 18:58 EST · Claude Code (Sonnet 5.5) · WP-0 · WP0-01…16, 18 done; 17 blocked (Q1) · gate report 5 PASS / 6 FAIL / 5 SKIP · base 3c91b7e (origin/main moved past d30f722 by #62, #43; catalog unchanged at 97). Roadmap moved from docs/ to docs/designs/imn-roadmap/.
 
 ---
 
@@ -168,6 +168,26 @@ Benchmarks from the review: Glassnode chart titles are finished sentences ("Bitc
 
 Also stop when: AGENTS.md/CLAUDE.md conflict with a step; the tree has foreign changes; any test must change to pass; `build.py` diff for one WP exceeds ~300 lines; a new defect or foreign name appears (list it, fix only if in a WP's scope); required data is not in the article; any check can only pass by weakening it.
 
+### 4.1 Owner decisions from the kickoff message (2026-12-12; these override the defaults above)
+| ID | Decision | Replaces |
+|---|---|---|
+| D1 | "By Bret Tousignant, Lead Quant Researcher" on every article; JSON-LD Person and author meta to match; every "Jack"/"Jack Smack" byline or author field becomes Bret Tousignant (closed). Prose is not replaced. | D1 default; WP1-07 wording; WP1-19 "preserve 14 named bylines exactly" |
+| D2 | Neutral publication copy; DRAFT marker removed only after owner OKs the wording | — |
+| D3 | Option A | — |
+| D4 | Neutral provenance note; also remove AI/prompt/handoff/dossier mentions (F02 and six F08 items); wording shown in PR body | D4 "list only", WP1-12 |
+| D5 | Restore pu55y hero from history, else generate an editorial image (not a chart, no numbers) | D5 default; WP-1 step 1 |
+| D6 | Agent proposes and applies the palette | D6 "always stop" (see Q3) |
+| D7, D8 | T1–T3 approved, batches ≤15; takeaways extractive with evidence log, no per-tier review | D7/D8 per-tier confirmation (see Q3) |
+| D9–D16, D18–D20 | As stated in the kickoff message (tests may be added; netlify.toml and pages.yml untouched; dark mode only if it passes everywhere) | D10, D11 |
+| D17 | Push, PR, merge, deploy authorized: branch per WP → PR → CI green → merge → confirm Netlify | §1 non-goal 1, §3.11 |
+
+### 4.2 Conflicts recorded and open questions
+- CLAUDE.md casts Claude as navigator, not driver. The owner's message assigns implementation, and owner messages rank first. No action needed.
+- AGENTS.md rules 2 and 5 restrict design rewrites and inserted hero images. D7 and D5 are the express requests those rules require.
+- **Q1 (open, blocks WP-0 exit):** `feed.xml` `lastBuildDate` is wall-clock time, so builds are never byte-identical.
+- **Q2 (open, needed before WP-5):** wip/local-home-edits-pre-sync holds home page commits that are not on main.
+- **Q3 (open, needed before WP-2):** the kickoff stop-list (tier starts, palette lock, takeaway/chart-title review) disagrees with D6–D8.
+
 ---
 
 ## 5. Ordered Work Packages
@@ -196,42 +216,42 @@ Order follows dependency and ROI: hygiene (cheap, high trust) → shared design 
 10. Create a working branch per WP (e.g. `imn/wp-1-hygiene`). Commits stay local until the owner approves a push.
 
 **Checklist** (18 items)
-- [ ] **WP0-01** Read AGENTS.md and CLAUDE.md fully; conflicts with this roadmap logged in §4  
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP0-02** Tree clean and on main; no foreign uncommitted work disturbed  
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP0-03** `git pull --ff-only` done; HEAD recorded (expected ≥ d30f722)  
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP0-04** Catalog count verified (expected 97); if different, §2 updated in place  
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP0-05** Live sitemap re-scanned; catalog vs live slug diff recorded (expected: none)  
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP0-06** Baseline `python3 build.py` exit code recorded  
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP0-07** Baseline unittest run: exit code + non-zero test count recorded  
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP0-08** Pre-existing failures (if any) listed as pre-existing, not fixed silently  
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP0-09** `evidence/baseline.json` written with all per-article metrics  
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP0-10** Baseline sitemap URL list saved (`evidence/sitemap-baseline.txt`)  
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP0-11** SVG data fingerprint saved (`evidence/svg-data-fingerprint.json`)  
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP0-12** Baseline counts reproduced: 97 articles, 75 with ≥1 figure, 22 with none, 14 visible bylines, 7 takeaway-style openers, 0 reading times, 37 articles / 106 paragraphs ≥90 words (differences explained)  
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP0-13** Baseline distinct chart colour count recorded with the counting method (review reported 329; a 3-digit-hex-inclusive recount gave 333)  
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP0-14** `tools/imn_quality_gate.py` created (stdlib only) in report mode; sha256 recorded  
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP0-15** Gate run on baseline; output saved to `evidence/gate-WP-0.txt`  
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP0-16** Optional: local Playwright screenshots of home + the 7 standout articles at 390/768/1440 saved, or marked not_run with reason  
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP0-17** Two consecutive builds byte-identical (`diff -r`) recorded  
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP0-18** Master Progress Tracker updated; WP-0 commit hash recorded  
-  Evidence: _pending_ · Commit: _pending_
+- [x] **WP0-01** Read AGENTS.md and CLAUDE.md fully; conflicts with this roadmap logged in §4\
+  Evidence: §4.1–4.2 record the conflicts and which authority applies · Commit: @@WP0@@
+- [x] **WP0-02** Tree clean and on main; no foreign uncommitted work disturbed\
+  Evidence: `git status --short` empty; `git switch main` exit 0 (evidence/wp0-notes.md, Repo state) · Commit: @@WP0@@
+- [x] **WP0-03** `git pull --ff-only` done; HEAD recorded (expected ≥ d30f722)\
+  Evidence: `git pull --ff-only` exit 0, 042d9a0→3c91b7e; d30f722 is an ancestor · Commit: @@WP0@@
+- [x] **WP0-04** Catalog count verified (expected 97); if different, §2 updated in place\
+  Evidence: catalog length 97; §2 counts unchanged · Commit: @@WP0@@
+- [x] **WP0-05** Live sitemap re-scanned; catalog vs live slug diff recorded (expected: none)\
+  Evidence: live sitemap 105 URLs; 0 article slugs differ either way (evidence/wp0-notes.md) · Commit: @@WP0@@
+- [x] **WP0-06** Baseline `python3 build.py` exit code recorded\
+  Evidence: `python3 build.py` exit 1 (cp1252 print) · `PYTHONUTF8=1 python3 build.py` exit 0 · Commit: @@WP0@@
+- [x] **WP0-07** Baseline unittest run: exit code + non-zero test count recorded\
+  Evidence: `PYTHONUTF8=1 python3 -m unittest discover -s tests -p 'test_*.py'` exit 0, Ran 124 tests, OK · Commit: @@WP0@@
+- [x] **WP0-08** Pre-existing failures (if any) listed as pre-existing, not fixed silently\
+  Evidence: evidence/wp0-notes.md, Newly discovered (3 items; none fixed) · Commit: @@WP0@@
+- [x] **WP0-09** `evidence/baseline.json` written with all per-article metrics\
+  Evidence: `python3 tools/imn_quality_gate.py --write-baseline` exit 0 → evidence/baseline.json · Commit: @@WP0@@
+- [x] **WP0-10** Baseline sitemap URL list saved (`evidence/sitemap-baseline.txt`)\
+  Evidence: evidence/sitemap-baseline.txt (105 URLs) · Commit: @@WP0@@
+- [x] **WP0-11** SVG data fingerprint saved (`evidence/svg-data-fingerprint.json`)\
+  Evidence: evidence/svg-data-fingerprint.json (117 SVGs; G12 PASS) · Commit: @@WP0@@
+- [x] **WP0-12** Baseline counts reproduced: 97 articles, 75 with ≥1 figure, 22 with none, 14 visible bylines, 7 takeaway-style openers, 0 reading times, 37 articles / 106 paragraphs ≥90 words (differences explained)\
+  Evidence: bylines 14, openers 7, reading times 0, long-paragraph articles 37 match; figures 83/14 and paragraphs 104 differ, explained in evidence/wp0-notes.md · Commit: @@WP0@@
+- [x] **WP0-13** Baseline distinct chart colour count recorded with the counting method (review reported 329; a 3-digit-hex-inclusive recount gave 333)\
+  Evidence: 333 SVG colours (3+6 hex) reproduced; 325 six-digit; 350 with CSS paint (evidence/wp0-notes.md) · Commit: @@WP0@@
+- [x] **WP0-14** `tools/imn_quality_gate.py` created (stdlib only) in report mode; sha256 recorded\
+  Evidence: `sha256sum tools/imn_quality_gate.py` → evidence/gate-hashes.txt; negative test FAIL 3/3, exit 1 · Commit: @@WP0@@
+- [x] **WP0-15** Gate run on baseline; output saved to `evidence/gate-WP-0.txt`\
+  Evidence: `… --mode report --out …/gate-WP-0.txt` exit 0: PASS 5, FAIL 6, SKIP 5 · Commit: @@WP0@@
+- [x] **WP0-16** Optional: local Playwright screenshots of home + the 7 standout articles at 390/768/1440 saved, or marked not_run with reason\
+  Evidence: not_run: optional; browser capture is reproducible from 3c91b7e if WP-2 needs before/after images · Commit: @@WP0@@
+- [!] **WP0-17** Two consecutive builds byte-identical (`diff -r`) recorded\
+  Evidence: two builds + `diff -r`: feed.xml `<lastBuildDate>` differs (build.py:1307). Needs owner decision Q1 (§4.2) · Commit: @@WP0@@
+- [x] **WP0-18** Master Progress Tracker updated; WP-0 commit hash recorded\
+  Evidence: §0 tracker and run log updated; commit hash recorded · Commit: @@WP0@@
 
 **Verification command / acceptance criteria.**
 ```bash
@@ -279,53 +299,53 @@ Line numbers are from upstream `d30f722`; re-locate by string search before edit
 9. `python3 scripts/refresh_fixtures.py` only after the intentional source edits; inspect the fixture diff and confirm it touches only the slugs edited in this WP.
 
 **Checklist** (24 items)
-- [ ] **WP1-01** pu55y: asset history searched; outcome recorded (restored file path OR dead img removed per D5)  
+- [ ] **WP1-01** pu55y: asset history searched; outcome recorded (restored file path OR dead img removed per D5)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-02** pu55y: built page contains no 'Illustration unavailable' string  
+- [ ] **WP1-02** pu55y: built page contains no 'Illustration unavailable' string\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-03** minelius: D4 wording approved/defaulted; leaked sentence replaced; figures untouched  
+- [ ] **WP1-03** minelius: D4 wording approved/defaulted; leaked sentence replaced; figures untouched\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-04** minelius: built page contains no 'PROMPT ZERO', 'READY figure', 'A–G dossier'  
+- [ ] **WP1-04** minelius: built page contains no 'PROMPT ZERO', 'READY figure', 'A–G dossier'\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-05** aptos: byline (line 24) and footer (line 76) name Independent Market Notes  
+- [ ] **WP1-05** aptos: byline (line 24) and footer (line 76) name Independent Market Notes\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-06** aptos: 'to be resolved by the site publisher' sentence removed  
+- [ ] **WP1-06** aptos: 'to be resolved by the site publisher' sentence removed\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-07** nmr-staking: masthead (line 21) and © footer (line 119) name Independent Market Notes  
+- [ ] **WP1-07** nmr-staking: masthead (line 21) and © footer (line 119) name Independent Market Notes\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-08** crypto-buybacks: 'THE VALUE LEDGER' header (line 12) and footer (line 121) replaced  
+- [ ] **WP1-08** crypto-buybacks: 'THE VALUE LEDGER' header (line 12) and footer (line 121) replaced\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-09** bitcoin-open-interest-filter-test: 'Crypto Research ·' footer (line 63) replaced  
+- [ ] **WP1-09** bitcoin-open-interest-filter-test: 'Crypto Research ·' footer (line 63) replaced\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-10** institutional-adoption-token-demand: 'Crypto Research ·' footer (line 67) replaced  
+- [ ] **WP1-10** institutional-adoption-token-demand: 'Crypto Research ·' footer (line 67) replaced\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-11** Full-repo legacy-name sweep re-run on content/ and dist/: zero hits; any extra names found are listed in §2  
+- [ ] **WP1-11** Full-repo legacy-name sweep re-run on content/ and dist/: zero hits; any extra names found are listed in §2\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-12** Soft internal-jargon list (6 items in step 4) delivered to owner; edits only if approved  
+- [ ] **WP1-12** Soft internal-jargon list (6 items in step 4) delivered to owner; edits only if approved\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-13** STATIC_PAGES has 'about'; content/pages/about.html created with DRAFT marker  
+- [ ] **WP1-13** STATIC_PAGES has 'about'; content/pages/about.html created with DRAFT marker\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-14** tests/test_about_page.py written first, shown failing on baseline, then passing  
+- [ ] **WP1-14** tests/test_about_page.py written first, shown failing on baseline, then passing\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-15** dist/about/index.html: one h1, self canonical, unique title, valid JSON-LD; in sitemap.xml  
+- [ ] **WP1-15** dist/about/index.html: one h1, self canonical, unique title, valid JSON-LD; in sitemap.xml\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-16** Every dist HTML page links to about/ and methodology/ (relative)  
+- [ ] **WP1-16** Every dist HTML page links to about/ and methodology/ (relative)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-17** Visible byline present on 97/97 articles (generator chrome)  
+- [ ] **WP1-17** Visible byline present on 97/97 articles (generator chrome)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-18** JSON-LD author equals visible byline on 97/97; bitcoin-holding-up no longer emits Person 'Jack' (or per D1)  
+- [ ] **WP1-18** JSON-LD author equals visible byline on 97/97; bitcoin-holding-up no longer emits Person 'Jack' (or per D1)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-19** Existing 14 named bylines preserved exactly  
+- [ ] **WP1-19** Existing 14 named bylines preserved exactly\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-20** verify() body-text guard still passes (chrome outside compared body text)  
+- [ ] **WP1-20** verify() body-text guard still passes (chrome outside compared body text)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-21** Featured-image coverage 97/97 verified; result recorded  
+- [ ] **WP1-21** Featured-image coverage 97/97 verified; result recorded\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-22** Fixtures refreshed via scripts/refresh_fixtures.py; diff limited to edited slugs; each changed line explained  
+- [ ] **WP1-22** Fixtures refreshed via scripts/refresh_fixtures.py; diff limited to edited slugs; each changed line explained\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-23** build + unittest pass; gate run saved to evidence/gate-WP-1.txt with G1–G5 enforced  
+- [ ] **WP1-23** build + unittest pass; gate run saved to evidence/gate-WP-1.txt with G1–G5 enforced\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-24** Master Progress Tracker updated; commit hash(es) recorded  
+- [ ] **WP1-24** Master Progress Tracker updated; commit hash(es) recorded\
   Evidence: _pending_ · Commit: _pending_
 
 **Verification command / acceptance criteria.**
@@ -365,37 +385,37 @@ python3 tools/imn_quality_gate.py --mode enforce --checks G1,G2,G3,G4,G5 --out d
 7. Refresh fixtures per tier; update only reviewed visual baselines with the documented command (D12).
 
 **Checklist** (16 items)
-- [ ] **WP2-01** Owner confirmation recorded for D7 (tier scope) — AGENTS.md rule 2 override is explicit and written  
+- [ ] **WP2-01** Owner confirmation recorded for D7 (tier scope) — AGENTS.md rule 2 override is explicit and written\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-02** Style inventory of all article <style> blocks saved (evidence/style-inventory.json)  
+- [ ] **WP2-02** Style inventory of all article <style> blocks saved (evidence/style-inventory.json)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-03** Article tokens (type scale, spacing, measure, table, figure) added under .cr-article  
+- [ ] **WP2-03** Article tokens (type scale, spacing, measure, table, figure) added under .cr-article\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-04** No new fonts, CDNs or network dependencies added  
+- [ ] **WP2-04** No new fonts, CDNs or network dependencies added\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-05** Components added: .cr-takeaways, .cr-callout, .cr-table, .cr-figure (+title/subtitle/source), .cr-term, .cr-ladder, .cr-readers-q  
+- [ ] **WP2-05** Components added: .cr-takeaways, .cr-callout, .cr-table, .cr-figure (+title/subtitle/source), .cr-term, .cr-ladder, .cr-readers-q\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-06** Scroll-region accessibility preserved (tests/test_scroll_regions.py passes)  
+- [ ] **WP2-06** Scroll-region accessibility preserved (tests/test_scroll_regions.py passes)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-07** No horizontal overflow at 320/390/768 on migrated pages (screenshot or measured evidence)  
+- [ ] **WP2-07** No horizontal overflow at 320/390/768 on migrated pages (screenshot or measured evidence)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-08** Tier 1 (7 standouts) migrated: 7 articles, each listed with its before/after <style> byte size  
+- [ ] **WP2-08** Tier 1 (7 standouts) migrated: 7 articles, each listed with its before/after <style> byte size\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-09** Tier 1 text unchanged: content-signature diff limited to style content; explained  
+- [ ] **WP2-09** Tier 1 text unchanged: content-signature diff limited to style content; explained\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-10** Tier 1 screenshots reviewed (or not_run with reason); owner sign-off recorded before Tier 2  
+- [ ] **WP2-10** Tier 1 screenshots reviewed (or not_run with reason); owner sign-off recorded before Tier 2\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-11** Tier 2 (7 hold-back + 2 honourable mentions) migrated after sign-off  
+- [ ] **WP2-11** Tier 2 (7 hold-back + 2 honourable mentions) migrated after sign-off\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-12** Tier 3 (remaining articles) migrated in batches of ≤15 after sign-off  
+- [ ] **WP2-12** Tier 3 (remaining articles) migrated in batches of ≤15 after sign-off\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-13** Distinct font-family first-choices across articles reduced to the shared stacks (gate G10)  
+- [ ] **WP2-13** Distinct font-family first-choices across articles reduced to the shared stacks (gate G10)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-14** Visual baselines updated only for reviewed targets with documented command  
+- [ ] **WP2-14** Visual baselines updated only for reviewed targets with documented command\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-15** build + unittest pass; gate saved to evidence/gate-WP-2.txt  
+- [ ] **WP2-15** build + unittest pass; gate saved to evidence/gate-WP-2.txt\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-16** Master Progress Tracker updated; commit hash(es) recorded  
+- [ ] **WP2-16** Master Progress Tracker updated; commit hash(es) recorded\
   Evidence: _pending_ · Commit: _pending_
 
 **Verification command / acceptance criteria.**
@@ -435,53 +455,53 @@ Acceptance: migrated articles render from shared tokens; per-article residual CS
 8. **Visual gaps vs competitors (backlog, owner-approved):** indicator status board (Glassnode Market Pulse), historical analogue overlay, regression/statistical panels instead of tables, ranked leaderboard (Tokenomist), "live chart / data source" link under each chart (Glassnode). Templates exist after step 3; use only where the article already contains the data.
 
 **Checklist** (24 items)
-- [ ] **WP3-01** Palette proposal with contrast + colour-blind report delivered; owner lock recorded (D6)  
+- [ ] **WP3-01** Palette proposal with contrast + colour-blind report delivered; owner lock recorded (D6)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-02** assets/chart-palette.json (single allowlist) committed  
+- [ ] **WP3-02** assets/chart-palette.json (single allowlist) committed\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-03** chart-style-guide.md written (title, subtitle, source footer, ticks, labels, markers, mobile, table fallback)  
+- [ ] **WP3-03** chart-style-guide.md written (title, subtitle, source footer, ticks, labels, markers, mobile, table fallback)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-04** Template: annotated time series + fixture  
+- [ ] **WP3-04** Template: annotated time series + fixture\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-05** Template: indexed overlay (=100) + fixture  
+- [ ] **WP3-05** Template: indexed overlay (=100) + fixture\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-06** Template: diverging net-flow bars + fixture  
+- [ ] **WP3-06** Template: diverging net-flow bars + fixture\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-07** Template: supply waterfall / stacked bar + fixture  
+- [ ] **WP3-07** Template: supply waterfall / stacked bar + fixture\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-08** Template: depth & slippage curve + fixture  
+- [ ] **WP3-08** Template: depth & slippage curve + fixture\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-09** Template: status heatmap (5-step ramp) + fixture  
+- [ ] **WP3-09** Template: status heatmap (5-step ramp) + fixture\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-10** Template: evidence ladder diagram + mechanism diagram + comparison table components  
+- [ ] **WP3-10** Template: evidence ladder diagram + mechanism diagram + comparison table components\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-11** Templates render deterministically (byte-identical on rerun)  
+- [ ] **WP3-11** Templates render deterministically (byte-identical on rerun)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-12** Chart-title inventory (evidence/chart-titles.csv) with axis-only/missing/takeaway classification and counts  
+- [ ] **WP3-12** Chart-title inventory (evidence/chart-titles.csv) with axis-only/missing/takeaway classification and counts\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-13** Tier 1 charts recoloured to palette; SVG data fingerprint identical (diff output pasted)  
+- [ ] **WP3-13** Tier 1 charts recoloured to palette; SVG data fingerprint identical (diff output pasted)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-14** Tier 1 chart titles rewritten as takeaways with supporting sentence logged; subtitle + source/as-of footer added  
+- [ ] **WP3-14** Tier 1 chart titles rewritten as takeaways with supporting sentence logged; subtitle + source/as-of footer added\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-15** Tier 1 table fallbacks (<details>) added where missing  
+- [ ] **WP3-15** Tier 1 table fallbacks (<details>) added where missing\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-16** Owner sign-off on Tier 1 charts before Tier 2  
+- [ ] **WP3-16** Owner sign-off on Tier 1 charts before Tier 2\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-17** Tier 2 charts done (same checks)  
+- [ ] **WP3-17** Tier 2 charts done (same checks)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-18** Tier 3 charts done (same checks)  
+- [ ] **WP3-18** Tier 3 charts done (same checks)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-19** Raster third-party chart screenshots (aero-at-0-68-*.png) left untouched; captions only  
+- [ ] **WP3-19** Raster third-party chart screenshots (aero-at-0-68-*.png) left untouched; captions only\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-20** Zero-figure articles: candidate charts listed with in-article data source or 'needs owner data'; none fabricated  
+- [ ] **WP3-20** Zero-figure articles: candidate charts listed with in-article data source or 'needs owner data'; none fabricated\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-21** strategy-metaplanet-mnav mNAV bar bridge built from in-article figures only (or deferred with reason)  
+- [ ] **WP3-21** strategy-metaplanet-mnav mNAV bar bridge built from in-article figures only (or deferred with reason)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-22** Site-wide distinct chart colours reduced; migrated articles 100% palette-compliant (gate G9)  
+- [ ] **WP3-22** Site-wide distinct chart colours reduced; migrated articles 100% palette-compliant (gate G9)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-23** build + unittest pass; gate saved to evidence/gate-WP-3.txt  
+- [ ] **WP3-23** build + unittest pass; gate saved to evidence/gate-WP-3.txt\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-24** Master Progress Tracker updated; commit hash(es) recorded  
+- [ ] **WP3-24** Master Progress Tracker updated; commit hash(es) recorded\
   Evidence: _pending_ · Commit: _pending_
 
 **Verification command / acceptance criteria.**
@@ -518,47 +538,47 @@ python3 tools/imn_quality_gate.py --mode enforce --checks G1-G5,G9,G12,G13 --out
 8. **Preserve the standout voice**: do not edit wording in the 7 standout explainers beyond takeaway block, splits and components; their ledes are quoted in Appendix A as voice references.
 
 **Checklist** (21 items)
-- [ ] **WP4-01** Reading time rendered on 97/97 articles (generator chrome; gate G7)  
+- [ ] **WP4-01** Reading time rendered on 97/97 articles (generator chrome; gate G7)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-02** Reading-time formula documented and unit-tested (words/230, ceil)  
+- [ ] **WP4-02** Reading-time formula documented and unit-tested (words/230, ceil)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-03** 'Data as of' shown only where the article states a date; source sentence logged; never inferred  
+- [ ] **WP4-03** 'Data as of' shown only where the article states a date; source sentence logged; never inferred\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-04** 'Updated' line driven by catalog field; D20 policy recorded  
+- [ ] **WP4-04** 'Updated' line driven by catalog field; D20 policy recorded\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-05** Key Takeaways component normalised on the 7 existing articles (Appendix C)  
+- [ ] **WP4-05** Key Takeaways component normalised on the 7 existing articles (Appendix C)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-06** Tier 1 Key Takeaways (7 standouts) drafted extractively; source-sentence log in evidence/takeaways-tier1.md  
+- [ ] **WP4-06** Tier 1 Key Takeaways (7 standouts) drafted extractively; source-sentence log in evidence/takeaways-tier1.md\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-07** Owner approved Tier 1 takeaways (D8) before commit  
+- [ ] **WP4-07** Owner approved Tier 1 takeaways (D8) before commit\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-08** Tier 2 takeaways (hold-back + honourable mentions) done + approved  
+- [ ] **WP4-08** Tier 2 takeaways (hold-back + honourable mentions) done + approved\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-09** Tier 3 takeaways done + approved (target 97/97, gate G6)  
+- [ ] **WP4-09** Tier 3 takeaways done + approved (target 97/97, gate G6)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-10** stablecoin-dry-powder: dek no longer duplicated as first paragraph; generic H2s renamed (anchors kept)  
+- [ ] **WP4-10** stablecoin-dry-powder: dek no longer duplicated as first paragraph; generic H2s renamed (anchors kept)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-11** Thesis-first check run on each migrated article; failures listed  
+- [ ] **WP4-11** Thesis-first check run on each migrated article; failures listed\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-12** Paragraphs ≥90 words split in migrated tiers (words unchanged, verified by normalised-text diff)  
+- [ ] **WP4-12** Paragraphs ≥90 words split in migrated tiers (words unchanged, verified by normalised-text diff)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-13** pu55y: 14 long paragraphs split; longest now <90 words  
+- [ ] **WP4-13** pu55y: 14 long paragraphs split; longest now <90 words\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-14** does-hanukkah: secondary tables collapsed into <details>; 135-word paragraph split  
+- [ ] **WP4-14** does-hanukkah: secondary tables collapsed into <details>; 135-word paragraph split\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-15** crypto-due-diligence-checklist: summary + jump nav added; split decision recorded (D19)  
+- [ ] **WP4-15** crypto-due-diligence-checklist: summary + jump nav added; split decision recorded (D19)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-16** Jargon glosses added to the 6 priority high-density articles; definitions sourced from IMN explainers  
+- [ ] **WP4-16** Jargon glosses added to the 6 priority high-density articles; definitions sourced from IMN explainers\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-17** 'What would change my view' endings preserved; none invented  
+- [ ] **WP4-17** 'What would change my view' endings preserved; none invented\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-18** Standout explainers' wording unchanged apart from approved components (normalised-text diff)  
+- [ ] **WP4-18** Standout explainers' wording unchanged apart from approved components (normalised-text diff)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-19** Fixtures refreshed per tier; diffs explained  
+- [ ] **WP4-19** Fixtures refreshed per tier; diffs explained\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-20** build + unittest pass; gate saved to evidence/gate-WP-4.txt  
+- [ ] **WP4-20** build + unittest pass; gate saved to evidence/gate-WP-4.txt\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-21** Master Progress Tracker updated; commit hash(es) recorded  
+- [ ] **WP4-21** Master Progress Tracker updated; commit hash(es) recorded\
   Evidence: _pending_ · Commit: _pending_
 
 **Verification command / acceptance criteria.**
@@ -597,39 +617,39 @@ python3 tools/imn_quality_gate.py --mode enforce --checks G1-G8,G14 --out docs/d
 9. Update `TOPIC_INTROS` copy only with owner approval. Update home visual baselines only after reviewed diffs (D12).
 
 **Checklist** (17 items)
-- [ ] **WP5-01** Start-here shelf on homepage with the 7 standouts in the specified order  
+- [ ] **WP5-01** Start-here shelf on homepage with the 7 standouts in the specified order\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-02** /start-here/ page built via render_static_page; in sitemap; tests added  
+- [ ] **WP5-02** /start-here/ page built via render_static_page; in sitemap; tests added\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-03** Homepage order: featured → Start here → latest → topic hubs → archive  
+- [ ] **WP5-03** Homepage order: featured → Start here → latest → topic hubs → archive\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-04** Cards show featured thumbnail with width/height + alt; JS-off links intact  
+- [ ] **WP5-04** Cards show featured thumbnail with width/height + alt; JS-off links intact\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-05** Reading time and topic/type/date on cards  
+- [ ] **WP5-05** Reading time and topic/type/date on cards\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-06** search.js behaviours preserved (ticker/title/dek/topic, combined filters, reset, URL params, empty state)  
+- [ ] **WP5-06** search.js behaviours preserved (ticker/title/dek/topic, combined filters, reset, URL params, empty state)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-07** Glossary page built; term list approved; definitions sourced from IMN explainers  
+- [ ] **WP5-07** Glossary page built; term list approved; definitions sourced from IMN explainers\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-08** Articles link first-use terms to glossary in migrated tiers  
+- [ ] **WP5-08** Articles link first-use terms to glossary in migrated tiers\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-09** Header/footer on every page links Home, Archive, Start here, Methodology, About, Glossary, RSS  
+- [ ] **WP5-09** Header/footer on every page links Home, Archive, Start here, Methodology, About, Glossary, RSS\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-10** Disclosure line placed in footer + top of market-snapshot articles using existing wording  
+- [ ] **WP5-10** Disclosure line placed in footer + top of market-snapshot articles using existing wording\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-11** Related-note ranking unchanged (tests/test_related_links.py passes, no fixture change)  
+- [ ] **WP5-11** Related-note ranking unchanged (tests/test_related_links.py passes, no fixture change)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-12** Featured artwork kept for OG; chart-led OG only if D15 approved  
+- [ ] **WP5-12** Featured artwork kept for OG; chart-led OG only if D15 approved\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-13** Market Snapshot status board template documented; no external scripts or live feeds  
+- [ ] **WP5-13** Market Snapshot status board template documented; no external scripts or live feeds\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-14** No root-absolute links introduced; GitHub Pages project path still works  
+- [ ] **WP5-14** No root-absolute links introduced; GitHub Pages project path still works\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-15** Home visual baselines updated only after reviewed diff (or not_run with reason)  
+- [ ] **WP5-15** Home visual baselines updated only after reviewed diff (or not_run with reason)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-16** build + unittest pass; gate saved to evidence/gate-WP-5.txt  
+- [ ] **WP5-16** build + unittest pass; gate saved to evidence/gate-WP-5.txt\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-17** Master Progress Tracker updated; commit hash(es) recorded  
+- [ ] **WP5-17** Master Progress Tracker updated; commit hash(es) recorded\
   Evidence: _pending_ · Commit: _pending_
 
 **Verification command / acceptance criteria.**
@@ -678,53 +698,53 @@ Checks (each prints PASS/FAIL with counts and offending slugs):
 Anti-gaming rules: thresholds live in `gate-thresholds.json` and may only tighten; the agent records sha256 of the gate script and thresholds after each WP; any change to a check's logic needs its own commit with rationale and must make the baseline FAIL where it should (show the failing run). Checks run on built `dist/`, not on helper return values. Do not add entries to `known-defects.json`, raise screenshot tolerances, skip tests, or special-case slugs to pass.
 
 **Checklist** (24 items)
-- [ ] **WP6-01** G1 build/unit/test-count check enforced  
+- [ ] **WP6-01** G1 build/unit/test-count check enforced\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-02** G2 internal link/asset 404 check enforced (static + local crawl)  
+- [ ] **WP6-02** G2 internal link/asset 404 check enforced (static + local crawl)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-03** G3 banned-string check enforced on content/ and dist/  
+- [ ] **WP6-03** G3 banned-string check enforced on content/ and dist/\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-04** G4 sitemap preservation + /about/ /methodology/ 200 enforced  
+- [ ] **WP6-04** G4 sitemap preservation + /about/ /methodology/ 200 enforced\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-05** G5 fixture/known-defects/test-weakening check enforced  
+- [ ] **WP6-05** G5 fixture/known-defects/test-weakening check enforced\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-06** G6 key-takeaways ratchet enforced  
+- [ ] **WP6-06** G6 key-takeaways ratchet enforced\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-07** G7 byline + reading time + JSON-LD author consistency enforced (97/97)  
+- [ ] **WP6-07** G7 byline + reading time + JSON-LD author consistency enforced (97/97)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-08** G8 HTML sanity check enforced  
+- [ ] **WP6-08** G8 HTML sanity check enforced\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-09** G9 chart palette compliance + colour ratchet enforced  
+- [ ] **WP6-09** G9 chart palette compliance + colour ratchet enforced\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-10** G10 font-stack check enforced  
+- [ ] **WP6-10** G10 font-stack check enforced\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-11** G11 paragraph pacing ratchet enforced  
+- [ ] **WP6-11** G11 paragraph pacing ratchet enforced\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-12** G12 SVG data fingerprint check enforced  
+- [ ] **WP6-12** G12 SVG data fingerprint check enforced\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-13** G13 chart title/source/fallback check enforced  
+- [ ] **WP6-13** G13 chart title/source/fallback check enforced\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-14** G14 text preservation check enforced  
+- [ ] **WP6-14** G14 text preservation check enforced\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-15** G15 navigation link check enforced  
+- [ ] **WP6-15** G15 navigation link check enforced\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-16** G16 determinism + git diff --check enforced  
+- [ ] **WP6-16** G16 determinism + git diff --check enforced\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-17** Each check demonstrated to FAIL on a deliberately broken temp copy (not committed); output saved  
+- [ ] **WP6-17** Each check demonstrated to FAIL on a deliberately broken temp copy (not committed); output saved\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-18** gate-thresholds.json locked; sha256 of gate + thresholds recorded  
+- [ ] **WP6-18** gate-thresholds.json locked; sha256 of gate + thresholds recorded\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-19** Focused unittest files added (about, identity, reader chrome, palette) — after D10 approval  
+- [ ] **WP6-19** Focused unittest files added (about, identity, reader chrome, palette) — after D10 approval\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-20** CI/Netlify wiring left unchanged unless D10 approved (record decision)  
+- [ ] **WP6-20** CI/Netlify wiring left unchanged unless D10 approved (record decision)\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-21** Optional Playwright/axe run recorded or not_run with reason  
+- [ ] **WP6-21** Optional Playwright/axe run recorded or not_run with reason\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-22** Final full gate run: all enforced checks PASS; saved to evidence/gate-WP-6.txt  
+- [ ] **WP6-22** Final full gate run: all enforced checks PASS; saved to evidence/gate-WP-6.txt\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-23** Scorecard re-scored (8 rows, §2.3) with evidence; review numbers in §2 re-measured  
+- [ ] **WP6-23** Scorecard re-scored (8 rows, §2.3) with evidence; review numbers in §2 re-measured\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-24** Master Progress Tracker updated; commit hash(es) recorded  
+- [ ] **WP6-24** Master Progress Tracker updated; commit hash(es) recorded\
   Evidence: _pending_ · Commit: _pending_
 
 **Verification command / acceptance criteria.**

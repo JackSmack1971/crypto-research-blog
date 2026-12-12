@@ -1,0 +1,179 @@
+IMN quality gate | mode=report | checks=all | HEAD=3c91b7e
+G1  PASS build ok=True, unittest exit=0, ran 124
+G2  PASS 106 pages checked, 0 URLs crawled
+G3  FAIL 212 files scanned; 36 problem(s)
+      - content/aptos-unlock-calendar-discrepancy.html: ARTOfficial x2
+      - content/aptos-unlock-calendar-discrepancy.html: to be resolved by the site publisher x1
+      - content/bitcoin-55130-who-bought-the-flush.html: analytic handoff x1
+      - content/bitcoin-55130-who-bought-the-flush.html: and handoff x1
+      - content/bitcoin-etf-flows-spot-etf-creation-and-redemption-mechanics.html: PROMPT ZERO x1
+      - content/bitcoin-monday-76000-pressure-test.html: market dossier x1
+      - content/bitcoin-open-interest-filter-test.html: Crypto Research · x1
+      - content/crypto-buybacks.html: VALUE LEDGER x2
+      - content/crypto-market-structure-after-midterms.html: Jack Smack x1
+      - content/institutional-adoption-token-demand.html: Crypto Research · x1
+      - content/minelius-bundles-are-not-ownership-proof.html: PROMPT ZERO x1
+      - content/minelius-bundles-are-not-ownership-proof.html: READY figure x1
+      - content/minelius-bundles-are-not-ownership-proof.html: A–G dossier x1
+      - content/nmr-staking-demand-or-fund-illusion.html: ARTOfficial x2
+      - content/nmr-staking-demand-or-fund-illusion.html: Jack Smack x1
+      - content/pu55y-dormant-supply-two-second-exit.html: Illustration unavailable x1
+      - content/tokenomics-fundamentals-circulating-versus-total-versus-max-supply.html: research dossier x1
+      - content/wallet-ownership-custodial-wallets-and-false-whale-claims.html: research dossier x1
+      - dist/aptos-unlock-calendar-discrepancy/index.html: ARTOfficial x2
+      - dist/aptos-unlock-calendar-discrepancy/index.html: to be resolved by the site publisher x1
+      - dist/bitcoin-55130-who-bought-the-flush/index.html: analytic handoff x1
+      - dist/bitcoin-55130-who-bought-the-flush/index.html: and handoff x1
+      - dist/bitcoin-etf-flows-spot-etf-creation-and-redemption-mechanics/index.html: PROMPT ZERO x1
+      - dist/bitcoin-monday-76000-pressure-test/index.html: market dossier x1
+      - dist/bitcoin-open-interest-filter-test/index.html: Crypto Research · x1
+      - dist/crypto-buybacks/index.html: VALUE LEDGER x2
+      - dist/crypto-market-structure-after-midterms/index.html: Jack Smack x1
+      - dist/institutional-adoption-token-demand/index.html: Crypto Research · x1
+      - dist/minelius-bundles-are-not-ownership-proof/index.html: PROMPT ZERO x1
+      - dist/minelius-bundles-are-not-ownership-proof/index.html: READY figure x1
+      - dist/minelius-bundles-are-not-ownership-proof/index.html: A–G dossier x1
+      - dist/nmr-staking-demand-or-fund-illusion/index.html: ARTOfficial x2
+      - dist/nmr-staking-demand-or-fund-illusion/index.html: Jack Smack x1
+      - dist/pu55y-dormant-supply-two-second-exit/index.html: Illustration unavailable x1
+      - dist/tokenomics-fundamentals-circulating-versus-total-versus-max-supply/index.html: research dossier x1
+      - dist/wallet-ownership-custodial-wallets-and-false-whale-claims/index.html: research dossier x1
+G4  FAIL 105 baseline URLs, 105 current; 1 problem(s)
+      - /about/ is not built
+G5  PASS changed fixture keys=0, changed test files=none
+G6  SKIP takeaways on 7/97, approved=0
+G7  FAIL byline 0/97, reading time 0/97; 364 problem(s)
+      - bitcoin-exchange-outflow-custody: byline missing
+      - bitcoin-exchange-outflow-custody: reading time missing
+      - iren-ai-funding-gap: byline missing
+      - iren-ai-funding-gap: reading time missing
+      - strategy-metaplanet-mnav: byline missing
+      - strategy-metaplanet-mnav: reading time missing
+      - apro-rally-liquidity: byline missing
+      - apro-rally-liquidity: JSON-LD author 'Independent Market Notes'
+      - apro-rally-liquidity: meta author []
+      - apro-rally-liquidity: reading time missing
+      - blur-liquidity-illusion: byline missing
+      - blur-liquidity-illusion: JSON-LD author 'Independent Market Notes'
+      - blur-liquidity-illusion: meta author []
+      - blur-liquidity-illusion: reading time missing
+      - arkm-value-capture: byline missing
+      - arkm-value-capture: JSON-LD author 'Independent Market Notes'
+      - arkm-value-capture: meta author []
+      - arkm-value-capture: reading time missing
+      - spark-buyback-capital-surplus: byline missing
+      - spark-buyback-capital-surplus: JSON-LD author 'Independent Market Notes'
+      - spark-buyback-capital-surplus: meta author []
+      - spark-buyback-capital-surplus: reading time missing
+      - xten-scarcity-custody-demand: byline missing
+      - xten-scarcity-custody-demand: JSON-LD author 'Independent Market Notes'
+      - xten-scarcity-custody-demand: meta author []
+      - xten-scarcity-custody-demand: reading time missing
+      - gamestop-bitcoin-exit-loss-claims: byline missing
+      - gamestop-bitcoin-exit-loss-claims: reading time missing
+      - ai-power-demand-bitcoin-miners: byline missing
+      - ai-power-demand-bitcoin-miners: reading time missing
+      - does-global-liquidity-lead-bitcoin: byline missing
+      - does-global-liquidity-lead-bitcoin: reading time missing
+      - moonriver-liquidity-after-chain-shutdown: byline missing
+      - moonriver-liquidity-after-chain-shutdown: JSON-LD author 'Independent Market Notes'
+      - moonriver-liquidity-after-chain-shutdown: meta author []
+      - moonriver-liquidity-after-chain-shutdown: reading time missing
+      - initia-recovery-premium: byline missing
+      - initia-recovery-premium: JSON-LD author 'Independent Market Notes'
+      - initia-recovery-premium: meta author []
+      - initia-recovery-premium: reading time missing
+      ... 324 more
+G8  FAIL 106 pages; 45 problem(s)
+      - apecoin-billion-token-illusion/index.html: svg role=img without <title>
+      - bitcoin-at-the-50000-fault-line/index.html: svg role=img without <title>
+      - bitcoin-at-the-50000-fault-line/index.html: svg role=img without <title>
+      - bitcoin-at-the-50000-fault-line/index.html: svg role=img without <title>
+      - bitcoin-bearish-trap/index.html: svg role=img without <title>
+      - bitcoin-bearish-trap/index.html: svg role=img without <title>
+      - bitcoin-bearish-trap/index.html: svg role=img without <title>
+      - bitcoin-bearish-trap/index.html: svg role=img without <title>
+      - bitcoin-bearish-trap/index.html: svg role=img without <title>
+      - bitcoin-bearish-trap/index.html: svg role=img without <title>
+      - bitcoin-buying-imbalance/index.html: svg role=img without <title>
+      - bitcoin-buying-imbalance/index.html: svg role=img without <title>
+      - bitcoin-buying-imbalance/index.html: svg role=img without <title>
+      - bitcoin-buying-imbalance/index.html: svg role=img without <title>
+      - bitcoin-cycle-institutional-stress/index.html: svg role=img without <title>
+      - bitcoin-cycle-institutional-stress/index.html: svg role=img without <title>
+      - bitcoin-exhaustion-test/index.html: svg role=img without <title>
+      - bitcoin-holding-up/index.html: svg role=img without <title>
+      - bitcoin-holding-up/index.html: svg role=img without <title>
+      - crypto-edge-evidence-gap/index.html: svg role=img without <title>
+      - crypto-edge-evidence-gap/index.html: svg role=img without <title>
+      - crypto-edge-evidence-gap/index.html: svg role=img without <title>
+      - crypto-rebound-without-conviction/index.html: svg role=img without <title>
+      - crypto-rebound-without-conviction/index.html: svg role=img without <title>
+      - crypto-rebound-without-conviction/index.html: svg role=img without <title>
+      - crypto-rebound-without-conviction/index.html: svg role=img without <title>
+      - crypto-recovery-without-participation/index.html: svg role=img without <title>
+      - does-hanukkah-move-crypto-markets/index.html: svg role=img without <title>
+      - does-hanukkah-move-crypto-markets/index.html: svg role=img without <title>
+      - does-hanukkah-move-crypto-markets/index.html: svg role=img without <title>
+      - does-hanukkah-move-crypto-markets/index.html: svg role=img without <title>
+      - does-hanukkah-move-crypto-markets/index.html: svg role=img without <title>
+      - does-hanukkah-move-crypto-markets/index.html: svg role=img without <title>
+      - does-hanukkah-move-crypto-markets/index.html: svg role=img without <title>
+      - initia-recovery-premium/index.html: svg role=img without <title>
+      - initia-recovery-premium/index.html: svg role=img without <title>
+      - opcat-wbtc-hidden-liquidity-risk/index.html: svg role=img without <title>
+      - opcat-wbtc-hidden-liquidity-risk/index.html: svg role=img without <title>
+      - uni-rebound-liquidity-test/index.html: svg role=img without <title>
+      - xten-scarcity-custody-demand/index.html: svg role=img without <title>
+      ... 5 more
+G9  SKIP 350 distinct colours, 0 migrated articles
+G10 SKIP 0 migrated; body fonts {'Georgia': 68, 'var(--serif)': 12, 'var(--sans)': 7, 'Iowan Old Style': 4, 'system-ui': 3, '(none declared)': 2, 'var(--cr-serif)': 1}
+G11 SKIP 104 paragraphs >=90 words in 37 articles; 0 migrated
+G12 PASS 117 baseline SVGs compared
+G13 SKIP 0 migrated charts
+G14 PASS 97 compared, 0 edited
+G15 FAIL 106 pages, required ['about', 'methodology']; 106 problem(s)
+      - 404.html: no link to ['about', 'methodology']
+      - aero-at-0-68/index.html: no link to ['about', 'methodology']
+      - ai-and-cryptography/index.html: no link to ['about']
+      - ai-power-demand-bitcoin-miners/index.html: no link to ['about']
+      - allora-unlock-accounting-versus-selling/index.html: no link to ['about', 'methodology']
+      - apecoin-billion-token-illusion/index.html: no link to ['about', 'methodology']
+      - apro-rally-liquidity/index.html: no link to ['about', 'methodology']
+      - aptos-unlock-calendar-discrepancy/index.html: no link to ['about', 'methodology']
+      - arkm-value-capture/index.html: no link to ['about', 'methodology']
+      - avalanche-nyse-rally-token-economics/index.html: no link to ['about', 'methodology']
+      - binance-four-hour-wallet-takeover/index.html: no link to ['about', 'methodology']
+      - binance-stablecoin-freeze-race/index.html: no link to ['about', 'methodology']
+      - bitcoin-2026-breakout-failure-etf-reversal/index.html: no link to ['about', 'methodology']
+      - bitcoin-55130-who-bought-the-flush/index.html: no link to ['about', 'methodology']
+      - bitcoin-at-the-50000-fault-line/index.html: no link to ['about', 'methodology']
+      - bitcoin-bearish-trap/index.html: no link to ['about', 'methodology']
+      - bitcoin-bottom-evidence/index.html: no link to ['about', 'methodology']
+      - bitcoin-bottom-liquidation-reversal/index.html: no link to ['about', 'methodology']
+      - bitcoin-bottom-when-selling-stops-working/index.html: no link to ['about', 'methodology']
+      - bitcoin-buying-imbalance/index.html: no link to ['about', 'methodology']
+      - bitcoin-cycle-institutional-stress/index.html: no link to ['about', 'methodology']
+      - bitcoin-etf-flows-spot-etf-creation-and-redemption-mechanics/index.html: no link to ['about', 'methodology']
+      - bitcoin-exchange-outflow-custody/index.html: no link to ['about']
+      - bitcoin-exhaustion-test/index.html: no link to ['about', 'methodology']
+      - bitcoin-holding-up/index.html: no link to ['about', 'methodology']
+      - bitcoin-leverage-without-conviction/index.html: no link to ['about', 'methodology']
+      - bitcoin-monday-76000-pressure-test/index.html: no link to ['about', 'methodology']
+      - bitcoin-open-interest-filter-test/index.html: no link to ['about', 'methodology']
+      - bitcoin-quiet-divergence/index.html: no link to ['about', 'methodology']
+      - bitcoin-rebound-spot-demand/index.html: no link to ['about', 'methodology']
+      - bitcoin-rebound-unproven-trading-edge/index.html: no link to ['about', 'methodology']
+      - bitcoin-recovery-beneath-resistance/index.html: no link to ['about', 'methodology']
+      - bitcoin-selling-chain-etfs-basis-treasuries/index.html: no link to ['about', 'methodology']
+      - bitcoin-selling-pressure-investigation/index.html: no link to ['about', 'methodology']
+      - bitcoin-selloff-leverage/index.html: no link to ['about', 'methodology']
+      - blur-liquidity-illusion/index.html: no link to ['about', 'methodology']
+      - circle-arc-revenue-valuation-investigation/index.html: no link to ['about', 'methodology']
+      - crypto-breadth-beneath-bitcoin/index.html: no link to ['about', 'methodology']
+      - crypto-buybacks/index.html: no link to ['about', 'methodology']
+      - crypto-chokepoints-november-2026/index.html: no link to ['about', 'methodology']
+      ... 66 more
+G16 FAIL 225 files compared; 1 problem(s)
+      - differs between builds: feed.xml
+TOTAL PASS=5 FAIL=6 SKIP=5
