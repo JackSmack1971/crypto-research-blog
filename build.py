@@ -880,15 +880,17 @@ def render_article(
         die(f"{note['slug']} is missing <body>")
     # Scope the shared reading layer without changing source documents.
     opening = body_match.group(0)
+    # Essays that declare their own dark palette keep it; the shared light reading layer yields.
+    article_classes = "cr-article cr-dark" if re.search(r"color-scheme\s*:\s*dark", html, flags=re.I) else "cr-article"
     class_pattern = r"(\sclass\s*=\s*)([\"'])(.*?)\2"
     if re.search(class_pattern, opening, flags=re.I | re.S):
         opening = re.sub(
             class_pattern,
-            lambda match: f'{match[1]}{match[2]}cr-article {match[3]}{match[2]}',
+            lambda match: f'{match[1]}{match[2]}{article_classes} {match[3]}{match[2]}',
             opening, count=1, flags=re.I | re.S,
         )
     else:
-        opening = opening[:-1] + ' class="cr-article">'
+        opening = opening[:-1] + f' class="{article_classes}">'
     html = html[:body_match.start()] + opening + html[body_match.end():]
     body_match = re.search(r"<body\b[^>]*>", html, flags=re.I)
     bar = article_bar(site, note, outline)

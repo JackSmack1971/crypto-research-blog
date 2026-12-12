@@ -88,6 +88,8 @@
   font: 500 12px/1.5 var(--cr-sans);
 }
 #cr-sitebar .cr-context > span:first-child { color: var(--cr-bar-focus); }
+/* Essays style bare time elements with their own muted ink; keep the bar legible on its dark ground. */
+#cr-sitebar .cr-context > time { color: inherit; }
 #cr-sitebar .cr-outline { flex-basis: 100%; padding-top: 4px; }
 #cr-sitebar summary { cursor: pointer; width: fit-content; padding: 12px 0; min-height: 44px; color: var(--cr-bar-text); }
 #cr-sitebar ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; margin: 0; padding: 0 0 12px 20px; }
@@ -108,6 +110,13 @@
    SVG labels, charts, colored series, metric grids and table sizing stay local. */
 body.cr-article { margin: 0; background: var(--cr-bg); color: var(--cr-ink); font: 400 18px/1.7 var(--cr-serif); }
 body.cr-article :is(main, article) { min-width: 0; }
+/* Essays with their own dark palette (color-scheme: dark) keep it; the light reading layer yields. */
+body.cr-article.cr-dark { background: var(--bg, var(--cr-bg)); color: var(--ink, var(--cr-ink)); }
+body.cr-article.cr-dark :is(h1, h2, h3) { color: var(--ink, var(--cr-ink)); }
+body.cr-article.cr-dark > footer { background: var(--bg, var(--cr-bg)); color: var(--muted, var(--cr-muted)); }
+body.cr-article.cr-dark :is(.dek, .deck) { color: var(--muted, #51465e); }
+body.cr-article.cr-dark :is(.eyebrow, .kicker) { color: var(--accent, var(--cr-accent)); }
+body.cr-article.cr-dark :is(.meta, figcaption, .dateline, .byline), body.cr-article.cr-dark section > .note { color: var(--muted, var(--cr-muted)); }
 body.cr-article h1 { color: var(--cr-ink); font: 500 clamp(2.25rem, 4.5vw, 4.25rem)/1.08 var(--cr-serif); letter-spacing: -.045em; text-wrap: balance; }
 body.cr-article :is(h2, h3):not(svg *) { font-family: var(--cr-serif); letter-spacing: -.025em; line-height: 1.2; scroll-margin-top: 24px; }
 body.cr-article h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
@@ -259,6 +268,16 @@ body.cr-home .back { display: inline-block; margin-top: 24px; color: #cca0ff; }
 @media (max-width: 800px) {
   /* Keep wide analytical figures inside the viewport on tablet and mobile. */
   body.cr-article .visual { margin-inline: 0; }
+}
+@media (max-width: 520px) {
+  /* Bare tables (no scroll wrapper) must wrap inside the viewport instead of widening the page. */
+  body.cr-article table:not(:is(.table-wrap, .table-scroll, .tablewrap, .chart-scroll) table) {
+    table-layout: fixed;
+    width: 100%;
+  }
+  body.cr-article table:not(:is(.table-wrap, .table-scroll, .tablewrap, .chart-scroll) table) :is(th, td) {
+    overflow-wrap: anywhere;
+  }
 }
 @media (max-width: 639px) {
   #cr-sitebar .cr-sitebar-inner, #cr-sitebar .cr-context, #cr-related .cr-related-inner,
