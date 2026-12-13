@@ -10,13 +10,13 @@
 | WP | Title | Status | Done / Total | Gate run | Branch | Commit(s) | Owner sign-off |
 |---|---|---|---|---|---|---|---|
 | [WP-0](#wp-0-preflight-baseline-capture--repo-sync) | Preflight, Baseline Capture & Repo Sync | [x] done | 18 / 18 | report 5/6/5; G1,G16 enforce PASS | imn/wp-0-preflight | 46cbdf7 | Q1 approved 2026-12-13 |
-| [WP-1](#wp-1-live-site-hygiene--trust-fixes) | Live Site Hygiene & Trust Fixes | [!] paused: owner preview check before merge | 24 / 24 | PASS 9/9 | imn/wp-1-hygiene | c28adef, 7fdbec7 | needed |
-| [WP-2](#wp-2-unified-design-system--shared-stylesheet) | Unified Design System & Shared Stylesheet | [ ] not started | 0 / 16 | — | — | — | — |
+| [WP-1](#wp-1-live-site-hygiene--trust-fixes) | Live Site Hygiene & Trust Fixes | [x] done, merged (#63, 6bc0b4b) | 24 / 24 | PASS 9/9 | imn/wp-1-hygiene | c28adef, 7fdbec7 | merged by owner 2026-12-13 |
+| [WP-2](#wp-2-unified-design-system--shared-stylesheet) | Unified Design System & Shared Stylesheet | [~] in progress | 2 / 16 | — | — | — | — |
 | [WP-3](#wp-3-standardized-data-visualization--chart-color-system) | Standardized Data Visualization & Chart Color System | [ ] not started | 0 / 24 | — | — | — | — |
 | [WP-4](#wp-4-editorial-scannability--general-audience-accessibility) | Editorial Scannability & General-Audience Accessibility | [ ] not started | 0 / 21 | — | — | — | — |
 | [WP-5](#wp-5-site-ux-discovery--reader-navigation) | Site UX, Discovery & Reader Navigation | [ ] not started | 0 / 17 | — | — | — | — |
 | [WP-6](#wp-6-automated-regression-suite--anti-gaming-verification-gate) | Automated Regression Suite & Anti-Gaming Verification Gate | [ ] not started | 0 / 24 | — | — | — | — |
-| **Total** | | | **42 / 144** | | | | |
+| **Total** | | | **44 / 144** | | | | |
 
 Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) · `[!]` blocked / needs owner. Update this table and the item checkboxes after **every** item.
 
@@ -25,6 +25,7 @@ Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) �
 - 2026-12-13 · Claude Code (Sonnet 5.5) · WP-0 · WP0-17 done, WP-0 18/18 · G1,G16 PASS · ec4618f
 - 2026-12-13 · Claude Code (Sonnet 5.5) · WP-1 · WP1-01…24 done; paused for /about/ wording and push approval · gate PASS 9/9 · c28adef, 7fdbec7
 - 2026-12-13 · Owner · /about/ wording approved as written; push and one combined WP-0/WP-1 PR approved; merge waits for owner preview check; new test files approved; Q4: leave `updated` unset, revisit the test in WP-4 · draft marker removed, allow_draft_about tightened to false · gate PASS 9/9
+- 2026-12-13 · Owner · PR #63 merged (6bc0b4b); proceed with WP-2 on imn/wp-2-design-system, D6–D8 as approved with no per-tier pause; open a PR and pause before merge · Pages deploy success; production /, /about/ and one article HTTP 200
 
 ---
 
@@ -390,10 +391,10 @@ python3 tools/imn_quality_gate.py --mode enforce --checks G1,G2,G3,G4,G5 --out d
 7. Refresh fixtures per tier; update only reviewed visual baselines with the documented command (D12).
 
 **Checklist** (16 items)
-- [ ] **WP2-01** Owner confirmation recorded for D7 (tier scope) — AGENTS.md rule 2 override is explicit and written\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-02** Style inventory of all article <style> blocks saved (evidence/style-inventory.json)\
-  Evidence: _pending_ · Commit: _pending_
+- [x] **WP2-01** Owner confirmation recorded for D7 (tier scope) — AGENTS.md rule 2 override is explicit and written\
+  Evidence: owner kickoff D7 (T1–T3 approved, batches ≤15) and owner message 2026-12-13 'Follow D6–D8 as approved (no need to pause per migration tier)'; this is the express request AGENTS.md rule 2 requires (roadmap §4.2) · Commit: @@C@@
+- [x] **WP2-02** Style inventory of all article <style> blocks saved (evidence/style-inventory.json)\
+  Evidence: scratchpad inventory.py wrote evidence/style-inventory.json: 97 articles, style bytes/classes/font declarations/max-widths/colour counts per article · Commit: @@C@@
 - [ ] **WP2-03** Article tokens (type scale, spacing, measure, table, figure) added under .cr-article\
   Evidence: _pending_ · Commit: _pending_
 - [ ] **WP2-04** No new fonts, CDNs or network dependencies added\
