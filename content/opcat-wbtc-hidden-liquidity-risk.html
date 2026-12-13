@@ -3,35 +3,34 @@
 :root{color-scheme:light;--ink:#242824;--muted:#575e56;--paper:#faf8f3;--line:#d9d4c9;--accent:#963d2b;--green:#28634d}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:clamp(1.0625rem,1.02rem + .16vw,1.1875rem)/1.72 Georgia,serif;overflow-wrap:break-word}
+body{font-weight:400;overflow-wrap:break-word}
 main{width:100%;max-width:850px;margin-inline:auto;padding:clamp(18px,4.5vw,56px)}
 article{min-width:0}
 header{border-bottom:2px solid var(--ink);padding-bottom:1.5em;margin-bottom:1.75em}
-.eyebrow,.meta,figcaption,table,label,output,.note,summary,caption{font-family:system-ui,sans-serif}
-.eyebrow{text-transform:uppercase;letter-spacing:.1em;font-size:.75rem;font-weight:700;color:var(--accent)}
-h1{font-size:clamp(2.2rem,5.4vw,4.15rem);letter-spacing:-.035em;line-height:1.09;margin:.35em 0;overflow-wrap:normal}
-.dek{font-size:clamp(1.12rem,2vw,1.3rem);color:var(--muted);line-height:1.5}
-.meta,figcaption,.note{font-size:.91rem;color:var(--muted);line-height:1.55}
-h2{font-size:clamp(1.6rem,3.6vw,2.18rem);line-height:1.18;margin:1.8em 0 .55em;letter-spacing:-.02em}
-h3{font-size:1.25rem;line-height:1.35;margin:1.25em 0 .55em}
+.eyebrow,.meta,figcaption,table,label,output,.note,summary,caption{font-family:var(--cr-sans)}
+.eyebrow{text-transform:uppercase;font-weight:700}
+h1{margin:.35em 0;overflow-wrap:normal}
+.meta,figcaption,.note{color:var(--muted)}
+h2{margin:1.8em 0 .55em}
+h3{margin:1.25em 0 .55em}
 p{margin:0 0 1.1em}
 a{color:#803222;text-decoration-thickness:from-font;text-underline-offset:.18em;overflow-wrap:anywhere}
 a:hover{color:#622317}
 :where(a,input,select,summary,.tablewrap,.graphic-scroll):focus-visible{outline:3px solid var(--green);outline-offset:3px}
-.skip-link{position:absolute;top:.5rem;left:.5rem;z-index:10;transform:translateY(-160%);padding:.55rem .85rem;background:var(--paper);color:var(--ink);font:600 1rem/1.3 system-ui,sans-serif}
+.skip-link{position:absolute;top:.5rem;left:.5rem;z-index:10;transform:translateY(-160%);padding:.55rem .85rem;background:var(--paper);color:var(--ink);font:600 1rem/1.3 var(--cr-sans)}
 .skip-link:focus{transform:none}
 figure{min-width:0;margin:2em 0;padding:1.15em 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-svg{width:100%;height:auto;display:block;font:14px system-ui,sans-serif;fill:var(--muted)}
+svg{width:100%;height:auto;display:block;font:14px var(--cr-sans);fill:var(--muted)}
 .graphic-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
 .graphic-scroll svg{min-width:610px}
 figcaption{margin-top:1em}
 .tablewrap{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;margin:1em 0}
-table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.5;font-variant-numeric:tabular-nums}
-caption{text-align:left;font-size:.88rem;font-weight:650;color:var(--muted);padding:.25em 0 .65em}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:650;color:var(--muted);padding:.25em 0 .65em}
 th,td{padding:.65em .7em;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{background:#eeeae0;font-weight:650}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-blockquote{margin:1.8em 0;border-left:4px solid var(--accent);padding:0 0 0 1em;font-size:1.3rem;line-height:1.45}
+blockquote{margin:1.8em 0;border-left:4px solid var(--accent);padding:0 0 0 1em}
 .calc{min-width:0;padding:clamp(.9rem,3vw,1.25rem);background:#efebe2;border:1px solid var(--line)}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:1em}
 label{display:block;font-size:.91rem;font-weight:650}
@@ -46,7 +45,7 @@ details{font-size:.92rem}
 summary{cursor:pointer;min-height:44px;padding:.65em 0;display:list-item}
 code{font-size:.83em;overflow-wrap:anywhere;word-break:break-word}
 footer{border-top:1px solid var(--line);margin-top:2em;padding-top:1em}
-@media(max-width:480px){main{padding-inline:16px}h1{font-size:clamp(2rem,9vw,2.5rem)}th,td{padding:.55em .5em}.graphic-scroll svg{min-width:570px}}
+@media(max-width:480px){main{padding-inline:16px}th,td{padding:.55em .5em}.graphic-scroll svg{min-width:570px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body><a class="skip-link" href="#main-content">Skip to article</a><main id="main-content"><article><header><p class="eyebrow">Independent Market Notes / Risk verification</p><h1>OPCAT and the Limits of Locked Liquidity</h1><p class="dek">A Solana meme token with revoked authorities illustrates why a secure mint is not the same as a secure exit.</p><p class="meta"><span>By Bret Tousignant, Lead Quant Researcher</span> · <time datetime="2026-12-06">December 6, 2026</time> · Solana · Investigative analysis</p></header>
 <p>There is a comforting story in the microcap market: revoke the mint authority, burn the liquidity shares, and the danger is largely behind you. OPCAT offers a useful test of that story. Its reported token controls look reassuring, yet its trading history tells a very different tale.</p>
