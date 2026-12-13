@@ -10847,7 +10847,7 @@
     ]
   },
   "pu55y-dormant-supply-two-second-exit": {
-    "text": "Skip to article Risk verification · Solana · Launch forensics The Quiet 75%: How P=U55Y’s Dormant Supply Became a Two-Second Exit On December 5, 2026, most of a Solana meme token’s trading volume and three-quarters of its supply traced back to one funding network. That supply sat still for hours, and the stillness was the warning. Then 162 wallets sold in two seconds. By Bret Tousignant, Lead Quant Researcher December 5, 2026 · Times are Eastern (ET) · Every price, balance and liquidity figure is a historical reading from that day, not live data Editorial illustration. It depicts the article’s argument, not actual wallets, transactions or prices. Around 12:15 PM on December 5, 2026, I was watching a Solana meme token called P=U55Y print something close to a thousand percent. The pool’s own record puts the move at roughly 10.7 times its first trade: from about $0.0000479 at launch to a one-minute high near $0.000512 at 12:17 PM, less than an hour after the token existed. The chart looked like a crowd discovering something. The wallets told a different story. By early afternoon my working theory was that an organized network was quietly walking out the door, selling a little at a time into whoever was still buying. That theory turned out to be half right, and the half that was wrong is the more useful lesson. The network was real. The slow exit was not happening. Instead, roughly three-quarters of the token’s supply sat in wallets funded from a single hub, and it was not moving at all. At 6:47 PM, nearly all of it was sold in two seconds. My argument here is narrow, but I think it matters beyond one dead meme coin. In P=U55Y’s case, the absence of selling was itself the signal. Manufactured volume and manufactured holders built the look of a market on top of a thin pool, while the supply that mattered stayed parked. An exit that doesn’t show up as a slow bleed hasn’t necessarily been ruled out. It may simply not have started. 74.6%of supply in 165 wallets funded through one hub, confirmed by on-chain balances at about 2:44 PM ≈3%of pool volume from wallets with no traceable link to that network, launch to 2:19 PM 2 secondsfor 162 sales at 6:47 PM that emptied every watched wallet still holding tokens 372.08 SOLtaken from the pool across both sell waves; 2.22 SOL remained afterward A launch that passed the usual checks On the checks most traders run first, P=U55Y looked clean. It launched through pump.fun and moved to a PumpSwap pool, a path that burns the liquidity-provider tokens. The pool’s LP supply read zero, so there was no liquidity position anyone could pull. The mint and freeze authorities were both null, so nobody could print new tokens or freeze holders. The token is a Token-2022 mint whose only extensions are a metadata pointer and the metadata itself: no transfer hook, no transfer fee, no permanent delegate. RugCheck’s report listed no risks and detected no insider wallets. A scanner account posting on X at 11:45 AM called it “10/10 LOW RISK, No Bundle.” Every one of those statements was accurate, and none of them addressed the risk that played out. They describe what the contract can do. They say nothing about who owns the supply or who is generating the trades. The story wrapped around the token was thin from the start. The name riffed on a viral early-morning “rumour” post playing on the P versus NP problem, and copycats arrived almost instantly: a search the same day returned 34 pairs named P=U55Y or PU55Y, 29 of them on Solana, the first created within a minute of that post. This one came late. Its website domain was registered at 9:15 AM, about two hours and ten minutes before its pool existed, and its X account was created at 9:39 AM. The site’s visible page said the contract address was “TBA,” while a script on the same site already hard-coded this exact mint and pool. When I first read the site, it struck me as a lot of nonsense. That turned out to be the least of it. Promotion followed a tidy sequence. The token’s X account announced it was live at 11:39 AM. A DexScreener profile was paid for at 11:43 AM and a tenfold boost at 12:02 PM. Between 12:37 PM and 1:24 PM, a run of posts built from near-identical templates claimed “called early” gains measured from conflicting starting market caps, and a promotional post on X from a large account landed at 12:40 PM. The token’s own account also quote-posted a reply from a widely followed figure with a caption implying an endorsement that the reply itself does not make. Beyond the DexScreener orders, I can’t establish what was paid for. The timing and the templating are consistent with coordination. One hub, many hands The structure becomes visible when you follow the SOL instead of the token. In the transaction that created P=U55Y at 11:25:08 AM, a single wallet, HJXpep…, bought 792.7 million tokens, 79.3% of the original one-billion supply, for about 86.9 SOL. One second earlier, that wallet had received about 90.9 SOL from a hub wallet, Fpucq2…. The same slot held a second hub-funded purchase of about 110 million tokens, 11.1% of supply, for 97.4 SOL. The creator wallet was brand new, partly funded by the same hub, sold into the pool 19 seconds after launch and sent 0.69 SOL back to the hub a second after that. Then came the cluster. Between 11:26 and 11:30 AM, the hub sent roughly 37.5 SOL to each of 19 fresh wallets, 711.9 SOL in all. Each one bought within the same few minutes, and fourteen of them spent an identical 30.01 SOL. Together they took 38.2% of supply. At 11:31:31 to 11:31:33 AM, all 19 returned their unspent SOL to the hub inside a three-second window. Over the same minutes, the creation-transaction wallet sold out its 79% stake, finishing at 11:31:17 AM with about 1,232 SOL in gross proceeds, much of it paid by the cluster and by other wallets funded from the same network. The opening “demand” that lifted the price was, to a large extent, the network buying from itself. Downstream, the funding fans out. The launch hub fed a treasury-like wallet, DQr9PF…, which in turn funded a seller hub, eHfFs3…, and two micro-buy funders. eHfFs3 funded 401 wallets between 11:32:18 and 11:32:20 AM with about 4 to 4.7 SOL each, and 196 of the 200 largest net sellers after noon later sent SOL back to it. Starting around 11:51 AM, the micro-buy funders seeded thousands of throwaway wallets with roughly 0.02 or 0.08 SOL apiece. None of these links names a person, and common funding does not by itself prove common control. But batch timing measured in seconds, repeated identical amounts, a shared habit of leaving exactly 0.01 SOL behind, and SOL cycling back to the hubs make independent participants an implausible explanation, in my view. There is one more pattern worth stating carefully. Seconds before each of four earlier token launches that same day, at 8:56, 9:38, 10:18 and 10:47 AM, the same hub funded a similar pair of wallets, and in each case a wallet funded with about 90.9 SOL created and bought in the creation transaction. Three of those earlier tokens carried the same P=U55Y symbol and showed an identical top-buyer share. By the afternoon they were effectively dead, with market caps around $1,000 to $1,200. The funding pattern is on chain. That one operator ran all five launches is my inference. Who held P=U55Y at about 2:44 PM ET Share of P=U55Y supply by funding group, about 2:44 PM ET, December 5, 2026 The 19-wallet launch cluster held 32.05% and 146 other hub-funded wallets held 42.56%, together 74.6%, verified by on-chain balances. The eHfFs3-funded cohort held an estimated 18 to 19% by trade accounting. Everything else, including the pool and unlinked wallets, was roughly 6 to 7%. 32.05% 42.56% ≈18–19%* 165 hub-funded wallets: 74.6% of supply, verified on chain 19-wallet launch cluster 146 other hub-funded wallets eHfFs3-funded cohort Everything else * Estimated from the cohort's trading, not from balance checks. Segments are drawn to scale. Figure 1. Share of the 990.1 million-token supply by funding group. The two hub-funded groups (74.6% combined) are verified by token balances; the eHfFs3 cohort figure is estimated from its trading. Source: Solana token balances and pool swaps, December 5, 2026. That chart is the heart of the case. Top-holder lists showed 19 similar wallets with about 32% of supply, which was alarming enough. Following the funding, rather than ranking balances, roughly doubled the visible stack: another 146 hub-funded wallets held 42.56%, and the cohort funded by eHfFs3 held an estimated 18 to 19% more. Volume that mostly met itself By 2:19 PM the pool had processed 9,510 swaps worth about $398,000, from 6,603 signing wallets. Sorting every wallet by where its SOL came from produces a lopsided picture. The launch group accounted for 29.3% of volume, other hub-funded wallets 20.5%, the eHfFs3-funded cohort 46.1% and the dust wallets 1.0%. Wallets with no traceable link to the network contributed about 3%, roughly $11,800 from 303 wallets. Volume share versus wallet share, by funding group Share of P=U55Y pool volume versus share of trading wallets, by funding group, launch to 2:19 PM ET Launch group 29.3% of volume from 0.3% of wallets; other hub-funded 20.5% from 2.2%; eHfFs3 cohort 46.1% from 14.1%; dust wallets 1.0% of volume from 78.8% of wallets; wallets with no traceable link 3.0% of volume from 4.6% of wallets. Share of $398k volumeShare of 6,603 trading wallets Launch group 29.3% 0.3% (21 wallets) Other hub-funded 20.5% 2.2% (146 wallets) eHfFs3-funded cohort 46.1% 14.1% (928 wallets) Dust wallets 1.0% 78.8% (5,205 wallets) No traceable link 3.0% 4.6% (303 wallets) Groups assigned by where each wallet's SOL came from. 9,510 swaps, 11:25 AM–2:19 PM ET. Figure 2. Each group’s share of pool volume and of trading wallets, 11:25 AM to 2:19 PM ET. Source: all 9,510 swaps in the P=U55Y PumpSwap pool and the SOL transfers that funded each signing wallet. The dust wallets explain the holder count. They were 5,205 of the 6,603 trading wallets, 79%, yet they produced about 1% of volume and held under 1% of supply. Holders rose from 589 at 11:45 AM to around 4,000 by early afternoon, and RugCheck later listed 6,282. A DexScreener panel showing 4,920 buyers against 794 sellers reads like enthusiasm. Here it mostly measured how many wallets a script could create. In one sample of 243 buys, 147 were under a dollar and totaled about $58 between them. Estimating wash trading on an automated market maker takes some honesty about definitions, because pool swaps have no named counterparty. You can’t prove that a given buyer traded with a given seller. You can bound it. How much of P=U55Y’s $398k volume was artificial? Three bounds BoundDefinitionShare of volume FloorProvable self-trading: the same wallet bought and sold within 10 minutes≈15.8% CentralNetwork buys and sells offsetting each other within the same minute (an inference, not an observed counterparty)≈79% CeilingAll volume from wallets funded by the network≈97% Figure 3. Wash-share bounds, launch to 2:19 PM ET. Only the floor is provable trade by trade; the central figure depends on its definition. Wallets with no traceable link to the network supplied about 3% of volume and, on net, put about 36 SOL into the pool. I lean toward the central figure as the most honest single number, but the range is the finding. Even the floor is high for a token a few hours old, and the ceiling leaves almost nothing that looks like an independent market. Some figures that circulated about P=U55Y that afternoon don’t survive this kind of accounting. The claim that 79.3% of supply was bought in the first ten seconds checks out exactly: it was one wallet, in the creation transaction. The claims that five bot wallets produced 44% of volume and that 80% of volume was round-tripping do not reproduce from the full trade record. The top five wallets account for 24.5%, and round-trip shares range from 15.8% to 65.2% depending on the definition. A $6.6 million volume figure and a list of 50 “insider” wallets attached to P=U55Y in some discussion actually belonged to a sibling meme token, P=NIS. P=U55Y’s whole pool lifetime, up to mid-afternoon, was about $398,000. The afternoon the slow-exit theory failed An organized slow exit makes predictions, and that is what makes it testable. If insiders were bleeding out, tokens would leave the cluster wallets, either sold directly or shuffled to fresh wallets to be sold there. Linked wallets would be pulling more SOL out of the pool than they put in. And the selling would bunch up around the promotional bursts, when fresh buyers were arriving. Here is how each prediction fared against the record as of about 2:45 PM. Testing “an organized network doing a slow exit,” as of about 2:45 PM ET ClaimWhat would support itResult Sellers are linked to the launch hub or creatorFunding paths within three hops, plus shared destinations or batch timingSupported The network buys its own volume with micro-walletsMicro-buy funders traceable to the launch hubSupported Cluster tokens are moved to fresh wallets and sold thereCluster balances falling without pool sales; sellers holding tokens they never boughtNot supported Linked wallets are extracting SOL from the poolNetwork net SOL out of the pool greater than zeroNot supported (pool level) Selling concentrates in promotion wavesSell volume in those windows well above baselineNot supported Figure 4. The criteria were fixed before each result was examined. Network: yes. Slow exit: no. The reconciliation is unusually clean. The 19 cluster wallets bought 378.57 million tokens, sold 61.28 million, and held 317.29 million: zero left over, so nothing had been transferred out. For the other 146 hub-funded wallets, every balance matched the wallet’s own trading. Of the 174.6 million tokens sold after 12:15 PM, only about 0.3% exceeded what the sellers had themselves bought in the pool. People were selling tokens they had bought, not tokens delivered by insiders. The SOL ran the other way from what an exit predicts. The launch group was up about 935 SOL at the pool level, driven by that creation-transaction wallet’s sales. The rest of the network was down about 1,186 SOL. Net, the network had put roughly 251 SOL into the pool. HJXpep…’s windfall had been absorbed mostly by network-funded buyers, so the SOL largely circulated rather than leaving. The one cluster sale after 11:53 AM was small and telling. At 2:03:22 PM, wallet 3srqnD… sold 1.25 million tokens for 9.56 SOL, about 7% of its balance, and three seconds later the full 9.56 SOL went to the launch hub. It was the largest single net sale after noon. It was also the only one from the cluster. The 1:50 to 2:15 PM stretch, where the chart’s volume oscillator appeared to turn, was flat to slightly below average in dollar terms, and 91% of its sell flow came from the eHfFs3 cohort, the same churn that ran all session. So the honest midday conclusion was: organized network, yes; slow exit, no. Why the quiet was the warning This is where I think the analysis earns its keep. Set the dormant stack against the pool. At about 2:44 PM, 165 hub-funded wallets held 74.6% of supply, while the pool held roughly 374 SOL against about 49.7 million tokens. A constant-product pool keeps the product of its two reserves fixed, so selling T tokens into a pool holding B tokens and Q SOL returns Q × T ÷ (B + T). Plug in the cluster’s 317 million tokens and the answer is about 323 SOL, 86% of the pool’s SOL. Plug in the whole hub-funded stack, about 739 million tokens, and it is about 350 SOL, 94%. That arithmetic changes how you read the quiet. A slow bleed works against a holder this large: every partial sale lowers the price the remaining tokens can fetch, and in a thin pool that discount compounds quickly. A stack this concentrated, facing a pool this small, points toward one exit, all at once. Meanwhile the network kept the chart alive. It was a net buyer, the micro-buy script ran at a steady 130 to 143 tiny trades every five minutes, and between 1:26 and 2:48 PM the pool’s SOL side rose from 312.6 to 359.9 SOL while the price climbed about 25%, from $0.0003403 to $0.0004252. I want to be careful not to dress hindsight as foresight. At 2:45 PM the dormant stack was a capability, not an exit, and a capability is not an intention. But the shape of the risk had changed. The question was no longer whether the network was leaking. It was when, if ever, it would drain the pool. Illustrative: how much SOL does a dump take from a thin pool? Constant-product arithmetic only. It ignores swap fees and any other trades, and it is not a reconstruction of what happened. The defaults are the pool reserves at about 2:44 PM ET on December 5, 2026, and P=U55Y’s 990.1 million-token supply. Pool SOL reserve Pool token reserve (millions) Share of supply sold in one go: 74.60% Enter positive, finite pool reserves to calculate the result. Wave 1 size (4.31%) 19-wallet cluster (32.05%) All 165 wallets (74.60%) Tokens sold— SOL returned— Share of pool SOL taken— Price fall after the sale— SOL per 1% of supply— With scripts disabled: at the defaults, selling 32.05% of supply returns about 323 SOL (86% of pool SOL), and selling 74.60% returns about 350 SOL (94%). Two waves: 5:44 PM and 6:47 PM The stack held through 3:12 PM, when every balance was rechecked and nothing had moved since 2:44 PM. It held for another two and a half hours after that. At 5:44:44 PM, three of the 19 cluster wallets sold into the pool in the same second: 42,722,865 tokens, 4.31% of supply, for 194.37 SOL. Two of them sold their entire balances. Even within that single second the price decay is visible: the first sale fetched about 6.4 SOL per million tokens and the weakest about 2.9. Wave 1: three cluster wallets, 5:44:44 PM ET WalletTokens soldShare of supplySOL receivedNoteTransaction 3bWVWx…17.10 million1.73%109.00entire balanceView 67ha8a…17.06 million1.72%50.11entire balanceView ffkBzA…8.57 million0.87%35.26about half; the rest went at 6:47 PMView Figure 5. All three sales went directly into the P=U55Y PumpSwap pool. Total: 42,722,865 tokens (4.31%) for 194.37 SOL. At 6:47:22 PM the rest went. Across that second and the next, 162 more sales hit the pool. The remaining 16 cluster wallets emptied, the third wave-one wallet sold the rest of its balance, and all 145 of the other hub-funded wallets that still held tokens sold out. That was 695,933,630 tokens, 70.29% of supply, for just 177.71 SOL. In the first second, 95 sales took 153.5 SOL between them. In the second, 67 sales shared 24.3 SOL. Wave 2: what each of the 162 sales received SOL received per million tokens for each of the 162 wave-two sales, 6:47 PM ET, December 5, 2026 Sorted from best to worst price received. The best sale got about 2.09 SOL per million tokens; the worst got about 0.031. Most sales received well under 0.5 SOL per million tokens. 0 0.5 1 1.5 2 SOL per 1M tokens Best price receivedWorst price received Each bar is one sale (162 total), ordered by price received, not by confirmed position within the two seconds. Figure 6. SOL received per million tokens for each wave-two sale, 6:47:22–6:47:23 PM ET. The best got about 2.09 SOL per million tokens (example); the worst about 0.031 (example). Source: the 162 pool-sale transactions. Put the two waves side by side and the economics of the drain are stark. Wave one realized about 45.1 SOL for every 1% of supply sold. Wave two realized about 2.5 SOL per 1%. Combined, the 165 wallets sold 738,656,495 tokens, 74.60% of supply, for 372.08 SOL. The cluster’s 32.05% brought in 260.09 SOL. The other hub-funded wallets’ 42.56% brought in only 111.99 SOL, because so much of it sold after the pool was nearly dry. P=U55Y price, December 5, 2026 (ET) P=U55Y price in US dollars, December 5, 2026, Eastern time, logarithmic scale Price rose from about $0.0001 at launch to a peak near $0.0005 around 12:15 PM, drifted between roughly $0.00034 and $0.00047 through 2:48 PM, and was $0.000001143 at about 6:54 PM after two sell waves at 5:44 PM and 6:47 PM. No price readings are shown between 2:48 PM and 6:54 PM. $0.000001 $0.00001 $0.0001 $0.001 12 PM 1 PM 2 PM 3 PM 4 PM 5 PM 6 PM 7 PM No price readings in this record, 2:48–6:54 PM Wave 1, 5:44 PM Wave 2, 6:47 PM 12:17 PM one-minute high ≈ $0.000512 First pool print ≈ $0.0000479, 11:25 AM 2:48 PM: $0.0004252 ≈6:54 PM: $0.000001143 Line: 5-minute median swap price to 2:15 PM, then market-data readings to 2:48 PM. Log scale: each gridline is 10×. Figure 7. Pool swap prices from launch to 2:15 PM, DexScreener and GeckoTerminal readings to 2:48 PM, and one DexScreener reading at about 6:54 PM. Hatched area: no price readings in this record. Logarithmic scale, so the final drop is larger than it looks. By about 6:54 PM, DexScreener showed a price of $0.000001143 and a market cap of about $1,144, against $0.0004252 and $425,283 at 2:48 PM, a fall of about 99.7%. The pool’s SOL side was down to 2.22 SOL from 359.92. DexScreener’s total liquidity figure, about $1,243, mostly reflects the token side valued at its collapsed price. Its five-minute counter showed 1,228 sells and one buy. The 2:44 PM arithmetic had projected about 350 SOL for the full stack. The actual take was 372.08 SOL. The gap is not a contradiction. Since 372.08 SOL came out and 2.22 SOL remained, the pool must have taken in roughly 14 SOL more, net, after 2:48 PM, ignoring fees. Whatever happened in those three hours, the stack was sold into a pool that was, if anything, slightly fuller than at the midday check. What the record does not show The exit is documented. Several things around it are not, and they matter for anyone tempted to treat this as a solved case. Where the 372 SOL went. The proceeds landed in the selling wallets. Where they moved afterward has not been traced, so I can’t say whether they returned to the hubs, reached an exchange or went somewhere else. Who runs any of this. No wallet here is tied to an identity. The hubs’ upstream funding is only partly mapped; the treasury wallet received about 1,409 SOL from an address whose own source was not traced. Whether the network made money. On the arithmetic alone, 372 SOL more than offsets the roughly 251 SOL the network had put into the pool, net, by 2:19 PM. I can’t close that ledger. Trading between 2:19 PM and 5:44 PM isn’t in the accounting, the eHfFs3 cohort’s estimated 18 to 19% wasn’t part of the watched stack, and fees and promotion costs are unknown. Looked at alone, the 19-wallet cluster’s pool-side trading doesn’t even appear profitable: about 575 SOL in, about 537 SOL out across all its sales, before fees. That is why I distrust wallet-by-wallet accounting in a structure like this. The creation-transaction wallet alone took out about 1,232 SOL gross in its first six minutes. Why those times. Nothing in the record explains why the first wave came at 5:44 PM or the second at 6:47 PM. A small burn. About 9.9 million tokens of supply were burned (supply stood at 990.1 million against a one-billion launch figure), and the burner has not been identified. The strongest case against my reading I’d rather argue with this thesis myself than have someone else do it for me, so here are the best objections I can construct. Common funding is not common control Shared hubs and a shared 0.01 SOL leave-behind habit could come from shared launch tooling or a service acting for several clients, not one operator. That is a fair objection to the “one operator” inference, and I can’t rule it out. It doesn’t rescue the market, though. Sales from 162 wallets landing within two seconds required coordination by someone. Whether that was one person or a service acting for many, outside buyers faced the same thing. Maybe it was market-making Projects sometimes fund wallets to supply two-sided flow. Nothing disclosed any such arrangement here, and a market maker’s job is to keep a market functioning, not to liquidate its entire inventory into the pool in two seconds. I don’t find this persuasive, but it is the reading that would have been hardest to exclude at midday. The wash figures depend on definitions True. Only the 15.8% floor is provable trade by trade. The central 79% assumes that network buys and sells in the same minute offset each other. If you reject that assumption, the defensible claim shrinks to this: most volume came from network-funded wallets, and about 3% did not. Funding-based grouping can misclassify Wallets were grouped by funding paths within a few hops. A genuine trader who happened to receive SOL from a network-linked address could be misfiled as an insider, and network wallets funded through routes not followed could be misfiled as outsiders. The 3% outside share could therefore be somewhat too high or too low. It is hard to see it being large. This was not a “rug pull” in the narrow sense Liquidity was burned and no authority was abused. Nobody pulled the pool. Holders sold into it. I think the distinction matters, because it is exactly why contract-level checks came back clean. For the people left holding the token, the outcome looks the same. Hindsight flatters the midday read A dormant stack does not have to be sold. If those wallets had stayed idle while liquidity deepened, or turned out to belong to a disclosed party, the midday read would have been wrong. That the exit happened doesn’t prove the method predicts exits. It shows the method identified the right risk in this case. What this says about how tokens get screened The wider lesson is about which numbers deserve trust. Mint authority, freeze authority and LP burns tell you what a contract can do, and on launches like this one they are table stakes. Holder counts and buyer-to-seller ratios are cheap to manufacture. Here, the dust wallets’ combined net spending in the pool came to about 57 SOL, and it turned a few hundred real participants into a crowd of thousands. Volume can be produced the same way. Even insider detection that works from top-holder lists missed most of the stack: one scanner found zero insiders, and the top-twenty view showed 32% of supply where funding analysis found 74.6%. What held up was boring. It came from following the SOL into wallets, reconciling each wallet’s balance against its own trading, and setting the size of the stack against the depth of the pool. The warning signs were concrete: concentrated supply that doesn’t trade while volume stays busy, linked wallets that are net buyers rather than sellers, and a pool small enough that the stack can drain it in one go. None of these requires predicting intent. Together, they describe what a holder could do and what the pool could absorb. Where I land I came into the afternoon expecting to catch a network leaking out slowly. What the record showed was more disciplined than that, and more revealing: a market built to look busy, a supply built to sit still, and a pool kept just full enough to be worth emptying. My slow-exit theory was wrong in a way that pointed straight at the real risk. The number from December 5 that stays with me isn’t the thousand-percent candle. It’s how little 165 wallets holding three-quarters of the supply sold for nearly six hours, right up until they sold all of it. Timeline, December 5, 2026 (ET) Key events. On-chain times are to the second where available. Time (ET)Event Early morningA viral “rumour” post sparks the P=U55Y meme; dozens of copycat pairs follow, 29 on Solana. 8:56–10:47 AMThe same hub funds create-and-buy wallets for four earlier launches; three carry the P=U55Y symbol and are near-dead by afternoon. 9:15 AMThe project website’s domain is registered. 9:39 AMThe token’s X account is created. 11:25:08 AMToken and pool created; one hub-funded wallet buys 79.3% of supply in the creation transaction. 11:26–11:30 AMHub funds 19 cluster wallets (711.9 SOL); they buy 38.2% of supply. 11:31:17 AMCreation-transaction wallet finishes selling, about 1,232 SOL gross. 11:31:31–33 AMAll 19 cluster wallets return unspent SOL to the hub. 11:32:18–20 AMSeller hub eHfFs3 funds 401 wallets. 11:35–11:53 AMCluster sells 58.9 million tokens in 1–1.2 million-token clips, sweeping proceeds to the hub; then goes quiet. 11:39 AMToken’s X account posts that it is live. 11:43 AM / 12:02 PMDexScreener profile paid; tenfold boost paid. 12:15–12:17 PMPrice peaks, about 10.7× the first pool print. 12:37–1:24 PMWave of templated promotional posts; a large account’s promotional post at 12:40 PM. 2:03:22 PMOnly post-noon cluster sale: 1.25 million tokens for 9.56 SOL, swept to the hub three seconds later. ≈2:44 PM165 hub-funded wallets confirmed holding 74.6% of supply. 2:48 PMPrice $0.0004252; market cap $425,283; pool SOL side 359.92 SOL. 3:12 PMBalances rechecked; nothing has moved since 2:44 PM. 5:44:44 PMWave 1: three cluster wallets sell 4.31% of supply for 194.37 SOL. 6:47:22–23 PMWave 2: 162 sales, 70.29% of supply, for 177.71 SOL. ≈6:54 PMPrice $0.000001143; market cap about $1,144; pool SOL side 2.22 SOL. How the figures were built. Everything here comes from the public Solana record and public market pages: every swap in the P=U55Y pool from creation through 2:19 PM ET (9,510 swaps by 6,603 signing wallets); the SOL transfers that funded those wallets; token balances for the 165 hub-funded wallets checked at about 2:44 PM and again at 3:12 PM; and the 165 pool sales from those wallets between 5:44 PM and 6:47 PM. Market readings come from DexScreener and GeckoTerminal at the times stated. Funding links show common funding, not ownership. Wallet addresses are given as on-chain facts and do not identify any person. Sources All accessed December 5, 2026 (ET). The Solana explorer links show the primary on-chain records; market pages are aggregators that change over time and will not show the readings quoted above. Primary, on-chain: P=U55Y mint 4wTwrFaVzQbDPbnb3W68G9dA4YZBCURbt2QHEGPQpump, Token-2022, null mint and freeze authority. Primary, on-chain: PumpSwap pool 2hEL6YSTCoL8HCa8uSMY6TKPjAN5GQZY9UqSFGPZeYGt. Primary, on-chain: Creation transaction, 11:25:08 AM ET (79.3% buy by HJXpep…). Primary, on-chain: launch hub Fpucq2…; treasury wallet DQr9PF…; seller hub eHfFs3…. Primary, on-chain: 2:03 PM cluster sale transaction and sweep to the hub. Primary, on-chain: wave-one sales: 3bWVWx…, 67ha8a…, ffkBzA…; wave-two examples: best-priced sale, worst-priced sale. Aggregator: DexScreener, P=U55Y/SOL pair (price, market cap, liquidity, transaction counts, profile and boost orders). Aggregator: GeckoTerminal, P=U55Y/SOL pool (one-minute candles: first print and 12:17 PM high). Third-party scanner: RugCheck, P=U55Y report (no listed risks, zero detected insiders, holder count). Domain record: registration time for the project’s website domain from its public RDAP record (registrant redacted). This article analyzes public on-chain activity. It does not accuse any identified person of wrongdoing, and it makes no claim about anyone’s intent. Inferences are labeled as such. This is not financial advice. Microcap tokens can go to zero. Do your own research and never risk more than you can afford to lose.",
+    "text": "Skip to article Risk verification · Solana · Launch forensics The Quiet 75%: How P=U55Y’s Dormant Supply Became a Two-Second Exit On December 5, 2026, most of a Solana meme token’s trading volume and three-quarters of its supply traced back to one funding network. That supply sat still for hours, and the stillness was the warning. Then 162 wallets sold in two seconds. By Bret Tousignant, Lead Quant Researcher December 5, 2026 · Times are Eastern (ET) · Every price, balance and liquidity figure is a historical reading from that day, not live data Editorial illustration. It depicts the article’s argument, not actual wallets, transactions or prices. Around 12:15 PM on December 5, 2026, I was watching a Solana meme token called P=U55Y print something close to a thousand percent. The pool’s own record puts the move at roughly 10.7 times its first trade: from about $0.0000479 at launch to a one-minute high near $0.000512 at 12:17 PM, less than an hour after the token existed. The chart looked like a crowd discovering something. The wallets told a different story. By early afternoon my working theory was that an organized network was quietly walking out the door, selling a little at a time into whoever was still buying. That theory turned out to be half right, and the half that was wrong is the more useful lesson. The network was real. The slow exit was not happening. Instead, roughly three-quarters of the token’s supply sat in wallets funded from a single hub, and it was not moving at all. At 6:47 PM, nearly all of it was sold in two seconds. My argument here is narrow, but I think it matters beyond one dead meme coin. In P=U55Y’s case, the absence of selling was itself the signal. Manufactured volume and manufactured holders built the look of a market on top of a thin pool, while the supply that mattered stayed parked. An exit that doesn’t show up as a slow bleed hasn’t necessarily been ruled out. It may simply not have started. 74.6%of supply in 165 wallets funded through one hub, confirmed by on-chain balances at about 2:44 PM ≈3%of pool volume from wallets with no traceable link to that network, launch to 2:19 PM 2 secondsfor 162 sales at 6:47 PM that emptied every watched wallet still holding tokens 372.08 SOLtaken from the pool across both sell waves; 2.22 SOL remained afterward A launch that passed the usual checks On the checks most traders run first, P=U55Y looked clean. It launched through pump.fun and moved to a PumpSwap pool, a path that burns the liquidity-provider tokens. The pool’s LP supply read zero, so there was no liquidity position anyone could pull. The mint and freeze authorities were both null, so nobody could print new tokens or freeze holders. The token is a Token-2022 mint whose only extensions are a metadata pointer and the metadata itself: no transfer hook, no transfer fee, no permanent delegate. RugCheck’s report listed no risks and detected no insider wallets. A scanner account posting on X at 11:45 AM called it “10/10 LOW RISK, No Bundle.” Every one of those statements was accurate, and none of them addressed the risk that played out. They describe what the contract can do. They say nothing about who owns the supply or who is generating the trades. The story wrapped around the token was thin from the start. The name riffed on a viral early-morning “rumour” post playing on the P versus NP problem, and copycats arrived almost instantly: a search the same day returned 34 pairs named P=U55Y or PU55Y, 29 of them on Solana, the first created within a minute of that post. This one came late. Its website domain was registered at 9:15 AM, about two hours and ten minutes before its pool existed, and its X account was created at 9:39 AM. The site’s visible page said the contract address was “TBA,” while a script on the same site already hard-coded this exact mint and pool. When I first read the site, it struck me as a lot of nonsense. That turned out to be the least of it. Promotion followed a tidy sequence. The token’s X account announced it was live at 11:39 AM. A DexScreener profile was paid for at 11:43 AM and a tenfold boost at 12:02 PM. Between 12:37 PM and 1:24 PM, a run of posts built from near-identical templates claimed “called early” gains measured from conflicting starting market caps, and a promotional post on X from a large account landed at 12:40 PM. The token’s own account also quote-posted a reply from a widely followed figure with a caption implying an endorsement that the reply itself does not make. Beyond the DexScreener orders, I can’t establish what was paid for. The timing and the templating are consistent with coordination. One hub, many hands The structure becomes visible when you follow the SOL instead of the token. In the transaction that created P=U55Y at 11:25:08 AM, a single wallet, HJXpep…, bought 792.7 million tokens, 79.3% of the original one-billion supply, for about 86.9 SOL. One second earlier, that wallet had received about 90.9 SOL from a hub wallet, Fpucq2…. The same slot held a second hub-funded purchase of about 110 million tokens, 11.1% of supply, for 97.4 SOL. The creator wallet was brand new, partly funded by the same hub, sold into the pool 19 seconds after launch and sent 0.69 SOL back to the hub a second after that. Then came the cluster. Between 11:26 and 11:30 AM, the hub sent roughly 37.5 SOL to each of 19 fresh wallets, 711.9 SOL in all. Each one bought within the same few minutes, and fourteen of them spent an identical 30.01 SOL. Together they took 38.2% of supply. At 11:31:31 to 11:31:33 AM, all 19 returned their unspent SOL to the hub inside a three-second window. Over the same minutes, the creation-transaction wallet sold out its 79% stake, finishing at 11:31:17 AM with about 1,232 SOL in gross proceeds, much of it paid by the cluster and by other wallets funded from the same network. The opening “demand” that lifted the price was, to a large extent, the network buying from itself. Downstream, the funding fans out. The launch hub fed a treasury-like wallet, DQr9PF…, which in turn funded a seller hub, eHfFs3…, and two micro-buy funders. eHfFs3 funded 401 wallets between 11:32:18 and 11:32:20 AM with about 4 to 4.7 SOL each, and 196 of the 200 largest net sellers after noon later sent SOL back to it. Starting around 11:51 AM, the micro-buy funders seeded thousands of throwaway wallets with roughly 0.02 or 0.08 SOL apiece. None of these links names a person, and common funding does not by itself prove common control. But batch timing measured in seconds, repeated identical amounts, a shared habit of leaving exactly 0.01 SOL behind, and SOL cycling back to the hubs make independent participants an implausible explanation, in my view. There is one more pattern worth stating carefully. Seconds before each of four earlier token launches that same day, at 8:56, 9:38, 10:18 and 10:47 AM, the same hub funded a similar pair of wallets, and in each case a wallet funded with about 90.9 SOL created and bought in the creation transaction. Three of those earlier tokens carried the same P=U55Y symbol and showed an identical top-buyer share. By the afternoon they were effectively dead, with market caps around $1,000 to $1,200. The funding pattern is on chain. That one operator ran all five launches is my inference. Hub-funded wallets held 74.6% of supply at about 2:44 PM ETShare of the 990.1 million-token supply by funding group Who held P=U55Y at about 2:44 PM ET Share of P=U55Y supply by funding group, about 2:44 PM ET, December 5, 2026 The 19-wallet launch cluster held 32.05% and 146 other hub-funded wallets held 42.56%, together 74.6%, verified by on-chain balances. The eHfFs3-funded cohort held an estimated 18 to 19% by trade accounting. Everything else, including the pool and unlinked wallets, was roughly 6 to 7%. 32.05% 42.56% ≈18–19%* 165 hub-funded wallets: 74.6% of supply, verified on chain 19-wallet launch cluster 146 other hub-funded wallets eHfFs3-funded cohort Everything else * Estimated from the cohort's trading, not from balance checks. Segments are drawn to scale. Figure 1. Share of the 990.1 million-token supply by funding group. The two hub-funded groups (74.6% combined) are verified by token balances; the eHfFs3 cohort figure is estimated from its trading. Source: Solana token balances and pool swaps, December 5, 2026. Data tableFunding groupShare of supply19-wallet launch cluster32.05%146 other hub-funded wallets42.56%eHfFs3-funded cohort (estimated)≈18–19%Source: Solana token balances and pool swaps · IMN analysis · data as of December 5, 2026 That chart is the heart of the case. Top-holder lists showed 19 similar wallets with about 32% of supply, which was alarming enough. Following the funding, rather than ranking balances, roughly doubled the visible stack: another 146 hub-funded wallets held 42.56%, and the cohort funded by eHfFs3 held an estimated 18 to 19% more. Volume that mostly met itself By 2:19 PM the pool had processed 9,510 swaps worth about $398,000, from 6,603 signing wallets. Sorting every wallet by where its SOL came from produces a lopsided picture. The launch group accounted for 29.3% of volume, other hub-funded wallets 20.5%, the eHfFs3-funded cohort 46.1% and the dust wallets 1.0%. Wallets with no traceable link to the network contributed about 3%, roughly $11,800 from 303 wallets. Dust wallets were 78.8% of trading wallets but produced 1.0% of volumeShare of pool volume and of trading wallets by funding group, 11:25 AM to 2:19 PM ET Volume share versus wallet share, by funding group Share of P=U55Y pool volume versus share of trading wallets, by funding group, launch to 2:19 PM ET Launch group 29.3% of volume from 0.3% of wallets; other hub-funded 20.5% from 2.2%; eHfFs3 cohort 46.1% from 14.1%; dust wallets 1.0% of volume from 78.8% of wallets; wallets with no traceable link 3.0% of volume from 4.6% of wallets. Share of $398k volumeShare of 6,603 trading wallets Launch group 29.3% 0.3% (21 wallets) Other hub-funded 20.5% 2.2% (146 wallets) eHfFs3-funded cohort 46.1% 14.1% (928 wallets) Dust wallets 1.0% 78.8% (5,205 wallets) No traceable link 3.0% 4.6% (303 wallets) Groups assigned by where each wallet's SOL came from. 9,510 swaps, 11:25 AM–2:19 PM ET. Figure 2. Each group’s share of pool volume and of trading wallets, 11:25 AM to 2:19 PM ET. Source: all 9,510 swaps in the P=U55Y PumpSwap pool and the SOL transfers that funded each signing wallet. Data tableFunding groupShare of $398k volumeShare of 6,603 walletsLaunch group29.3%0.3% (21 wallets)Other hub-funded20.5%2.2% (146 wallets)eHfFs3-funded cohort46.1%14.1% (928 wallets)Dust wallets1.0%78.8% (5,205 wallets)No traceable link3.0%4.6% (303 wallets)Source: all 9,510 swaps in the P=U55Y PumpSwap pool and the SOL transfers that funded each signing wallet · IMN analysis · data as of December 5, 2026 The dust wallets explain the holder count. They were 5,205 of the 6,603 trading wallets, 79%, yet they produced about 1% of volume and held under 1% of supply. Holders rose from 589 at 11:45 AM to around 4,000 by early afternoon, and RugCheck later listed 6,282. A DexScreener panel showing 4,920 buyers against 794 sellers reads like enthusiasm. Here it mostly measured how many wallets a script could create. In one sample of 243 buys, 147 were under a dollar and totaled about $58 between them. Estimating wash trading on an automated market maker takes some honesty about definitions, because pool swaps have no named counterparty. You can’t prove that a given buyer traded with a given seller. You can bound it. How much of P=U55Y’s $398k volume was artificial? Three bounds BoundDefinitionShare of volume FloorProvable self-trading: the same wallet bought and sold within 10 minutes≈15.8% CentralNetwork buys and sells offsetting each other within the same minute (an inference, not an observed counterparty)≈79% CeilingAll volume from wallets funded by the network≈97% Figure 3. Wash-share bounds, launch to 2:19 PM ET. Only the floor is provable trade by trade; the central figure depends on its definition. Wallets with no traceable link to the network supplied about 3% of volume and, on net, put about 36 SOL into the pool. I lean toward the central figure as the most honest single number, but the range is the finding. Even the floor is high for a token a few hours old, and the ceiling leaves almost nothing that looks like an independent market. Some figures that circulated about P=U55Y that afternoon don’t survive this kind of accounting. The claim that 79.3% of supply was bought in the first ten seconds checks out exactly: it was one wallet, in the creation transaction. The claims that five bot wallets produced 44% of volume and that 80% of volume was round-tripping do not reproduce from the full trade record. The top five wallets account for 24.5%, and round-trip shares range from 15.8% to 65.2% depending on the definition. A $6.6 million volume figure and a list of 50 “insider” wallets attached to P=U55Y in some discussion actually belonged to a sibling meme token, P=NIS. P=U55Y’s whole pool lifetime, up to mid-afternoon, was about $398,000. The afternoon the slow-exit theory failed An organized slow exit makes predictions, and that is what makes it testable. If insiders were bleeding out, tokens would leave the cluster wallets, either sold directly or shuffled to fresh wallets to be sold there. Linked wallets would be pulling more SOL out of the pool than they put in. And the selling would bunch up around the promotional bursts, when fresh buyers were arriving. Here is how each prediction fared against the record as of about 2:45 PM. Testing “an organized network doing a slow exit,” as of about 2:45 PM ET ClaimWhat would support itResult Sellers are linked to the launch hub or creatorFunding paths within three hops, plus shared destinations or batch timingSupported The network buys its own volume with micro-walletsMicro-buy funders traceable to the launch hubSupported Cluster tokens are moved to fresh wallets and sold thereCluster balances falling without pool sales; sellers holding tokens they never boughtNot supported Linked wallets are extracting SOL from the poolNetwork net SOL out of the pool greater than zeroNot supported (pool level) Selling concentrates in promotion wavesSell volume in those windows well above baselineNot supported Figure 4. The criteria were fixed before each result was examined. Network: yes. Slow exit: no. The reconciliation is unusually clean. The 19 cluster wallets bought 378.57 million tokens, sold 61.28 million, and held 317.29 million: zero left over, so nothing had been transferred out. For the other 146 hub-funded wallets, every balance matched the wallet’s own trading. Of the 174.6 million tokens sold after 12:15 PM, only about 0.3% exceeded what the sellers had themselves bought in the pool. People were selling tokens they had bought, not tokens delivered by insiders. The SOL ran the other way from what an exit predicts. The launch group was up about 935 SOL at the pool level, driven by that creation-transaction wallet’s sales. The rest of the network was down about 1,186 SOL. Net, the network had put roughly 251 SOL into the pool. HJXpep…’s windfall had been absorbed mostly by network-funded buyers, so the SOL largely circulated rather than leaving. The one cluster sale after 11:53 AM was small and telling. At 2:03:22 PM, wallet 3srqnD… sold 1.25 million tokens for 9.56 SOL, about 7% of its balance, and three seconds later the full 9.56 SOL went to the launch hub. It was the largest single net sale after noon. It was also the only one from the cluster. The 1:50 to 2:15 PM stretch, where the chart’s volume oscillator appeared to turn, was flat to slightly below average in dollar terms, and 91% of its sell flow came from the eHfFs3 cohort, the same churn that ran all session. So the honest midday conclusion was: organized network, yes; slow exit, no. Why the quiet was the warning This is where I think the analysis earns its keep. Set the dormant stack against the pool. At about 2:44 PM, 165 hub-funded wallets held 74.6% of supply, while the pool held roughly 374 SOL against about 49.7 million tokens. A constant-product pool keeps the product of its two reserves fixed, so selling T tokens into a pool holding B tokens and Q SOL returns Q × T ÷ (B + T). Plug in the cluster’s 317 million tokens and the answer is about 323 SOL, 86% of the pool’s SOL. Plug in the whole hub-funded stack, about 739 million tokens, and it is about 350 SOL, 94%. That arithmetic changes how you read the quiet. A slow bleed works against a holder this large: every partial sale lowers the price the remaining tokens can fetch, and in a thin pool that discount compounds quickly. A stack this concentrated, facing a pool this small, points toward one exit, all at once. Meanwhile the network kept the chart alive. It was a net buyer, the micro-buy script ran at a steady 130 to 143 tiny trades every five minutes, and between 1:26 and 2:48 PM the pool’s SOL side rose from 312.6 to 359.9 SOL while the price climbed about 25%, from $0.0003403 to $0.0004252. I want to be careful not to dress hindsight as foresight. At 2:45 PM the dormant stack was a capability, not an exit, and a capability is not an intention. But the shape of the risk had changed. The question was no longer whether the network was leaking. It was when, if ever, it would drain the pool. Illustrative: how much SOL does a dump take from a thin pool? Constant-product arithmetic only. It ignores swap fees and any other trades, and it is not a reconstruction of what happened. The defaults are the pool reserves at about 2:44 PM ET on December 5, 2026, and P=U55Y’s 990.1 million-token supply. Pool SOL reserve Pool token reserve (millions) Share of supply sold in one go: 74.60% Enter positive, finite pool reserves to calculate the result. Wave 1 size (4.31%) 19-wallet cluster (32.05%) All 165 wallets (74.60%) Tokens sold— SOL returned— Share of pool SOL taken— Price fall after the sale— SOL per 1% of supply— With scripts disabled: at the defaults, selling 32.05% of supply returns about 323 SOL (86% of pool SOL), and selling 74.60% returns about 350 SOL (94%). Two waves: 5:44 PM and 6:47 PM The stack held through 3:12 PM, when every balance was rechecked and nothing had moved since 2:44 PM. It held for another two and a half hours after that. At 5:44:44 PM, three of the 19 cluster wallets sold into the pool in the same second: 42,722,865 tokens, 4.31% of supply, for 194.37 SOL. Two of them sold their entire balances. Even within that single second the price decay is visible: the first sale fetched about 6.4 SOL per million tokens and the weakest about 2.9. Wave 1: three cluster wallets, 5:44:44 PM ET WalletTokens soldShare of supplySOL receivedNoteTransaction 3bWVWx…17.10 million1.73%109.00entire balanceView 67ha8a…17.06 million1.72%50.11entire balanceView ffkBzA…8.57 million0.87%35.26about half; the rest went at 6:47 PMView Figure 5. All three sales went directly into the P=U55Y PumpSwap pool. Total: 42,722,865 tokens (4.31%) for 194.37 SOL. At 6:47:22 PM the rest went. Across that second and the next, 162 more sales hit the pool. The remaining 16 cluster wallets emptied, the third wave-one wallet sold the rest of its balance, and all 145 of the other hub-funded wallets that still held tokens sold out. That was 695,933,630 tokens, 70.29% of supply, for just 177.71 SOL. In the first second, 95 sales took 153.5 SOL between them. In the second, 67 sales shared 24.3 SOL. The price received per token fell sharply across the 162 wave-two salesSOL received per million tokens for each sale, 6:47:22–6:47:23 PM ET, ordered by price Wave 2: what each of the 162 sales received SOL received per million tokens for each of the 162 wave-two sales, 6:47 PM ET, December 5, 2026 Sorted from best to worst price received. The best sale got about 2.09 SOL per million tokens; the worst got about 0.031. Most sales received well under 0.5 SOL per million tokens. 0 0.5 1 1.5 2 SOL per 1M tokens Best price receivedWorst price received Each bar is one sale (162 total), ordered by price received, not by confirmed position within the two seconds. Figure 6. SOL received per million tokens for each wave-two sale, 6:47:22–6:47:23 PM ET. The best got about 2.09 SOL per million tokens (example); the worst about 0.031 (example). Source: the 162 pool-sale transactions. Source: the 162 pool-sale transactions · IMN analysis · data as of December 5, 2026 Put the two waves side by side and the economics of the drain are stark. Wave one realized about 45.1 SOL for every 1% of supply sold. Wave two realized about 2.5 SOL per 1%. Combined, the 165 wallets sold 738,656,495 tokens, 74.60% of supply, for 372.08 SOL. The cluster’s 32.05% brought in 260.09 SOL. The other hub-funded wallets’ 42.56% brought in only 111.99 SOL, because so much of it sold after the pool was nearly dry. The price fell about 99.7% between 2:48 PM and about 6:54 PMP=U55Y price in US dollars, Eastern time, logarithmic scale P=U55Y price, December 5, 2026 (ET) P=U55Y price in US dollars, December 5, 2026, Eastern time, logarithmic scale Price rose from about $0.0001 at launch to a peak near $0.0005 around 12:15 PM, drifted between roughly $0.00034 and $0.00047 through 2:48 PM, and was $0.000001143 at about 6:54 PM after two sell waves at 5:44 PM and 6:47 PM. No price readings are shown between 2:48 PM and 6:54 PM. $0.000001 $0.00001 $0.0001 $0.001 12 PM 1 PM 2 PM 3 PM 4 PM 5 PM 6 PM 7 PM No price readings in this record, 2:48–6:54 PM Wave 1, 5:44 PM Wave 2, 6:47 PM 12:17 PM one-minute high ≈ $0.000512 First pool print ≈ $0.0000479, 11:25 AM 2:48 PM: $0.0004252 ≈6:54 PM: $0.000001143 Line: 5-minute median swap price to 2:15 PM, then market-data readings to 2:48 PM. Log scale: each gridline is 10×. Figure 7. Pool swap prices from launch to 2:15 PM, DexScreener and GeckoTerminal readings to 2:48 PM, and one DexScreener reading at about 6:54 PM. Hatched area: no price readings in this record. Logarithmic scale, so the final drop is larger than it looks. Data tableReadingPrice, USDFirst pool print, 11:25 AM≈0.000047912:17 PM one-minute high≈0.0005122:48 PM0.0004252≈6:54 PM0.000001143Source: pool swap prices, DexScreener and GeckoTerminal readings · IMN analysis · data as of December 5, 2026 By about 6:54 PM, DexScreener showed a price of $0.000001143 and a market cap of about $1,144, against $0.0004252 and $425,283 at 2:48 PM, a fall of about 99.7%. The pool’s SOL side was down to 2.22 SOL from 359.92. DexScreener’s total liquidity figure, about $1,243, mostly reflects the token side valued at its collapsed price. Its five-minute counter showed 1,228 sells and one buy. The 2:44 PM arithmetic had projected about 350 SOL for the full stack. The actual take was 372.08 SOL. The gap is not a contradiction. Since 372.08 SOL came out and 2.22 SOL remained, the pool must have taken in roughly 14 SOL more, net, after 2:48 PM, ignoring fees. Whatever happened in those three hours, the stack was sold into a pool that was, if anything, slightly fuller than at the midday check. What the record does not show The exit is documented. Several things around it are not, and they matter for anyone tempted to treat this as a solved case. Where the 372 SOL went. The proceeds landed in the selling wallets. Where they moved afterward has not been traced, so I can’t say whether they returned to the hubs, reached an exchange or went somewhere else. Who runs any of this. No wallet here is tied to an identity. The hubs’ upstream funding is only partly mapped; the treasury wallet received about 1,409 SOL from an address whose own source was not traced. Whether the network made money. On the arithmetic alone, 372 SOL more than offsets the roughly 251 SOL the network had put into the pool, net, by 2:19 PM. I can’t close that ledger. Trading between 2:19 PM and 5:44 PM isn’t in the accounting, the eHfFs3 cohort’s estimated 18 to 19% wasn’t part of the watched stack, and fees and promotion costs are unknown. Looked at alone, the 19-wallet cluster’s pool-side trading doesn’t even appear profitable: about 575 SOL in, about 537 SOL out across all its sales, before fees. That is why I distrust wallet-by-wallet accounting in a structure like this. The creation-transaction wallet alone took out about 1,232 SOL gross in its first six minutes. Why those times. Nothing in the record explains why the first wave came at 5:44 PM or the second at 6:47 PM. A small burn. About 9.9 million tokens of supply were burned (supply stood at 990.1 million against a one-billion launch figure), and the burner has not been identified. The strongest case against my reading I’d rather argue with this thesis myself than have someone else do it for me, so here are the best objections I can construct. Common funding is not common control Shared hubs and a shared 0.01 SOL leave-behind habit could come from shared launch tooling or a service acting for several clients, not one operator. That is a fair objection to the “one operator” inference, and I can’t rule it out. It doesn’t rescue the market, though. Sales from 162 wallets landing within two seconds required coordination by someone. Whether that was one person or a service acting for many, outside buyers faced the same thing. Maybe it was market-making Projects sometimes fund wallets to supply two-sided flow. Nothing disclosed any such arrangement here, and a market maker’s job is to keep a market functioning, not to liquidate its entire inventory into the pool in two seconds. I don’t find this persuasive, but it is the reading that would have been hardest to exclude at midday. The wash figures depend on definitions True. Only the 15.8% floor is provable trade by trade. The central 79% assumes that network buys and sells in the same minute offset each other. If you reject that assumption, the defensible claim shrinks to this: most volume came from network-funded wallets, and about 3% did not. Funding-based grouping can misclassify Wallets were grouped by funding paths within a few hops. A genuine trader who happened to receive SOL from a network-linked address could be misfiled as an insider, and network wallets funded through routes not followed could be misfiled as outsiders. The 3% outside share could therefore be somewhat too high or too low. It is hard to see it being large. This was not a “rug pull” in the narrow sense Liquidity was burned and no authority was abused. Nobody pulled the pool. Holders sold into it. I think the distinction matters, because it is exactly why contract-level checks came back clean. For the people left holding the token, the outcome looks the same. Hindsight flatters the midday read A dormant stack does not have to be sold. If those wallets had stayed idle while liquidity deepened, or turned out to belong to a disclosed party, the midday read would have been wrong. That the exit happened doesn’t prove the method predicts exits. It shows the method identified the right risk in this case. What this says about how tokens get screened The wider lesson is about which numbers deserve trust. Mint authority, freeze authority and LP burns tell you what a contract can do, and on launches like this one they are table stakes. Holder counts and buyer-to-seller ratios are cheap to manufacture. Here, the dust wallets’ combined net spending in the pool came to about 57 SOL, and it turned a few hundred real participants into a crowd of thousands. Volume can be produced the same way. Even insider detection that works from top-holder lists missed most of the stack: one scanner found zero insiders, and the top-twenty view showed 32% of supply where funding analysis found 74.6%. What held up was boring. It came from following the SOL into wallets, reconciling each wallet’s balance against its own trading, and setting the size of the stack against the depth of the pool. The warning signs were concrete: concentrated supply that doesn’t trade while volume stays busy, linked wallets that are net buyers rather than sellers, and a pool small enough that the stack can drain it in one go. None of these requires predicting intent. Together, they describe what a holder could do and what the pool could absorb. Where I land I came into the afternoon expecting to catch a network leaking out slowly. What the record showed was more disciplined than that, and more revealing: a market built to look busy, a supply built to sit still, and a pool kept just full enough to be worth emptying. My slow-exit theory was wrong in a way that pointed straight at the real risk. The number from December 5 that stays with me isn’t the thousand-percent candle. It’s how little 165 wallets holding three-quarters of the supply sold for nearly six hours, right up until they sold all of it. Timeline, December 5, 2026 (ET) Key events. On-chain times are to the second where available. Time (ET)Event Early morningA viral “rumour” post sparks the P=U55Y meme; dozens of copycat pairs follow, 29 on Solana. 8:56–10:47 AMThe same hub funds create-and-buy wallets for four earlier launches; three carry the P=U55Y symbol and are near-dead by afternoon. 9:15 AMThe project website’s domain is registered. 9:39 AMThe token’s X account is created. 11:25:08 AMToken and pool created; one hub-funded wallet buys 79.3% of supply in the creation transaction. 11:26–11:30 AMHub funds 19 cluster wallets (711.9 SOL); they buy 38.2% of supply. 11:31:17 AMCreation-transaction wallet finishes selling, about 1,232 SOL gross. 11:31:31–33 AMAll 19 cluster wallets return unspent SOL to the hub. 11:32:18–20 AMSeller hub eHfFs3 funds 401 wallets. 11:35–11:53 AMCluster sells 58.9 million tokens in 1–1.2 million-token clips, sweeping proceeds to the hub; then goes quiet. 11:39 AMToken’s X account posts that it is live. 11:43 AM / 12:02 PMDexScreener profile paid; tenfold boost paid. 12:15–12:17 PMPrice peaks, about 10.7× the first pool print. 12:37–1:24 PMWave of templated promotional posts; a large account’s promotional post at 12:40 PM. 2:03:22 PMOnly post-noon cluster sale: 1.25 million tokens for 9.56 SOL, swept to the hub three seconds later. ≈2:44 PM165 hub-funded wallets confirmed holding 74.6% of supply. 2:48 PMPrice $0.0004252; market cap $425,283; pool SOL side 359.92 SOL. 3:12 PMBalances rechecked; nothing has moved since 2:44 PM. 5:44:44 PMWave 1: three cluster wallets sell 4.31% of supply for 194.37 SOL. 6:47:22–23 PMWave 2: 162 sales, 70.29% of supply, for 177.71 SOL. ≈6:54 PMPrice $0.000001143; market cap about $1,144; pool SOL side 2.22 SOL. How the figures were built. Everything here comes from the public Solana record and public market pages: every swap in the P=U55Y pool from creation through 2:19 PM ET (9,510 swaps by 6,603 signing wallets); the SOL transfers that funded those wallets; token balances for the 165 hub-funded wallets checked at about 2:44 PM and again at 3:12 PM; and the 165 pool sales from those wallets between 5:44 PM and 6:47 PM. Market readings come from DexScreener and GeckoTerminal at the times stated. Funding links show common funding, not ownership. Wallet addresses are given as on-chain facts and do not identify any person. Sources All accessed December 5, 2026 (ET). The Solana explorer links show the primary on-chain records; market pages are aggregators that change over time and will not show the readings quoted above. Primary, on-chain: P=U55Y mint 4wTwrFaVzQbDPbnb3W68G9dA4YZBCURbt2QHEGPQpump, Token-2022, null mint and freeze authority. Primary, on-chain: PumpSwap pool 2hEL6YSTCoL8HCa8uSMY6TKPjAN5GQZY9UqSFGPZeYGt. Primary, on-chain: Creation transaction, 11:25:08 AM ET (79.3% buy by HJXpep…). Primary, on-chain: launch hub Fpucq2…; treasury wallet DQr9PF…; seller hub eHfFs3…. Primary, on-chain: 2:03 PM cluster sale transaction and sweep to the hub. Primary, on-chain: wave-one sales: 3bWVWx…, 67ha8a…, ffkBzA…; wave-two examples: best-priced sale, worst-priced sale. Aggregator: DexScreener, P=U55Y/SOL pair (price, market cap, liquidity, transaction counts, profile and boost orders). Aggregator: GeckoTerminal, P=U55Y/SOL pool (one-minute candles: first print and 12:17 PM high). Third-party scanner: RugCheck, P=U55Y report (no listed risks, zero detected insiders, holder count). Domain record: registration time for the project’s website domain from its public RDAP record (registrant redacted). This article analyzes public on-chain activity. It does not accuse any identified person of wrongdoing, and it makes no claim about anyone’s intent. Inferences are labeled as such. This is not financial advice. Microcap tokens can go to zero. Do your own research and never risk more than you can afford to lose.",
     "headings": [
       {
         "tag": "h1",
@@ -11162,8 +11162,20 @@
         "text": "There is one more pattern worth stating carefully. Seconds before each of four earlier token launches that same day, at 8:56, 9:38, 10:18 and 10:47 AM, the same hub funded a similar pair of wallets, and in each case a wallet funded with about 90.9 SOL created and bought in the creation transaction. Three of those earlier tokens carried the same P=U55Y symbol and showed an identical top-buyer share. By the afternoon they were effectively dead, with market caps around $1,000 to $1,200. The funding pattern is on chain. That one operator ran all five launches is my inference."
       },
       {
+        "tag": "p",
+        "text": "Hub-funded wallets held 74.6% of supply at about 2:44 PM ET"
+      },
+      {
+        "tag": "p",
+        "text": "Share of the 990.1 million-token supply by funding group"
+      },
+      {
         "tag": "figcaption",
         "text": "Figure 1. Share of the 990.1 million-token supply by funding group. The two hub-funded groups (74.6% combined) are verified by token balances; the eHfFs3 cohort figure is estimated from its trading. Source: Solana token balances and pool swaps, December 5, 2026."
+      },
+      {
+        "tag": "p",
+        "text": "Source: Solana token balances and pool swaps · IMN analysis · data as of December 5, 2026"
       },
       {
         "tag": "p",
@@ -11174,8 +11186,20 @@
         "text": "By 2:19 PM the pool had processed 9,510 swaps worth about $398,000, from 6,603 signing wallets. Sorting every wallet by where its SOL came from produces a lopsided picture. The launch group accounted for 29.3% of volume, other hub-funded wallets 20.5%, the eHfFs3-funded cohort 46.1% and the dust wallets 1.0%. Wallets with no traceable link to the network contributed about 3%, roughly $11,800 from 303 wallets."
       },
       {
+        "tag": "p",
+        "text": "Dust wallets were 78.8% of trading wallets but produced 1.0% of volume"
+      },
+      {
+        "tag": "p",
+        "text": "Share of pool volume and of trading wallets by funding group, 11:25 AM to 2:19 PM ET"
+      },
+      {
         "tag": "figcaption",
         "text": "Figure 2. Each group’s share of pool volume and of trading wallets, 11:25 AM to 2:19 PM ET. Source: all 9,510 swaps in the P=U55Y PumpSwap pool and the SOL transfers that funded each signing wallet."
+      },
+      {
+        "tag": "p",
+        "text": "Source: all 9,510 swaps in the P=U55Y PumpSwap pool and the SOL transfers that funded each signing wallet · IMN analysis · data as of December 5, 2026"
       },
       {
         "tag": "p",
@@ -11274,16 +11298,40 @@
         "text": "At 6:47:22 PM the rest went. Across that second and the next, 162 more sales hit the pool. The remaining 16 cluster wallets emptied, the third wave-one wallet sold the rest of its balance, and all 145 of the other hub-funded wallets that still held tokens sold out. That was 695,933,630 tokens, 70.29% of supply, for just 177.71 SOL. In the first second, 95 sales took 153.5 SOL between them. In the second, 67 sales shared 24.3 SOL."
       },
       {
+        "tag": "p",
+        "text": "The price received per token fell sharply across the 162 wave-two sales"
+      },
+      {
+        "tag": "p",
+        "text": "SOL received per million tokens for each sale, 6:47:22–6:47:23 PM ET, ordered by price"
+      },
+      {
         "tag": "figcaption",
         "text": "Figure 6. SOL received per million tokens for each wave-two sale, 6:47:22–6:47:23 PM ET. The best got about 2.09 SOL per million tokens (example); the worst about 0.031 (example). Source: the 162 pool-sale transactions."
+      },
+      {
+        "tag": "p",
+        "text": "Source: the 162 pool-sale transactions · IMN analysis · data as of December 5, 2026"
       },
       {
         "tag": "p",
         "text": "Put the two waves side by side and the economics of the drain are stark. Wave one realized about 45.1 SOL for every 1% of supply sold. Wave two realized about 2.5 SOL per 1%. Combined, the 165 wallets sold 738,656,495 tokens, 74.60% of supply, for 372.08 SOL. The cluster’s 32.05% brought in 260.09 SOL. The other hub-funded wallets’ 42.56% brought in only 111.99 SOL, because so much of it sold after the pool was nearly dry."
       },
       {
+        "tag": "p",
+        "text": "The price fell about 99.7% between 2:48 PM and about 6:54 PM"
+      },
+      {
+        "tag": "p",
+        "text": "P=U55Y price in US dollars, Eastern time, logarithmic scale"
+      },
+      {
         "tag": "figcaption",
         "text": "Figure 7. Pool swap prices from launch to 2:15 PM, DexScreener and GeckoTerminal readings to 2:48 PM, and one DexScreener reading at about 6:54 PM. Hatched area: no price readings in this record. Logarithmic scale, so the final drop is larger than it looks."
+      },
+      {
+        "tag": "p",
+        "text": "Source: pool swap prices, DexScreener and GeckoTerminal readings · IMN analysis · data as of December 5, 2026"
       },
       {
         "tag": "p",
@@ -11425,6 +11473,56 @@
     "tables": [
       [
         [
+          "Funding group",
+          "Share of supply"
+        ],
+        [
+          "19-wallet launch cluster",
+          "32.05%"
+        ],
+        [
+          "146 other hub-funded wallets",
+          "42.56%"
+        ],
+        [
+          "eHfFs3-funded cohort (estimated)",
+          "≈18–19%"
+        ]
+      ],
+      [
+        [
+          "Funding group",
+          "Share of $398k volume",
+          "Share of 6,603 wallets"
+        ],
+        [
+          "Launch group",
+          "29.3%",
+          "0.3% (21 wallets)"
+        ],
+        [
+          "Other hub-funded",
+          "20.5%",
+          "2.2% (146 wallets)"
+        ],
+        [
+          "eHfFs3-funded cohort",
+          "46.1%",
+          "14.1% (928 wallets)"
+        ],
+        [
+          "Dust wallets",
+          "1.0%",
+          "78.8% (5,205 wallets)"
+        ],
+        [
+          "No traceable link",
+          "3.0%",
+          "4.6% (303 wallets)"
+        ]
+      ],
+      [
+        [
           "Bound",
           "Definition",
           "Share of volume"
@@ -11509,6 +11607,28 @@
           "35.26",
           "about half; the rest went at 6:47 PM",
           "View"
+        ]
+      ],
+      [
+        [
+          "Reading",
+          "Price, USD"
+        ],
+        [
+          "First pool print, 11:25 AM",
+          "≈0.0000479"
+        ],
+        [
+          "12:17 PM one-minute high",
+          "≈0.000512"
+        ],
+        [
+          "2:48 PM",
+          "0.0004252"
+        ],
+        [
+          "≈6:54 PM",
+          "0.000001143"
         ]
       ],
       [
@@ -11607,10 +11727,10 @@
     ],
     "svgCount": 4,
     "svgSha256": [
-      "cbd3255cecef29a96c847ae56fad40409151fcd52d51aea2d6f92c761e9a198e",
-      "ed47aa611db9d4f47beaf1b3aa83c1dac27c7928dca7e09d7cfc4da8bf1e2ff1",
-      "be3385a587577def828eed828580f83f0207b9a5da051ab65af9e64a0f792cf7",
-      "286340dfe5c2bcef3ce6b4c5363bb3468c677f584771bbf9eac8ebc74e1c4dda"
+      "1090548ae47caf8fadc7f8339bda669badd258583d7c99ee53b87b67bda98d74",
+      "5614b1f9a223cc1c396057221c9b77078eb2e2bc8e0846514de7605301a05ce7",
+      "3d695d488e80ff27bf87b131f374116b63814d207dad8e528aa64991aae1484d",
+      "c623cf6626f71fb2b518a02e2b3f3ce5d9b92d171c800cebd8701edd082f2821"
     ],
     "imageCount": 1,
     "imageSha256": [
@@ -11622,7 +11742,7 @@
     ]
   },
   "does-hanukkah-move-crypto-markets": {
-    "text": "Market structure / Calendar effectsDoes Hanukkah Move Crypto Markets?By Bret Tousignant, Lead Quant ResearcherThirteen Bitcoin holiday windows reveal a stubborn problem for calendar-based trading: the apparent effect changes when market conditions enter the model.December 5, 2026 · Historical investigation; 2026 outcome pendingConceptual editorial illustration, not a market observation. Bitcoin rose nearly 23% during the eight-day window around Hanukkah in 2020. Two years earlier, it fell more than 15%. Both observations are real features of the historical price series used here. Neither, by itself, tells us whether the holiday matters to the market. Calendar effects appeal to investors because the dates are known in advance. Unlike an earnings surprise or a sudden liquidity shock, a holiday can be placed on a trading calendar years ahead. But that predictability is useful only if the date itself adds information about subsequent returns. Otherwise, a calendar strategy is simply a familiar market exposure dressed up as a seasonal pattern. What stands out to me in this investigation is how quickly the apparent effect becomes unstable. Bitcoin's average Hanukkah return is positive, but ordinary late-year windows have historically done better. Momentum matching can reverse that conclusion. Add the prevailing trend, then ask the resulting model to predict later years, and the case for including Hanukkah becomes weaker still. +1.81%BTC average holiday return, 2013–25−2.10 ppBTC excess versus seasonal controls+8.84%BTC forecast error increase with holiday model First, define what the calendar actually measures Hanukkah follows the Hebrew calendar, so its Gregorian dates move from year to year. The analysis uses the calendar date of the first evening and daily observations at midnight UTC, ending eight days later. That is a consistent market-data convention, not a measurement from actual local sunset. A second specification moves both boundaries forward one day. The earliest Bitcoin history considered in the preliminary investigation began in 2010, but the consistently reconstructed comparison starts in 2013. Some early annual values in the preliminary series differ materially from the later reconstruction; the two series are not interchangeable. I use the later, internally consistent figures throughout this article. Ethereum begins in 2015 for the basic event study. Aggregate cryptocurrency capitalization begins in 2013; it measures changes in reported market value, not returns on a portfolio. Eight-day holiday-window changes by yearCoinGecko historical daily USD observations; author calculations.-25%-12.5%0%12.5%25%13141516171819202122232425BTCETHGlobal cap Annual observations (%) — dash means unavailableYearFirst eveningBTCETHGlobal cap2013Nov 27+8.19—+12.942014Dec 16-1.93—-0.372015Dec 6+12.50+19.22+13.472016Dec 24+11.93+11.66+12.092017Dec 12-1.10+22.90+24.072018Dec 2-15.28-20.84-16.962019Dec 22+3.54+5.72+3.862020Dec 10+22.84+12.13+17.572021Nov 28-9.75+2.69-7.402022Dec 18+0.35+2.72-0.032023Dec 7-1.66+3.70+2.412024Dec 25-4.31-4.00-3.762025Dec 14-1.75-3.56-2.56 Six of Bitcoin's 13 observations were positive. Its median was −1.10%, even as the mean was +1.81%. Ethereum rose in eight of 11 observations, with a +4.76% mean; that is the strongest superficial case for a holiday rally. Yet an average tells us little about what those assets would normally have done in the same season.The comparison that changes the storyRather than compare Hanukkah with zero, the study compares it with other eight-day windows beginning in November or December of the same year. Windows overlapping the holiday are excluded. Each year receives equal weight, regardless of how many candidate windows are available. Some controls extend into January; the restriction is on their start dates. Holiday change versus seasonal baselineCoinGecko historical daily USD observations; author calculations.0%1.25%2.5%3.75%5%BTCETHGlobal capHanukkahSeasonal baseline Seasonal comparison, 2013–2025 (ETH from 2015)MetricBTCETHGlobal capHoliday mean+1.81%+4.76%+4.26%Control mean+3.92%+2.11%+4.45%Excess (pp)−2.10+2.64−0.19Annual N131113Candidate controls599507599Placebo p-value0.60510.49010.9606 Seasonal excess: uncertainty around the mean95% annual-bootstrap intervals, percentage points.-10-5051015BTCETHGlobal cap 95% annual-bootstrap intervals (pp)AssetEstimateLowerUpperBTC−2.10−7.73+3.32ETH+2.64−4.49+9.42Global cap−0.19−4.90+4.26 Bitcoin's positive mean is therefore not a holiday premium. Its matched seasonal excess is negative. Ethereum's positive excess is intriguing, but its uncertainty spans substantial losses and gains. The aggregate market-cap result is almost indistinguishable from the seasonal baseline in point-estimate terms. None of the three placebo comparisons is statistically significant at a conventional 5% threshold.The annual observations, rather than hundreds of overlapping windows, are the meaningful independent units in this small sample. The placebo experiment draws one control per year, and the bootstrap resamples years. Both are exploratory and cannot fully account for persistent cross-year market regimes.A date can be predictable without its return being predictable.Momentum makes the apparent edge change directionThe obvious objection is that late-year windows are not necessarily comparable. A holiday entering a fast-moving bull market will behave differently from one arriving during a liquidation-driven decline. Matching only the time of year does not remove that distinction. Seasonal robustness checks — excess changes (pp)SpecificationBTCETHGlobal capFull sample−2.10+2.64−0.19Same weekday−3.03+1.86−1.26Prior volatility−1.48+1.11+0.092017–25−3.34−1.00−1.312020–25−1.37−0.74−1.62 Bitcoin's seasonal underperformance survived every single-year omission in the initial study: the resulting means ranged from −3.34 to −0.73 percentage points. But the more stringent question is whether that direction survives a change in the economic comparison itself. Nonoverlapping windows, spaced eight days apart, leave the estimate almost unchanged. Matching preceding 14-day returns within ten percentage points does not. Sensitivity to control selectionCoinGecko historical daily USD observations; author calculations.-5 pp-1.25 pp2.5 pp6.25 pp10 ppNonoverlapUTC shiftMomentumBothBTCETHGlobal cap Nonoverlap and momentum sensitivity (pp)SpecificationBTCETHGlobal capNonoverlap−2.06+3.59−0.11Next UTC day−2.01+2.30−0.82Momentum match+0.74+6.82+5.10Momentum + shift+4.05+5.83+4.21 Momentum-matched uncertainty (pp)Asset / boundaryAnnual NExcess95% lower95% upperBTC primary12+0.74−6.51+7.90BTC shifted10+4.05−3.46+12.22ETH primary10+6.82−0.46+13.19ETH shifted8+5.83−0.78+12.82Cap primary12+5.10−0.86+11.61Cap shifted9+4.21−1.34+10.16 This is the most tempting bullish interpretation: Bitcoin's excess becomes +0.74 points after matching momentum, or +4.05 after also moving the UTC boundary. Ethereum and capitalization show larger positive conditional estimates. But matching changes which years qualify, and the tolerance was selected for exploration rather than calibrated prospectively. Some sparse control pools yield nominally tiny placebo p-values while annual-bootstrap intervals still cross zero. I would not treat those p-values as confirmation. The different samples and narrow conditional distributions make that apparent precision misleading.What happens when the market trend enters the model?To separate the holiday from the direction of the market, the next test combines a lagged 14-day momentum sign with the location of the preceding observation relative to its 200-day moving average. A positive momentum reading above the average defines bullish continuation; negative momentum above it defines a bull-market pullback. Below the average, the corresponding states are bear-market recovery and bearish continuation. These are technical classifications, not measured macroeconomic regimes. BTC primary boundary: holiday and pooled control returns (%)StateHoliday meanControl meanHoliday NControl NBull continuation+5.97+5.86541Bull pullback+2.92+5.29310Bear recovery—−3.74010Bear continuation−3.01−2.46522 The bullish-continuation cell is particularly instructive. A +5.97% holiday mean looks appealing until the ordinary windows in that same state average +5.86%. Once controls are matched within the same year as well, the holiday difference becomes −2.00 percentage points. This is a change in weighting and comparison, not evidence that the holiday causes selling. Holiday-window means by state (%)StateBTCETHGlobal capBull continuation+5.97+13.30+12.99Bull pullback+2.92+3.61+2.14Bear recovery—−3.56—Bear continuation−3.01−0.19−3.21 Same-year matched state differences (pp)StateBTCETHGlobal capBull continuation−2.00+2.68+3.87Bull pullback−8.81+7.61−11.83Bear recovery—−6.73—Bear continuation−1.31+2.49−4.05Combined−2.31+2.03−2.05 Regime-matched excess changes95% annual-bootstrap intervals, percentage points.-10-5051015BTCETHGlobal cap Regime-matched annual uncertainty (pp)AssetAnnual NExcessLowerUpperBTC11−2.31−7.56+3.22ETH8+2.03−6.08+9.14Global cap12−2.05−7.75+3.57 Some cells contain only one or two matched years. Bitcoin and global capitalization have no holiday observations in the bear-recovery state. Ethereum's 2015 observation is excluded because the full 200-day lookback is unavailable. These gaps make a fully unrestricted three-way interaction unidentifiable in some states. The estimates that can be calculated remain too uncertain to establish a stable premium.The decisive question is predictive, not descriptiveHistorical averages can be persuasive even when they are useless for forecasting. The stronger test asks whether adding a holiday adjustment improves a model that already knows the market's momentum and trend.Model A predicts the mean of historical nonholiday windows in the same state. Model B adds a holiday-specific adjustment, shrunk toward zero so that a small number of holiday observations cannot dominate the forecast.Model B = Model A + [n / (n + 3)] × (mean holiday return in state − Model A)The parameter three is an exploratory regularization assumption, not an optimized value. After five eligible training years, each model forecasts the next annual event using only earlier years. The exercise is chronological but retrospective: its design was selected with historical evidence already in view. Chronological mean absolute forecast errorCoinGecko historical daily USD observations; author calculations.0 pp3.75 pp7.5 pp11.25 pp15 ppBTCETHGlobal capMarket state onlyWith holiday Forecast errors (pp); relative changes are percentagesMetricModel AModel BChangeBTC MAE9.8210.69+8.84%BTC RMSE11.5712.42+7.40%ETH MAE4.065.37+32.48%ETH RMSE5.036.36+26.41%Cap MAE9.4210.44+10.81%Cap RMSE13.0313.05+0.20% BTC actual and chronological forecast returnsCoinGecko historical daily USD observations; author calculations.-20%-8.75%2.5%13.75%25%1819202122232425ActualModel AModel B BTC annual forecast reconstruction (%)YearActualModel AModel B2018−15.28+2.37+1.292019+3.54−1.96−4.622020+22.84+9.44+9.442021−9.75+9.44+12.792022+0.35−3.26−3.912023−1.66+6.99+7.502024−4.31+5.29+5.792025−1.75−2.71−3.06 The holiday model increased Bitcoin's mean absolute error by 8.84%. It improved absolute accuracy in one of eight years, worsened it in six and tied in one. Ethereum and aggregate capitalization also deteriorated on the primary boundary, although their test samples are small: five and eight years, respectively. The shifted Ethereum specification improves MAE slightly but worsens RMSE. Bitcoin's deterioration persists when the boundary shifts by one day. Next-UTC-day sensitivityAssetExcess (pp)Model A MAEModel B MAEBTC−3.7410.3111.43ETH−0.696.566.40Global cap−2.519.7011.26 That does not establish that every possible holiday model must fail. It does directly contradict the claim that this particular adjustment improved historical Bitcoin forecasts. The distinction matters because the search across specifications creates opportunities for accidental discoveries. Even a model that wins one comparison should earn its place on data not used to choose it.The 2026 test: a forecast that cannot be rewrittenAs of December 5, 2026, Hanukkah has begun and its terminal outcome is unknown. The preceding 14-day changes used for the primary entry classification were −6.52% for Bitcoin, −7.31% for Ethereum and −5.56% for aggregate capitalization. Each preceding observation was below its 200-day average. All three were therefore classified as bearish continuation.The following predictions are fixed under protocol HNK-2026-OOS-v1.0. They are model outputs, not price targets or trading recommendations. The primary window is December 4–12 at 00:00 UTC; the shifted window is December 5–13 at 00:00 UTC. The freeze on December 5 came after the primary event had begun, so this is a locked terminal-outcome evaluation, not a fully pre-event registration. No future tuning is part of the test. Frozen 2026 forecasts (%) — primary and shiftedAsset / boundaryModel AModel BBTC primary−2.4575−2.8051ETH primary−1.7038−0.8366Cap primary−1.6538−2.6274BTC shifted−2.5482−3.4812ETH shifted−1.8288−1.3890Cap shifted−1.2096−3.2905 Score the frozen forecastEnter a hypothetical or subsequently verified eight-day percentage change. Nothing is fetched or stored. The 2026 outcome is not supplied here.Asset and timingBTC — primaryETH — primaryGlobal cap — primaryBTC — shiftedETH — shiftedGlobal cap — shiftedEight-day change (%)No outcome entered.To score manually, subtract each forecast from the observed return and compare the absolute differences.A single new year cannot establish significance, but it can test whether the locked holiday adjustment improves absolute error without the benefit of hindsight. Directional accuracy and squared errors provide additional diagnostics. Assets are correlated and must not be pooled as if they were independent experiments.What the holiday cannot explainA genuine calendar effect could have an economic mechanism: changing participation, thin liquidity, institutional year-end rebalancing or shifts in risk appetite. Those mechanisms deserve direct measurement. A religious observance is not evidence that any community coordinates or controls market outcomes. The price series identify no such behavior, and attributing moves to a group would go well beyond the evidence.There are important unresolved tests. Exact sunset alignment would require intraday prices and a specified geographic reference. A point-in-time investable index with historical constituents would be preferable to aggregate capitalization, which also changes when supply and listings change. Dollar liquidity, equity volatility, interest rates and derivatives positioning have not been controlled here. Nor has a net-of-cost trading strategy been validated. These are meaningful evidentiary boundaries.Recent return comparisons offer limited reassurance about the underlying daily series: for 2024 and 2025, the BTC and ETH eight-day returns differed from Massive's aggregated USD open-to-close observations by roughly 0.04–0.08 percentage points. That is a bounded cross-provider check with slightly different price conventions, not a full historical reconciliation or proof of upstream independence.The calendar is not the catalystMy conclusion is narrower than the claim that holidays never matter. The historical evidence does not establish a reliable Hanukkah rally or sell-off, and the tested holiday adjustment worsens Bitcoin forecasts relative to a market-state baseline. I would give momentum, trend, liquidity and risk conditions priority over the holiday indicator itself.What would change my view is repeatable incremental forecast improvement on genuinely unseen years, with stable estimates across timing conventions and independently corroborated data. A plausible mechanism would make that finding more compelling. A single unusually strong or weak December will not suffice.The calendar tells us when the candles will be lit. It has yet to demonstrate that it can tell us where Bitcoin will trade eight days later. Evidence and measurement notesHistorical data: CoinGecko Bitcoin, Ethereum and global market capitalization, daily USD observations. Holiday dates: Hebcal Hanukkah calendar. Recent cross-check: Massive BTC/USD and ETH/USD daily aggregates for 2024–25. These links identify source providers; the historical numerical results above are derived calculations, not quotations from those pages.Eight-day percentage change = 100 × (value at t+8 / value at t − 1). The initial seasonal study used 599 BTC/global and 507 ETH candidate windows, excluding holiday overlap, with equal annual weighting. Nonoverlapping primary comparisons used 85, 72 and 85 controls respectively. Volatility matching used 14 days of preceding log-return volatility and a 0.67–1.50× band; momentum matching used a ±10 percentage-point band around the preceding 14-day change. The interaction study uses strictly lagged momentum P(t−1)/P(t−15) and the prior 200 daily observations; 96 BTC/global windows and 75 ETH windows qualified. Incomplete windows were excluded. Each bootstrap and placebo specification used 20,000 draws (seeds 123456789 and 987654321 in earlier tests; 321 for the interaction bootstrap). Intervals are percentile annual-bootstrap estimates, exploratory and unadjusted for multiple testing. No finding is represented as statistically confirmed or execution-qualified.Featured artwork: conceptual editorial illustration, not a market observation.",
+    "text": "Market structure / Calendar effectsDoes Hanukkah Move Crypto Markets?By Bret Tousignant, Lead Quant ResearcherThirteen Bitcoin holiday windows reveal a stubborn problem for calendar-based trading: the apparent effect changes when market conditions enter the model.December 5, 2026 · Historical investigation; 2026 outcome pendingConceptual editorial illustration, not a market observation. Bitcoin rose nearly 23% during the eight-day window around Hanukkah in 2020. Two years earlier, it fell more than 15%. Both observations are real features of the historical price series used here. Neither, by itself, tells us whether the holiday matters to the market. Calendar effects appeal to investors because the dates are known in advance. Unlike an earnings surprise or a sudden liquidity shock, a holiday can be placed on a trading calendar years ahead. But that predictability is useful only if the date itself adds information about subsequent returns. Otherwise, a calendar strategy is simply a familiar market exposure dressed up as a seasonal pattern. What stands out to me in this investigation is how quickly the apparent effect becomes unstable. Bitcoin's average Hanukkah return is positive, but ordinary late-year windows have historically done better. Momentum matching can reverse that conclusion. Add the prevailing trend, then ask the resulting model to predict later years, and the case for including Hanukkah becomes weaker still. +1.81%BTC average holiday return, 2013–25−2.10 ppBTC excess versus seasonal controls+8.84%BTC forecast error increase with holiday model First, define what the calendar actually measures Hanukkah follows the Hebrew calendar, so its Gregorian dates move from year to year. The analysis uses the calendar date of the first evening and daily observations at midnight UTC, ending eight days later. That is a consistent market-data convention, not a measurement from actual local sunset. A second specification moves both boundaries forward one day. The earliest Bitcoin history considered in the preliminary investigation began in 2010, but the consistently reconstructed comparison starts in 2013. Some early annual values in the preliminary series differ materially from the later reconstruction; the two series are not interchangeable. I use the later, internally consistent figures throughout this article. Ethereum begins in 2015 for the basic event study. Aggregate cryptocurrency capitalization begins in 2013; it measures changes in reported market value, not returns on a portfolio. Holiday-window returns varied in sign from year to yearEight-day holiday-window change by year, percentEight-day holiday-window changes by yearCoinGecko historical daily USD observations; author calculations.-25%-12.5%0%12.5%25%13141516171819202122232425BTCETHGlobal capData tableYearBTCETHGlobal cap2013+8.19—+12.942014-1.93—-0.372015+12.50+19.22+13.472016+11.93+11.66+12.092017-1.10+22.90+24.072018-15.28-20.84-16.962019+3.54+5.72+3.862020+22.84+12.13+17.572021-9.75+2.69-7.402022+0.35+2.72-0.032023-1.66+3.70+2.412024-4.31-4.00-3.762025-1.75-3.56-2.56Source: CoinGecko historical daily USD observations; author calculations · IMN analysis Annual observations (%) — dash means unavailableYearFirst eveningBTCETHGlobal cap2013Nov 27+8.19—+12.942014Dec 16-1.93—-0.372015Dec 6+12.50+19.22+13.472016Dec 24+11.93+11.66+12.092017Dec 12-1.10+22.90+24.072018Dec 2-15.28-20.84-16.962019Dec 22+3.54+5.72+3.862020Dec 10+22.84+12.13+17.572021Nov 28-9.75+2.69-7.402022Dec 18+0.35+2.72-0.032023Dec 7-1.66+3.70+2.412024Dec 25-4.31-4.00-3.762025Dec 14-1.75-3.56-2.56 Six of Bitcoin's 13 observations were positive. Its median was −1.10%, even as the mean was +1.81%. Ethereum rose in eight of 11 observations, with a +4.76% mean; that is the strongest superficial case for a holiday rally. Yet an average tells us little about what those assets would normally have done in the same season.The comparison that changes the storyRather than compare Hanukkah with zero, the study compares it with other eight-day windows beginning in November or December of the same year. Windows overlapping the holiday are excluded. Each year receives equal weight, regardless of how many candidate windows are available. Some controls extend into January; the restriction is on their start dates. Bitcoin's holiday mean was below its seasonal baseline while Ethereum's was aboveHoliday mean and seasonal control mean, percentHoliday change versus seasonal baselineCoinGecko historical daily USD observations; author calculations.0%1.25%2.5%3.75%5%BTCETHGlobal capHanukkahSeasonal baselineData tableMetricBTCETHGlobal capHoliday mean+1.81%+4.76%+4.26%Control mean+3.92%+2.11%+4.45%Excess (pp)−2.10+2.64−0.19Source: CoinGecko historical daily USD observations; author calculations · IMN analysis Seasonal comparison, 2013–2025 (ETH from 2015)MetricBTCETHGlobal capHoliday mean+1.81%+4.76%+4.26%Control mean+3.92%+2.11%+4.45%Excess (pp)−2.10+2.64−0.19Annual N131113Candidate controls599507599Placebo p-value0.60510.49010.9606 All three seasonal-excess intervals included zeroSeasonal excess with 95% annual-bootstrap intervals, percentage pointsSeasonal excess: uncertainty around the mean95% annual-bootstrap intervals, percentage points.-10-5051015BTCETHGlobal capData tableAssetEstimateLowerUpperBTC−2.10−7.73+3.32ETH+2.64−4.49+9.42Global cap−0.19−4.90+4.26Source: CoinGecko historical daily USD observations; author calculations · IMN analysis 95% annual-bootstrap intervals (pp)AssetEstimateLowerUpperBTC−2.10−7.73+3.32ETH+2.64−4.49+9.42Global cap−0.19−4.90+4.26 Bitcoin's positive mean is therefore not a holiday premium. Its matched seasonal excess is negative. Ethereum's positive excess is intriguing, but its uncertainty spans substantial losses and gains. The aggregate market-cap result is almost indistinguishable from the seasonal baseline in point-estimate terms. None of the three placebo comparisons is statistically significant at a conventional 5% threshold.The annual observations, rather than hundreds of overlapping windows, are the meaningful independent units in this small sample. The placebo experiment draws one control per year, and the bootstrap resamples years. Both are exploratory and cannot fully account for persistent cross-year market regimes.A date can be predictable without its return being predictable.Momentum makes the apparent edge change directionThe obvious objection is that late-year windows are not necessarily comparable. A holiday entering a fast-moving bull market will behave differently from one arriving during a liquidation-driven decline. Matching only the time of year does not remove that distinction. Seasonal robustness checks — excess changes (pp)SpecificationBTCETHGlobal capFull sample−2.10+2.64−0.19Same weekday−3.03+1.86−1.26Prior volatility−1.48+1.11+0.092017–25−3.34−1.00−1.312020–25−1.37−0.74−1.62 Bitcoin's seasonal underperformance survived every single-year omission in the initial study: the resulting means ranged from −3.34 to −0.73 percentage points. But the more stringent question is whether that direction survives a change in the economic comparison itself. Nonoverlapping windows, spaced eight days apart, leave the estimate almost unchanged. Matching preceding 14-day returns within ten percentage points does not. Bitcoin's excess turned positive only after matching momentumExcess change under alternative control selections, percentage pointsSensitivity to control selectionCoinGecko historical daily USD observations; author calculations.-5 pp-1.25 pp2.5 pp6.25 pp10 ppNonoverlapUTC shiftMomentumBothBTCETHGlobal capData tableSpecificationBTCETHGlobal capNonoverlap−2.06+3.59−0.11Next UTC day−2.01+2.30−0.82Momentum match+0.74+6.82+5.10Momentum + shift+4.05+5.83+4.21Source: CoinGecko historical daily USD observations; author calculations · IMN analysis Nonoverlap and momentum sensitivity (pp)SpecificationBTCETHGlobal capNonoverlap−2.06+3.59−0.11Next UTC day−2.01+2.30−0.82Momentum match+0.74+6.82+5.10Momentum + shift+4.05+5.83+4.21 Momentum-matched uncertainty (pp)Asset / boundaryAnnual NExcess95% lower95% upperBTC primary12+0.74−6.51+7.90BTC shifted10+4.05−3.46+12.22ETH primary10+6.82−0.46+13.19ETH shifted8+5.83−0.78+12.82Cap primary12+5.10−0.86+11.61Cap shifted9+4.21−1.34+10.16 This is the most tempting bullish interpretation: Bitcoin's excess becomes +0.74 points after matching momentum, or +4.05 after also moving the UTC boundary. Ethereum and capitalization show larger positive conditional estimates. But matching changes which years qualify, and the tolerance was selected for exploration rather than calibrated prospectively. Some sparse control pools yield nominally tiny placebo p-values while annual-bootstrap intervals still cross zero. I would not treat those p-values as confirmation. The different samples and narrow conditional distributions make that apparent precision misleading.What happens when the market trend enters the model?To separate the holiday from the direction of the market, the next test combines a lagged 14-day momentum sign with the location of the preceding observation relative to its 200-day moving average. A positive momentum reading above the average defines bullish continuation; negative momentum above it defines a bull-market pullback. Below the average, the corresponding states are bear-market recovery and bearish continuation. These are technical classifications, not measured macroeconomic regimes. BTC primary boundary: holiday and pooled control returns (%)StateHoliday meanControl meanHoliday NControl NBull continuation+5.97+5.86541Bull pullback+2.92+5.29310Bear recovery—−3.74010Bear continuation−3.01−2.46522 The bullish-continuation cell is particularly instructive. A +5.97% holiday mean looks appealing until the ordinary windows in that same state average +5.86%. Once controls are matched within the same year as well, the holiday difference becomes −2.00 percentage points. This is a change in weighting and comparison, not evidence that the holiday causes selling. Holiday-window means by state (%)StateBTCETHGlobal capBull continuation+5.97+13.30+12.99Bull pullback+2.92+3.61+2.14Bear recovery—−3.56—Bear continuation−3.01−0.19−3.21 Same-year matched state differences (pp)StateBTCETHGlobal capBull continuation−2.00+2.68+3.87Bull pullback−8.81+7.61−11.83Bear recovery—−6.73—Bear continuation−1.31+2.49−4.05Combined−2.31+2.03−2.05 All regime-matched intervals included zeroRegime-matched excess with 95% annual-bootstrap intervals, percentage pointsRegime-matched excess changes95% annual-bootstrap intervals, percentage points.-10-5051015BTCETHGlobal capData tableAssetAnnual NExcessLowerUpperBTC11−2.31−7.56+3.22ETH8+2.03−6.08+9.14Global cap12−2.05−7.75+3.57Source: CoinGecko historical daily USD observations; author calculations · IMN analysis Regime-matched annual uncertainty (pp)AssetAnnual NExcessLowerUpperBTC11−2.31−7.56+3.22ETH8+2.03−6.08+9.14Global cap12−2.05−7.75+3.57 Some cells contain only one or two matched years. Bitcoin and global capitalization have no holiday observations in the bear-recovery state. Ethereum's 2015 observation is excluded because the full 200-day lookback is unavailable. These gaps make a fully unrestricted three-way interaction unidentifiable in some states. The estimates that can be calculated remain too uncertain to establish a stable premium.The decisive question is predictive, not descriptiveHistorical averages can be persuasive even when they are useless for forecasting. The stronger test asks whether adding a holiday adjustment improves a model that already knows the market's momentum and trend.Model A predicts the mean of historical nonholiday windows in the same state. Model B adds a holiday-specific adjustment, shrunk toward zero so that a small number of holiday observations cannot dominate the forecast.Model B = Model A + [n / (n + 3)] × (mean holiday return in state − Model A)The parameter three is an exploratory regularization assumption, not an optimized value. After five eligible training years, each model forecasts the next annual event using only earlier years. The exercise is chronological but retrospective: its design was selected with historical evidence already in view. Adding the holiday raised primary-boundary forecast error for all three seriesChronological mean absolute forecast error, percentage pointsChronological mean absolute forecast errorCoinGecko historical daily USD observations; author calculations.0 pp3.75 pp7.5 pp11.25 pp15 ppBTCETHGlobal capMarket state onlyWith holidayData tableMetricModel AModel BChangeBTC MAE9.8210.69+8.84%ETH MAE4.065.37+32.48%Cap MAE9.4210.44+10.81%Source: CoinGecko historical daily USD observations; author calculations · IMN analysis Forecast errors (pp); relative changes are percentagesMetricModel AModel BChangeBTC MAE9.8210.69+8.84%BTC RMSE11.5712.42+7.40%ETH MAE4.065.37+32.48%ETH RMSE5.036.36+26.41%Cap MAE9.4210.44+10.81%Cap RMSE13.0313.05+0.20% Adding the holiday did not improve Bitcoin forecasts in most test yearsActual and chronological forecast returns for BTC, percentBTC actual and chronological forecast returnsCoinGecko historical daily USD observations; author calculations.-20%-8.75%2.5%13.75%25%1819202122232425ActualModel AModel BData tableYearActualModel AModel B2018−15.28+2.37+1.292019+3.54−1.96−4.622020+22.84+9.44+9.442021−9.75+9.44+12.792022+0.35−3.26−3.912023−1.66+6.99+7.502024−4.31+5.29+5.792025−1.75−2.71−3.06Source: CoinGecko historical daily USD observations; author calculations · IMN analysis BTC annual forecast reconstruction (%)YearActualModel AModel B2018−15.28+2.37+1.292019+3.54−1.96−4.622020+22.84+9.44+9.442021−9.75+9.44+12.792022+0.35−3.26−3.912023−1.66+6.99+7.502024−4.31+5.29+5.792025−1.75−2.71−3.06 The holiday model increased Bitcoin's mean absolute error by 8.84%. It improved absolute accuracy in one of eight years, worsened it in six and tied in one. Ethereum and aggregate capitalization also deteriorated on the primary boundary, although their test samples are small: five and eight years, respectively. The shifted Ethereum specification improves MAE slightly but worsens RMSE. Bitcoin's deterioration persists when the boundary shifts by one day. Next-UTC-day sensitivityAssetExcess (pp)Model A MAEModel B MAEBTC−3.7410.3111.43ETH−0.696.566.40Global cap−2.519.7011.26 That does not establish that every possible holiday model must fail. It does directly contradict the claim that this particular adjustment improved historical Bitcoin forecasts. The distinction matters because the search across specifications creates opportunities for accidental discoveries. Even a model that wins one comparison should earn its place on data not used to choose it.The 2026 test: a forecast that cannot be rewrittenAs of December 5, 2026, Hanukkah has begun and its terminal outcome is unknown. The preceding 14-day changes used for the primary entry classification were −6.52% for Bitcoin, −7.31% for Ethereum and −5.56% for aggregate capitalization. Each preceding observation was below its 200-day average. All three were therefore classified as bearish continuation.The following predictions are fixed under protocol HNK-2026-OOS-v1.0. They are model outputs, not price targets or trading recommendations. The primary window is December 4–12 at 00:00 UTC; the shifted window is December 5–13 at 00:00 UTC. The freeze on December 5 came after the primary event had begun, so this is a locked terminal-outcome evaluation, not a fully pre-event registration. No future tuning is part of the test. Frozen 2026 forecasts (%) — primary and shiftedAsset / boundaryModel AModel BBTC primary−2.4575−2.8051ETH primary−1.7038−0.8366Cap primary−1.6538−2.6274BTC shifted−2.5482−3.4812ETH shifted−1.8288−1.3890Cap shifted−1.2096−3.2905 Score the frozen forecastEnter a hypothetical or subsequently verified eight-day percentage change. Nothing is fetched or stored. The 2026 outcome is not supplied here.Asset and timingBTC — primaryETH — primaryGlobal cap — primaryBTC — shiftedETH — shiftedGlobal cap — shiftedEight-day change (%)No outcome entered.To score manually, subtract each forecast from the observed return and compare the absolute differences.A single new year cannot establish significance, but it can test whether the locked holiday adjustment improves absolute error without the benefit of hindsight. Directional accuracy and squared errors provide additional diagnostics. Assets are correlated and must not be pooled as if they were independent experiments.What the holiday cannot explainA genuine calendar effect could have an economic mechanism: changing participation, thin liquidity, institutional year-end rebalancing or shifts in risk appetite. Those mechanisms deserve direct measurement. A religious observance is not evidence that any community coordinates or controls market outcomes. The price series identify no such behavior, and attributing moves to a group would go well beyond the evidence.There are important unresolved tests. Exact sunset alignment would require intraday prices and a specified geographic reference. A point-in-time investable index with historical constituents would be preferable to aggregate capitalization, which also changes when supply and listings change. Dollar liquidity, equity volatility, interest rates and derivatives positioning have not been controlled here. Nor has a net-of-cost trading strategy been validated. These are meaningful evidentiary boundaries.Recent return comparisons offer limited reassurance about the underlying daily series: for 2024 and 2025, the BTC and ETH eight-day returns differed from Massive's aggregated USD open-to-close observations by roughly 0.04–0.08 percentage points. That is a bounded cross-provider check with slightly different price conventions, not a full historical reconciliation or proof of upstream independence.The calendar is not the catalystMy conclusion is narrower than the claim that holidays never matter. The historical evidence does not establish a reliable Hanukkah rally or sell-off, and the tested holiday adjustment worsens Bitcoin forecasts relative to a market-state baseline. I would give momentum, trend, liquidity and risk conditions priority over the holiday indicator itself.What would change my view is repeatable incremental forecast improvement on genuinely unseen years, with stable estimates across timing conventions and independently corroborated data. A plausible mechanism would make that finding more compelling. A single unusually strong or weak December will not suffice.The calendar tells us when the candles will be lit. It has yet to demonstrate that it can tell us where Bitcoin will trade eight days later. Evidence and measurement notesHistorical data: CoinGecko Bitcoin, Ethereum and global market capitalization, daily USD observations. Holiday dates: Hebcal Hanukkah calendar. Recent cross-check: Massive BTC/USD and ETH/USD daily aggregates for 2024–25. These links identify source providers; the historical numerical results above are derived calculations, not quotations from those pages.Eight-day percentage change = 100 × (value at t+8 / value at t − 1). The initial seasonal study used 599 BTC/global and 507 ETH candidate windows, excluding holiday overlap, with equal annual weighting. Nonoverlapping primary comparisons used 85, 72 and 85 controls respectively. Volatility matching used 14 days of preceding log-return volatility and a 0.67–1.50× band; momentum matching used a ±10 percentage-point band around the preceding 14-day change. The interaction study uses strictly lagged momentum P(t−1)/P(t−15) and the prior 200 daily observations; 96 BTC/global windows and 75 ETH windows qualified. Incomplete windows were excluded. Each bootstrap and placebo specification used 20,000 draws (seeds 123456789 and 987654321 in earlier tests; 321 for the interaction bootstrap). Intervals are percentile annual-bootstrap estimates, exploratory and unadjusted for multiple testing. No finding is represented as statistically confirmed or execution-qualified.Featured artwork: conceptual editorial illustration, not a market observation.",
     "headings": [
       {
         "tag": "h1",
@@ -11725,8 +11845,20 @@
         "text": "The earliest Bitcoin history considered in the preliminary investigation began in 2010, but the consistently reconstructed comparison starts in 2013. Some early annual values in the preliminary series differ materially from the later reconstruction; the two series are not interchangeable. I use the later, internally consistent figures throughout this article. Ethereum begins in 2015 for the basic event study. Aggregate cryptocurrency capitalization begins in 2013; it measures changes in reported market value, not returns on a portfolio."
       },
       {
+        "tag": "p",
+        "text": "Holiday-window returns varied in sign from year to year"
+      },
+      {
+        "tag": "p",
+        "text": "Eight-day holiday-window change by year, percent"
+      },
+      {
         "tag": "figcaption",
         "text": "Eight-day holiday-window changes by yearCoinGecko historical daily USD observations; author calculations."
+      },
+      {
+        "tag": "p",
+        "text": "Source: CoinGecko historical daily USD observations; author calculations · IMN analysis"
       },
       {
         "tag": "caption",
@@ -11741,16 +11873,40 @@
         "text": "Rather than compare Hanukkah with zero, the study compares it with other eight-day windows beginning in November or December of the same year. Windows overlapping the holiday are excluded. Each year receives equal weight, regardless of how many candidate windows are available. Some controls extend into January; the restriction is on their start dates."
       },
       {
+        "tag": "p",
+        "text": "Bitcoin's holiday mean was below its seasonal baseline while Ethereum's was above"
+      },
+      {
+        "tag": "p",
+        "text": "Holiday mean and seasonal control mean, percent"
+      },
+      {
         "tag": "figcaption",
         "text": "Holiday change versus seasonal baselineCoinGecko historical daily USD observations; author calculations."
+      },
+      {
+        "tag": "p",
+        "text": "Source: CoinGecko historical daily USD observations; author calculations · IMN analysis"
       },
       {
         "tag": "caption",
         "text": "Seasonal comparison, 2013–2025 (ETH from 2015)"
       },
       {
+        "tag": "p",
+        "text": "All three seasonal-excess intervals included zero"
+      },
+      {
+        "tag": "p",
+        "text": "Seasonal excess with 95% annual-bootstrap intervals, percentage points"
+      },
+      {
         "tag": "figcaption",
         "text": "Seasonal excess: uncertainty around the mean95% annual-bootstrap intervals, percentage points."
+      },
+      {
+        "tag": "p",
+        "text": "Source: CoinGecko historical daily USD observations; author calculations · IMN analysis"
       },
       {
         "tag": "caption",
@@ -11781,8 +11937,20 @@
         "text": "Bitcoin's seasonal underperformance survived every single-year omission in the initial study: the resulting means ranged from −3.34 to −0.73 percentage points. But the more stringent question is whether that direction survives a change in the economic comparison itself. Nonoverlapping windows, spaced eight days apart, leave the estimate almost unchanged. Matching preceding 14-day returns within ten percentage points does not."
       },
       {
+        "tag": "p",
+        "text": "Bitcoin's excess turned positive only after matching momentum"
+      },
+      {
+        "tag": "p",
+        "text": "Excess change under alternative control selections, percentage points"
+      },
+      {
         "tag": "figcaption",
         "text": "Sensitivity to control selectionCoinGecko historical daily USD observations; author calculations."
+      },
+      {
+        "tag": "p",
+        "text": "Source: CoinGecko historical daily USD observations; author calculations · IMN analysis"
       },
       {
         "tag": "caption",
@@ -11817,8 +11985,20 @@
         "text": "Same-year matched state differences (pp)"
       },
       {
+        "tag": "p",
+        "text": "All regime-matched intervals included zero"
+      },
+      {
+        "tag": "p",
+        "text": "Regime-matched excess with 95% annual-bootstrap intervals, percentage points"
+      },
+      {
         "tag": "figcaption",
         "text": "Regime-matched excess changes95% annual-bootstrap intervals, percentage points."
+      },
+      {
+        "tag": "p",
+        "text": "Source: CoinGecko historical daily USD observations; author calculations · IMN analysis"
       },
       {
         "tag": "caption",
@@ -11845,16 +12025,40 @@
         "text": "The parameter three is an exploratory regularization assumption, not an optimized value. After five eligible training years, each model forecasts the next annual event using only earlier years. The exercise is chronological but retrospective: its design was selected with historical evidence already in view."
       },
       {
+        "tag": "p",
+        "text": "Adding the holiday raised primary-boundary forecast error for all three series"
+      },
+      {
+        "tag": "p",
+        "text": "Chronological mean absolute forecast error, percentage points"
+      },
+      {
         "tag": "figcaption",
         "text": "Chronological mean absolute forecast errorCoinGecko historical daily USD observations; author calculations."
+      },
+      {
+        "tag": "p",
+        "text": "Source: CoinGecko historical daily USD observations; author calculations · IMN analysis"
       },
       {
         "tag": "caption",
         "text": "Forecast errors (pp); relative changes are percentages"
       },
       {
+        "tag": "p",
+        "text": "Adding the holiday did not improve Bitcoin forecasts in most test years"
+      },
+      {
+        "tag": "p",
+        "text": "Actual and chronological forecast returns for BTC, percent"
+      },
+      {
         "tag": "figcaption",
         "text": "BTC actual and chronological forecast returnsCoinGecko historical daily USD observations; author calculations."
+      },
+      {
+        "tag": "p",
+        "text": "Source: CoinGecko historical daily USD observations; author calculations · IMN analysis"
       },
       {
         "tag": "caption",
@@ -11934,6 +12138,92 @@
       }
     ],
     "tables": [
+      [
+        [
+          "Year",
+          "BTC",
+          "ETH",
+          "Global cap"
+        ],
+        [
+          "2013",
+          "+8.19",
+          "—",
+          "+12.94"
+        ],
+        [
+          "2014",
+          "-1.93",
+          "—",
+          "-0.37"
+        ],
+        [
+          "2015",
+          "+12.50",
+          "+19.22",
+          "+13.47"
+        ],
+        [
+          "2016",
+          "+11.93",
+          "+11.66",
+          "+12.09"
+        ],
+        [
+          "2017",
+          "-1.10",
+          "+22.90",
+          "+24.07"
+        ],
+        [
+          "2018",
+          "-15.28",
+          "-20.84",
+          "-16.96"
+        ],
+        [
+          "2019",
+          "+3.54",
+          "+5.72",
+          "+3.86"
+        ],
+        [
+          "2020",
+          "+22.84",
+          "+12.13",
+          "+17.57"
+        ],
+        [
+          "2021",
+          "-9.75",
+          "+2.69",
+          "-7.40"
+        ],
+        [
+          "2022",
+          "+0.35",
+          "+2.72",
+          "-0.03"
+        ],
+        [
+          "2023",
+          "-1.66",
+          "+3.70",
+          "+2.41"
+        ],
+        [
+          "2024",
+          "-4.31",
+          "-4.00",
+          "-3.76"
+        ],
+        [
+          "2025",
+          "-1.75",
+          "-3.56",
+          "-2.56"
+        ]
+      ],
       [
         [
           "Year",
@@ -12058,6 +12348,32 @@
           "−2.10",
           "+2.64",
           "−0.19"
+        ]
+      ],
+      [
+        [
+          "Metric",
+          "BTC",
+          "ETH",
+          "Global cap"
+        ],
+        [
+          "Holiday mean",
+          "+1.81%",
+          "+4.76%",
+          "+4.26%"
+        ],
+        [
+          "Control mean",
+          "+3.92%",
+          "+2.11%",
+          "+4.45%"
+        ],
+        [
+          "Excess (pp)",
+          "−2.10",
+          "+2.64",
+          "−0.19"
         ],
         [
           "Annual N",
@@ -12076,6 +12392,32 @@
           "0.6051",
           "0.4901",
           "0.9606"
+        ]
+      ],
+      [
+        [
+          "Asset",
+          "Estimate",
+          "Lower",
+          "Upper"
+        ],
+        [
+          "BTC",
+          "−2.10",
+          "−7.73",
+          "+3.32"
+        ],
+        [
+          "ETH",
+          "+2.64",
+          "−4.49",
+          "+9.42"
+        ],
+        [
+          "Global cap",
+          "−0.19",
+          "−4.90",
+          "+4.26"
         ]
       ],
       [
@@ -12140,6 +12482,38 @@
           "−1.37",
           "−0.74",
           "−1.62"
+        ]
+      ],
+      [
+        [
+          "Specification",
+          "BTC",
+          "ETH",
+          "Global cap"
+        ],
+        [
+          "Nonoverlap",
+          "−2.06",
+          "+3.59",
+          "−0.11"
+        ],
+        [
+          "Next UTC day",
+          "−2.01",
+          "+2.30",
+          "−0.82"
+        ],
+        [
+          "Momentum match",
+          "+0.74",
+          "+6.82",
+          "+5.10"
+        ],
+        [
+          "Momentum + shift",
+          "+4.05",
+          "+5.83",
+          "+4.21"
         ]
       ],
       [
@@ -12364,6 +12738,62 @@
       ],
       [
         [
+          "Asset",
+          "Annual N",
+          "Excess",
+          "Lower",
+          "Upper"
+        ],
+        [
+          "BTC",
+          "11",
+          "−2.31",
+          "−7.56",
+          "+3.22"
+        ],
+        [
+          "ETH",
+          "8",
+          "+2.03",
+          "−6.08",
+          "+9.14"
+        ],
+        [
+          "Global cap",
+          "12",
+          "−2.05",
+          "−7.75",
+          "+3.57"
+        ]
+      ],
+      [
+        [
+          "Metric",
+          "Model A",
+          "Model B",
+          "Change"
+        ],
+        [
+          "BTC MAE",
+          "9.82",
+          "10.69",
+          "+8.84%"
+        ],
+        [
+          "ETH MAE",
+          "4.06",
+          "5.37",
+          "+32.48%"
+        ],
+        [
+          "Cap MAE",
+          "9.42",
+          "10.44",
+          "+10.81%"
+        ]
+      ],
+      [
+        [
           "Metric",
           "Model A",
           "Model B",
@@ -12404,6 +12834,62 @@
           "13.03",
           "13.05",
           "+0.20%"
+        ]
+      ],
+      [
+        [
+          "Year",
+          "Actual",
+          "Model A",
+          "Model B"
+        ],
+        [
+          "2018",
+          "−15.28",
+          "+2.37",
+          "+1.29"
+        ],
+        [
+          "2019",
+          "+3.54",
+          "−1.96",
+          "−4.62"
+        ],
+        [
+          "2020",
+          "+22.84",
+          "+9.44",
+          "+9.44"
+        ],
+        [
+          "2021",
+          "−9.75",
+          "+9.44",
+          "+12.79"
+        ],
+        [
+          "2022",
+          "+0.35",
+          "−3.26",
+          "−3.91"
+        ],
+        [
+          "2023",
+          "−1.66",
+          "+6.99",
+          "+7.50"
+        ],
+        [
+          "2024",
+          "−4.31",
+          "+5.29",
+          "+5.79"
+        ],
+        [
+          "2025",
+          "−1.75",
+          "−2.71",
+          "−3.06"
         ]
       ],
       [
@@ -12531,13 +13017,13 @@
     ],
     "svgCount": 7,
     "svgSha256": [
-      "09f7994aae942b6272b7e603e62c0a1c5cf6e009d1dd5c07f31658dce4e238fc",
-      "1d5402ce1d7114a83c9ce12e146bb6c94905b80c22b6eb6c1e629c7221dc4512",
-      "0f99f11d65e52a85dc06694f96b16bc8b846e2f1498869c05c800e92511edd22",
-      "a489e3b6574caa472cab634f12bc6eacf944bdf2a85039dc29b5e94b61d8475d",
-      "87b336aa523290438c7c41f1fab078a2d8d25b0d60ebc03bc9029446046db3f4",
-      "a23ba508248d882d2837e2e6147d9a5e14ee3eebaf1277bf8a7ba4eb9c0ad45c",
-      "a481ba36a644cedbd0d76d16617a411dd5a208cc2a9bcf4e7fc50aeaa807fc16"
+      "82a1c67f7761714584aef7f958e17d6df3ee5fba43dd2bad34127d5997599e21",
+      "8b793e93719376cbefb1a852b7630025649a632f163fbc39d8f0207d70984849",
+      "2c54acefc1f38da5326196bba6f42ded66ef46972b716a85815a8d9303a97bf3",
+      "f5e33393863c794a35d54d689f0acea0770fe5658f620367c70df0adabbc0c93",
+      "7247ee4a5dde0031a3144f81193f98bd301e15522fba6e6250d7603a72e941f6",
+      "9d1f044ee702a7fa9b206293453f06c3b9769d39faf2e1d372135d802cfe6688",
+      "1889613caea8b1c6bc10c201294865e678d5e96fc1cc682f28ee4c66bd2887c6"
     ],
     "imageCount": 1,
     "imageSha256": [
@@ -25334,7 +25820,7 @@
     "scriptSha256": []
   },
   "token-unlocks-cliff-vesting-versus-linear-vesting": {
-    "text": "Independent Market Notes · Tokenomics · Historical investigationToken Unlocks: Why a Cliff Is Not the Same Supply Shock as Linear VestingArbitrum's original vesting disclosures put more than 1.1 billion insider tokens on a single modeled cliff, while a separate Foundation allocation accrued continuously. The timing difference is measurable; the selling pressure is not.Research checked November 22, 2026 (America/Detroit) · Historical documents dated March 2024 · ARB units throughout · No live-price or trading-flow claim On March 7, 2024, Arbitrum's own supply table estimated 1,537,398,145 ARB in circulation. Its projection for March 17 was 2,653,939,384. That apparent leap of more than 1.1 billion tokens was mostly scheduled insider vesting—not evidence of 1.1 billion tokens hitting exchange order books. The difference matters: a calendar can tell me when a grant is due to become available. It cannot tell me who sold it. [1] I wanted to isolate the part of the story that the schedule can establish. A cliff withholds an initial grant and releases a large tranche on a stated date. Linear vesting accrues steadily. They can ultimately make the same number of tokens eligible, but their release patterns are not the same. Arbitrum's original team-and-investor schedule and its separate Foundation arrangement make that distinction unusually measurable. [2] The finding: The disclosed team-and-investor allocation yields a modeled 1,111,750,000-ARB first cliff, followed by roughly 92,645,833 ARB per monthly installment. The first cliff is exactly twelve such tranches. Neither number measures sales. What the schedule actually promises Arbitrum's historical allocation sets aside 2.694 billion ARB for team and contributors and 1.753 billion for investors: 4.447 billion combined. Its supply explanation says the four-year term began March 16, 2023, with the first unlock on March 16, 2024 and monthly unlocks thereafter. The issuer's March 17 projection puts 673.5 million team tokens and 438.25 million investor tokens in circulation—one-quarter of each allocation. [1] [2] I model the remaining three-quarters as 36 equal post-cliff monthly tranches. This follows the described four-year term and cadence; it does not reconstruct every token-level claim, contract rounding rule, or intraday release instant. The first modeled month is March 16, 2024 at 00:00 UTC for chart alignment only. The primary documents specify the calendar date, not this precise release hour. The Foundation comparison works differently. Arbitrum's historical accounting assigns 750 million ARB to the Foundation, including 50 million initially distributed and 700 million in the vesting budget. The latter begins vesting April 17, 2023 over four years, with the issuer describing per-second accrual. An entitlement accruing each second is not proof that someone withdraws, transfers, or sells tokens each second. [1] Historical ARB vesting trajectories, February to September 2024Insider scheduled vesting jumps from zero to 1,111.75 million ARB on March 16, then adds about 92.646 million monthly. Foundation continuous accrual rises smoothly from 196.133 million to 298.186 million over the shown dates. These cohorts have different allocation sizes.04509001,3501,80002-1603-1604-1605-1606-1607-1608-1609-16Cumulative vested · million ARB2024 dates (UTC month-day; modeled midnight sampling)━━ Insider cliff + monthly━━ Foundation continuous accrualFigure 1. The insider schedule has a large discrete first step; the Foundation budget accrues continuously. These are different-sized allocations (4.447B versus 700M vesting principal), so vertical distance is not a controlled comparison of their price effects. The continuous curve shows monthly sampled points connected for visual readability, and all dates/times are model assumptions rather than verified release timestamps.Source: Arbitrum DAO historical supply account and allocation specifications. Method: insider cumulative grant = first 25% cliff + each succeeding modeled monthly 1/48 of allocation; Foundation = 700M × elapsed seconds / seconds from 2023-04-17 to 2027-04-17, plus the initial 50M distributed ARB. The Foundation line includes that initial 50M. Values are derived, not observed withdrawal transactions. Figure 1 data: modeled cumulative vested or distributed ARB, millions, UTC monthly samples in 2024DateInsider cumulative (M ARB)Foundation cumulative incl. initial 50M (M ARB)2024-02-160.000196.1332024-03-161,111.750210.0272024-04-161,204.396224.8802024-05-161,297.042239.2542024-06-161,389.688254.1072024-07-161,482.333268.4802024-08-161,574.979283.3332024-09-161,667.625298.186 One date overwhelms eleven ordinary months The larger concentration is mechanical, not a market forecast. Twenty-five percent of 4.447 billion is 1.11175 billion. Seventy-five percent divided into 36 installments is 92.645833 million each. Divide the first by the second and the answer is exactly twelve. In other words, the first insider cliff is a year's worth of the later modeled monthly pace delivered at one point in the calendar. The Foundation's monthly accrual varies slightly because months have different numbers of days; those differences are visible even with constant per-second vesting. I used calendar dates in UTC and preserved the actual leap-day interval in the four-year denominator. A tracker that simply assumes a uniform 30-day month can introduce avoidable distortions. Monthly incremental release in million ARBMonthly incremental release in million ARB. The March 2024 insider cliff is around twelve later tranches; Foundation accrual is modeled from elapsed seconds, not observed withdrawals.03006009001,20003-1604-1605-1606-1607-1608-1609-16Incremental amount · million ARB■ Insider monthly tranche■ Foundation accrualFigure 2. Scheduled incremental insider tranches and Foundation time-based accrual, both in million ARB. March's insider bar contains the first cliff. Foundation values are differences between the monthly samples, not verified withdrawal totals. Different cohort sizes prevent inference about market impact.Sources: Arbitrum DAO [1] and [2]; calculated from dated disclosure allocations. The March Foundation increment covers Feb 16–Mar 16; subsequent bars cover their corresponding preceding monthly intervals. Figure 2 data: modeled ARB added between successive monthly sampling points, millions, 2024End date (UTC)Insider (M ARB)Foundation (M ARB)2024-03-161,111.75013.8952024-04-1692.64614.8532024-05-1692.64614.3742024-06-1692.64614.8532024-07-1692.64614.3742024-08-1692.64614.8532024-09-1692.64614.853 The denominator trap: 72.3 percent of what? The first cliff divided by Arbitrum's own March 7, 2024 estimated circulating base equals 72.3137%. A later ordinary monthly insider tranche equals 6.0261% of that same fixed historical base. This is a consistent size comparison; it is not a claim that circulating supply grew by 72.3%, nor a statement about what was freely tradable on March 16 or in November 2026. Arbitrum's own documentation notes that its supply estimate may differ from actual circulation, including because of DAO treasury distribution or vesting-contract behavior. Its accounting also includes an airdrop category holding certain unclaimed tokens returned to treasury while preserving presentation consistency. I therefore cannot treat this denominator as a verified order-book float. [1] Cliff size is 72Cliff size is 72.3137 percent and the modeled later monthly amount is 6.0261 percent of the same March 7 2024 issuer-estimated ARB circulating base. These percentages are not realized dilution or selling.020406080First cliffLater monthShare of Mar 7 estimated circulation · %Figure 3. Historical schedule size as a share of the same March 7, 2024 Arbitrum-estimated 1,537,398,145 circulating ARB. The monthly bar is not a contemporaneous April supply ratio. Neither bar represents realized dilution, sales, or price impact.Source: Arbitrum DAO [1]. Calculation: scheduled ARB / 1,537,398,145 × 100, using disclosed insider allocation in [2]. Percentage bars start at zero. Figure 3 data: fixed historical denominator = 1,537,398,145 ARB estimated on March 7, 2024TrancheAmount (ARB)Share of historical base (%)March 16 first cliff1,111,750,00072.3137Modeled later monthly installment92,645,833.333…6.0261 Precision is not independent verification The strongest check I can perform with the issuer's historical tables is arithmetic. If I allocate the 700 million Foundation vesting principal uniformly over the actual seconds from April 17, 2023 to April 17, 2027, then add the 50 million initially distributed, I obtain 205,715,263.518 ARB for March 7, 2024 and 210,506,502.396 for March 17. Rounded to whole tokens, they reproduce the official Foundation entries of 205,715,264 and 210,506,502. [1] There is even a tiny disclosed-table wrinkle worth retaining. Arbitrum's headline total changes by 1,116,541,239 tokens between its March 7 estimate and March 17 projection, while the sum of the changed component rows is 1,116,541,238. The issuer warns that values are rounded. That one-token discrepancy is not evidence of economically meaningful leakage; it is a reason to state the precision of what I have reconstructed. At the same time, I have not reconstructed historical withdrawals from the chain. The official deployment list identifies the Arbitrum One ARB contract as 0x912CE59144191C1204E64559FE8253a0e49E6548 and the Foundation vesting budget address as 0x15533b77981cDa0F85c4F9a485237DF4285D6844. That gives a route for independent verification, not completed verification of historical payouts. [3] The strongest counterargument to cliff panic A token becoming eligible to move does not mean its owner rushes to sell. Vesting can be anticipated; holders may retain balances, delegate governance weight, arrange custody or transact later. Conversely, a smooth accrual schedule need not create smooth sell flow: a recipient can wait and sell multiple accrued months together. I find no defensible way to convert a release schedule into an estimated sell ratio without wallet-level and venue-level evidence. To test a price-impact thesis, I would first reconcile vesting contract state with transfers and actual token availability; then separate recipient-controlled transfers from exchange-linked deposits; then compare matched spot returns and executable liquidity across venues around the event. Even an exchange deposit is not necessarily an executed sale. The dataset here contains none of that transaction-level market evidence. It establishes a timing mechanism, not a short signal. What would change the conclusion? The accounting would need revision if governance changed grant conditions, if the exact month or second rules differed from the documentary approximation, or if chain-state reconstruction contradicted the reported entitlement. A measured market effect would require observed transfers, ownership attribution with stated limits, dated spot-flow data and an appropriate comparison against market-wide moves. A controlled sample of several independent cliff and linear events would be necessary before claiming one mechanism predictably depresses prices more than the other. For now I would use a large dated cliff as a prompt to investigate who can actually sell and whether buyers could absorb it, not as a proxy for sales. The calendar tells us how inventory could become available. The order book, if we can observe it, tells us something very different. Source notes and method Arbitrum DAO, “What is the token circulating supply?” Historical estimate dated March 7, 2024 and March 17, 2024 projection; page publication date not established; reviewed November 22, 2026. Issuer account, not independent chain audit.Arbitrum DAO, “$ARB airdrop eligibility and distribution specifications.” Original allocations and vesting context; public-preview document; publication date not established, reviewed November 22, 2026.Arbitrum DAO, “DAO contract addresses.” Official address inventory; reviewed November 22, 2026. Contract listing is not a historical transaction read. Calculations: team + investor allocation = 2,694,000,000 + 1,753,000,000 = 4,447,000,000 ARB; first cliff = 0.25 × allocation = 1,111,750,000; later installment = 0.75 × allocation / 36 = 92,645,833.333…; Foundation model = 50,000,000 + 700,000,000 × (elapsed UTC seconds / total vesting seconds), with start 2023-04-17 00:00 UTC and end 2027-04-17 00:00 UTC. Values in charts/tables are rounded only for display. They are a schedule-derived series rather than observed transfers. The raw source CSVs and code are separate audit outputs, not prerequisites for the article's three figures. Related Independent Market Notes: The Token Unlock Calendar Has a Liquidity Problem; Allora's Insider Unlock; Aptos Unlock Calendar Discrepancy. Questions readers should askDoes a token unlock guarantee a sale?No. Vesting eligibility, token withdrawal, transfers, exchange deposits, and executions are separate events.Is the cliff larger than the historical float?In this example the first cliff was about 72.3% of the issuer's earlier estimated circulating base, not greater than 100% and not proof of that percentage reaching the market.Why can a linear schedule still create sudden selling?Recipients need not sell when tokens accrue. They can accumulate transferable balances and sell in batches.",
+    "text": "Independent Market Notes · Tokenomics · Historical investigationToken Unlocks: Why a Cliff Is Not the Same Supply Shock as Linear VestingArbitrum's original vesting disclosures put more than 1.1 billion insider tokens on a single modeled cliff, while a separate Foundation allocation accrued continuously. The timing difference is measurable; the selling pressure is not.Research checked November 22, 2026 (America/Detroit) · Historical documents dated March 2024 · ARB units throughout · No live-price or trading-flow claim On March 7, 2024, Arbitrum's own supply table estimated 1,537,398,145 ARB in circulation. Its projection for March 17 was 2,653,939,384. That apparent leap of more than 1.1 billion tokens was mostly scheduled insider vesting—not evidence of 1.1 billion tokens hitting exchange order books. The difference matters: a calendar can tell me when a grant is due to become available. It cannot tell me who sold it. [1] I wanted to isolate the part of the story that the schedule can establish. A cliff withholds an initial grant and releases a large tranche on a stated date. Linear vesting accrues steadily. They can ultimately make the same number of tokens eligible, but their release patterns are not the same. Arbitrum's original team-and-investor schedule and its separate Foundation arrangement make that distinction unusually measurable. [2] The finding: The disclosed team-and-investor allocation yields a modeled 1,111,750,000-ARB first cliff, followed by roughly 92,645,833 ARB per monthly installment. The first cliff is exactly twelve such tranches. Neither number measures sales. What the schedule actually promises Arbitrum's historical allocation sets aside 2.694 billion ARB for team and contributors and 1.753 billion for investors: 4.447 billion combined. Its supply explanation says the four-year term began March 16, 2023, with the first unlock on March 16, 2024 and monthly unlocks thereafter. The issuer's March 17 projection puts 673.5 million team tokens and 438.25 million investor tokens in circulation—one-quarter of each allocation. [1] [2] I model the remaining three-quarters as 36 equal post-cliff monthly tranches. This follows the described four-year term and cadence; it does not reconstruct every token-level claim, contract rounding rule, or intraday release instant. The first modeled month is March 16, 2024 at 00:00 UTC for chart alignment only. The primary documents specify the calendar date, not this precise release hour. The Foundation comparison works differently. Arbitrum's historical accounting assigns 750 million ARB to the Foundation, including 50 million initially distributed and 700 million in the vesting budget. The latter begins vesting April 17, 2023 over four years, with the issuer describing per-second accrual. An entitlement accruing each second is not proof that someone withdraws, transfers, or sells tokens each second. [1] The insider schedule rose in one large cliff step while Foundation accrual rose continuouslyCumulative vested, million ARB, 2024; modeled midnight samplingHistorical ARB vesting trajectories, February to September 2024Insider scheduled vesting jumps from zero to 1,111.75 million ARB on March 16, then adds about 92.646 million monthly. Foundation continuous accrual rises smoothly from 196.133 million to 298.186 million over the shown dates. These cohorts have different allocation sizes.04509001,3501,80002-1603-1604-1605-1606-1607-1608-1609-16Cumulative vested · million ARB2024 dates (UTC month-day; modeled midnight sampling)━━ Insider cliff + monthly━━ Foundation continuous accrualFigure 1. The insider schedule has a large discrete first step; the Foundation budget accrues continuously. These are different-sized allocations (4.447B versus 700M vesting principal), so vertical distance is not a controlled comparison of their price effects. The continuous curve shows monthly sampled points connected for visual readability, and all dates/times are model assumptions rather than verified release timestamps.Source: Arbitrum DAO historical supply account and allocation specifications. Method: insider cumulative grant = first 25% cliff + each succeeding modeled monthly 1/48 of allocation; Foundation = 700M × elapsed seconds / seconds from 2023-04-17 to 2027-04-17, plus the initial 50M distributed ARB. The Foundation line includes that initial 50M. Values are derived, not observed withdrawal transactions.Data tableDateInsider cumulative (M ARB)Foundation cumulative incl. initial 50M (M ARB)2024-02-160.000196.1332024-03-161,111.750210.0272024-04-161,204.396224.8802024-05-161,297.042239.2542024-06-161,389.688254.1072024-07-161,482.333268.4802024-08-161,574.979283.3332024-09-161,667.625298.186Source: Arbitrum DAO disclosures [1] and [2]; calculated from dated allocations · IMN analysis Figure 1 data: modeled cumulative vested or distributed ARB, millions, UTC monthly samples in 2024DateInsider cumulative (M ARB)Foundation cumulative incl. initial 50M (M ARB)2024-02-160.000196.1332024-03-161,111.750210.0272024-04-161,204.396224.8802024-05-161,297.042239.2542024-06-161,389.688254.1072024-07-161,482.333268.4802024-08-161,574.979283.3332024-09-161,667.625298.186 One date overwhelms eleven ordinary months The larger concentration is mechanical, not a market forecast. Twenty-five percent of 4.447 billion is 1.11175 billion. Seventy-five percent divided into 36 installments is 92.645833 million each. Divide the first by the second and the answer is exactly twelve. In other words, the first insider cliff is a year's worth of the later modeled monthly pace delivered at one point in the calendar. The Foundation's monthly accrual varies slightly because months have different numbers of days; those differences are visible even with constant per-second vesting. I used calendar dates in UTC and preserved the actual leap-day interval in the four-year denominator. A tracker that simply assumes a uniform 30-day month can introduce avoidable distortions. The March insider bar was far larger than later monthly tranchesMonthly incremental release, million ARBMonthly incremental release in million ARBMonthly incremental release in million ARB. The March 2024 insider cliff is around twelve later tranches; Foundation accrual is modeled from elapsed seconds, not observed withdrawals.03006009001,20003-1604-1605-1606-1607-1608-1609-16Incremental amount · million ARB■ Insider monthly tranche■ Foundation accrualFigure 2. Scheduled incremental insider tranches and Foundation time-based accrual, both in million ARB. March's insider bar contains the first cliff. Foundation values are differences between the monthly samples, not verified withdrawal totals. Different cohort sizes prevent inference about market impact.Sources: Arbitrum DAO [1] and [2]; calculated from dated disclosure allocations. The March Foundation increment covers Feb 16–Mar 16; subsequent bars cover their corresponding preceding monthly intervals.Data tableEnd date (UTC)Insider (M ARB)Foundation (M ARB)2024-03-161,111.75013.8952024-04-1692.64614.8532024-05-1692.64614.3742024-06-1692.64614.8532024-07-1692.64614.3742024-08-1692.64614.8532024-09-1692.64614.853Source: Arbitrum DAO disclosures [1] and [2]; calculated from dated allocations · IMN analysis Figure 2 data: modeled ARB added between successive monthly sampling points, millions, 2024End date (UTC)Insider (M ARB)Foundation (M ARB)2024-03-161,111.75013.8952024-04-1692.64614.8532024-05-1692.64614.3742024-06-1692.64614.8532024-07-1692.64614.3742024-08-1692.64614.8532024-09-1692.64614.853 The denominator trap: 72.3 percent of what? The first cliff divided by Arbitrum's own March 7, 2024 estimated circulating base equals 72.3137%. A later ordinary monthly insider tranche equals 6.0261% of that same fixed historical base. This is a consistent size comparison; it is not a claim that circulating supply grew by 72.3%, nor a statement about what was freely tradable on March 16 or in November 2026. Arbitrum's own documentation notes that its supply estimate may differ from actual circulation, including because of DAO treasury distribution or vesting-contract behavior. Its accounting also includes an airdrop category holding certain unclaimed tokens returned to treasury while preserving presentation consistency. I therefore cannot treat this denominator as a verified order-book float. [1] The first cliff was twelve times a later modeled monthly installmentShare of March 7, 2024 estimated circulating ARB, percentCliff size is 72Cliff size is 72.3137 percent and the modeled later monthly amount is 6.0261 percent of the same March 7 2024 issuer-estimated ARB circulating base. These percentages are not realized dilution or selling.020406080First cliffLater monthShare of Mar 7 estimated circulation · %Figure 3. Historical schedule size as a share of the same March 7, 2024 Arbitrum-estimated 1,537,398,145 circulating ARB. The monthly bar is not a contemporaneous April supply ratio. Neither bar represents realized dilution, sales, or price impact.Source: Arbitrum DAO [1]. Calculation: scheduled ARB / 1,537,398,145 × 100, using disclosed insider allocation in [2]. Percentage bars start at zero.Data tableTrancheAmount (ARB)Share of historical base (%)March 16 first cliff1,111,750,00072.3137Modeled later monthly installment92,645,833.333…6.0261Source: Arbitrum DAO [1]; scheduled ARB / 1,537,398,145 × 100 using the disclosed allocation in [2] · IMN analysis · data as of March 7, 2024 Figure 3 data: fixed historical denominator = 1,537,398,145 ARB estimated on March 7, 2024TrancheAmount (ARB)Share of historical base (%)March 16 first cliff1,111,750,00072.3137Modeled later monthly installment92,645,833.333…6.0261 Precision is not independent verification The strongest check I can perform with the issuer's historical tables is arithmetic. If I allocate the 700 million Foundation vesting principal uniformly over the actual seconds from April 17, 2023 to April 17, 2027, then add the 50 million initially distributed, I obtain 205,715,263.518 ARB for March 7, 2024 and 210,506,502.396 for March 17. Rounded to whole tokens, they reproduce the official Foundation entries of 205,715,264 and 210,506,502. [1] There is even a tiny disclosed-table wrinkle worth retaining. Arbitrum's headline total changes by 1,116,541,239 tokens between its March 7 estimate and March 17 projection, while the sum of the changed component rows is 1,116,541,238. The issuer warns that values are rounded. That one-token discrepancy is not evidence of economically meaningful leakage; it is a reason to state the precision of what I have reconstructed. At the same time, I have not reconstructed historical withdrawals from the chain. The official deployment list identifies the Arbitrum One ARB contract as 0x912CE59144191C1204E64559FE8253a0e49E6548 and the Foundation vesting budget address as 0x15533b77981cDa0F85c4F9a485237DF4285D6844. That gives a route for independent verification, not completed verification of historical payouts. [3] The strongest counterargument to cliff panic A token becoming eligible to move does not mean its owner rushes to sell. Vesting can be anticipated; holders may retain balances, delegate governance weight, arrange custody or transact later. Conversely, a smooth accrual schedule need not create smooth sell flow: a recipient can wait and sell multiple accrued months together. I find no defensible way to convert a release schedule into an estimated sell ratio without wallet-level and venue-level evidence. To test a price-impact thesis, I would first reconcile vesting contract state with transfers and actual token availability; then separate recipient-controlled transfers from exchange-linked deposits; then compare matched spot returns and executable liquidity across venues around the event. Even an exchange deposit is not necessarily an executed sale. The dataset here contains none of that transaction-level market evidence. It establishes a timing mechanism, not a short signal. What would change the conclusion? The accounting would need revision if governance changed grant conditions, if the exact month or second rules differed from the documentary approximation, or if chain-state reconstruction contradicted the reported entitlement. A measured market effect would require observed transfers, ownership attribution with stated limits, dated spot-flow data and an appropriate comparison against market-wide moves. A controlled sample of several independent cliff and linear events would be necessary before claiming one mechanism predictably depresses prices more than the other. For now I would use a large dated cliff as a prompt to investigate who can actually sell and whether buyers could absorb it, not as a proxy for sales. The calendar tells us how inventory could become available. The order book, if we can observe it, tells us something very different. Source notes and method Arbitrum DAO, “What is the token circulating supply?” Historical estimate dated March 7, 2024 and March 17, 2024 projection; page publication date not established; reviewed November 22, 2026. Issuer account, not independent chain audit.Arbitrum DAO, “$ARB airdrop eligibility and distribution specifications.” Original allocations and vesting context; public-preview document; publication date not established, reviewed November 22, 2026.Arbitrum DAO, “DAO contract addresses.” Official address inventory; reviewed November 22, 2026. Contract listing is not a historical transaction read. Calculations: team + investor allocation = 2,694,000,000 + 1,753,000,000 = 4,447,000,000 ARB; first cliff = 0.25 × allocation = 1,111,750,000; later installment = 0.75 × allocation / 36 = 92,645,833.333…; Foundation model = 50,000,000 + 700,000,000 × (elapsed UTC seconds / total vesting seconds), with start 2023-04-17 00:00 UTC and end 2027-04-17 00:00 UTC. Values in charts/tables are rounded only for display. They are a schedule-derived series rather than observed transfers. The raw source CSVs and code are separate audit outputs, not prerequisites for the article's three figures. Related Independent Market Notes: The Token Unlock Calendar Has a Liquidity Problem; Allora's Insider Unlock; Aptos Unlock Calendar Discrepancy. Questions readers should askDoes a token unlock guarantee a sale?No. Vesting eligibility, token withdrawal, transfers, exchange deposits, and executions are separate events.Is the cliff larger than the historical float?In this example the first cliff was about 72.3% of the issuer's earlier estimated circulating base, not greater than 100% and not proof of that percentage reaching the market.Why can a linear schedule still create sudden selling?Recipients need not sell when tokens accrue. They can accumulate transferable balances and sell in batches.",
     "headings": [
       {
         "tag": "h1",
@@ -25501,12 +25987,24 @@
         "text": "The Foundation comparison works differently. Arbitrum's historical accounting assigns 750 million ARB to the Foundation, including 50 million initially distributed and 700 million in the vesting budget. The latter begins vesting April 17, 2023 over four years, with the issuer describing per-second accrual. An entitlement accruing each second is not proof that someone withdraws, transfers, or sells tokens each second. [1]"
       },
       {
+        "tag": "p",
+        "text": "The insider schedule rose in one large cliff step while Foundation accrual rose continuously"
+      },
+      {
+        "tag": "p",
+        "text": "Cumulative vested, million ARB, 2024; modeled midnight sampling"
+      },
+      {
         "tag": "figcaption",
         "text": "Figure 1. The insider schedule has a large discrete first step; the Foundation budget accrues continuously. These are different-sized allocations (4.447B versus 700M vesting principal), so vertical distance is not a controlled comparison of their price effects. The continuous curve shows monthly sampled points connected for visual readability, and all dates/times are model assumptions rather than verified release timestamps."
       },
       {
         "tag": "p",
         "text": "Source: Arbitrum DAO historical supply account and allocation specifications. Method: insider cumulative grant = first 25% cliff + each succeeding modeled monthly 1/48 of allocation; Foundation = 700M × elapsed seconds / seconds from 2023-04-17 to 2027-04-17, plus the initial 50M distributed ARB. The Foundation line includes that initial 50M. Values are derived, not observed withdrawal transactions."
+      },
+      {
+        "tag": "p",
+        "text": "Source: Arbitrum DAO disclosures [1] and [2]; calculated from dated allocations · IMN analysis"
       },
       {
         "tag": "caption",
@@ -25521,12 +26019,24 @@
         "text": "The Foundation's monthly accrual varies slightly because months have different numbers of days; those differences are visible even with constant per-second vesting. I used calendar dates in UTC and preserved the actual leap-day interval in the four-year denominator. A tracker that simply assumes a uniform 30-day month can introduce avoidable distortions."
       },
       {
+        "tag": "p",
+        "text": "The March insider bar was far larger than later monthly tranches"
+      },
+      {
+        "tag": "p",
+        "text": "Monthly incremental release, million ARB"
+      },
+      {
         "tag": "figcaption",
         "text": "Figure 2. Scheduled incremental insider tranches and Foundation time-based accrual, both in million ARB. March's insider bar contains the first cliff. Foundation values are differences between the monthly samples, not verified withdrawal totals. Different cohort sizes prevent inference about market impact."
       },
       {
         "tag": "p",
         "text": "Sources: Arbitrum DAO [1] and [2]; calculated from dated disclosure allocations. The March Foundation increment covers Feb 16–Mar 16; subsequent bars cover their corresponding preceding monthly intervals."
+      },
+      {
+        "tag": "p",
+        "text": "Source: Arbitrum DAO disclosures [1] and [2]; calculated from dated allocations · IMN analysis"
       },
       {
         "tag": "caption",
@@ -25541,12 +26051,24 @@
         "text": "Arbitrum's own documentation notes that its supply estimate may differ from actual circulation, including because of DAO treasury distribution or vesting-contract behavior. Its accounting also includes an airdrop category holding certain unclaimed tokens returned to treasury while preserving presentation consistency. I therefore cannot treat this denominator as a verified order-book float. [1]"
       },
       {
+        "tag": "p",
+        "text": "The first cliff was twelve times a later modeled monthly installment"
+      },
+      {
+        "tag": "p",
+        "text": "Share of March 7, 2024 estimated circulating ARB, percent"
+      },
+      {
         "tag": "figcaption",
         "text": "Figure 3. Historical schedule size as a share of the same March 7, 2024 Arbitrum-estimated 1,537,398,145 circulating ARB. The monthly bar is not a contemporaneous April supply ratio. Neither bar represents realized dilution, sales, or price impact."
       },
       {
         "tag": "p",
         "text": "Source: Arbitrum DAO [1]. Calculation: scheduled ARB / 1,537,398,145 × 100, using disclosed insider allocation in [2]. Percentage bars start at zero."
+      },
+      {
+        "tag": "p",
+        "text": "Source: Arbitrum DAO [1]; scheduled ARB / 1,537,398,145 × 100 using the disclosed allocation in [2] · IMN analysis · data as of March 7, 2024"
       },
       {
         "tag": "caption",
@@ -25663,6 +26185,95 @@
       ],
       [
         [
+          "Date",
+          "Insider cumulative (M ARB)",
+          "Foundation cumulative incl. initial 50M (M ARB)"
+        ],
+        [
+          "2024-02-16",
+          "0.000",
+          "196.133"
+        ],
+        [
+          "2024-03-16",
+          "1,111.750",
+          "210.027"
+        ],
+        [
+          "2024-04-16",
+          "1,204.396",
+          "224.880"
+        ],
+        [
+          "2024-05-16",
+          "1,297.042",
+          "239.254"
+        ],
+        [
+          "2024-06-16",
+          "1,389.688",
+          "254.107"
+        ],
+        [
+          "2024-07-16",
+          "1,482.333",
+          "268.480"
+        ],
+        [
+          "2024-08-16",
+          "1,574.979",
+          "283.333"
+        ],
+        [
+          "2024-09-16",
+          "1,667.625",
+          "298.186"
+        ]
+      ],
+      [
+        [
+          "End date (UTC)",
+          "Insider (M ARB)",
+          "Foundation (M ARB)"
+        ],
+        [
+          "2024-03-16",
+          "1,111.750",
+          "13.895"
+        ],
+        [
+          "2024-04-16",
+          "92.646",
+          "14.853"
+        ],
+        [
+          "2024-05-16",
+          "92.646",
+          "14.374"
+        ],
+        [
+          "2024-06-16",
+          "92.646",
+          "14.853"
+        ],
+        [
+          "2024-07-16",
+          "92.646",
+          "14.374"
+        ],
+        [
+          "2024-08-16",
+          "92.646",
+          "14.853"
+        ],
+        [
+          "2024-09-16",
+          "92.646",
+          "14.853"
+        ]
+      ],
+      [
+        [
           "End date (UTC)",
           "Insider (M ARB)",
           "Foundation (M ARB)"
@@ -25719,14 +26330,31 @@
           "92,645,833.333…",
           "6.0261"
         ]
+      ],
+      [
+        [
+          "Tranche",
+          "Amount (ARB)",
+          "Share of historical base (%)"
+        ],
+        [
+          "March 16 first cliff",
+          "1,111,750,000",
+          "72.3137"
+        ],
+        [
+          "Modeled later monthly installment",
+          "92,645,833.333…",
+          "6.0261"
+        ]
       ]
     ],
     "alts": [],
     "svgCount": 3,
     "svgSha256": [
-      "f43705dd55227027284b17f1d8844da5f5fd0050a37f7cbb62e42a5b702adc78",
-      "f3b0bbe21623b40b98551805885c2f234e0d8ae086ca4fdc128aae12a7c46812",
-      "18fe2eff0761ef27f3f90bb9d9b56429147f1f22f2c6b0d2d1ef8711490deb0b"
+      "1319d082cad31a32f0964374f6403827240beb1de26b8e07af0c39a798d30af4",
+      "2acdf70a81ad6eb5087dd3b93f8b80c1fa45a4e1abf03064e94955c36459ac36",
+      "faa31fc8ec44c29cd70bdfda9b5d8bc7aca3b73eed4e70b4a8a9d07f846fb054"
     ],
     "imageCount": 0,
     "imageSha256": [],
@@ -41214,7 +41842,7 @@
     "scriptSha256": []
   },
   "bitcoin-selloff-leverage": {
-    "text": "Skip to article Market Structure / EssayAnalysisSourcesBitcoin · October 29, 2026 Derivatives · Market Microstructure · RiskBitcoin’s Selloff Was Real. The Leverage Story Is More Complicated.The October 29 decline carried the unmistakable fingerprints of forced long liquidations. But a closer look at funding, order flow and open interest suggests a market that shed leverage during the shock—and then began rebuilding it.October 29, 2026 · Historical observations through approximately 12:30 UTC Bitcoin was trading around $80,000 on October 29, 2026, after another bruising stretch. The easy explanation was that leveraged longs had crowded into the market, price slipped, and the resulting liquidations pushed it lower. That explanation is partly right. The interesting part is where it stops being sufficient. What stands out to me is the contrast between the violence of the overnight move and the positioning that followed it. A clear pocket of forced selling appeared around 01:00–03:00 UTC. Yet over the broader observation window, open interest on two perpetual-futures venues ended higher, not lower. The market had experienced a liquidation event without completing an unambiguous, market-wide leverage reset. That distinction matters. A liquidation spike tells us something about how a move happened. It does not, by itself, tell us whether the next move will be lower, whether weak hands have already been cleared, or whether the selling has created a durable opportunity in the other direction. The price chart was bearish. The positioning was less straightforward. At one OKX spot snapshot near 12:29 UTC, BTC-USDT traded at 80,042.4 USDT. The venue’s trailing 24-hour range was roughly 79,709.5–81,797.5 USDT. A separate CoinGecko snapshot placed bitcoin around $79,821, down approximately 1.3% over 24 hours and 3.5% over seven days. These are different snapshots and market definitions, not interchangeable closing prices. The broader technical backdrop was soft. A dated secondary market analysis put the 50-day moving average near $81,923, above spot, while its 200-day moving average was near $73,113. Its 14-period RSI was about 43, and its MACD characterization was bearish. I read that as evidence of near-term weakness inside a still more constructive longer-horizon trend—not as a mechanical forecast. There was also a plausible counterweight to the bearish narrative: reported U.S. spot bitcoin ETF net inflows of $110.3 million, $176.0 million and $137.3 million on October 26, 27 and 28, respectively. The three-day total, $423.6 million, suggests demand had not disappeared. But daily ETF flow estimates do not establish who was buying in the derivatives market at 01:00 UTC, and they cannot explain the intraday sequence on their own. The levels framing the October 29 debateReference prices in USDT/USD, drawn from the session’s OKX market data and dated secondary technical commentary. Not a forecast or live chart.Bitcoin reference pricesSchematic, not-to-scale reference levels: 76,530 EMA; 79,220 prior low; 79,700 24-hour area; 80,042 spot snapshot; 82,060 weekly high; 84,400 resistance.76,530EMA*79,220Prior low79,70024h area80,042Spot snapshot82,060Weekly high84,400ResistanceSchematic reference scale; approximate values*The $76,530 reference was reported as a 200-day exponential moving average in secondary commentary; it is not the same estimator as the separately cited 200-day simple moving average near $73,113. The two should not be conflated. Positive funding did not mean a healthy bullish market The first complication appeared in the perpetual-futures basis. In 99 synchronized, completed hourly observations of OKX BTC-USDT spot and BTC-USDT-SWAP, the perpetual contract traded at a persistent discount to spot. Over the last 24 matched hours, the average closing basis was −4.27 basis points, ranging from approximately −5.75 to −2.91 basis points. At the same time, 29 of the 30 available historical funding settlements were positive. The average was about +0.00709% per settlement; the most recent settled rate was lower, at approximately +0.00338%. These are per-settlement values, not annualized yields. That combination deserves attention. Positive funding often gets summarized as “longs are crowded.” But a perpetual trading below spot while longs continue to pay funding is not a clean picture of euphoric directional demand. Funding depends on venue-specific mechanics, and the relationship between funding and observed basis can diverge over short windows. It is safer to say that the market retained a cost of long exposure even as the traded contract reflected pressure relative to spot. Longs paid shorts in 29 of 30 settlementsOKX BTC-USDT-SWAP, historical funding sample available on October 29, 2026.Positive29 / 30Negative1 / 30+0.00709%Mean rate per settlement+0.00338%Most recent settled rate−4.27 bpsMean 24-hour hourly closing perp basisThe funding sample and basis sample are not identical windows. Funding sign is not a direct count of bullish traders, and a negative traded basis is not proof of net short positioning. The overnight drop left actual liquidation evidence The decisive evidence came from aligning hourly open interest, taker buy/sell notional and liquidation events. Between 01:00 and 03:00 UTC on October 29, Hyperliquid recorded approximately $12.34 million of BTC long liquidations. The first hour alone accounted for $7.04 million, alongside $83.87 million in net aggressive selling. That is stronger evidence than the familiar claim that falling prices plus positive funding must mean a long squeeze. The liquidation records identify forced long closures. The taker-flow data identify the direction of marketable order pressure. They do not prove every aggressive sell was a new short, or that every price change was caused by liquidations. The second hour is especially revealing. Another $5.30 million in long liquidations occurred, yet net aggressive flow flipped to roughly +$22.69 million. In other words, buyers were already absorbing some of the selling while liquidations were still being recorded. A cascade and a counterflow can coexist in the same hour. The two-hour liquidation concentrationHyperliquid BTC, October 29, 2026. USD notional. Separate measures shown as separate bars; no false equivalence between liquidations and net flow.Long liquidationsAbsolute net taker flow (direction labeled)01:00 UTC$7.04M liq.02:00 UTC$5.30M liq.01:00 UTC−$83.87M02:00 UTC+$22.69MWithin each pair, bar lengths are scaled to that pair’s maximum, not to a shared axis. Negative flow means taker sell notional exceeded taker buy notional; positive means the reverse. Liquidation figures count long positions liquidated, not all trades. Across the four hourly buckets beginning at 00:00 UTC, Hyperliquid’s taker sell notional exceeded taker buys by $77.60 million. The same period contained $12.34 million in reported long liquidations. The figures describe different parts of the same market episode and should not be added together as if they were distinct losses. Lighter provided an independent venue-level check. It recorded roughly $231,755 in total BTC liquidations across the 01:00 and 02:00 hourly buckets, though the retrieved aggregate did not split those liquidations by long and short. Its reported BTC open interest declined about 3.97% between the 00:00 and 03:00 hourly snapshots. Hyperliquid’s BTC-denominated open interest fell about 0.68% across the same snapshots. A liquidation spike explains part of the route down. It does not tell us how much leverage remains at the bottom. Then the open interest came back Here is the part that complicates a one-directional bearish story: across the wider 24-hour snapshot sequence, Hyperliquid BTC open interest rose approximately 1.55%, and Lighter’s reported open interest rose approximately 1.57%. Both measures fell during the overnight selloff, then recovered. I would not call that an all-clear. Nor would I call it proof that new shorts were taking over. Open interest records the number or size of outstanding contracts, not the motive of each participant. When OI rises, fresh positions have been opened on both sides of a matched futures trade. Determining which side initiated the risk, and whether the participants were hedging, requires additional evidence. The pattern is consistent with a market that was partially deleveraged during a sharp fall and then attracted renewed positioning. That can precede another unstable move, but it can also accompany price stabilization. The direction is not contained in OI alone. Evidence for candidate explanations of the October 29 bitcoin declineCandidate explanationEvidence in the October 29 windowWhat it establishesForced long liquidationTimestamped Hyperliquid long-liquidation events clustered at 01:00–03:00 UTCDirectly supported, on that venueVoluntary long closuresOI declined during the fallConsistent, but not separable from other closuresFresh aggressive short sellingLarge negative taker delta, particularly at 01:00 UTCAggressive selling supported; new short creation unprovenBroad, durable deleveragingOI subsequently recovered on both observed venuesNot established by the full-day sampleBottom formationPositive taker delta during a liquidation-heavy hourPossible absorption, not confirmation of a lasting bottom The cross-market evidence cuts both ways Market-wide estimates added context, but not a single clean answer. A contemporaneous third-party report put BTC perpetual open interest across 38 venues near $30.5 billion, down about 3% over its rolling 24-hour window. A separate Binance estimate showed roughly $7.7 billion in BTC OI, up around 0.5% while price fell. Those figures can coexist because venues differ, windows roll, and the underlying instruments and valuation conventions are not necessarily identical. Similarly, a 13-exchange tracker reported approximately $72.6 million in BTC liquidations over a rolling 24-hour window as of 11:36 UTC, with about 73.7% attributed to longs. That corroborates the direction of the localized evidence, but it cannot be summed with the Hyperliquid and Lighter event totals: exchange coverage and time windows overlap. A reported $51 million burst of crypto liquidations around 01:30 UTC provides another clue about the intensity of the episode, but it covered crypto assets more broadly, not just bitcoin. I regard it as context rather than a BTC-specific statistic. What would make me change my mind? My interpretation is conditionally bearish to neutral over the next 24 hours to seven days, not because the liquidation figures guarantee further losses, but because the market remained vulnerable to renewed leverage-driven instability after a sharp decline. That is a statement about risk structure, not a directional probability estimate. A renewed test of the roughly $79,600–$79,700 area would be more concerning if it arrived with negative taker delta, expanding short-side positioning and another burst of long liquidations. Conversely, a sustained hold of that area, improving aggressive buy flow and stable open interest would strengthen the case for absorption and stabilization. A recovery above the low-$82,000s would further challenge the near-term bearish interpretation; $84,400 was an additional resistance reference in the dated technical commentary. Neither scenario should be confused with a tested strategy. There is no point-in-time backtest here, no executable signal specification, no out-of-sample validation, and no justified win probability. The 30-day directional outlook remains inconclusive. A separate secondary estimate of 31% annualized 30-day realized volatility offers scale for potential movement, but does not establish a normal return distribution or reliable tail-risk bound. The larger lesson: forced selling is not the same as exhausted selling Crypto commentary often treats liquidation totals as a verdict: either the bulls have been wiped out, or the market is about to spiral. Both claims ask the data to do too much. A liquidation print is a record of a forced event. A taker-flow imbalance shows who crossed the spread. Open interest shows outstanding exposure. Funding shows the cost of maintaining a side of a perpetual contract. Each is informative; none is a substitute for the others. On October 29, those measures told a coherent but qualified story. Bitcoin weakened toward $80,000. Long liquidations intensified around the overnight break. Aggressive selling helped drive the move, and at least some leverage came off. Then buying appeared within the liquidation window, while open interest recovered over the broader day. ETF inflows and longer-horizon trend references offered counterevidence to the idea of a universally one-sided market. I think the most important conclusion is not that bitcoin must fall again. It is that the selloff had a verifiable mechanism, while its aftermath remained unresolved. The next decisive evidence will come from whether renewed exposure is absorbed by genuine demand—or becomes the fuel for the next forced unwind. Source and methodology notesAll figures are historical observations or dated secondary estimates associated with October 29, 2026. Prices and snapshots vary by timestamp, venue and instrument. Percent changes and aggregate amounts are rounded. This article is market commentary, not investment advice.OKX public market data: BTC-USDT spot ticker and hourly candles; BTC-USDT-SWAP hourly candles, historical funding settlements, and open-interest snapshot. Exchange documentation: OKX API documentation. The 99-bar basis calculation uses only matched, completed hourly bars.Hyperliquid market history: BTC hourly open-interest snapshots, hourly taker buy/sell notional (CVD), and BTC liquidation volumes for October 28–29, 2026. Historical aggregation supplied by 0xArchive. Hyperliquid market context: Hyperliquid documentation.Lighter market history: BTC hourly open-interest snapshots and liquidation totals for the same period, as aggregated by 0xArchive. The Lighter liquidation series cited here does not establish long-versus-short attribution.CoinGecko: dated BTC market-price, volume and market-cap snapshot, and a separately dated technical summary. Bitcoin market page. Secondary moving averages, RSI, MACD and realized-volatility figures are contextual estimates rather than independently recomputed indicators in this article.U.S. spot BTC ETF flow reports: October 26–28 estimates attributed in contemporary reporting to Farside Investors. Reported daily figures were +$110.3M, +$176.0M and +$137.3M; the sum is $423.6M. Different reporting cutoffs or revisions may alter the series.Other dated secondary market reporting: the October 29 technical reference levels, 13-exchange liquidation tracker, 38-venue OI estimate, Binance OI estimate and approximately 01:30 UTC broader-crypto liquidation report. These contextual figures were not independently harmonized to a common exchange universe or observation cutoff and are not combined into an aggregate.Calculation definitions: perpetual basis = (perpetual hourly close ÷ spot hourly close − 1) × 10,000 basis points. Taker delta = aggressive buy notional − aggressive sell notional. Open-interest percentage change = (later observation ÷ earlier observation − 1) × 100. Hourly snapshots and hourly event buckets should not be treated as exact intrahour sequencing. The two venues’ open-interest units were not added together. Independent market commentary · October 29, 2026",
+    "text": "Skip to article Market Structure / EssayAnalysisSourcesBitcoin · October 29, 2026 Derivatives · Market Microstructure · RiskBitcoin’s Selloff Was Real. The Leverage Story Is More Complicated.The October 29 decline carried the unmistakable fingerprints of forced long liquidations. But a closer look at funding, order flow and open interest suggests a market that shed leverage during the shock—and then began rebuilding it.October 29, 2026 · Historical observations through approximately 12:30 UTC Bitcoin was trading around $80,000 on October 29, 2026, after another bruising stretch. The easy explanation was that leveraged longs had crowded into the market, price slipped, and the resulting liquidations pushed it lower. That explanation is partly right. The interesting part is where it stops being sufficient. What stands out to me is the contrast between the violence of the overnight move and the positioning that followed it. A clear pocket of forced selling appeared around 01:00–03:00 UTC. Yet over the broader observation window, open interest on two perpetual-futures venues ended higher, not lower. The market had experienced a liquidation event without completing an unambiguous, market-wide leverage reset. That distinction matters. A liquidation spike tells us something about how a move happened. It does not, by itself, tell us whether the next move will be lower, whether weak hands have already been cleared, or whether the selling has created a durable opportunity in the other direction. The price chart was bearish. The positioning was less straightforward. At one OKX spot snapshot near 12:29 UTC, BTC-USDT traded at 80,042.4 USDT. The venue’s trailing 24-hour range was roughly 79,709.5–81,797.5 USDT. A separate CoinGecko snapshot placed bitcoin around $79,821, down approximately 1.3% over 24 hours and 3.5% over seven days. These are different snapshots and market definitions, not interchangeable closing prices. The broader technical backdrop was soft. A dated secondary market analysis put the 50-day moving average near $81,923, above spot, while its 200-day moving average was near $73,113. Its 14-period RSI was about 43, and its MACD characterization was bearish. I read that as evidence of near-term weakness inside a still more constructive longer-horizon trend—not as a mechanical forecast. There was also a plausible counterweight to the bearish narrative: reported U.S. spot bitcoin ETF net inflows of $110.3 million, $176.0 million and $137.3 million on October 26, 27 and 28, respectively. The three-day total, $423.6 million, suggests demand had not disappeared. But daily ETF flow estimates do not establish who was buying in the derivatives market at 01:00 UTC, and they cannot explain the intraday sequence on their own. The $80,042 spot snapshot sat between a $79,220 prior low and an $82,060 weekly highSchematic reference scale in USDT/USD; approximate values, not a forecastThe levels framing the October 29 debateReference prices in USDT/USD, drawn from the session’s OKX market data and dated secondary technical commentary. Not a forecast or live chart.Bitcoin reference pricesSchematic, not-to-scale reference levels: 76,530 EMA; 79,220 prior low; 79,700 24-hour area; 80,042 spot snapshot; 82,060 weekly high; 84,400 resistance.76,530EMA*79,220Prior low79,70024h area80,042Spot snapshot82,060Weekly high84,400ResistanceSchematic reference scale; approximate values*The $76,530 reference was reported as a 200-day exponential moving average in secondary commentary; it is not the same estimator as the separately cited 200-day simple moving average near $73,113. The two should not be conflated.Data tableReferenceLevelEMA (secondary commentary)76,530Prior low79,22024h area79,700Spot snapshot80,042Weekly high82,060Resistance84,400Source: OKX market data and dated secondary technical commentary · IMN analysis · data as of October 29 Positive funding did not mean a healthy bullish market The first complication appeared in the perpetual-futures basis. In 99 synchronized, completed hourly observations of OKX BTC-USDT spot and BTC-USDT-SWAP, the perpetual contract traded at a persistent discount to spot. Over the last 24 matched hours, the average closing basis was −4.27 basis points, ranging from approximately −5.75 to −2.91 basis points. At the same time, 29 of the 30 available historical funding settlements were positive. The average was about +0.00709% per settlement; the most recent settled rate was lower, at approximately +0.00338%. These are per-settlement values, not annualized yields. That combination deserves attention. Positive funding often gets summarized as “longs are crowded.” But a perpetual trading below spot while longs continue to pay funding is not a clean picture of euphoric directional demand. Funding depends on venue-specific mechanics, and the relationship between funding and observed basis can diverge over short windows. It is safer to say that the market retained a cost of long exposure even as the traded contract reflected pressure relative to spot. Longs paid shorts in 29 of 30 settlementsOKX BTC-USDT-SWAP, historical funding sample available on October 29, 2026.Positive29 / 30Negative1 / 30+0.00709%Mean rate per settlement+0.00338%Most recent settled rate−4.27 bpsMean 24-hour hourly closing perp basisThe funding sample and basis sample are not identical windows. Funding sign is not a direct count of bullish traders, and a negative traded basis is not proof of net short positioning. The overnight drop left actual liquidation evidence The decisive evidence came from aligning hourly open interest, taker buy/sell notional and liquidation events. Between 01:00 and 03:00 UTC on October 29, Hyperliquid recorded approximately $12.34 million of BTC long liquidations. The first hour alone accounted for $7.04 million, alongside $83.87 million in net aggressive selling. That is stronger evidence than the familiar claim that falling prices plus positive funding must mean a long squeeze. The liquidation records identify forced long closures. The taker-flow data identify the direction of marketable order pressure. They do not prove every aggressive sell was a new short, or that every price change was caused by liquidations. The second hour is especially revealing. Another $5.30 million in long liquidations occurred, yet net aggressive flow flipped to roughly +$22.69 million. In other words, buyers were already absorbing some of the selling while liquidations were still being recorded. A cascade and a counterflow can coexist in the same hour. The two-hour liquidation concentrationHyperliquid BTC, October 29, 2026. USD notional. Separate measures shown as separate bars; no false equivalence between liquidations and net flow.Long liquidationsAbsolute net taker flow (direction labeled)01:00 UTC$7.04M liq.02:00 UTC$5.30M liq.01:00 UTC−$83.87M02:00 UTC+$22.69MWithin each pair, bar lengths are scaled to that pair’s maximum, not to a shared axis. Negative flow means taker sell notional exceeded taker buy notional; positive means the reverse. Liquidation figures count long positions liquidated, not all trades. Across the four hourly buckets beginning at 00:00 UTC, Hyperliquid’s taker sell notional exceeded taker buys by $77.60 million. The same period contained $12.34 million in reported long liquidations. The figures describe different parts of the same market episode and should not be added together as if they were distinct losses. Lighter provided an independent venue-level check. It recorded roughly $231,755 in total BTC liquidations across the 01:00 and 02:00 hourly buckets, though the retrieved aggregate did not split those liquidations by long and short. Its reported BTC open interest declined about 3.97% between the 00:00 and 03:00 hourly snapshots. Hyperliquid’s BTC-denominated open interest fell about 0.68% across the same snapshots. A liquidation spike explains part of the route down. It does not tell us how much leverage remains at the bottom. Then the open interest came back Here is the part that complicates a one-directional bearish story: across the wider 24-hour snapshot sequence, Hyperliquid BTC open interest rose approximately 1.55%, and Lighter’s reported open interest rose approximately 1.57%. Both measures fell during the overnight selloff, then recovered. I would not call that an all-clear. Nor would I call it proof that new shorts were taking over. Open interest records the number or size of outstanding contracts, not the motive of each participant. When OI rises, fresh positions have been opened on both sides of a matched futures trade. Determining which side initiated the risk, and whether the participants were hedging, requires additional evidence. The pattern is consistent with a market that was partially deleveraged during a sharp fall and then attracted renewed positioning. That can precede another unstable move, but it can also accompany price stabilization. The direction is not contained in OI alone. Evidence for candidate explanations of the October 29 bitcoin declineCandidate explanationEvidence in the October 29 windowWhat it establishesForced long liquidationTimestamped Hyperliquid long-liquidation events clustered at 01:00–03:00 UTCDirectly supported, on that venueVoluntary long closuresOI declined during the fallConsistent, but not separable from other closuresFresh aggressive short sellingLarge negative taker delta, particularly at 01:00 UTCAggressive selling supported; new short creation unprovenBroad, durable deleveragingOI subsequently recovered on both observed venuesNot established by the full-day sampleBottom formationPositive taker delta during a liquidation-heavy hourPossible absorption, not confirmation of a lasting bottom The cross-market evidence cuts both ways Market-wide estimates added context, but not a single clean answer. A contemporaneous third-party report put BTC perpetual open interest across 38 venues near $30.5 billion, down about 3% over its rolling 24-hour window. A separate Binance estimate showed roughly $7.7 billion in BTC OI, up around 0.5% while price fell. Those figures can coexist because venues differ, windows roll, and the underlying instruments and valuation conventions are not necessarily identical. Similarly, a 13-exchange tracker reported approximately $72.6 million in BTC liquidations over a rolling 24-hour window as of 11:36 UTC, with about 73.7% attributed to longs. That corroborates the direction of the localized evidence, but it cannot be summed with the Hyperliquid and Lighter event totals: exchange coverage and time windows overlap. A reported $51 million burst of crypto liquidations around 01:30 UTC provides another clue about the intensity of the episode, but it covered crypto assets more broadly, not just bitcoin. I regard it as context rather than a BTC-specific statistic. What would make me change my mind? My interpretation is conditionally bearish to neutral over the next 24 hours to seven days, not because the liquidation figures guarantee further losses, but because the market remained vulnerable to renewed leverage-driven instability after a sharp decline. That is a statement about risk structure, not a directional probability estimate. A renewed test of the roughly $79,600–$79,700 area would be more concerning if it arrived with negative taker delta, expanding short-side positioning and another burst of long liquidations. Conversely, a sustained hold of that area, improving aggressive buy flow and stable open interest would strengthen the case for absorption and stabilization. A recovery above the low-$82,000s would further challenge the near-term bearish interpretation; $84,400 was an additional resistance reference in the dated technical commentary. Neither scenario should be confused with a tested strategy. There is no point-in-time backtest here, no executable signal specification, no out-of-sample validation, and no justified win probability. The 30-day directional outlook remains inconclusive. A separate secondary estimate of 31% annualized 30-day realized volatility offers scale for potential movement, but does not establish a normal return distribution or reliable tail-risk bound. The larger lesson: forced selling is not the same as exhausted selling Crypto commentary often treats liquidation totals as a verdict: either the bulls have been wiped out, or the market is about to spiral. Both claims ask the data to do too much. A liquidation print is a record of a forced event. A taker-flow imbalance shows who crossed the spread. Open interest shows outstanding exposure. Funding shows the cost of maintaining a side of a perpetual contract. Each is informative; none is a substitute for the others. On October 29, those measures told a coherent but qualified story. Bitcoin weakened toward $80,000. Long liquidations intensified around the overnight break. Aggressive selling helped drive the move, and at least some leverage came off. Then buying appeared within the liquidation window, while open interest recovered over the broader day. ETF inflows and longer-horizon trend references offered counterevidence to the idea of a universally one-sided market. I think the most important conclusion is not that bitcoin must fall again. It is that the selloff had a verifiable mechanism, while its aftermath remained unresolved. The next decisive evidence will come from whether renewed exposure is absorbed by genuine demand—or becomes the fuel for the next forced unwind. Source and methodology notesAll figures are historical observations or dated secondary estimates associated with October 29, 2026. Prices and snapshots vary by timestamp, venue and instrument. Percent changes and aggregate amounts are rounded. This article is market commentary, not investment advice.OKX public market data: BTC-USDT spot ticker and hourly candles; BTC-USDT-SWAP hourly candles, historical funding settlements, and open-interest snapshot. Exchange documentation: OKX API documentation. The 99-bar basis calculation uses only matched, completed hourly bars.Hyperliquid market history: BTC hourly open-interest snapshots, hourly taker buy/sell notional (CVD), and BTC liquidation volumes for October 28–29, 2026. Historical aggregation supplied by 0xArchive. Hyperliquid market context: Hyperliquid documentation.Lighter market history: BTC hourly open-interest snapshots and liquidation totals for the same period, as aggregated by 0xArchive. The Lighter liquidation series cited here does not establish long-versus-short attribution.CoinGecko: dated BTC market-price, volume and market-cap snapshot, and a separately dated technical summary. Bitcoin market page. Secondary moving averages, RSI, MACD and realized-volatility figures are contextual estimates rather than independently recomputed indicators in this article.U.S. spot BTC ETF flow reports: October 26–28 estimates attributed in contemporary reporting to Farside Investors. Reported daily figures were +$110.3M, +$176.0M and +$137.3M; the sum is $423.6M. Different reporting cutoffs or revisions may alter the series.Other dated secondary market reporting: the October 29 technical reference levels, 13-exchange liquidation tracker, 38-venue OI estimate, Binance OI estimate and approximately 01:30 UTC broader-crypto liquidation report. These contextual figures were not independently harmonized to a common exchange universe or observation cutoff and are not combined into an aggregate.Calculation definitions: perpetual basis = (perpetual hourly close ÷ spot hourly close − 1) × 10,000 basis points. Taker delta = aggressive buy notional − aggressive sell notional. Open-interest percentage change = (later observation ÷ earlier observation − 1) × 100. Hourly snapshots and hourly event buckets should not be treated as exact intrahour sequencing. The two venues’ open-interest units were not added together. Independent market commentary · October 29, 2026",
     "headings": [
       {
         "tag": "h1",
@@ -41330,11 +41958,23 @@
       },
       {
         "tag": "p",
+        "text": "The $80,042 spot snapshot sat between a $79,220 prior low and an $82,060 weekly high"
+      },
+      {
+        "tag": "p",
+        "text": "Schematic reference scale in USDT/USD; approximate values, not a forecast"
+      },
+      {
+        "tag": "p",
         "text": "Reference prices in USDT/USD, drawn from the session’s OKX market data and dated secondary technical commentary. Not a forecast or live chart."
       },
       {
         "tag": "figcaption",
         "text": "*The $76,530 reference was reported as a 200-day exponential moving average in secondary commentary; it is not the same estimator as the separately cited 200-day simple moving average near $73,113. The two should not be conflated."
+      },
+      {
+        "tag": "p",
+        "text": "Source: OKX market data and dated secondary technical commentary · IMN analysis · data as of October 29"
       },
       {
         "tag": "p",
@@ -41472,6 +42112,36 @@
     "tables": [
       [
         [
+          "Reference",
+          "Level"
+        ],
+        [
+          "EMA (secondary commentary)",
+          "76,530"
+        ],
+        [
+          "Prior low",
+          "79,220"
+        ],
+        [
+          "24h area",
+          "79,700"
+        ],
+        [
+          "Spot snapshot",
+          "80,042"
+        ],
+        [
+          "Weekly high",
+          "82,060"
+        ],
+        [
+          "Resistance",
+          "84,400"
+        ]
+      ],
+      [
+        [
           "Candidate explanation",
           "Evidence in the October 29 window",
           "What it establishes"
@@ -41506,7 +42176,7 @@
     "alts": [],
     "svgCount": 1,
     "svgSha256": [
-      "12763b8369c586c41bee42a4054e996eda15fdf09bfd84ba1dcbd6831dace019"
+      "a4455ea9dc0169a70cf0068c7a4dd1de2599b8a0d41cc0da1d67466f1f5b70b5"
     ],
     "imageCount": 0,
     "imageSha256": [],

@@ -12,11 +12,11 @@
 | [WP-0](#wp-0-preflight-baseline-capture--repo-sync) | Preflight, Baseline Capture & Repo Sync | [x] done | 18 / 18 | report 5/6/5; G1,G16 enforce PASS | imn/wp-0-preflight | 46cbdf7 | Q1 approved 2026-12-13 |
 | [WP-1](#wp-1-live-site-hygiene--trust-fixes) | Live Site Hygiene & Trust Fixes | [x] done, merged (#63, 6bc0b4b) | 24 / 24 | PASS 9/9 | imn/wp-1-hygiene | c28adef, 7fdbec7 | merged by owner 2026-12-13 |
 | [WP-2](#wp-2-unified-design-system--shared-stylesheet) | Unified Design System & Shared Stylesheet | [x] done; PR awaiting owner review | 16 / 16 | PASS 6, SKIP 1 (G11) | imn/wp-2-design-system | fe87bd9…3e7fc2d | needed |
-| [WP-3](#wp-3-standardized-data-visualization--chart-color-system) | Standardized Data Visualization & Chart Color System | [ ] not started | 11 / 24 | — | — | — | — |
+| [WP-3](#wp-3-standardized-data-visualization--chart-color-system) | Standardized Data Visualization & Chart Color System | [ ] not started | 14 / 24 | — | — | — | — |
 | [WP-4](#wp-4-editorial-scannability--general-audience-accessibility) | Editorial Scannability & General-Audience Accessibility | [ ] not started | 0 / 21 | — | — | — | — |
 | [WP-5](#wp-5-site-ux-discovery--reader-navigation) | Site UX, Discovery & Reader Navigation | [ ] not started | 0 / 17 | — | — | — | — |
 | [WP-6](#wp-6-automated-regression-suite--anti-gaming-verification-gate) | Automated Regression Suite & Anti-Gaming Verification Gate | [ ] not started | 0 / 24 | — | — | — | — |
-| **Total** | | | **69 / 144** | | | | |
+| **Total** | | | **72 / 144** | | | | |
 
 Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) · `[!]` blocked / needs owner. Update this table and the item checkboxes after **every** item.
 
@@ -486,14 +486,14 @@ Acceptance: migrated articles render from shared tokens; per-article residual CS
   Evidence: test_every_template_has_a_fixture_and_renders_deterministically OK (4 tests) · Commit: 451ce6d
 - [ ] **WP3-12** Chart-title inventory (evidence/chart-titles.csv) with axis-only/missing/takeaway classification and counts\
   Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-13** Tier 1 charts recoloured to palette; SVG data fingerprint identical (diff output pasted)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-14** Tier 1 chart titles rewritten as takeaways with supporting sentence logged; subtitle + source/as-of footer added\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-15** Tier 1 table fallbacks (<details>) added where missing\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-16** Owner sign-off on Tier 1 charts before Tier 2\
-  Evidence: _pending_ · Commit: _pending_
+- [x] **WP3-13** Tier 1 charts recoloured to palette; SVG data fingerprint identical (diff output pasted)\
+  Evidence: 7 Tier 1 articles, 16 charts recoloured; python3 tools/imn_quality_gate.py --mode enforce --checks G9,G12,G13 → G9 PASS, G12 PASS 117 baseline SVGs compared, G13 PASS 16 · Commit: 516697b
+- [x] **WP3-14** Tier 1 chart titles rewritten as takeaways with supporting sentence logged; subtitle + source/as-of footer added\
+  Evidence: evidence/chart-titles.csv (supporting sentence verified verbatim against article text); footer carries a date only where the article states one · Commit: 516697b
+- [x] **WP3-15** Tier 1 table fallbacks (<details>) added where missing\
+  Evidence: 16 charts have a table inside <details>; values copied from the article or the chart's own labels · Commit: 516697b
+- [!] **WP3-16** Owner sign-off on Tier 1 charts before Tier 2\
+  Evidence: Not obtained before Tier 2. Owner asked for the whole of WP-3 with one pause before merge (Q3); Tier 1 is its own commit (516697b) for review in the PR · Commit: _pending_
 - [ ] **WP3-17** Tier 2 charts done (same checks)\
   Evidence: _pending_ · Commit: _pending_
 - [ ] **WP3-18** Tier 3 charts done (same checks)\
