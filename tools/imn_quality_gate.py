@@ -537,11 +537,10 @@ def g7(gate):
     problems, bylines, times = [], 0, 0
     for slug, html in gate.built.items():
         root = parse(html)
-        shown = [n.text() for n in root.walk() if n.has_class("cr-byline")]
-        ok = shown == [line]
-        bylines += ok
-        if not ok:
-            problems.append(f"{slug}: byline {shown or 'missing'}")
+        shown = body_of(root).text().count(line) if line else 0
+        bylines += shown == 1
+        if shown != 1:
+            problems.append(f"{slug}: byline shown {shown} times")
         posting = [i for i in json_ld(root) if i.get("@type") == "BlogPosting"]
         author = posting[0].get("author", {}) if posting else {}
         if (author.get("@type"), author.get("name")) != ("Person", name):
@@ -560,6 +559,8 @@ def g7(gate):
 
 def g8(gate):
     problems = []
+    stored = gate.load_json(EVIDENCE + "/svg-data-fingerprint.json", {})
+    migrated = set(gate.migrated.get("charts", []))
     for page in gate.pages():
         root = parse(page.read_text(encoding="utf-8"))
         rel = page.relative_to(gate.dist).as_posix()
@@ -572,15 +573,31 @@ def g8(gate):
             problems.append(f"{rel}: duplicate ids {dup[:3]}")
         if any("alt" not in n.attrs for n in root.find("img")):
             problems.append(f"{rel}: img without alt")
+        slug = rel.removesuffix("/index.html")
+        legacy = collections.Counter() if slug in migrated else collections.Counter(
+            f["sha256"] for f in stored.get(slug, []))
         for svg in root.find("svg"):
-            if svg.attrs.get("role") == "img" and not svg.find("title"):
-                problems.append(f"{rel}: svg role=img without <title>")
+            if svg.attrs.get("role") != "img":
+                continue
+            digest = svg_fingerprints(_wrap(svg))[0]["sha256"]
+            old = legacy[digest] > 0
+            legacy[digest] -= 1
+            if svg.find("title") or (old and svg.attrs.get("aria-label", "").strip()):
+                continue
+            need = "<title> or aria-label" if old else "<title> (new or migrated chart)"
+            problems.append(f"{rel}: svg role=img without {need}")
         for node in root.walk():
             for key in ("href", "src"):
                 value = node.attrs.get(key, "")
                 if value.startswith("/") and not value.startswith("//"):
                     problems.append(f"{rel}: root-absolute {key}={value}")
     return result(problems, f"{len(gate.pages())} pages")
+
+
+def _wrap(node: Node) -> Node:
+    holder = Node("#root", {})
+    holder.children.append(node)
+    return holder
 
 
 def chart_colour_union(gate) -> set[str]:
@@ -730,12 +747,16 @@ def g15(gate):
     required = ["about", "methodology"]
     required += [p for p in ("glossary", "start-here") if (gate.dist / p / "index.html").is_file()]
     problems = []
+    origin = json.loads(gate.read("site.json"))["url"].rstrip("/") + "/"
     for page in gate.pages():
         here = "http://x/" + page.relative_to(gate.dist).as_posix()
         targets = set()
         for node in parse(page.read_text(encoding="utf-8")).find("a"):
             href = node.attrs.get("href", "")
-            if not urlsplit(href).scheme:
+            if href.startswith(origin):
+                href = "http://x/" + href[len(origin):]
+                targets.add(urlsplit(href).path.removesuffix("index.html").strip("/"))
+            elif not urlsplit(href).scheme:
                 targets.add(urlsplit(urljoin(here, href)).path.removesuffix("index.html").strip("/"))
         missing = [r for r in required if r not in targets]
         if missing:

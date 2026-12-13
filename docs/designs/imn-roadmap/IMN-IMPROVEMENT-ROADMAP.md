@@ -687,7 +687,7 @@ Checks (each prints PASS/FAIL with counts and offending slugs):
 - **G5** Fixture integrity: `git diff --exit-code tests/fixtures/known-defects.json`; fixture diffs limited to slugs listed in the WP's evidence note; no existing test file weakened (diff of `tests/` reviewed; deletions/skips = FAIL).
 - **G6** Key Takeaways coverage = articles in approved tiers (ratchet: never decreases; target 97/97).
 - **G7** Visible byline + reading time on 97/97 articles; JSON-LD author equals visible byline.
-- **G8** HTML sanity (stdlib parser): one `<h1>`, unique ids, every `<img>` has alt, every `<svg role="img">` has `<title>`, no root-absolute `href="/` or `src="/`.
+- **G8** HTML sanity (stdlib parser): one `<h1>`, unique ids, every `<img>` has alt, every `<svg role="img">` has `<title>` (legacy SVGs may use `aria-label` instead; new or migrated charts require `<title>`, owner 2026-12-13), no root-absolute `href="/` or `src="/`.
 - **G9** Chart palette: every colour in migrated SVGs ∈ `assets/chart-palette.json`; site-wide distinct chart colours ≤ previous run (ratchet).
 - **G10** Font stacks: migrated articles declare no font-family outside the shared tokens.
 - **G11** Paragraph pacing: migrated articles have 0 paragraphs ≥90 words; site count ≤ previous run.

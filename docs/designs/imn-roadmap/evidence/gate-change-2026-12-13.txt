@@ -1,0 +1,4 @@
+Gate change 2026-12-13: G7 counts one visible byline; G8 accepts aria-label on legacy SVGs only; G15 reads absolute canonical-site links.
+Broken copy (duplicate byline; new aria-label-only chart; removed legacy aria-label; 404 About link removed):
+G7 FAIL nmr byline shown 2 times; G8 FAIL aero-at-0-68 and bitcoin-bearish-trap; G15 FAIL 404.html; exit 1.
+Clean copy: G8 PASS, G15 PASS, G7 byline 97/97 (fails only on reading time, WP-4).
