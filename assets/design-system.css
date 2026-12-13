@@ -418,4 +418,12 @@ body.cr-home .prose-page .shelf { margin-block: 24px; }
   #cr-related .cr-sitefooter { width: calc(100% - 32px); }
   body.cr-home .tools { gap: 0 18px; }
   body.cr-home .entry-link:has(> .card-thumb) { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  /* Start-here cards become compact rows so Latest is not pushed far down on phones. */
+  body.cr-home .start-here .shelf { gap: 8px; }
+  body.cr-home .start-here .shelf-card a { padding: 12px; }
+  body.cr-home .start-here .shelf-card a:has(> .card-thumb) { display: grid; grid-template-columns: 72px minmax(0,1fr); grid-template-rows: auto auto 1fr; column-gap: 12px; }
+  body.cr-home .start-here .card-thumb { grid-row: 1 / span 3; border-radius: 6px; }
+  body.cr-home .start-here .shelf-best { margin: 0; font-size: 11px; }
+  body.cr-home .start-here .shelf-card h3 { margin: 2px 0 4px; font-size: 17px; }
+  body.cr-home .start-here .shelf-card .entry-meta { margin: 0; gap: 0 10px; line-height: 1.6; }
 }
