@@ -1,0 +1,22 @@
+{
+  "id": "example-supply-waterfall",
+  "subtitle": "Synthetic example values, arbitrary units",
+  "description": "Synthetic fixture used to test the template.",
+  "source": "synthetic test fixture (not market data)",
+  "title": "Locked units are the largest example part",
+  "unit": "Units",
+  "parts": [
+    {
+      "label": "Circulating",
+      "value": 30
+    },
+    {
+      "label": "Locked",
+      "value": 50
+    },
+    {
+      "label": "Tranche",
+      "value": 20
+    }
+  ]
+}

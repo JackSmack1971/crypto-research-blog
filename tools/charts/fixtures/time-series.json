@@ -1,0 +1,31 @@
+{
+  "id": "example-time-series",
+  "subtitle": "Synthetic example values, arbitrary units",
+  "description": "Synthetic fixture used to test the template.",
+  "source": "synthetic test fixture (not market data)",
+  "title": "Series A rose across the example window",
+  "x": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "series": [
+    {
+      "name": "Series A",
+      "values": [
+        10,
+        12,
+        11,
+        15
+      ],
+      "role": "ink"
+    }
+  ],
+  "events": [
+    {
+      "index": 2,
+      "label": "Event"
+    }
+  ]
+}
