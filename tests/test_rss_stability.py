@@ -31,6 +31,15 @@ class RssStabilityTest(unittest.TestCase):
                          [f"{site['url']}/{note['slug']}/" for note in notes])
 
 
+class RssBuildDateTest(unittest.TestCase):
+    def test_last_build_date_comes_from_the_catalog_not_the_clock(self):
+        notes, site = build.load_notes(), build.load_site()
+        notes = [dict(note, date='2026-11-05', updated='') for note in notes[:3]]
+        notes[2]['updated'] = '2026-11-09'
+        channel = ET.fromstring(build.render_feed(notes, site)).find('channel')
+        self.assertEqual(channel.findtext('lastBuildDate'), 'Mon, 09 Nov 2026 18:00:00 +0000')
+
+
 class RssGuidPermalinkTests(unittest.TestCase):
     def test_guids_are_not_declared_permalinks(self):
         notes = build.load_notes()

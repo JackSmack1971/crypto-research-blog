@@ -372,7 +372,6 @@ def load_notes() -> list[dict]:
                 "title": title,
                 "dek": dek,
                 "description": descriptions[0] if descriptions else dek,
-                "author": (meta_values(html, "author") or [None])[0],
                 "html": html,
                 "image": featured_image(entry, slug),
                 "topic": topic,
@@ -451,10 +450,22 @@ def has_schema_type(html: str, schema_type: str, slug: str) -> bool:
     return False
 
 
+AUTHOR_NAME = "Bret Tousignant"
+AUTHOR_TITLE = "Lead Quant Researcher"
+BYLINE = f"By {AUTHOR_NAME}, {AUTHOR_TITLE}"
+
+
+def publisher(site: dict) -> dict:
+    return {
+        "@type": "Organization",
+        "name": site["title"],
+        "logo": {"@type": "ImageObject", "url": site["url"] + "/favicon.svg"},
+    }
+
+
 def article_posting(note: dict, site: dict) -> dict:
     url = f"{site['url']}/{note['slug']}/"
     title, description = note["title"], note["description"]
-    author = note["author"] or site["title"]
     posting = {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
@@ -464,15 +475,8 @@ def article_posting(note: dict, site: dict) -> dict:
         "dateModified": note["updated"] or note["date"],
         "mainEntityOfPage": url,
         "url": url,
-        "author": {"@type": "Person" if note["author"] else "Organization", "name": author},
-        "publisher": {
-            "@type": "Organization",
-            "name": site["title"],
-            "logo": {
-                "@type": "ImageObject",
-                "url": site["url"] + "/favicon.svg",
-            },
-        },
+        "author": {"@type": "Person", "name": AUTHOR_NAME, "jobTitle": AUTHOR_TITLE},
+        "publisher": publisher(site),
     }
     if note["image"]:
         posting["image"] = f"{site['url']}/{note['image']['path']}"
@@ -582,6 +586,8 @@ def article_extra_head(note: dict, site: dict) -> str:
         parts.append(
             f'<meta name="twitter:description" content="{escape(description, quote=True)}">'
         )
+    if not meta_values(html, "author"):
+        parts.append(f'<meta name="author" content="{escape(AUTHOR_NAME, quote=True)}">')
     if not existing_blog_postings(html, note["slug"]):
         parts.append(json_ld(article_posting(note, site)))
     if not has_schema_type(html, "BreadcrumbList", note["slug"]):
@@ -654,6 +660,11 @@ def article_bar(site: dict, note: dict, outline: list[tuple[str, str]]) -> str:
         if note.get("updated")
         else ""
     )
+    # Essays that already print the byline keep theirs; every page shows exactly one.
+    byline = (
+        "" if BYLINE in visible_text(body_inner(note["html"]))
+        else f'<span class="cr-byline">{escape(BYLINE)}</span>'
+    )
     return (
         '<nav id="cr-sitebar" aria-label="Site">'
         '<div class="cr-sitebar-inner">'
@@ -664,6 +675,8 @@ def article_bar(site: dict, note: dict, outline: list[tuple[str, str]]) -> str:
         f'<span>{escape(note["research_type_label"])}</span>'
         f'<time datetime="{note["date"]}">{pretty_date(note["date"])}</time>'
         f'{updated_line}'
+        f'{byline}'
+        '<span class="cr-identity"><a href="../about/">About</a><a href="../methodology/">Methodology</a></span>'
         f'{guide}</div></nav>'
     )
 
@@ -1033,7 +1046,7 @@ def render_home(notes: list[dict], site: dict) -> str:
     <div class="wrap">
       <div class="topline">
         <a class="publication-mark" href="./">IMN <span>Independent research journal</span></a>
-        <nav class="tools" aria-label="Publication links"><a href="./#latest">Latest</a><a href="#notes">Archive</a><a href="#methodology">Methodology</a></nav>
+        <nav class="tools" aria-label="Publication links"><a href="./#latest">Latest</a><a href="#notes">Archive</a><a href="#methodology">Methodology</a><a href="about/">About</a></nav>
       </div>
       <p class="kicker">{escape(site["tagline"] or "Independent digital-asset intelligence")}</p>
       <h1>{escape(site["title"])}</h1>
@@ -1083,7 +1096,7 @@ def render_home(notes: list[dict], site: dict) -> str:
   <footer>
     <div class="wrap colophon">
       <div class="footer-identity"><span class="footer-mark">IMN</span><p>{escape(site["title"])}<br><span>Independent digital-asset research. Read the evidence.</span></p></div>
-      <div><a href="#notes">Research archive</a><a href="#methodology">Methodology</a><a href="feed.xml">Subscribe via RSS</a><a href="#main-content">Back to top</a></div>
+      <div><a href="#notes">Research archive</a><a href="#methodology">Methodology</a><a href="methodology/">Full methodology</a><a href="about/">About</a><a href="feed.xml">Subscribe via RSS</a><a href="#main-content">Back to top</a></div>
     </div>
   </footer>"""
     home = page_shell(
@@ -1144,7 +1157,7 @@ def render_topic_hub(topic: str, notes: list[dict], site: dict) -> str:
     <div class="wrap">
       <div class="topline">
         <a class="publication-mark" href="../../">IMN <span>Independent research journal</span></a>
-        <nav class="tools" aria-label="Publication links"><a href="../../">Home</a><a href="../../#notes">Archive</a></nav>
+        <nav class="tools" aria-label="Publication links"><a href="../../">Home</a><a href="../../#notes">Archive</a><a href="../../about/">About</a><a href="../../methodology/">Methodology</a></nav>
       </div>
       <nav aria-label="Breadcrumb"><a href="../../">Home</a> / {escape(label)}</nav>
       <h1>{escape(label)}</h1>
@@ -1209,6 +1222,12 @@ STATIC_PAGES = {
         "description": "How Independent Market Notes labels evidence, dates its data, words uncertainty, handles corrections, and states its independence policy.",
         "lede": "How claims are tested, sourced, dated, and corrected.",
     },
+    "about": {
+        "title": "About",
+        "description": "What Independent Market Notes publishes, how its research notes test claims against evidence, and where it stands on independence and investment advice.",
+        "lede": "What this publication covers and how it works.",
+        "schema_type": "AboutPage",
+    },
 }
 
 
@@ -1224,7 +1243,7 @@ def render_static_page(slug: str, site: dict) -> str:
     <div class="wrap">
       <div class="topline">
         <a class="publication-mark" href="../">IMN <span>Independent research journal</span></a>
-        <nav class="tools" aria-label="Publication links"><a href="../">Home</a><a href="../#notes">Archive</a></nav>
+        <nav class="tools" aria-label="Publication links"><a href="../">Home</a><a href="../#notes">Archive</a><a href="../about/">About</a><a href="../methodology/">Methodology</a></nav>
       </div>
       <nav aria-label="Breadcrumb"><a href="../">Home</a> / {escape(page["title"])}</nav>
       <h1>{escape(page["title"])}</h1>
@@ -1238,11 +1257,12 @@ def render_static_page(slug: str, site: dict) -> str:
         "@context": "https://schema.org",
         "@graph": [
             {
-                "@type": "WebPage",
+                "@type": page.get("schema_type", "WebPage"),
                 "@id": canonical + "#page",
                 "url": canonical,
                 "name": page["title"],
                 "description": page["description"],
+                "publisher": publisher(site),
             },
             {
                 "@type": "BreadcrumbList",
@@ -1270,6 +1290,7 @@ def render_404(site: dict) -> str:
     <h1>That page is not on this site.</h1>
     <p class="lede">The research notes are collected on the home page.</p>
     <p><a class="back" href="{escape(site["url"] + "/", quote=True)}">Back to {escape(site["title"])}</a></p>
+    <p><a href="{escape(site["url"] + "/about/", quote=True)}">About</a> · <a href="{escape(site["url"] + "/methodology/", quote=True)}">Methodology</a></p>
   </main>"""
     return page_shell(
         site,
@@ -1282,12 +1303,13 @@ def render_404(site: dict) -> str:
     )
 
 
+def feed_stamp(day: str) -> str:
+    return format_datetime(datetime.strptime(day, "%Y-%m-%d").replace(tzinfo=timezone.utc, hour=18))
+
+
 def render_feed(notes: list[dict], site: dict) -> str:
     items = []
     for note in notes:
-        published = datetime.strptime(note["date"], "%Y-%m-%d").replace(
-            tzinfo=timezone.utc, hour=18
-        )
         link = f"{site['url']}/{note['slug']}/"
         guid = f"{site['rss_guid_origin']}/{note['slug']}/"
         items.append(
@@ -1297,14 +1319,15 @@ def render_feed(notes: list[dict], site: dict) -> str:
                     f"      <title>{xml_escape(note['title'])}</title>",
                     f"      <link>{xml_escape(link)}</link>",
                     f'      <guid isPermaLink="false">{xml_escape(guid)}</guid>',
-                    f"      <pubDate>{format_datetime(published)}</pubDate>",
+                    f"      <pubDate>{feed_stamp(note["date"])}</pubDate>",
                     f"      <description><![CDATA[{note['dek'].replace(']]>', ']]]]><![CDATA[>')}]]></description>",
                     "    </item>",
                 ]
             )
         )
     self_link = f"{site['url']}/feed.xml"
-    last_build = format_datetime(datetime.now(timezone.utc))
+    # Derived from the catalog so that rebuilding unchanged sources gives identical bytes.
+    last_build = feed_stamp(max(note["updated"] or note["date"] for note in notes))
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
