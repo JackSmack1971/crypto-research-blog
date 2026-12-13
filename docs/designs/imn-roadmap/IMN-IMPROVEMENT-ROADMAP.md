@@ -11,12 +11,12 @@
 |---|---|---|---|---|---|---|---|
 | [WP-0](#wp-0-preflight-baseline-capture--repo-sync) | Preflight, Baseline Capture & Repo Sync | [x] done | 18 / 18 | report 5/6/5; G1,G16 enforce PASS | imn/wp-0-preflight | 46cbdf7 | Q1 approved 2026-12-13 |
 | [WP-1](#wp-1-live-site-hygiene--trust-fixes) | Live Site Hygiene & Trust Fixes | [x] done, merged (#63, 6bc0b4b) | 24 / 24 | PASS 9/9 | imn/wp-1-hygiene | c28adef, 7fdbec7 | merged by owner 2026-12-13 |
-| [WP-2](#wp-2-unified-design-system--shared-stylesheet) | Unified Design System & Shared Stylesheet | [x] done; PR awaiting owner review | 16 / 16 | PASS 6, SKIP 1 (G11) | imn/wp-2-design-system | fe87bd9…3e7fc2d | needed |
-| [WP-3](#wp-3-standardized-data-visualization--chart-color-system) | Standardized Data Visualization & Chart Color System | [ ] not started | 14 / 24 | — | — | — | — |
+| [WP-2](#wp-2-unified-design-system--shared-stylesheet) | Unified Design System & Shared Stylesheet | [x] done, merged (#64, 8a1806d) | 16 / 16 | PASS 6, SKIP 1 (G11) | imn/wp-2-design-system | fe87bd9…3e7fc2d | needed |
+| [WP-3](#wp-3-standardized-data-visualization--chart-color-system) | Standardized Data Visualization & Chart Color System | [~] PR open; WP3-16 sign-off pending | 23 / 24 | PASS 8, SKIP 0 | imn/wp-3-charts | 451ce6d…6687dfe | needed (merge; WP3-16) |
 | [WP-4](#wp-4-editorial-scannability--general-audience-accessibility) | Editorial Scannability & General-Audience Accessibility | [ ] not started | 0 / 21 | — | — | — | — |
 | [WP-5](#wp-5-site-ux-discovery--reader-navigation) | Site UX, Discovery & Reader Navigation | [ ] not started | 0 / 17 | — | — | — | — |
 | [WP-6](#wp-6-automated-regression-suite--anti-gaming-verification-gate) | Automated Regression Suite & Anti-Gaming Verification Gate | [ ] not started | 0 / 24 | — | — | — | — |
-| **Total** | | | **72 / 144** | | | | |
+| **Total** | | | **81 / 144** | | | | |
 
 Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) · `[!]` blocked / needs owner. Update this table and the item checkboxes after **every** item.
 
@@ -484,8 +484,8 @@ Acceptance: migrated articles render from shared tokens; per-article residual CS
   Evidence: tools/charts/ladder.py: ladder, mechanism, comparison table, each with a fixture; fixtures are synthetic test input · Commit: 451ce6d
 - [x] **WP3-11** Templates render deterministically (byte-identical on rerun)\
   Evidence: test_every_template_has_a_fixture_and_renders_deterministically OK (4 tests) · Commit: 451ce6d
-- [ ] **WP3-12** Chart-title inventory (evidence/chart-titles.csv) with axis-only/missing/takeaway classification and counts\
-  Evidence: _pending_ · Commit: _pending_
+- [x] **WP3-12** Chart-title inventory (evidence/chart-titles.csv) with axis-only/missing/takeaway classification and counts\
+  Evidence: 117 charts logged; previous classification: axis-only 96, takeaway 18, missing 3 (the missing count includes the new mNAV chart). All 117 now carry a takeaway title with its supporting sentence · Commit: 451ce6d…6687dfe
 - [x] **WP3-13** Tier 1 charts recoloured to palette; SVG data fingerprint identical (diff output pasted)\
   Evidence: 7 Tier 1 articles, 16 charts recoloured; python3 tools/imn_quality_gate.py --mode enforce --checks G9,G12,G13 → G9 PASS, G12 PASS 117 baseline SVGs compared, G13 PASS 16 · Commit: 516697b
 - [x] **WP3-14** Tier 1 chart titles rewritten as takeaways with supporting sentence logged; subtitle + source/as-of footer added\
@@ -494,22 +494,22 @@ Acceptance: migrated articles render from shared tokens; per-article residual CS
   Evidence: 16 charts have a table inside <details>; values copied from the article or the chart's own labels · Commit: 516697b
 - [!] **WP3-16** Owner sign-off on Tier 1 charts before Tier 2\
   Evidence: Not obtained before Tier 2. Owner asked for the whole of WP-3 with one pause before merge (Q3); Tier 1 is its own commit (516697b) for review in the PR · Commit: _pending_
-- [ ] **WP3-17** Tier 2 charts done (same checks)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-18** Tier 3 charts done (same checks)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-19** Raster third-party chart screenshots (aero-at-0-68-*.png) left untouched; captions only\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-20** Zero-figure articles: candidate charts listed with in-article data source or 'needs owner data'; none fabricated\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-21** strategy-metaplanet-mnav mNAV bar bridge built from in-article figures only (or deferred with reason)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-22** Site-wide distinct chart colours reduced; migrated articles 100% palette-compliant (gate G9)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-23** build + unittest pass; gate saved to evidence/gate-WP-3.txt\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-24** Master Progress Tracker updated; commit hash(es) recorded\
-  Evidence: _pending_ · Commit: _pending_
+- [x] **WP3-17** Tier 2 charts done (same checks)\
+  Evidence: 4 articles, 15 charts (the Tier 2 articles that have charts); G9/G12/G13 PASS on 10 migrated articles; pu55y#2 has no table (needs owner data), so pu55y is not listed in migrated.charts · Commit: 8a5073b
+- [x] **WP3-18** Tier 3 charts done (same checks)\
+  Evidence: 45 articles, 85 charts, in three commits of 15 articles; SVG data fingerprint identical (G12 PASS 117); G9/G13 PASS. 7 articles across all tiers keep at least one chart without a data table (needs owner data) and are not listed in migrated.charts · Commit: 8674bc5, da75bfa, 151bc2c
+- [x] **WP3-19** Raster third-party chart screenshots (aero-at-0-68-*.png) left untouched; captions only\
+  Evidence: git diff main -- *.png *.jpg *.webp is empty; no raster chart was edited · Commit: —
+- [x] **WP3-20** Zero-figure articles: candidate charts listed with in-article data source or 'needs owner data'; none fabricated\
+  Evidence: evidence/zero-figure-candidates.md: all 22 Appendix B articles, each with an in-article data source or needs owner data; none drawn except WP3-21 · Commit: 6687dfe
+- [x] **WP3-21** strategy-metaplanet-mnav mNAV bar bridge built from in-article figures only (or deferred with reason)\
+  Evidence: Signed bar bridge from the December briefing figures (41.54 + 4.51 − 6.71 − 11.94 = 27.40), using the diverging-bars template · Commit: 6687dfe
+- [x] **WP3-22** Site-wide distinct chart colours reduced; migrated articles 100% palette-compliant (gate G9)\
+  Evidence: G9: 350 distinct chart colours at baseline → 11, across 49 migrated articles, all from assets/chart-palette.json · Commit: 6687dfe
+- [x] **WP3-23** build + unittest pass; gate saved to evidence/gate-WP-3.txt\
+  Evidence: build OK and byte-identical on rerun; unittest Ran 135 OK; git diff --check clean; evidence/gate-WP-3.txt PASS 8, FAIL 0, SKIP 0 · Commit: 6687dfe
+- [x] **WP3-24** Master Progress Tracker updated; commit hash(es) recorded\
+  Evidence: Tracker row and totals updated · Commit: this commit
 
 **Verification command / acceptance criteria.**
 ```bash
