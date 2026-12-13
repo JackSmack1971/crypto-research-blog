@@ -49,5 +49,37 @@ class BylineTests(unittest.TestCase):
                 self.assertEqual(build.meta_values(html, "author"), [AUTHOR])
 
 
+class ReadingTimeAndDataAsOfTests(unittest.TestCase):
+    @staticmethod
+    def page(words: int, extra: str = "") -> str:
+        return "<html><body><p>" + "word " * words + "</p>" + extra + "</body></html>"
+
+    def test_minutes_are_words_over_230_rounded_up(self) -> None:
+        for words, minutes in ((0, 1), (1, 1), (230, 1), (231, 2), (460, 2), (461, 3)):
+            with self.subTest(words=words):
+                self.assertEqual(build.reading_minutes(self.page(words)), minutes)
+
+    def test_chart_and_script_text_is_not_counted(self) -> None:
+        extra = "<svg><text>" + "label " * 500 + "</text></svg><script>var a = 1;</script>"
+        self.assertEqual(build.reading_minutes(self.page(230, extra)), 1)
+
+    def test_every_article_header_shows_one_reading_time(self) -> None:
+        for note in build.load_notes():
+            with self.subTest(slug=note["slug"]):
+                bar = build.article_bar({"title": "t"}, note, [])
+                self.assertEqual(bar.count('class="cr-reading-time"'), 1)
+                self.assertEqual("Data as of " in bar, bool(note["data_as_of"]))
+
+    def test_data_as_of_must_be_stated_by_the_article(self) -> None:
+        entry = {"value": "May 1, 2026", "source": "Data as of May 1, 2026"}
+        self.assertEqual(
+            build.stated_data_as_of(entry, "x", "Intro. Data as of May 1, 2026."), "May 1, 2026"
+        )
+        with self.assertRaises(SystemExit):
+            build.stated_data_as_of(entry, "x", "Intro. Data as of June 1, 2026.")
+        with self.assertRaises(SystemExit):
+            build.stated_data_as_of({"value": "June 2", "source": entry["source"]}, "x", entry["source"])
+
+
 if __name__ == "__main__":
     unittest.main()

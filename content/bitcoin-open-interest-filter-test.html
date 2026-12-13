@@ -26,8 +26,16 @@
 <header class="article-head"><div class="eyebrow">Market structure / Investigation</div><h1>Bitcoin’s Open-Interest Filter Failed Its Simplest Test</h1><p class="dek">A timestamp correction rescued a plausible derivatives signal from look-ahead bias. It did not show that open interest improves on price momentum.</p><p class="date"><time datetime="2026-11-04">November 4, 2026</time> <span aria-hidden="true">·</span> Historical research, not a live market signal</p></header>
 <figure class="hero"><img src="../assets/featured/bitcoin-open-interest-filter-test.jpg" width="1200" height="630" loading="eager" decoding="async" alt="Editorial illustration: separate teal price and rust open-interest paths diverge over a faint conceptual grid beside the words The Open Interest Question; the paths are not market data."><figcaption>Conceptual editorial artwork. The two lines do not represent recorded market prices or open interest.</figcaption></figure>
 <article class="prose" aria-label="Article">
+<aside class="cr-takeaways" data-cr-extractive aria-labelledby="cr-takeaways-title">
+<h2 id="cr-takeaways-title">Key takeaways</h2>
+<ul>
+<li>The momentum-only baseline came out ahead in both segments: by roughly 2.79 percentage points in development and 0.60 points later.</li>
+<li>In these windows, filtering for rising OI reduced exposure, but it did not improve the modeled compounded return compared with simply following positive price momentum.</li>
+<li>For the price-plus-OI rule, the total modeled return was +7.48% in development before trading fees and slippage and +1.64% in the later period.</li>
+</ul>
+</aside>
 <p class="lead">A market signal can look convincing for two very different reasons. It can contain information that prices have not yet absorbed. Or it can appear to work because the test quietly gives it information from the future. Bitcoin’s open-interest story sits uncomfortably close to that boundary.</p>
-<p>The familiar interpretation is seductive: when Bitcoin rises and futures open interest rises with it, new leveraged positions may be reinforcing the move. When open interest falls, perhaps the rally is merely traders closing shorts. That language gives us a tidy narrative about conviction, positioning and the quality of a trend.</p>
+<p>The familiar interpretation is seductive: when Bitcoin rises and futures open interest <span class="cr-gloss">(the amount of outstanding derivative exposure)</span> rises with it, new leveraged positions may be reinforcing the move. When open interest falls, perhaps the rally is merely traders closing shorts. That language gives us a tidy narrative about conviction, positioning and the quality of a trend.</p>
 <p>But a narrative is not a tradeable edge. What matters is whether the extra variable improves a decision relative to a rule that just watches price—and whether the data were genuinely available when that decision would have been made.</p>
 <p>In the historical OKX BTC-USDT perpetual dataset examined here, open interest did not clear that bar. An initially troubling timestamp mismatch was substantially reconciled. A modestly profitable hypothetical price-plus-OI strategy survived that correction. Yet a simpler price-momentum strategy still earned higher modeled returns in both available comparison periods.</p>
 <h2>The one-hour problem hiding inside the data</h2>

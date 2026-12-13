@@ -19,8 +19,11 @@
 <p class="scope">December 5, 2026 · Data as of December 4, 2026, 00:00 UTC for on-chain samples; dashboard figures retrieved December 5, 2026, 02:37–02:52 UTC · Historical snapshot, not a live quote</p>
 </header>
 
-<h2>Bottom line</h2>
-<div class="bottom-line"><p>RWA.xyz’s tokenized-stock dashboard pairs $3.85 billion of distributed value with $91.70 billion of monthly transfer volume, a ratio of 23.8 [1]. Its own methodology says transfer volume includes issuer treasury wallets and “is not trading volume” [2]. In two Nvidia tokens on Ethereum, netting transfers left 37% to 41% of gross volume, and displayed bid-side depth within 2% was 1.0% to 9.0% of listed value across four readings, or 0.9% to 1.6% once one issuer-linked venue is excluded [4][5]. No public record I reached fixes one sellable-float fraction, so the result is conditional.</p></div>
+<aside class="cr-takeaways">
+<h2>Key takeaways</h2>
+<div class="bottom-line"><p>RWA.xyz’s tokenized-stock dashboard pairs $3.85 billion of distributed value with $91.70 billion of monthly transfer volume, a ratio of 23.8 [1]. Its own methodology says transfer volume includes issuer treasury wallets and “is not trading volume” [2].</p>
+<p>In two Nvidia tokens on Ethereum, netting transfers left 37% to 41% of gross volume, and displayed bid-side depth within 2% was 1.0% to 9.0% of listed value across four readings, or 0.9% to 1.6% once one issuer-linked venue is excluded [4][5]. No public record I reached fixes one sellable-float fraction, so the result is conditional.</p></div>
+</aside>
 <p>The distinction is between four things that dashboards place near each other: tokens issued, tokens transferred, tokens redeemable under issuer terms, and tokens that an independent buyer can absorb at a stated price impact. Only the last is float for a seller, and none of the headline figures measure it.</p>
 
 <h2>The three headline numbers answer different questions</h2>
@@ -42,7 +45,8 @@
 <p>The dashboard pages I retrieved do not say whether the headline monthly figure is gross or adjusted [1]. The methodology also says treasury classification is uneven: almost all xStocks tokens have classified treasury wallets, while several other issuers have none, so for them adjusted equals gross [2]. The comparison across issuers is therefore not like for like.</p>
 
 <h2>Netting two Nvidia tokens leaves 37% to 41% of gross volume</h2>
-<p>To see the effect without relying on a dashboard, I took ERC-20 Transfer logs for two Ethereum tokens up to block 26,553,065, the last block before December 4, 2026, 00:00 UTC [5]. One is Ondo’s NVDAon, at <code>0x2d1f7226bd1f780af6b9a49dcc0ae00e8df4bdee</code>. The other is xStocks’ NVDAx, at <code>0xc845b2894dbddd03858fd2d643b4ef725fe0849d</code>. Etherscan labels the first “NVIDIA (Ondo Tokenized),” and a second index lists the other as NVIDIA xStock [5]. I did not retrieve the issuers’ own address lists, so contract identity rests on those two indexes and on the NVDAon contract’s documented link to Ondo’s manager contract.</p>
+<p>To see the effect without relying on a dashboard, I took ERC-20 Transfer logs for two Ethereum tokens up to block 26,553,065, the last block before December 4, 2026, 00:00 UTC [5]. One is Ondo’s NVDAon, at <code>0x2d1f7226bd1f780af6b9a49dcc0ae00e8df4bdee</code>. The other is xStocks’ NVDAx, at <code>0xc845b2894dbddd03858fd2d643b4ef725fe0849d</code>.</p>
+<p>Etherscan labels the first “NVIDIA (Ondo Tokenized),” and a second index lists the other as NVIDIA xStock [5]. I did not retrieve the issuers’ own address lists, so contract identity rests on those two indexes and on the NVDAon contract’s documented link to Ondo’s manager contract.</p>
 <p>“Netted volume” here is half the sum of each address’s absolute net balance change over the window. It is the minimum quantity that had to change hands, so round trips and multi-hop routing drop out.</p>
 <table>
 <caption>Ethereum Transfer logs; mints and burns are excluded from transfer totals. Tokens are priced at the December 3, 2026 Nvidia close of $150.57 for scale only; that is not an executable token price [9]. Calculated.</caption>
@@ -72,7 +76,8 @@
 </tbody>
 </table>
 <p>I read the −2% row as bid-side depth, the amount a seller could sell before moving the price down 2%. I could not verify CoinGecko’s definition, so treat that reading as inferred. The volume comparison sets a 30-day average against one day. The venue labels are my classification, based on Kraken offering xStocks to its clients and Ondo Stocks being Ondo’s own platform [6][7].</p>
-<p>The depth figures are unstable, and I would not lean on any single read. An earlier read of the same pages, minutes before, showed Ondo’s own venue at $0.76 million of −2% depth; the later read showed $2.6 million. Depth outside that venue stayed near $0.58 million in both. The later NVDAon page header also did not match the sum of its rows, and some rows show a few hundred dollars on one side and over a million on the other. NVDAon traded near $134 against a NAV near $150, so re-pricing value at the venue price would raise each NVDAon ratio by about an eighth of itself.</p>
+<p>The depth figures are unstable, and I would not lean on any single read. An earlier read of the same pages, minutes before, showed Ondo’s own venue at $0.76 million of −2% depth; the later read showed $2.6 million. Depth outside that venue stayed near $0.58 million in both.</p>
+<p>The later NVDAon page header also did not match the sum of its rows, and some rows show a few hundred dollars on one side and over a million on the other. NVDAon traded near $134 against a NAV near $150, so re-pricing value at the venue price would raise each NVDAon ratio by about an eighth of itself.</p>
 
 <h2>Issuer terms decide who can leave through the primary channel</h2>
 <p>Redemption is not an open exit. Ondo’s eligibility page prohibits persons in the United States and certain other jurisdictions from “subscribing for, acquiring or redeeming” Ondo Stocks, and restricts several others to qualified categories [6]. Its overview says direct buying and selling requires know-your-customer onboarding, charges 0.05% per redemption, and describes minting and burning as instant [6].</p>

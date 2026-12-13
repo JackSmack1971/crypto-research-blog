@@ -27,6 +27,8 @@ ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 DIST = ROOT / "dist"
 SITE_PATH = ROOT / "site.json"
+# Cutoff dates that articles state themselves, each with the sentence that states it.
+DATA_AS_OF_PATH = CONTENT / "data-as-of.json"
 FAVICON = ROOT / "assets" / "favicon.svg"
 DESIGN_SYSTEM = ROOT / "assets" / "design-system.css"
 SEARCH_SCRIPT = ROOT / "assets" / "search.js"
@@ -306,11 +308,37 @@ def featured_image(entry: dict, slug: str) -> dict | None:
     return {"path": name, "alt": alt, "width": width, "height": height, "mime": mime}
 
 
+WORDS_PER_MINUTE = 230
+
+
+def reading_minutes(html: str) -> int:
+    """Visible body words (chart markup excluded) / 230, rounded up, at least 1."""
+    body = re.sub(r"<svg\b.*?</svg>", " ", body_inner(html), flags=re.I | re.S)
+    return max(1, -(-len(visible_text(body).split()) // WORDS_PER_MINUTE))
+
+
+def load_data_as_of() -> dict:
+    if not DATA_AS_OF_PATH.is_file():
+        return {}
+    return json.loads(DATA_AS_OF_PATH.read_text(encoding="utf-8"))
+
+
+def stated_data_as_of(entry: dict | None, slug: str, text: str) -> str:
+    """Return a cutoff only when the article's own text still states it."""
+    if not entry:
+        return ""
+    value, source = entry.get("value", ""), entry.get("source", "")
+    if not value or value not in source or source not in text:
+        die(f"{slug} data-as-of value is not stated by the article; fix content/data-as-of.json")
+    return value
+
+
 def load_notes() -> list[dict]:
     raw = load_json(CONTENT / "articles.json")
     if not isinstance(raw, list) or not raw:
         die("content/articles.json must be a non-empty list")
     notes = []
+    as_of = load_data_as_of()
     seen: set[str] = set()
     for index, entry in enumerate(raw, start=1):
         if not isinstance(entry, dict):
@@ -369,6 +397,7 @@ def load_notes() -> list[dict]:
                 "source": source,
                 "date": date,
                 "updated": updated,
+                "data_as_of": stated_data_as_of(as_of.get(slug), slug, collapsed),
                 "title": title,
                 "dek": dek,
                 "description": descriptions[0] if descriptions else dek,
@@ -632,9 +661,13 @@ def article_outline(html: str) -> tuple[str, list[tuple[str, str]]]:
     parser.feed(html)
     parser.close()
     outline, insertions = [], []
+    number = 0
     for end, target, title in parser.headings:
+        # The takeaway box is listed but not counted, so cr-section-N anchors do not move.
+        if target != "cr-takeaways-title":
+            number += 1
         if not target:
-            target = f"cr-section-{len(outline) + 1}"
+            target = f"cr-section-{number}"
             while target in parser.ids:
                 target += "-section"
             parser.ids.add(target)
@@ -660,6 +693,12 @@ def article_bar(site: dict, note: dict, outline: list[tuple[str, str]]) -> str:
         if note.get("updated")
         else ""
     )
+    as_of_line = (
+        f'<span class="cr-as-of">Data as of {escape(note["data_as_of"])}</span>'
+        if note.get("data_as_of")
+        else ""
+    )
+    reading_line = f'<span class="cr-reading-time">{reading_minutes(note["html"])} min read</span>'
     # Essays that already print the byline keep theirs; every page shows exactly one.
     byline = (
         "" if BYLINE in visible_text(body_inner(note["html"]))
@@ -675,6 +714,8 @@ def article_bar(site: dict, note: dict, outline: list[tuple[str, str]]) -> str:
         f'<span>{escape(note["research_type_label"])}</span>'
         f'<time datetime="{note["date"]}">{pretty_date(note["date"])}</time>'
         f'{updated_line}'
+        f'{as_of_line}'
+        f'{reading_line}'
         f'{byline}'
         '<span class="cr-identity"><a href="../about/">About</a><a href="../methodology/">Methodology</a></span>'
         f'{guide}</div></nav>'

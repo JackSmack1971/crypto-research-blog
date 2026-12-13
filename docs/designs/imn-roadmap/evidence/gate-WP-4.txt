@@ -1,0 +1,17 @@
+IMN quality gate | mode=enforce | checks=G1-G14,G16 | HEAD=dad6a39
+G1  PASS build ok=True, unittest exit=0, ran 141
+G2  PASS 107 pages checked, 0 URLs crawled
+G3  PASS 215 files scanned
+G4  PASS 105 baseline URLs, 106 current
+G5  PASS changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py']
+G6  PASS takeaways on 97/97, approved=97
+G7  PASS byline 97/97, reading time 97/97
+G8  PASS 107 pages
+G9  PASS 11 distinct colours, 49 migrated articles
+G10 PASS 97 migrated; body fonts {'(none declared)': 96, 'var(--cr-serif)': 1}
+G11 PASS 0 paragraphs >=90 words in 0 articles; 97 migrated
+G12 PASS 117 baseline SVGs compared
+G13 PASS 100 migrated charts
+G14 PASS 97 compared, 68 edited
+G16 PASS 226 files compared
+TOTAL PASS=15 FAIL=0 SKIP=0

@@ -20,6 +20,14 @@
 <figure class="hero-image"><img src="../assets/featured/on-chain-forensics-tracing-funds-across-wallet-clusters.jpg" alt="Conceptual editorial illustration of bronze wallet nodes linked by solid transaction arrows that fade into dashed paths toward unidentified silhouettes, representing the boundary between observable fund movement and uncertain human attribution; not a market chart." width="1200" height="630" decoding="async" fetchpriority="high"><figcaption>Featured illustration: the boundary between observable fund movement and uncertain human attribution; not a market chart.</figcaption></figure>
 </header>
 <article>
+<aside class="cr-takeaways" data-cr-extractive aria-labelledby="cr-takeaways-title">
+<h2 id="cr-takeaways-title">Key takeaways</h2>
+<ul>
+<li>A blockchain can tell me with unusual precision that 10,701,338 DAI moved from one Ethereum address to another at 18:40:23 UTC.</li>
+<li>It cannot, by itself, tell me how many people held the keys, whether those people also controlled another wallet, or what real-world name belonged to any of them.</li>
+<li>The partitioning behavior, messages and later returns are compatible with distinct actors reacting differently.</li>
+</ul>
+</aside>
 <p class="intro">A blockchain can tell me with unusual precision that 10,701,338 DAI moved from one Ethereum address to another at 18:40:23 UTC. It cannot, by itself, tell me how many people held the keys, whether those people also controlled another wallet, or what real-world name belonged to any of them.</p>
 <p>That gap is the central problem in on-chain forensics. The transaction layer can be almost brutally specific. The attribution layer is not. When those two levels are collapsed into one story, a clean-looking wallet graph can turn into an accusation that the ledger never actually proved.</p>
 <p>I used the 2023 Euler Finance exploit recovery as a bounded case because it contains exactly the kind of pattern that tempts overreach: a large return to Euler, repeated transfers into fresh wallets, recombination of funds, later returns, and public labels supplied by explorers and forensic researchers. The chain records make the movement visible. The hard part is deciding where the evidence stops.</p>
