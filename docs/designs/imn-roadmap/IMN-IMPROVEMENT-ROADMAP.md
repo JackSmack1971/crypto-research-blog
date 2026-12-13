@@ -12,11 +12,11 @@
 | [WP-0](#wp-0-preflight-baseline-capture--repo-sync) | Preflight, Baseline Capture & Repo Sync | [x] done | 18 / 18 | report 5/6/5; G1,G16 enforce PASS | imn/wp-0-preflight | 46cbdf7 | Q1 approved 2026-12-13 |
 | [WP-1](#wp-1-live-site-hygiene--trust-fixes) | Live Site Hygiene & Trust Fixes | [x] done, merged (#63, 6bc0b4b) | 24 / 24 | PASS 9/9 | imn/wp-1-hygiene | c28adef, 7fdbec7 | merged by owner 2026-12-13 |
 | [WP-2](#wp-2-unified-design-system--shared-stylesheet) | Unified Design System & Shared Stylesheet | [x] done, merged (#64, 8a1806d) | 16 / 16 | PASS 6, SKIP 1 (G11) | imn/wp-2-design-system | fe87bd9…3e7fc2d | needed |
-| [WP-3](#wp-3-standardized-data-visualization--chart-color-system) | Standardized Data Visualization & Chart Color System | [~] PR open; WP3-16 sign-off pending | 23 / 24 | PASS 8, SKIP 0 | imn/wp-3-charts | 451ce6d…6687dfe | needed (merge; WP3-16) |
-| [WP-4](#wp-4-editorial-scannability--general-audience-accessibility) | Editorial Scannability & General-Audience Accessibility | [ ] not started | 0 / 21 | — | — | — | — |
+| [WP-3](#wp-3-standardized-data-visualization--chart-color-system) | Standardized Data Visualization & Chart Color System | [x] done, merged (#65, ebe84af) | 24 / 24 | PASS 8, SKIP 0 | imn/wp-3-charts | 451ce6d…6687dfe | approved 2026-12-13 |
+| [WP-4](#wp-4-editorial-scannability--general-audience-accessibility) | Editorial Scannability & General-Audience Accessibility | [~] PR open; G14 and WP4-16 need owner | 20 / 21 | PASS 14, FAIL 1 (G14) | imn/wp-4-readability | 4930ad1 | needed (merge; Q5; WP4-16) |
 | [WP-5](#wp-5-site-ux-discovery--reader-navigation) | Site UX, Discovery & Reader Navigation | [ ] not started | 0 / 17 | — | — | — | — |
 | [WP-6](#wp-6-automated-regression-suite--anti-gaming-verification-gate) | Automated Regression Suite & Anti-Gaming Verification Gate | [ ] not started | 0 / 24 | — | — | — | — |
-| **Total** | | | **81 / 144** | | | | |
+| **Total** | | | **102 / 144** | | | | |
 
 Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) · `[!]` blocked / needs owner. Update this table and the item checkboxes after **every** item.
 
@@ -27,6 +27,8 @@ Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) �
 - 2026-12-13 · Owner · /about/ wording approved as written; push and one combined WP-0/WP-1 PR approved; merge waits for owner preview check; new test files approved; Q4: leave `updated` unset, revisit the test in WP-4 · draft marker removed, allow_draft_about tightened to false · gate PASS 9/9
 - 2026-12-13 · Owner · PR #63 merged (6bc0b4b); proceed with WP-2 on imn/wp-2-design-system, D6–D8 as approved with no per-tier pause; open a PR and pause before merge · Pages deploy success; production /, /about/ and one article HTTP 200
 - 2026-12-13 · Claude Code (Sonnet 5.5) · WP-2 · WP2-01…16 done, 97/97 article styles migrated · gate PASS 6, FAIL 0, SKIP 1 (G11, needs WP-4) · fe87bd9…3e7fc2d
+- 2026-12-13 · Owner · PR #65 merged; WP3-16 and chart titles approved; 9 table-less charts stay; address `updated` policy in WP-4; open a PR and pause before merge
+- 2026-12-13 · Claude Code (Sonnet 5.5) · WP-4 · 20 done, WP4-16 partial · gate PASS 14, FAIL 1 (G14, pre-existing) · 4930ad1
 
 ---
 
@@ -192,7 +194,8 @@ Also stop when: AGENTS.md/CLAUDE.md conflict with a step; the tree has foreign c
 - **Q1 (closed 2026-12-13):** `lastBuildDate` now comes from the newest catalog `updated`/`date`.
 - **Q2 (closed 2026-12-13):** leave wip/local-home-edits-pre-sync untouched; show a diff summary of its two commits before starting WP-5.
 - **Q3 (closed 2026-12-13):** follow D6–D8. Pause only for /about/ wording, and before any push, merge to main or deploy (this narrows D17).
-- **Q4 (open):** D20 says to set `updated` when reader-visible article text changes; six articles had provenance wording changed in WP-1. `tests/test_dates.py::test_shipped_catalog_has_no_updated_values` (IMN-011) requires that no shipped entry has `updated`. Left unset; the test is unchanged.
+- **Q4 (resolved 2026-12-13, WP-4; owner may veto in review):** `updated` marks a change to an article's own body sentences. Reader chrome, takeaway boxes, glosses, headings, chart titles, data tables and paragraph breaks do not count. Set on the six articles whose provenance wording changed in WP-1 and on `stablecoin-dry-powder-what-supply-measures`. `tests/test_dates.py` lists every shipped value.
+- **Q5 (open):** G14 compares against the WP-0 baseline. It fails on `main` for 56 articles, mostly on chart titles added in WP-3 without `evidence/text-allowlist.json` entries. WP-4 adds none. Options: add reviewed WP-3 entries to the allowlist, or re-baseline G14.
 - **Owner note (2026-12-13):** use `PYTHONUTF8=1` on Windows, no encoding refactor. G8 accepts `aria-label` or `<title>` on legacy SVGs; new or migrated charts require `<title>`.
 
 ---
@@ -492,8 +495,8 @@ Acceptance: migrated articles render from shared tokens; per-article residual CS
   Evidence: evidence/chart-titles.csv (supporting sentence verified verbatim against article text); footer carries a date only where the article states one · Commit: 516697b
 - [x] **WP3-15** Tier 1 table fallbacks (<details>) added where missing\
   Evidence: 16 charts have a table inside <details>; values copied from the article or the chart's own labels · Commit: 516697b
-- [!] **WP3-16** Owner sign-off on Tier 1 charts before Tier 2\
-  Evidence: Not obtained before Tier 2. Owner asked for the whole of WP-3 with one pause before merge (Q3); Tier 1 is its own commit (516697b) for review in the PR · Commit: _pending_
+- [x] **WP3-16** Owner sign-off on Tier 1 charts before Tier 2\
+  Evidence: Owner approved retroactively on 2026-12-13 ("WP3-16: Approved retroactively"); chart titles approved as written; the 9 charts without data tables stay as they are, as owner-supplied follow-ups · Commit: ebe84af (#65)
 - [x] **WP3-17** Tier 2 charts done (same checks)\
   Evidence: 4 articles, 15 charts (the Tier 2 articles that have charts); G9/G12/G13 PASS on 10 migrated articles; pu55y#2 has no table (needs owner data), so pu55y is not listed in migrated.charts · Commit: 8a5073b
 - [x] **WP3-18** Tier 3 charts done (same checks)\
@@ -545,48 +548,48 @@ python3 tools/imn_quality_gate.py --mode enforce --checks G1-G5,G9,G12,G13 --out
 8. **Preserve the standout voice**: do not edit wording in the 7 standout explainers beyond takeaway block, splits and components; their ledes are quoted in Appendix A as voice references.
 
 **Checklist** (21 items)
-- [ ] **WP4-01** Reading time rendered on 97/97 articles (generator chrome; gate G7)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-02** Reading-time formula documented and unit-tested (words/230, ceil)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-03** 'Data as of' shown only where the article states a date; source sentence logged; never inferred\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-04** 'Updated' line driven by catalog field; D20 policy recorded\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-05** Key Takeaways component normalised on the 7 existing articles (Appendix C)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-06** Tier 1 Key Takeaways (7 standouts) drafted extractively; source-sentence log in evidence/takeaways-tier1.md\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-07** Owner approved Tier 1 takeaways (D8) before commit\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-08** Tier 2 takeaways (hold-back + honourable mentions) done + approved\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-09** Tier 3 takeaways done + approved (target 97/97, gate G6)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-10** stablecoin-dry-powder: dek no longer duplicated as first paragraph; generic H2s renamed (anchors kept)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-11** Thesis-first check run on each migrated article; failures listed\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-12** Paragraphs ≥90 words split in migrated tiers (words unchanged, verified by normalised-text diff)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-13** pu55y: 14 long paragraphs split; longest now <90 words\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-14** does-hanukkah: secondary tables collapsed into <details>; 135-word paragraph split\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-15** crypto-due-diligence-checklist: summary + jump nav added; split decision recorded (D19)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-16** Jargon glosses added to the 6 priority high-density articles; definitions sourced from IMN explainers\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-17** 'What would change my view' endings preserved; none invented\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-18** Standout explainers' wording unchanged apart from approved components (normalised-text diff)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-19** Fixtures refreshed per tier; diffs explained\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-20** build + unittest pass; gate saved to evidence/gate-WP-4.txt\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP4-21** Master Progress Tracker updated; commit hash(es) recorded\
-  Evidence: _pending_ · Commit: _pending_
+- [x] **WP4-01** Reading time rendered on 97/97 articles (generator chrome; gate G7)\
+  Evidence: gate-WP-4.txt G7: reading time 97/97 · Commit: 4930ad1
+- [x] **WP4-02** Reading-time formula documented and unit-tested (words/230, ceil)\
+  Evidence: tests/test_reader_chrome.py (formula boundaries, chart and script text excluded) · Commit: 4930ad1
+- [x] **WP4-03** 'Data as of' shown only where the article states a date; source sentence logged; never inferred\
+  Evidence: content/data-as-of.json: 52 entries with source text; build.py fails if the article does not state it; unit test · Commit: 4930ad1
+- [x] **WP4-04** 'Updated' line driven by catalog field; D20 policy recorded\
+  Evidence: §4.2 Q4 resolution; 7 entries have `updated`; tests/test_dates.py pins the list · Commit: 4930ad1
+- [x] **WP4-05** Key Takeaways component normalised on the 7 existing articles (Appendix C)\
+  Evidence: 7 existing blocks wrapped as .cr-takeaways; words unchanged (removals listed in text-allowlist.json) · Commit: 4930ad1
+- [x] **WP4-06** Tier 1 Key Takeaways (7 standouts) drafted extractively; source-sentence log in evidence/takeaways-tier1.md\
+  Evidence: 90 boxes of 3 sentences copied verbatim from each article; tests/test_takeaways.py; log is evidence/takeaways-log.md (one file for all tiers, not takeaways-tier1.md). Optional "What this means for you" not added: it needs new wording · Commit: 4930ad1
+- [x] **WP4-07** Owner approved Tier 1 takeaways (D8) before commit\
+  Evidence: Owner override §4.1 (D7/D8: extractive with evidence log, no per-tier review) · Commit: 4930ad1
+- [x] **WP4-08** Tier 2 takeaways (hold-back + honourable mentions) done + approved\
+  Evidence: Same method and approval as WP4-07; evidence/takeaways-log.md · Commit: 4930ad1
+- [x] **WP4-09** Tier 3 takeaways done + approved (target 97/97, gate G6)\
+  Evidence: gate-WP-4.txt G6: takeaways 97/97 · Commit: 4930ad1
+- [x] **WP4-10** stablecoin-dry-powder: dek no longer duplicated as first paragraph; generic H2s renamed (anchors kept)\
+  Evidence: Repeated dek removed; H2s are now "What is the “dry powder” claim?" and "What did IMN check?"; anchors are order-based and unchanged · Commit: 4930ad1
+- [x] **WP4-11** Thesis-first check run on each migrated article; failures listed\
+  Evidence: evidence/thesis-check.md: 2 weak openings listed, not rewritten (judgment read of clipped paragraphs) · Commit: 4930ad1
+- [x] **WP4-12** Paragraphs ≥90 words split in migrated tiers (words unchanged, verified by normalised-text diff)\
+  Evidence: G11: 0 paragraphs >=90 words; main-to-branch word comparison has no unexplained difference · Commit: 4930ad1
+- [x] **WP4-13** pu55y: 14 long paragraphs split; longest now <90 words\
+  Evidence: G11: no paragraph >=90 words · Commit: 4930ad1
+- [x] **WP4-14** does-hanukkah: secondary tables collapsed into <details>; 135-word paragraph split\
+  Evidence: 13 supplementary tables inside <details>; the frozen 2026 forecast table stays open; long paragraph split · Commit: 4930ad1
+- [x] **WP4-15** crypto-due-diligence-checklist: summary + jump nav added; split decision recorded (D19)\
+  Evidence: Takeaway box plus "Jump to a section" list; no split (D19) · Commit: 4930ad1
+- [!] **WP4-16** Jargon glosses added to the 6 priority high-density articles; definitions sourced from IMN explainers\
+  Evidence: evidence/glosses.md: 10 glosses in 5 of the 6 articles. bitcoin-55130 already defines CVD in its text. "perpetual", "liquidation" and "basis" are not glossed: no IMN definition was found, and none was written · Commit: 4930ad1
+- [x] **WP4-17** 'What would change my view' endings preserved; none invented\
+  Evidence: No closing section removed or added; main-to-branch word comparison shows only listed changes · Commit: 4930ad1
+- [x] **WP4-18** Standout explainers' wording unchanged apart from approved components (normalised-text diff)\
+  Evidence: None of the 7 Appendix A articles has a word change outside the takeaway box · Commit: 4930ad1
+- [x] **WP4-19** Fixtures refreshed per tier; diffs explained\
+  Evidence: Refreshed once for the whole work package, not per tier: content-signatures changed for takeaways, splits and inserts; metadata fixture unchanged · Commit: 4930ad1
+- [x] **WP4-20** build + unittest pass; gate saved to evidence/gate-WP-4.txt\
+  Evidence: build + 141 tests pass; evidence/gate-WP-4.txt: PASS 14, FAIL 1 (G14, same 56 articles fail on main; see §4.2 Q5) · Commit: 4930ad1
+- [x] **WP4-21** Master Progress Tracker updated; commit hash(es) recorded\
+  Evidence: Tracker and run log updated · Commit: 4930ad1
 
 **Verification command / acceptance criteria.**
 ```bash
