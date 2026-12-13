@@ -79,3 +79,11 @@ to match the recoloured chart (below).
 ## fully-diluted-valuation-crypto
 - Before: rust = single cliff at month six; teal = linear; dashed blue = cliff at month three
 - After: red = single cliff at month six; purple = linear; dashed amber = cliff at month three
+
+## crypto-rebound-without-conviction
+- Before: positive results are teal and negative results muted red
+- After: positive results are purple and negative results muted red
+
+## bitcoin-exhaustion-test
+- Before: Red: gross shorts · Blue: gross longs
+- After: Red: gross shorts · Purple: gross longs
