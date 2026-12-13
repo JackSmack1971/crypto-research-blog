@@ -91,6 +91,8 @@
 /* Essays style bare time elements with their own muted ink; keep the bar legible on its dark ground. */
 #cr-sitebar .cr-context > time { color: inherit; }
 #cr-sitebar .cr-outline { flex-basis: 100%; padding-top: 4px; }
+#cr-sitebar .cr-identity { display: inline-flex; gap: 16px; }
+#cr-sitebar .cr-identity a { display: inline-block; padding: 12px 0; font-weight: 400; }
 #cr-sitebar summary { cursor: pointer; width: fit-content; padding: 12px 0; min-height: 44px; color: var(--cr-bar-text); }
 #cr-sitebar ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; margin: 0; padding: 0 0 12px 20px; }
 #cr-sitebar li { margin: 0; padding: 0; color: var(--cr-bar-muted); }

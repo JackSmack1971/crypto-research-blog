@@ -10,13 +10,13 @@
 | WP | Title | Status | Done / Total | Gate run | Branch | Commit(s) | Owner sign-off |
 |---|---|---|---|---|---|---|---|
 | [WP-0](#wp-0-preflight-baseline-capture--repo-sync) | Preflight, Baseline Capture & Repo Sync | [x] done | 18 / 18 | report 5/6/5; G1,G16 enforce PASS | imn/wp-0-preflight | 46cbdf7 | Q1 approved 2026-12-13 |
-| [WP-1](#wp-1-live-site-hygiene--trust-fixes) | Live Site Hygiene & Trust Fixes | [ ] not started | 0 / 24 | — | — | — | — |
+| [WP-1](#wp-1-live-site-hygiene--trust-fixes) | Live Site Hygiene & Trust Fixes | [~] in progress | 22 / 24 | — | imn/wp-1-hygiene | — | — |
 | [WP-2](#wp-2-unified-design-system--shared-stylesheet) | Unified Design System & Shared Stylesheet | [ ] not started | 0 / 16 | — | — | — | — |
 | [WP-3](#wp-3-standardized-data-visualization--chart-color-system) | Standardized Data Visualization & Chart Color System | [ ] not started | 0 / 24 | — | — | — | — |
 | [WP-4](#wp-4-editorial-scannability--general-audience-accessibility) | Editorial Scannability & General-Audience Accessibility | [ ] not started | 0 / 21 | — | — | — | — |
 | [WP-5](#wp-5-site-ux-discovery--reader-navigation) | Site UX, Discovery & Reader Navigation | [ ] not started | 0 / 17 | — | — | — | — |
 | [WP-6](#wp-6-automated-regression-suite--anti-gaming-verification-gate) | Automated Regression Suite & Anti-Gaming Verification Gate | [ ] not started | 0 / 24 | — | — | — | — |
-| **Total** | | | **18 / 144** | | | | |
+| **Total** | | | **40 / 144** | | | | |
 
 Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) · `[!]` blocked / needs owner. Update this table and the item checkboxes after **every** item.
 
@@ -188,6 +188,7 @@ Also stop when: AGENTS.md/CLAUDE.md conflict with a step; the tree has foreign c
 - **Q1 (closed 2026-12-13):** `lastBuildDate` now comes from the newest catalog `updated`/`date`.
 - **Q2 (closed 2026-12-13):** leave wip/local-home-edits-pre-sync untouched; show a diff summary of its two commits before starting WP-5.
 - **Q3 (closed 2026-12-13):** follow D6–D8. Pause only for /about/ wording, and before any push, merge to main or deploy (this narrows D17).
+- **Q4 (open):** D20 says to set `updated` when reader-visible article text changes; six articles had provenance wording changed in WP-1. `tests/test_dates.py::test_shipped_catalog_has_no_updated_values` (IMN-011) requires that no shipped entry has `updated`. Left unset; the test is unchanged.
 - **Owner note (2026-12-13):** use `PYTHONUTF8=1` on Windows, no encoding refactor. G8 accepts `aria-label` or `<title>` on legacy SVGs; new or migrated charts require `<title>`.
 
 ---
@@ -301,50 +302,50 @@ Line numbers are from upstream `d30f722`; re-locate by string search before edit
 9. `python3 scripts/refresh_fixtures.py` only after the intentional source edits; inspect the fixture diff and confirm it touches only the slugs edited in this WP.
 
 **Checklist** (24 items)
-- [ ] **WP1-01** pu55y: asset history searched; outcome recorded (restored file path OR dead img removed per D5)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-02** pu55y: built page contains no 'Illustration unavailable' string\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-03** minelius: D4 wording approved/defaulted; leaked sentence replaced; figures untouched\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-04** minelius: built page contains no 'PROMPT ZERO', 'READY figure', 'A–G dossier'\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-05** aptos: byline (line 24) and footer (line 76) name Independent Market Notes\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-06** aptos: 'to be resolved by the site publisher' sentence removed\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-07** nmr-staking: masthead (line 21) and © footer (line 119) name Independent Market Notes\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-08** crypto-buybacks: 'THE VALUE LEDGER' header (line 12) and footer (line 121) replaced\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-09** bitcoin-open-interest-filter-test: 'Crypto Research ·' footer (line 63) replaced\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-10** institutional-adoption-token-demand: 'Crypto Research ·' footer (line 67) replaced\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-11** Full-repo legacy-name sweep re-run on content/ and dist/: zero hits; any extra names found are listed in §2\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-12** Soft internal-jargon list (6 items in step 4) delivered to owner; edits only if approved\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-13** STATIC_PAGES has 'about'; content/pages/about.html created with DRAFT marker\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-14** tests/test_about_page.py written first, shown failing on baseline, then passing\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-15** dist/about/index.html: one h1, self canonical, unique title, valid JSON-LD; in sitemap.xml\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-16** Every dist HTML page links to about/ and methodology/ (relative)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-17** Visible byline present on 97/97 articles (generator chrome)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-18** JSON-LD author equals visible byline on 97/97; bitcoin-holding-up no longer emits Person 'Jack' (or per D1)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-19** Existing 14 named bylines preserved exactly\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-20** verify() body-text guard still passes (chrome outside compared body text)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-21** Featured-image coverage 97/97 verified; result recorded\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP1-22** Fixtures refreshed via scripts/refresh_fixtures.py; diff limited to edited slugs; each changed line explained\
-  Evidence: _pending_ · Commit: _pending_
+- [x] **WP1-01** pu55y: asset history searched; outcome recorded (restored file path OR dead img removed per D5)\
+  Evidence: git log --all shows 3da809b added assets/featured/pu55y-…jpg; live URL 200 and byte-identical to the repo file. Asset was never missing: the sentence was a hidden fallback. Fallback and onerror removed, img kept; no new art (D5) · Commit: @@C@@
+- [x] **WP1-02** pu55y: built page contains no 'Illustration unavailable' string\
+  Evidence: `grep -c 'Illustration unavailable' dist/pu55y-dormant-supply-two-second-exit/index.html` → 0; image src still resolves (build link check) · Commit: @@C@@
+- [x] **WP1-03** minelius: D4 wording approved/defaulted; leaked sentence replaced; figures untouched\
+  Evidence: D4 note: 'These two narrowly scoped figures were validated against the directly retrieved vendor rows; they are not presented as on-chain forensic graphics.' G12/G14 confirm figures and other text unchanged · Commit: @@C@@
+- [x] **WP1-04** minelius: built page contains no 'PROMPT ZERO', 'READY figure', 'A–G dossier'\
+  Evidence: `grep -E 'PROMPT ZERO|READY figure|A–G dossier' dist/minelius-bundles-are-not-ownership-proof/index.html` → no match · Commit: @@C@@
+- [x] **WP1-05** aptos: byline (line 24) and footer (line 76) name Independent Market Notes\
+  Evidence: both strings present in dist/aptos-unlock-calendar-discrepancy/index.html · Commit: @@C@@
+- [x] **WP1-06** aptos: 'to be resolved by the site publisher' sentence removed\
+  Evidence: `grep 'to be resolved' dist/aptos-unlock-calendar-discrepancy/index.html` → no match · Commit: @@C@@
+- [x] **WP1-07** nmr-staking: masthead (line 21) and © footer (line 119) name Independent Market Notes\
+  Evidence: masthead and footer replaced; byline now Bret Tousignant (D1) · Commit: @@C@@
+- [x] **WP1-08** crypto-buybacks: 'THE VALUE LEDGER' header (line 12) and footer (line 121) replaced\
+  Evidence: header and footer replaced; `grep -i 'VALUE LEDGER' dist/crypto-buybacks/index.html` → no match · Commit: @@C@@
+- [x] **WP1-09** bitcoin-open-interest-filter-test: 'Crypto Research ·' footer (line 63) replaced\
+  Evidence: footer replaced, plus the '<strong>Crypto Research</strong>' masthead the roadmap did not list · Commit: @@C@@
+- [x] **WP1-10** institutional-adoption-token-demand: 'Crypto Research ·' footer (line 67) replaced\
+  Evidence: footer replaced, plus the brand masthead the roadmap did not list · Commit: @@C@@
+- [x] **WP1-11** Full-repo legacy-name sweep re-run on content/ and dist/: zero hits; any extra names found are listed in §2\
+  Evidence: roadmap grep plus '>Crypto Research<' over content/ and dist/ → exit 1 (no matches). Extra names found: the two 'Crypto Research' mastheads. 'Independent Crypto Research' is the site.json tagline and stays · Commit: @@C@@
+- [x] **WP1-12** Soft internal-jargon list (6 items in step 4) delivered to owner; edits only if approved\
+  Evidence: D4 (owner-approved) edits applied to 5 articles, wording in evidence/wording-changes.md; hanukkah 'No outcome entered.' is a calculator default and reads as intended (unchanged) · Commit: @@C@@
+- [x] **WP1-13** STATIC_PAGES has 'about'; content/pages/about.html created with DRAFT marker\
+  Evidence: STATIC_PAGES['about'] + content/pages/about.html; DRAFT marker present until owner approves wording · Commit: @@C@@
+- [x] **WP1-14** tests/test_about_page.py written first, shown failing on baseline, then passing\
+  Evidence: before the change: setUpClass FileNotFoundError dist/about/index.html (errors=1); after: Ran 4 tests, OK · Commit: @@C@@
+- [x] **WP1-15** dist/about/index.html: one h1, self canonical, unique title, valid JSON-LD; in sitemap.xml\
+  Evidence: tests/test_about_page.py: one h1, self canonical, title ≤70, AboutPage JSON-LD with Organization publisher, in sitemap.xml · Commit: @@C@@
+- [x] **WP1-16** Every dist HTML page links to about/ and methodology/ (relative)\
+  Evidence: tests/test_about_page.py checks every dist page (>100) for both links, OK; `grep -rL` lists 0 pages. 404 uses absolute canonical URLs because it is served at any depth · Commit: @@C@@
+- [x] **WP1-17** Visible byline present on 97/97 articles (generator chrome)\
+  Evidence: tests/test_reader_chrome.py: exactly one 'By Bret Tousignant, Lead Quant Researcher' on each of 97 pages (chrome adds it unless the essay already prints it), OK · Commit: @@C@@
+- [x] **WP1-18** JSON-LD author equals visible byline on 97/97; bitcoin-holding-up no longer emits Person 'Jack' (or per D1)\
+  Evidence: same test: one BlogPosting, author Person 'Bret Tousignant', one author meta, on 97/97; holding-up 'Jack' gone · Commit: @@C@@
+- [x] **WP1-19** Existing 14 named bylines preserved exactly\
+  Evidence: superseded by owner D1: the 12 Bret Tousignant source bylines are unchanged; nmr and midterms changed from 'Jack Smack'; no other byline edits in git diff · Commit: @@C@@
+- [x] **WP1-20** verify() body-text guard still passes (chrome outside compared body text)\
+  Evidence: `python3 build.py` exit 0; verify() compares body text with the generator bar stripped · Commit: @@C@@
+- [x] **WP1-21** Featured-image coverage 97/97 verified; result recorded\
+  Evidence: all 97 entries have the five image fields and an existing file (97/97); build validates bytes and dimensions · Commit: @@C@@
+- [x] **WP1-22** Fixtures refreshed via scripts/refresh_fixtures.py; diff limited to edited slugs; each changed line explained\
+  Evidence: `python3 scripts/refresh_fixtures.py`: content-signatures.json changes 13 slugs ('text' 13, 'blocks' 9; no link, table, SVG, image or script hashes); metadata.json unchanged; reasons in evidence/allowed-slugs.txt; G5 and G14 PASS · Commit: @@C@@
 - [ ] **WP1-23** build + unittest pass; gate run saved to evidence/gate-WP-1.txt with G1–G5 enforced\
   Evidence: _pending_ · Commit: _pending_
 - [ ] **WP1-24** Master Progress Tracker updated; commit hash(es) recorded\
