@@ -10,7 +10,7 @@
 | WP | Title | Status | Done / Total | Gate run | Branch | Commit(s) | Owner sign-off |
 |---|---|---|---|---|---|---|---|
 | [WP-0](#wp-0-preflight-baseline-capture--repo-sync) | Preflight, Baseline Capture & Repo Sync | [x] done | 18 / 18 | report 5/6/5; G1,G16 enforce PASS | imn/wp-0-preflight | 46cbdf7 | Q1 approved 2026-12-13 |
-| [WP-1](#wp-1-live-site-hygiene--trust-fixes) | Live Site Hygiene & Trust Fixes | [!] paused: /about/ wording, push | 24 / 24 | PASS 9/9 | imn/wp-1-hygiene | c28adef, 7fdbec7 | needed |
+| [WP-1](#wp-1-live-site-hygiene--trust-fixes) | Live Site Hygiene & Trust Fixes | [!] paused: owner preview check before merge | 24 / 24 | PASS 9/9 | imn/wp-1-hygiene | c28adef, 7fdbec7 | needed |
 | [WP-2](#wp-2-unified-design-system--shared-stylesheet) | Unified Design System & Shared Stylesheet | [ ] not started | 0 / 16 | — | — | — | — |
 | [WP-3](#wp-3-standardized-data-visualization--chart-color-system) | Standardized Data Visualization & Chart Color System | [ ] not started | 0 / 24 | — | — | — | — |
 | [WP-4](#wp-4-editorial-scannability--general-audience-accessibility) | Editorial Scannability & General-Audience Accessibility | [ ] not started | 0 / 21 | — | — | — | — |
@@ -24,6 +24,7 @@ Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) �
 - 2026-12-12 18:58 EST · Claude Code (Sonnet 5.5) · WP-0 · WP0-01…16, 18 done; 17 blocked (Q1) · gate report 5 PASS / 6 FAIL / 5 SKIP · base 3c91b7e (origin/main moved past d30f722 by #62, #43; catalog unchanged at 97). Roadmap moved from docs/ to docs/designs/imn-roadmap/.
 - 2026-12-13 · Claude Code (Sonnet 5.5) · WP-0 · WP0-17 done, WP-0 18/18 · G1,G16 PASS · ec4618f
 - 2026-12-13 · Claude Code (Sonnet 5.5) · WP-1 · WP1-01…24 done; paused for /about/ wording and push approval · gate PASS 9/9 · c28adef, 7fdbec7
+- 2026-12-13 · Owner · /about/ wording approved as written; push and one combined WP-0/WP-1 PR approved; merge waits for owner preview check; new test files approved; Q4: leave `updated` unset, revisit the test in WP-4 · draft marker removed, allow_draft_about tightened to false · gate PASS 9/9
 
 ---
 

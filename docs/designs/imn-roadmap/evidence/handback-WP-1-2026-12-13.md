@@ -43,3 +43,9 @@ Process note: edits were applied by script in one batch; each item was then chec
 External actions taken: none (git fetch, two read-only requests to the live site)
 Pre-existing failures: Windows cp1252 crash without PYTHONUTF8=1
 Next proposed step: review /about/ wording and approve the PR.
+
+## Owner decisions, 2026-12-13
+- /about/ wording approved as written; DRAFT marker removed; allow_draft_about tightened to false.
+- Push and one combined PR approved. Merge to main waits for the owner's preview check.
+- Q4: `updated` stays unset; the test is revisited in WP-4.
+- The two new test files running in CI and Netlify are approved.
