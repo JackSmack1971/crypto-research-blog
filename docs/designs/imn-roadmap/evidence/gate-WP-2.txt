@@ -1,0 +1,9 @@
+IMN quality gate | mode=enforce | checks=G1-G5,G10,G11 | HEAD=3e7fc2d
+G1  PASS build ok=True, unittest exit=0, ran 131
+G2  PASS 107 pages checked, 0 URLs crawled
+G3  PASS 214 files scanned
+G4  PASS 105 baseline URLs, 106 current
+G5  PASS changed fixture keys=32, changed test files=['tests/test_rss_stability.py']
+G10 PASS 97 migrated; body fonts {'(none declared)': 96, 'var(--cr-serif)': 1}
+G11 SKIP 104 paragraphs >=90 words in 37 articles; 0 migrated
+TOTAL PASS=6 FAIL=0 SKIP=1
