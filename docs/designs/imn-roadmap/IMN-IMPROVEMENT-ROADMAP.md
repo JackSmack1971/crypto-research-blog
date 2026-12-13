@@ -12,11 +12,11 @@
 | [WP-0](#wp-0-preflight-baseline-capture--repo-sync) | Preflight, Baseline Capture & Repo Sync | [x] done | 18 / 18 | report 5/6/5; G1,G16 enforce PASS | imn/wp-0-preflight | 46cbdf7 | Q1 approved 2026-12-13 |
 | [WP-1](#wp-1-live-site-hygiene--trust-fixes) | Live Site Hygiene & Trust Fixes | [x] done, merged (#63, 6bc0b4b) | 24 / 24 | PASS 9/9 | imn/wp-1-hygiene | c28adef, 7fdbec7 | merged by owner 2026-12-13 |
 | [WP-2](#wp-2-unified-design-system--shared-stylesheet) | Unified Design System & Shared Stylesheet | [x] done; PR awaiting owner review | 16 / 16 | PASS 6, SKIP 1 (G11) | imn/wp-2-design-system | fe87bd9…3e7fc2d | needed |
-| [WP-3](#wp-3-standardized-data-visualization--chart-color-system) | Standardized Data Visualization & Chart Color System | [ ] not started | 0 / 24 | — | — | — | — |
+| [WP-3](#wp-3-standardized-data-visualization--chart-color-system) | Standardized Data Visualization & Chart Color System | [ ] not started | 11 / 24 | — | — | — | — |
 | [WP-4](#wp-4-editorial-scannability--general-audience-accessibility) | Editorial Scannability & General-Audience Accessibility | [ ] not started | 0 / 21 | — | — | — | — |
 | [WP-5](#wp-5-site-ux-discovery--reader-navigation) | Site UX, Discovery & Reader Navigation | [ ] not started | 0 / 17 | — | — | — | — |
 | [WP-6](#wp-6-automated-regression-suite--anti-gaming-verification-gate) | Automated Regression Suite & Anti-Gaming Verification Gate | [ ] not started | 0 / 24 | — | — | — | — |
-| **Total** | | | **58 / 144** | | | | |
+| **Total** | | | **69 / 144** | | | | |
 
 Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) · `[!]` blocked / needs owner. Update this table and the item checkboxes after **every** item.
 
@@ -462,28 +462,28 @@ Acceptance: migrated articles render from shared tokens; per-article residual CS
 8. **Visual gaps vs competitors (backlog, owner-approved):** indicator status board (Glassnode Market Pulse), historical analogue overlay, regression/statistical panels instead of tables, ranked leaderboard (Tokenomist), "live chart / data source" link under each chart (Glassnode). Templates exist after step 3; use only where the article already contains the data.
 
 **Checklist** (24 items)
-- [ ] **WP3-01** Palette proposal with contrast + colour-blind report delivered; owner lock recorded (D6)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-02** assets/chart-palette.json (single allowlist) committed\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-03** chart-style-guide.md written (title, subtitle, source footer, ticks, labels, markers, mobile, table fallback)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-04** Template: annotated time series + fixture\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-05** Template: indexed overlay (=100) + fixture\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-06** Template: diverging net-flow bars + fixture\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-07** Template: supply waterfall / stacked bar + fixture\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-08** Template: depth & slippage curve + fixture\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-09** Template: status heatmap (5-step ramp) + fixture\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-10** Template: evidence ladder diagram + mechanism diagram + comparison table components\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP3-11** Templates render deterministically (byte-identical on rerun)\
-  Evidence: _pending_ · Commit: _pending_
+- [x] **WP3-01** Palette proposal with contrast + colour-blind report delivered; owner lock recorded (D6)\
+  Evidence: evidence/palette-report.md (contrast, ramp, colour-blind simulation); lock by owner kickoff D6, roadmap §4.1 · Commit: 451ce6d
+- [x] **WP3-02** assets/chart-palette.json (single allowlist) committed\
+  Evidence: assets/chart-palette.json: 8 roles + 5-step ramp · Commit: 451ce6d
+- [x] **WP3-03** chart-style-guide.md written (title, subtitle, source footer, ticks, labels, markers, mobile, table fallback)\
+  Evidence: docs/designs/imn-roadmap/chart-style-guide.md · Commit: 451ce6d
+- [x] **WP3-04** Template: annotated time series + fixture\
+  Evidence: tools/charts/line.py + fixtures/time-series.json; tests/test_chart_templates.py OK · Commit: 451ce6d
+- [x] **WP3-05** Template: indexed overlay (=100) + fixture\
+  Evidence: tools/charts/line.py (index) + fixtures/indexed-overlay.json · Commit: 451ce6d
+- [x] **WP3-06** Template: diverging net-flow bars + fixture\
+  Evidence: tools/charts/bars.py + fixtures/diverging-bars.json · Commit: 451ce6d
+- [x] **WP3-07** Template: supply waterfall / stacked bar + fixture\
+  Evidence: tools/charts/stacked.py + fixtures/supply-waterfall.json · Commit: 451ce6d
+- [x] **WP3-08** Template: depth & slippage curve + fixture\
+  Evidence: tools/charts/depth_curve.py + fixtures/depth-curve.json · Commit: 451ce6d
+- [x] **WP3-09** Template: status heatmap (5-step ramp) + fixture\
+  Evidence: tools/charts/heatmap.py + fixtures/heatmap.json; every cell carries its word · Commit: 451ce6d
+- [x] **WP3-10** Template: evidence ladder diagram + mechanism diagram + comparison table components\
+  Evidence: tools/charts/ladder.py: ladder, mechanism, comparison table, each with a fixture; fixtures are synthetic test input · Commit: 451ce6d
+- [x] **WP3-11** Templates render deterministically (byte-identical on rerun)\
+  Evidence: test_every_template_has_a_fixture_and_renders_deterministically OK (4 tests) · Commit: 451ce6d
 - [ ] **WP3-12** Chart-title inventory (evidence/chart-titles.csv) with axis-only/missing/takeaway classification and counts\
   Evidence: _pending_ · Commit: _pending_
 - [ ] **WP3-13** Tier 1 charts recoloured to palette; SVG data fingerprint identical (diff output pasted)\

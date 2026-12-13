@@ -70,3 +70,12 @@
 
 ## bitcoin-holding-up
 - Source author meta: Jack -> Bret Tousignant
+
+## WP-3 chart text
+Chart titles, subtitles, source footers and data tables added around charts are listed, with each
+title's supporting sentence, in `chart-titles.csv`. Captions that name series colours were corrected
+to match the recoloured chart (below).
+
+## fully-diluted-valuation-crypto
+- Before: rust = single cliff at month six; teal = linear; dashed blue = cliff at month three
+- After: red = single cliff at month six; purple = linear; dashed amber = cliff at month three

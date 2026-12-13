@@ -43,13 +43,13 @@
 <p>Filtering on that contract produced three independently supported seed-to-fresh-wallet DAI rows: <strong>10,787,465.25 DAI</strong> to <span class="mono">0xa1b44d…8e676</span>, <strong>10,787,465.25 DAI</strong> to <span class="mono">0xC4e04A…b208E</span>, and <strong>10,701,338.6 DAI</strong> to <span class="mono">0x8765A3…E38A4c</span>. Their subtotal is <strong>32,276,269.10 DAI</strong>.</p>
 <p>That subtotal matters less for its size than for its provenance. Each admitted row is tied to the canonical contract, not merely a familiar ticker. A forensic graph built from token symbols alone can quietly merge unrelated assets and manufacture false paths.</p>
 
-<figure class="viz">
+<figure class="cr-figure viz"><p class="cr-figure__title">The transfers show a sequence, which alone does not prove common ownership</p><p class="cr-figure__subtitle">Verified Euler-related Ethereum transfers, March 25 to April 3, 2023</p>
 <svg viewBox="0 0 1000 430" role="img" aria-labelledby="timelineTitle timelineDesc">
 <title id="timelineTitle">Verified Euler-related Ethereum transfer timeline, March 25 to April 3, 2023</title>
 <desc id="timelineDesc">Timeline showing verified large ETH and DAI transfers from the seed address to Euler and fresh wallets, followed by verified DAI returns to Euler. Hollow markers indicate rows that were retrieved from Blockscout but not independently reopened before the acquisition session failed.</desc>
 <line x1="90" y1="335" x2="930" y2="335" stroke="currentColor" stroke-width="2"/>
 <text x="90" y="370" font-size="18">Mar 25</text><text x="455" y="370" font-size="18">Mar 28</text><text x="840" y="370" font-size="18">Apr 3</text>
-<line x1="100" y1="80" x2="100" y2="335" stroke="#999" stroke-width="1"/><line x1="470" y1="80" x2="470" y2="335" stroke="#bbb" stroke-width="1"/><line x1="880" y1="80" x2="880" y2="335" stroke="#bbb" stroke-width="1"/>
+<line x1="100" y1="80" x2="100" y2="335" stroke="#625b70" stroke-width="1"/><line x1="470" y1="80" x2="470" y2="335" stroke="#e0d9ea" stroke-width="1"/><line x1="880" y1="80" x2="880" y2="335" stroke="#e0d9ea" stroke-width="1"/>
 <circle cx="105" cy="120" r="10" fill="currentColor"/><text x="125" y="126" font-size="17">51,000 ETH → Euler deployer</text>
 <circle cx="120" cy="165" r="10" fill="currentColor"/><text x="140" y="171" font-size="17">7,738.25 ETH → fresh wallet</text>
 <circle cx="135" cy="210" r="10" fill="currentColor"/><text x="155" y="216" font-size="17">7,738.25 ETH → fresh wallet</text>
@@ -61,7 +61,7 @@
 </svg>
 <figcaption><strong>Figure 1 — Verified event timeline.</strong> The chain is strongest at the transaction level. Timing can show sequence, but sequence alone does not prove common ownership or causation.</figcaption>
 <p class="source-note">Sources: Etherscan transaction records listed in the table below; Blockscout historical token-transfer retrieval for the canonical-DAI partition rows. Event window: March 25–April 3, 2023.</p>
-</figure>
+<details><summary>Data table</summary><div class="cr-table"><table><thead><tr><th scope="col">Transfer shown</th><th scope="col">Destination</th></tr></thead><tbody><tr><th scope="row">51,000 ETH</th><td>Euler deployer</td></tr><tr><th scope="row">7,738.25 ETH</th><td>fresh wallet</td></tr><tr><th scope="row">7,738.25 ETH</th><td>fresh wallet</td></tr><tr><th scope="row">10.787M / 10.787M / 10.701M DAI</th><td>partitions</td></tr><tr><th scope="row">10.701338M DAI</th><td>Euler deployer</td></tr><tr><th scope="row">5M DAI</th><td>Euler multisig</td></tr><tr><th scope="row">12M DAI</th><td>Euler multisig</td></tr></tbody></table></div></details><p class="cr-figure__source">Source: Etherscan transaction records and Blockscout token-transfer retrieval · IMN analysis · data as of April 3, 2023</p></figure>
 
 <div class="table-wrap"><table>
 <caption>Transaction rows supporting the timeline</caption>
@@ -87,28 +87,28 @@
 <p>Common source, close timing, repeated amounts and shared return destinations can make a wallet cluster analytically useful. They can also be produced by several people coordinating, by delegated signing, by a service acting for multiple users, or by a negotiated distribution of funds. Those alternatives matter because the strongest claim I can defend here is not “these addresses belonged to one person.” It is that the observed routing is <strong>consistent with coordinated activity</strong>.</p>
 <p>Coinbase Unit 0x went further. Its April 25, 2023 investigation interpreted the wallet partition and on-chain messages as evidence that multiple actors—possibly up to four—were involved. That is a plausible <span class="claim-tag">REPORTED</span> interpretation, and it deserves to be presented as such. It is not the same thing as an Ethereum transaction proving how many humans existed behind the keys.</p>
 
-<figure class="viz">
+<figure class="cr-figure viz"><p class="cr-figure__title">Evidence confidence falls as claims move from transfers toward identity</p><p class="cr-figure__subtitle">Qualitative evidence tiers, not statistical probabilities</p>
 <svg viewBox="0 0 1000 520" role="img" aria-labelledby="matrixTitle matrixDesc">
 <title id="matrixTitle">Evidence confidence falls as claims move from transfers toward identity</title>
 <desc id="matrixDesc">A five-row matrix ranks transaction occurrence as high confidence, bounded path continuity as high to moderate, coordinated control as moderate, explorer or service attribution as reported, and natural-person identity as unresolved.</desc>
 <text x="35" y="45" font-size="24" font-weight="700">What the evidence can actually support</text>
 <text x="35" y="88" font-size="17" font-weight="700">Claim layer</text><text x="430" y="88" font-size="17" font-weight="700">Confidence</text><text x="650" y="88" font-size="17" font-weight="700">Main limitation</text>
-<line x1="30" y1="105" x2="970" y2="105" stroke="#aaa"/>
+<line x1="30" y1="105" x2="970" y2="105" stroke="#625b70"/>
 <text x="35" y="145" font-size="18">Specific transfer occurred</text><text x="430" y="145" font-size="18" font-weight="700">HIGH</text><text x="650" y="145" font-size="18">Receipt / explorer completeness</text>
-<line x1="30" y1="170" x2="970" y2="170" stroke="#ddd"/>
+<line x1="30" y1="170" x2="970" y2="170" stroke="#f6f4fa"/>
 <text x="35" y="210" font-size="18">Bounded path continuity</text><text x="430" y="210" font-size="18" font-weight="700">HIGH–MODERATE</text><text x="650" y="210" font-size="18">Missing hops / pooled assets</text>
-<line x1="30" y1="235" x2="970" y2="235" stroke="#ddd"/>
+<line x1="30" y1="235" x2="970" y2="235" stroke="#f6f4fa"/>
 <text x="35" y="275" font-size="18">Coordinated wallet cluster</text><text x="430" y="275" font-size="18" font-weight="700">MODERATE</text><text x="650" y="275" font-size="18">Multiple-control alternatives</text>
-<line x1="30" y1="300" x2="970" y2="300" stroke="#ddd"/>
+<line x1="30" y1="300" x2="970" y2="300" stroke="#f6f4fa"/>
 <text x="35" y="340" font-size="18">Explorer / analyst label</text><text x="430" y="340" font-size="18" font-weight="700">REPORTED</text><text x="650" y="340" font-size="18">Third-party attribution</text>
-<line x1="30" y1="365" x2="970" y2="365" stroke="#ddd"/>
+<line x1="30" y1="365" x2="970" y2="365" stroke="#f6f4fa"/>
 <text x="35" y="405" font-size="18">Natural-person identity</text><text x="430" y="405" font-size="18" font-weight="700">UNRESOLVED</text><text x="650" y="405" font-size="18">Ledger does not name owner</text>
-<line x1="30" y1="430" x2="970" y2="430" stroke="#aaa"/>
+<line x1="30" y1="430" x2="970" y2="430" stroke="#625b70"/>
 <text x="35" y="475" font-size="15">Qualitative evidence tiers, not calibrated probabilities.</text>
 </svg>
 <figcaption><strong>Figure 2 — Link-confidence matrix.</strong> Confidence is highest for the existence of individual transfers and declines as the claim moves toward control, attribution and identity.</figcaption>
 <p class="source-note">Method: claim classification from the verified transaction set, Coinbase Unit 0x’s attributed interpretation, and explicit alternative explanations. These are qualitative evidence judgments, not statistical probabilities.</p>
-</figure>
+<details><summary>Data table</summary><div class="cr-table"><table><thead><tr><th scope="col">Claim layer</th><th scope="col">Confidence</th><th scope="col">Main limitation</th></tr></thead><tbody><tr><th scope="row">Specific transfer occurred</th><td>HIGH</td><td>Receipt / explorer completeness</td></tr><tr><th scope="row">Bounded path continuity</th><td>HIGH–MODERATE</td><td>Missing hops / pooled assets</td></tr><tr><th scope="row">Coordinated wallet cluster</th><td>MODERATE</td><td>Multiple-control alternatives</td></tr><tr><th scope="row">Explorer / analyst label</th><td>REPORTED</td><td>Third-party attribution</td></tr><tr><th scope="row">Natural-person identity</th><td>UNRESOLVED</td><td>Ledger does not name owner</td></tr></tbody></table></div></details><p class="cr-figure__source">Source: claim classification from the verified transaction set, Coinbase Unit 0x's attributed interpretation and alternative explanations · IMN analysis</p></figure>
 
 <div class="table-wrap"><table>
 <caption>Evidence hierarchy and the strongest defensible wording</caption>
