@@ -13,10 +13,10 @@
 | [WP-1](#wp-1-live-site-hygiene--trust-fixes) | Live Site Hygiene & Trust Fixes | [x] done, merged (#63, 6bc0b4b) | 24 / 24 | PASS 9/9 | imn/wp-1-hygiene | c28adef, 7fdbec7 | merged by owner 2026-12-13 |
 | [WP-2](#wp-2-unified-design-system--shared-stylesheet) | Unified Design System & Shared Stylesheet | [x] done, merged (#64, 8a1806d) | 16 / 16 | PASS 6, SKIP 1 (G11) | imn/wp-2-design-system | fe87bd9…3e7fc2d | needed |
 | [WP-3](#wp-3-standardized-data-visualization--chart-color-system) | Standardized Data Visualization & Chart Color System | [x] done, merged (#65, ebe84af) | 24 / 24 | PASS 8, SKIP 0 | imn/wp-3-charts | 451ce6d…6687dfe | approved 2026-12-13 |
-| [WP-4](#wp-4-editorial-scannability--general-audience-accessibility) | Editorial Scannability & General-Audience Accessibility | [~] 21/21; PR #66 awaiting merge | 21 / 21 | PASS 15, FAIL 0 | imn/wp-4-readability | 4930ad1… | needed (merge) |
-| [WP-5](#wp-5-site-ux-discovery--reader-navigation) | Site UX, Discovery & Reader Navigation | [ ] not started | 0 / 17 | — | — | — | — |
+| [WP-4](#wp-4-editorial-scannability--general-audience-accessibility) | Editorial Scannability & General-Audience Accessibility | [x] done, merged (#66, c648f9e) | 21 / 21 | PASS 15, FAIL 0 | imn/wp-4-readability | 4930ad1… | merged by owner 2026-12-13 |
+| [WP-5](#wp-5-site-ux-discovery--reader-navigation) | Site UX, Discovery & Reader Navigation | [~] 16/17; term list awaits owner | 16 / 17 | PASS 16, FAIL 0 | imn/wp-5-navigation | 6cf871c | needed |
 | [WP-6](#wp-6-automated-regression-suite--anti-gaming-verification-gate) | Automated Regression Suite & Anti-Gaming Verification Gate | [ ] not started | 0 / 24 | — | — | — | — |
-| **Total** | | | **103 / 144** | | | | |
+| **Total** | | | **119 / 144** | | | | |
 
 Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) · `[!]` blocked / needs owner. Update this table and the item checkboxes after **every** item.
 
@@ -31,6 +31,8 @@ Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) �
 - 2026-12-13 · Claude Code (Sonnet 5.5) · WP-4 · 20 done, WP4-16 partial · gate PASS 14, FAIL 1 (G14, pre-existing) · 4930ad1
 - 2026-12-13 · Owner · hold PR #66; add WP-3 G14 entries, replace dek-repeating takeaways, `updated` approved, WP4-16 approved as complete (definitions to WP-5 glossary)
 - 2026-12-13 · Claude Code (Sonnet 5.5) · WP-4 · 21/21, 64 takeaway bullets replaced · gate PASS 15, FAIL 0 · PR #66
+- 2026-12-13 · Owner · PR #66 merged; do not merge the WIP branch, re-apply the two f2fe604 home page copy edits in WP-5; proceed with WP-5, open a PR and pause before merge
+- 2026-12-13 · Claude Code (Sonnet 5.5) · WP-5 · 16/17, WP5-07 awaits term-list approval · gate PASS 16, FAIL 0 · 6cf871c
 
 ---
 
@@ -630,40 +632,40 @@ python3 tools/imn_quality_gate.py --mode enforce --checks G1-G8,G14 --out docs/d
 9. Update `TOPIC_INTROS` copy only with owner approval. Update home visual baselines only after reviewed diffs (D12).
 
 **Checklist** (17 items)
-- [ ] **WP5-01** Start-here shelf on homepage with the 7 standouts in the specified order\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-02** /start-here/ page built via render_static_page; in sitemap; tests added\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-03** Homepage order: featured → Start here → latest → topic hubs → archive\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-04** Cards show featured thumbnail with width/height + alt; JS-off links intact\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-05** Reading time and topic/type/date on cards\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-06** search.js behaviours preserved (ticker/title/dek/topic, combined filters, reset, URL params, empty state)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-07** Glossary page built; term list approved; definitions sourced from IMN explainers\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-08** Articles link first-use terms to glossary in migrated tiers\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-09** Header/footer on every page links Home, Archive, Start here, Methodology, About, Glossary, RSS\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-10** Disclosure line placed in footer + top of market-snapshot articles using existing wording\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-11** Related-note ranking unchanged (tests/test_related_links.py passes, no fixture change)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-12** Featured artwork kept for OG; chart-led OG only if D15 approved\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-13** Market Snapshot status board template documented; no external scripts or live feeds\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-14** No root-absolute links introduced; GitHub Pages project path still works\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-15** Home visual baselines updated only after reviewed diff (or not_run with reason)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-16** build + unittest pass; gate saved to evidence/gate-WP-5.txt\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP5-17** Master Progress Tracker updated; commit hash(es) recorded\
-  Evidence: _pending_ · Commit: _pending_
+- [x] **WP5-01** Start-here shelf on homepage with the 7 standouts in the specified order\
+  Evidence: Home shelf lists the 7 in order; tests/test_navigation.py · Commit: 6cf871c
+- [x] **WP5-02** /start-here/ page built via render_static_page; in sitemap; tests added\
+  Evidence: content/pages/start-here.html + STATIC_PAGES; in sitemap; 7 plus 2 honourable mentions; tests added · Commit: 6cf871c
+- [x] **WP5-03** Homepage order: featured → Start here → latest → topic hubs → archive\
+  Evidence: render_home order asserted in tests/test_navigation.py; topic links moved from the masthead into the hubs section · Commit: 6cf871c
+- [x] **WP5-04** Cards show featured thumbnail with width/height + alt; JS-off links intact\
+  Evidence: Archive, latest, start-here and hub cards use the catalog image with width, height, alt and lazy loading; no-JS load shows 96 entry links, 7 shelf links, 6 hub links · Commit: 6cf871c
+- [x] **WP5-05** Reading time and topic/type/date on cards\
+  Evidence: Reading time on every card with topic/type/date · Commit: 6cf871c
+- [x] **WP5-06** search.js behaviours preserved (ticker/title/dek/topic, combined filters, reset, URL params, empty state)\
+  Evidence: Chromium check: ticker, combined filters, reset, URL params and empty state behave; the only change is that start-here and hubs hide while filtering, like latest · Commit: 6cf871c
+- [~] **WP5-07** Glossary page built; term list approved; definitions sourced from IMN explainers\
+  Evidence: /glossary/ built with 7 terms; 4 copied from articles, perpetual, liquidation and basis newly written (evidence/glossary-sources.md). Term list and new wording await owner approval · Commit: 6cf871c
+- [x] **WP5-08** Articles link first-use terms to glossary in migrated tiers\
+  Evidence: First use linked in the six WP4-16 articles, as the owner scoped it (not all migrated articles); basis linked in the 2 that use the derivative sense · Commit: 6cf871c
+- [x] **WP5-09** Header/footer on every page links Home, Archive, Start here, Methodology, About, Glossary, RSS\
+  Evidence: site_links() on every header and footer; article footer sits inside #cr-related so it stays the last body child; G15 PASS · Commit: 6cf871c
+- [x] **WP5-10** Disclosure line placed in footer + top of market-snapshot articles using existing wording\
+  Evidence: "This publication is independent research, not investment advice." (existing article wording) in every footer and atop market-snapshot articles · Commit: 6cf871c
+- [x] **WP5-11** Related-note ranking unchanged (tests/test_related_links.py passes, no fixture change)\
+  Evidence: tests/test_related_links.py passes, unchanged; ranking code and metadata fixture unchanged · Commit: 6cf871c
+- [x] **WP5-12** Featured artwork kept for OG; chart-led OG only if D15 approved\
+  Evidence: No artwork or social metadata change; D15 not used · Commit: 6cf871c
+- [x] **WP5-13** Market Snapshot status board template documented; no external scripts or live feeds\
+  Evidence: docs/designs/imn-roadmap/status-board-template.md; static, no script or feed · Commit: 6cf871c
+- [x] **WP5-14** No root-absolute links introduced; GitHub Pages project path still works\
+  Evidence: G8 PASS (no root-absolute links); all new links are relative · Commit: 6cf871c
+- [x] **WP5-15** Home visual baselines updated only after reviewed diff (or not_run with reason)\
+  Evidence: not_run: pixel baselines need the pinned Linux fonts; layout reviewed with local Chromium screenshots at 390 and 1440, no horizontal overflow on home, start-here, glossary and one article · Commit: 6cf871c
+- [x] **WP5-16** build + unittest pass; gate saved to evidence/gate-WP-5.txt\
+  Evidence: Build ok, 148 tests OK, gate G1-G16 PASS 16 FAIL 0 (evidence/gate-WP-5.txt) · Commit: 6cf871c
+- [x] **WP5-17** Master Progress Tracker updated; commit hash(es) recorded\
+  Evidence: Tracker updated; commit 6cf871c · Commit: 6cf871c
 
 **Verification command / acceptance criteria.**
 ```bash
