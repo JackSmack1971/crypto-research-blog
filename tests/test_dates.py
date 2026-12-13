@@ -5,6 +5,18 @@ from unittest.mock import patch
 import build
 
 
+# Articles whose body sentences changed after publication, and when.
+REVISED = {
+    'minelius-bundles-are-not-ownership-proof': '2026-12-13',
+    'bitcoin-etf-flows-spot-etf-creation-and-redemption-mechanics': '2026-12-13',
+    'bitcoin-55130-who-bought-the-flush': '2026-12-13',
+    'tokenomics-fundamentals-circulating-versus-total-versus-max-supply': '2026-12-13',
+    'wallet-ownership-custodial-wallets-and-false-whale-claims': '2026-12-13',
+    'bitcoin-monday-76000-pressure-test': '2026-12-13',
+    'stablecoin-dry-powder-what-supply-measures': '2026-12-13',
+}
+
+
 class DateTest(unittest.TestCase):
     def test_dates_require_padding_and_a_calendar_date(self):
         for date in ('2026-9-5', '2026-09-5', '2026-9-05', '2026-02-29',
@@ -43,9 +55,13 @@ class UpdatedFieldTest(unittest.TestCase):
             return build.load_notes(), target['slug']
 
     def test_shipped_catalog_has_no_updated_values(self):
-        self.assertFalse([e for e in self.catalog() if e.get('updated')])
-        notes = build.load_notes()
-        self.assertTrue(all(n['updated'] == '' for n in notes))
+        # Policy (roadmap D20): `updated` marks a change to an article's own body
+        # sentences. Reader chrome, takeaway boxes, glosses, headings, chart
+        # titles, data tables and paragraph breaks do not count. Every shipped
+        # value is listed here so a date cannot be added or moved silently.
+        catalog = {e['slug']: e['updated'] for e in self.catalog() if e.get('updated')}
+        self.assertEqual(catalog, REVISED)
+        self.assertEqual({n['slug']: n['updated'] for n in build.load_notes() if n['updated']}, REVISED)
 
     def test_without_updated_modified_date_equals_publication_date(self):
         site = build.load_site()
@@ -69,7 +85,8 @@ class UpdatedFieldTest(unittest.TestCase):
         import re
         notes = build.load_notes()
         sitemap = build.render_sitemap(notes, build.load_site())
-        published = {n['date'] for n in notes}
+        # The only other dates allowed are the reviewed revisions listed above.
+        published = {n['date'] for n in notes} | set(REVISED.values())
         self.assertLessEqual(set(re.findall(r'<lastmod>([^<]+)</lastmod>', sitemap)), published)
 
     def test_invalid_or_earlier_updated_dates_fail_the_build(self):

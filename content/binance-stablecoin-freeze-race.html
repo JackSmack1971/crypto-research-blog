@@ -18,6 +18,14 @@
 <header class="article-header"><div class="eyebrow">On-chain investigation · Stablecoin controls</div><h1 itemprop="headline">The freeze came too late. But which delay actually mattered?</h1><p class="dek" itemprop="description">The Binance wallet takeover exposed two clocks in stablecoin enforcement: the long interval before anyone proposed a freeze, and the shorter but consequential interval while a proposed restriction awaited execution.</p><div class="meta"><time datetime="2026-11-07" itemprop="datePublished">November 7, 2026</time> <span aria-hidden="true">·</span> An examination of October 29 on-chain events <span aria-hidden="true">·</span> All times UTC</div></header>
 <figure class="hero"><img src="../assets/featured/binance-stablecoin-freeze-race.jpg" alt="Editorial artwork of a secured vault and frozen stablecoin symbols, contrasting the long pre-proposal delay with the shorter freeze-approval window" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>Illustration: the freeze window. Editorial artwork, not an on-chain data visualization.</figcaption></figure>
 <div class="prose" itemprop="articleBody">
+<aside class="cr-takeaways" data-cr-extractive aria-labelledby="cr-takeaways-title">
+<h2 id="cr-takeaways-title">Key takeaways</h2>
+<ul>
+<li>The Binance wallet takeover exposed two clocks in stablecoin enforcement: the long interval before anyone proposed a freeze, and the shorter but consequential interval while a proposed restriction awaited execution.</li>
+<li>A freeze can work exactly as its smart contract was designed and still arrive too late to matter.</li>
+<li>The Binance episode does not prove that stablecoin blacklists are ineffective.</li>
+</ul>
+</aside>
 <p class="lead">A freeze can work exactly as its smart contract was designed and still arrive too late to matter. That is the uncomfortable lesson of the October 29 Binance hot-wallet takeover.</p>
 <p>Tether, Circle and Ripple ultimately restricted substantial amounts of stolen stablecoins. Yet the attackers had already sent some balances through market makers, lending protocols and decentralized exchanges. The temptation is to call this a failure of slow, centralized governance. The transaction record tells a more precise story.</p>
 <p>What interests me is not simply how many minutes passed between the first suspicious transfer and the first blacklist. That number mixes distinct activities: discovering the compromise, identifying the correct chain and address, obtaining permission to act, and executing the restriction on-chain. To learn which delay mattered, we have to pull those activities apart—and ask what had already left the address before each step.</p>

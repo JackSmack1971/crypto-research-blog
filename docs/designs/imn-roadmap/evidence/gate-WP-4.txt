@@ -1,0 +1,58 @@
+IMN quality gate | mode=enforce | checks=G1-G14,G16 | HEAD=ebe84af
+G1  PASS build ok=True, unittest exit=0, ran 141
+G2  PASS 107 pages checked, 0 URLs crawled
+G3  PASS 215 files scanned
+G4  PASS 105 baseline URLs, 106 current
+G5  PASS changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py']
+G6  PASS takeaways on 97/97, approved=97
+G7  PASS byline 97/97, reading time 97/97
+G8  PASS 107 pages
+G9  PASS 11 distinct colours, 49 migrated articles
+G10 PASS 97 migrated; body fonts {'(none declared)': 96, 'var(--cr-serif)': 1}
+G11 PASS 0 paragraphs >=90 words in 0 articles; 97 migrated
+G12 PASS 117 baseline SVGs compared
+G13 PASS 100 migrated charts
+G14 FAIL 97 compared, 68 edited; 56 problem(s)
+      - strategy-metaplanet-mnav: differs at word 297: 'The same snapshot yields 0.67× against gross bitcoin' != 'Debt and preferred claims left $27.40B of $41.54B'
+      - xten-scarcity-custody-demand: differs at word 2151: 'Normalized price performance (Nov 30 = 100)CoinGecko matched' != 'XTEN gained while BTC and ETH lost over'
+      - initia-recovery-premium: differs at word 637: 'InitiaDEX monthly fees (USD; DefiLlama historical series) InitiaDEX' != 'Monthly fees fell 96.94% between May 2025 and'
+      - apecoin-billion-token-illusion: differs at word 1436: 'Value of 138M APE at hypothetical reference prices' != 'Replacement collateral value rises linearly with the APE'
+      - espresso-quantum-safe-bitcoin-unlock-risk: differs at word 1041: 'Calculated from the cliff allocations and Espresso’s cumulative' != 'The official monthly increase was larger than the'
+      - zetachain-migration-liquidity-shock: differs at word 560: 'Scroll horizontally to read the full graphic. Conceptual' != 'Each route to selling ZETA has its own'
+      - opcat-wbtc-hidden-liquidity-risk: differs at word 508: 'closing price, USD × 1,000,000. CoinGecko on-chain pool' != 'closes swung widely across the 55 sampled bars'
+      - pu55y-dormant-supply-two-second-exit: differs at word 1269: 'Who held P=U55Y at about 2:44 PM ET' != 'Hub-funded wallets held 74.6% of supply at about'
+      - does-hanukkah-move-crypto-markets: differs at word 376: 'Eight-day holiday-window changes by yearCoinGecko historical daily USD' != 'Holiday-window returns varied in sign from year to'
+      - bitcoin-at-the-50000-fault-line: differs at word 242: 'Eight completed weekly closesOKX BTC-USDT spot · USDT' != 'Completed weekly closes fell from 83,902.10 to 59,982.70'
+      - wlfi-collateral-problem: differs at word 1103: '92.6% of reported assets in two categories September' != 'WLFI and deferred tax assets made up 92.6%'
+      - fully-diluted-valuation-crypto: differs at word 704: 'Illustrative supply breakdown, not observed market data. The' != 'At $0.50 per token, market cap is $50'
+      - bitcoin-exhaustion-test: differs at word 861: 'Visible CME leveraged-fund positioning Red: gross shorts ·' != 'Gross shorts fell 24.2% while net shorts fell'
+      - bitcoin-leverage-without-conviction: differs at word 856: 'OKX long-account concentration increased OKX daily contract account-ratio' != 'The long-to-short account ratio rose from 2.50 to'
+      - bitcoin-bottom-evidence: differs at word 1604: 'Schematic reconstruction of the post’s endpoints and proposed' != 'Hypothetical S&P 500 path; endpoints only, not a'
+      - crypto-recovery-without-participation: differs at word 990: 'Weekly turnover changes, DefiLlama dashboard dated November 24;' != 'DEX volume fell 5.69% while perpetual volume rose'
+      - crypto-rebound-without-conviction: differs at word 510: 'Seven-day returns: selected major assets Observed seven-day USD' != 'Seven of the nine selected assets fell over'
+      - minelius-bundles-are-not-ownership-proof: differs at word 514: 'Figure 1 · Buys and sells, not buyers' != 'Observed transaction counts showed more buys than sells'
+      - wallet-ownership-custodial-wallets-and-false-whale-claims: differs at word 467: 'Figure 1 · One address, different kinds of' != 'Key control and asset claims can be recorded'
+      - on-chain-forensics-tracing-funds-across-wallet-clusters: differs at word 624: 'Figure 1 — Verified event timeline. The chain' != 'The transfers show a sequence, which alone does'
+      - bitcoin-etf-flows-spot-etf-creation-and-redemption-mechanics: differs at word 198: 'Figure 1. Selected IBIT quarters (not a continuous' != 'IBIT net assets changed by more than share'
+      - token-unlocks-cliff-vesting-versus-linear-vesting: differs at word 433: 'Figure 1. The insider schedule has a large' != 'The insider schedule rose in one large cliff'
+      - tokenomics-fundamentals-circulating-versus-total-versus-max-supply: differs at word 377: 'Figure 1. The original one-billion-UNI allocation. Historical categories' != 'The community treasury received the largest share of'
+      - crypto-liquidity-basics-liquidity-versus-daily-volume: differs at word 507: 'Figure 1. Observed notional of the first 60' != 'The first 60 levels showed unequal bid and'
+      - dacity-the-contract-was-not-the-whole-risk: differs at word 489: 'What the November 19 numbers actually measure Same' != 'Market capitalization of $4.13m was far larger than'
+      - monday-market-selloff-crypto-liquidity-test: differs at word 707: 'Source: historical daily S&P 500 closing-price series through' != 'The chart shows S&P 500 closes from November'
+      - bitcoin-bottom-when-selling-stops-working: differs at word 912: 'Realized price (USD) Assumed MVRV: 1.00 2015 ·' != 'Hypothetical price rises in a straight line with'
+      - bitcoin-bearish-trap: differs at word 292: 'Figure 1. OKX BTC/USDT spot reference prices, sampled' != 'The same-venue BTC reference fell about 8.4% between'
+      - crypto-edge-evidence-gap: differs at word 592: 'perpetuals; hourly-aggregated endpoints, roughly Nov. 15–16, 2026. Percent' != 'perpetuals, percent change over about a day; not'
+      - crypto-market-fear-beneath-the-surface: differs at word 398: 'Direction of returns within a filtered CoinPaprika top-100' != 'Declining assets outnumbered rising ones over all three'
+      - bitcoin-bottom-liquidation-reversal: differs at word 383: 'Seven completed U.S. sessions of reported net spot-Bitcoin' != 'Spot Bitcoin ETFs showed net outflows in seven'
+      - inj-bridge-concentration-accounting: differs at word 388: 'Where the Ethereum ERC-20 supply sat Exact balance:' != 'Peggy escrow held 94.9732% of the Ethereum INJ'
+      - bitcoin-cycle-institutional-stress: differs at word 320: 'Days from halving to subsequent major cycle high' != 'The 2024 cycle high came 534 days after'
+      - bitcoin-selling-chain-etfs-basis-treasuries: differs at word 357: 'Two different 30-session regimes USD millions, 60 published' != 'Spot Bitcoin ETF flows moved from net accumulation'
+      - circle-arc-revenue-valuation-investigation: differs at word 306: 'Two views of the same quarter USD millions;' != 'Without ARC presale revenue, third-quarter revenue fell from'
+      - allora-unlock-accounting-versus-selling: differs at word 692: 'OKX ALLO-USDT spot: displayed resting liquidity by distance' != 'Displayed ask liquidity exceeded bids at all four'
+      - avalanche-nyse-rally-token-economics: differs at word 736: 'Open interest rose with the rally Hyperliquid AVAX' != 'AVAX perpetual open interest increased sharply after 12:25'
+      - bitcoin-monday-76000-pressure-test: differs at word 435: 'A fragile recovery zone Levels are historical references' != 'The current point near 75,990 sat below the'
+      - when-risk-off-is-not-a-crisis: differs at word 294: 'Not all risk sold off together Selected historical' != 'Energy and technology fell while financials rose Selected'
+      - monad-november-unlock-liquidity-test: differs at word 650: 'Calendar-based allocation, not a visualization of exchange selling.' != 'The team share was the largest part of'
+      ... 16 more
+G16 PASS 226 files compared
+TOTAL PASS=14 FAIL=1 SKIP=0
