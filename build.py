@@ -1282,12 +1282,13 @@ def render_404(site: dict) -> str:
     )
 
 
+def feed_stamp(day: str) -> str:
+    return format_datetime(datetime.strptime(day, "%Y-%m-%d").replace(tzinfo=timezone.utc, hour=18))
+
+
 def render_feed(notes: list[dict], site: dict) -> str:
     items = []
     for note in notes:
-        published = datetime.strptime(note["date"], "%Y-%m-%d").replace(
-            tzinfo=timezone.utc, hour=18
-        )
         link = f"{site['url']}/{note['slug']}/"
         guid = f"{site['rss_guid_origin']}/{note['slug']}/"
         items.append(
@@ -1297,14 +1298,15 @@ def render_feed(notes: list[dict], site: dict) -> str:
                     f"      <title>{xml_escape(note['title'])}</title>",
                     f"      <link>{xml_escape(link)}</link>",
                     f'      <guid isPermaLink="false">{xml_escape(guid)}</guid>',
-                    f"      <pubDate>{format_datetime(published)}</pubDate>",
+                    f"      <pubDate>{feed_stamp(note["date"])}</pubDate>",
                     f"      <description><![CDATA[{note['dek'].replace(']]>', ']]]]><![CDATA[>')}]]></description>",
                     "    </item>",
                 ]
             )
         )
     self_link = f"{site['url']}/feed.xml"
-    last_build = format_datetime(datetime.now(timezone.utc))
+    # Derived from the catalog so that rebuilding unchanged sources gives identical bytes.
+    last_build = feed_stamp(max(note["updated"] or note["date"] for note in notes))
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
