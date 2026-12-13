@@ -484,6 +484,87 @@ AUTHOR_TITLE = "Lead Quant Researcher"
 BYLINE = f"By {AUTHOR_NAME}, {AUTHOR_TITLE}"
 
 
+# Every page links these, in this order, from its header and footer.
+SITE_LINKS = (
+    ("", "Home"),
+    ("#notes", "Archive"),
+    ("start-here/", "Start here"),
+    ("methodology/", "Methodology"),
+    ("about/", "About"),
+    ("glossary/", "Glossary"),
+    ("feed.xml", "RSS"),
+)
+DISCLOSURE = "This publication is independent research, not investment advice."
+
+
+def site_link(base: str, path: str) -> str:
+    return (base + path) or "./"
+
+
+def site_links(base: str, skip: tuple[str, ...] = ()) -> str:
+    return "".join(
+        f'<a href="{escape(site_link(base, path), quote=True)}">{label}</a>'
+        for path, label in SITE_LINKS
+        if label not in skip
+    )
+
+
+def site_footer(site: dict, base: str, extra: str = "") -> str:
+    return f"""<footer>
+    <div class="wrap colophon">
+      <div class="footer-identity"><span class="footer-mark">IMN</span><p>{escape(site["title"])}<br><span>{DISCLOSURE}</span></p></div>
+      <div>{site_links(base)}{extra}</div>
+    </div>
+  </footer>"""
+
+
+# Start-here reading order: (slug, who the note is best for).
+START_HERE = (
+    ("crypto-liquidity-basics-liquidity-versus-daily-volume", "Anyone who trusts 24h volume"),
+    ("tokenomics-fundamentals-circulating-versus-total-versus-max-supply", "First tokenomics lesson"),
+    ("fully-diluted-valuation-crypto", "New token buyers"),
+    ("wallet-ownership-custodial-wallets-and-false-whale-claims", "Whale-alert followers"),
+    ("bitcoin-etf-flows-spot-etf-creation-and-redemption-mechanics", "ETF headline readers"),
+    ("on-chain-forensics-tracing-funds-across-wallet-clusters", "Hack and scam news readers"),
+    ("binance-four-hour-wallet-takeover", "Narrative readers"),
+)
+ALSO_WORTH_READING = (
+    "gamestop-bitcoin-exit-loss-claims",
+    "token-unlocks-cliff-vesting-versus-linear-vesting",
+)
+
+
+def card_image(note: dict, base: str = "") -> str:
+    image = note["image"]
+    if not image:
+        return ""
+    return (
+        f'<img class="card-thumb" src="{escape(base + image["path"], quote=True)}" '
+        f'alt="{escape(image["alt"], quote=True)}" width="{image["width"]}" '
+        f'height="{image["height"]}" loading="lazy" decoding="async">'
+    )
+
+
+def card_reading_time(note: dict) -> str:
+    return f'<span class="card-reading">{reading_minutes(note["html"])} min read</span>'
+
+
+def start_here_cards(notes: list[dict], base: str = "") -> str:
+    by_slug = {note["slug"]: note for note in notes}
+    cards = []
+    for slug, best_for in START_HERE:
+        note = by_slug.get(slug)
+        if not note:
+            continue
+        cards.append(f"""<li class="shelf-card"><a href="{escape(base + slug, quote=True)}/">
+          {card_image(note, base)}
+          <p class="shelf-best">Best for: {escape(best_for)}</p>
+          <h3>{escape(note["title"])}</h3>
+          <p class="entry-meta"><span>{escape(note["topic_label"])}</span><span>{escape(note["research_type_label"])}</span><time datetime="{note["date"]}">{pretty_date(note["date"])}</time>{card_reading_time(note)}</p>
+        </a></li>""")
+    return f'<ol class="shelf">{"".join(cards)}</ol>' if cards else ""
+
+
 def publisher(site: dict) -> dict:
     return {
         "@type": "Organization",
@@ -704,6 +785,11 @@ def article_bar(site: dict, note: dict, outline: list[tuple[str, str]]) -> str:
         "" if BYLINE in visible_text(body_inner(note["html"]))
         else f'<span class="cr-byline">{escape(BYLINE)}</span>'
     )
+    disclosure = (
+        f'<span class="cr-disclosure">{DISCLOSURE}</span>'
+        if note["research_type"] == "market-snapshot"
+        else ""
+    )
     return (
         '<nav id="cr-sitebar" aria-label="Site">'
         '<div class="cr-sitebar-inner">'
@@ -717,7 +803,8 @@ def article_bar(site: dict, note: dict, outline: list[tuple[str, str]]) -> str:
         f'{as_of_line}'
         f'{reading_line}'
         f'{byline}'
-        '<span class="cr-identity"><a href="../about/">About</a><a href="../methodology/">Methodology</a></span>'
+        f'<span class="cr-identity">{site_links("../", skip=("Home", "Archive"))}</span>'
+        f'{disclosure}'
         f'{guide}</div></nav>'
     )
 
@@ -904,6 +991,14 @@ def normalize_robots_meta(html: str, slug: str) -> str:
     return head + ROBOTS_META + rest
 
 
+def add_article_footer(related: str) -> str:
+    footer = (
+        f'<div class="cr-sitefooter"><p>{DISCLOSURE}</p>'
+        f'<p class="cr-footer-links">{site_links("../")}</p></div></nav>'
+    )
+    return related.removesuffix("</nav>") + footer
+
+
 def render_article(
     note: dict, site: dict, notes: list[dict] | None = None
 ) -> str:
@@ -948,7 +1043,7 @@ def render_article(
     html = html[:body_match.start()] + opening + html[body_match.end():]
     body_match = re.search(r"<body\b[^>]*>", html, flags=re.I)
     bar = article_bar(site, note, outline)
-    related = render_related_notes(note, notes)
+    related = add_article_footer(render_related_notes(note, notes))
     body_end = re.search(r"</body>", html, flags=re.I)
     if not body_end:
         die(f"{note['slug']} is missing </body>")
@@ -1024,8 +1119,9 @@ def render_home(notes: list[dict], site: dict) -> str:
         entries.append(
             f"""<article class="entry" data-slug="{escape(note["slug"], quote=True)}" data-topic="{escape(note["topic"], quote=True)}" data-research-type="{escape(note["research_type"], quote=True)}" data-assets="{escape(' '.join(note["assets"]), quote=True)}">
       <a class="entry-link" href="{escape(note["slug"], quote=True)}/">
+        {card_image(note)}
         <div class="entry-copy">
-          <p class="entry-meta"><span>{escape(note["topic_label"])}</span><time datetime="{escape(note["date"], quote=True)}">{escape(pretty_date(note["date"]))}</time></p>
+          <p class="entry-meta"><span>{escape(note["topic_label"])}</span><time datetime="{escape(note["date"], quote=True)}">{escape(pretty_date(note["date"]))}</time>{card_reading_time(note)}</p>
         <h3>{escape(note["title"])}</h3>
         <p class="dek">{escape(note["dek"])}</p>
         <p class="asset-tags">{tags}<span class="entry-type">{escape(note["research_type_label"])}</span></p>
@@ -1042,11 +1138,17 @@ def render_home(notes: list[dict], site: dict) -> str:
         else '<span class="feature-art-fallback" aria-hidden="true">IMN</span>'
     )
     topics = "".join(f'<option value="{key}">{escape(value)}</option>' for key, value in TOPICS.items())
-    topic_links = "".join(
-        f'<a href="topics/{key}/">{escape(value)}</a>'
+    topic_hubs = "".join(
+        f'<li><h3><a href="topics/{key}/">{escape(value)}</a></h3><p>{escape(TOPIC_INTROS[key])}</p>'
+        f'<p class="count">{len(topic_notes(key, notes))} notes</p></li>'
         for key, value in TOPICS.items()
         if topic_notes(key, notes)
     )
+    shelf = start_here_cards(notes)
+    shelf_section = f"""<section class="start-here wrap" id="start-here" aria-labelledby="start-title" data-latest-section>
+      <div class="section-heading"><div><p class="section-label">New here</p><h2 id="start-title">Start here</h2></div><a href="start-here/">The full reading order <span class="cr-arrow" aria-hidden="true"></span></a></div>
+      {shelf}
+    </section>""" if shelf else ""
     types = "".join(f'<option value="{key}">{escape(value)}</option>' for key, value in RESEARCH_TYPES.items())
     posts = [
         {
@@ -1078,7 +1180,8 @@ def render_home(notes: list[dict], site: dict) -> str:
     latest_entries = []
     for index, note in enumerate(notes[:3], 1):
         latest_entries.append(f"""<article class="latest-entry" data-latest-slug="{escape(note['slug'], quote=True)}">
-          <p class="entry-meta"><span class="latest-number" aria-hidden="true">0{index}</span><time datetime="{note['date']}">{pretty_date(note['date'])}</time></p>
+          {card_image(note)}
+          <p class="entry-meta"><span class="latest-number" aria-hidden="true">0{index}</span><span>{escape(note['topic_label'])}</span><time datetime="{note['date']}">{pretty_date(note['date'])}</time>{card_reading_time(note)}</p>
           <h3><a href="{escape(note['slug'], quote=True)}/">{escape(note['title'])}</a></h3>
           <p class="dek">{escape(note['dek'])}</p>
           <p class="section-label">{escape(note['research_type_label'])}</p>
@@ -1087,13 +1190,12 @@ def render_home(notes: list[dict], site: dict) -> str:
     <div class="wrap">
       <div class="topline">
         <a class="publication-mark" href="./">IMN <span>Independent research journal</span></a>
-        <nav class="tools" aria-label="Publication links"><a href="./#latest">Latest</a><a href="#notes">Archive</a><a href="#methodology">Methodology</a><a href="about/">About</a></nav>
+        <nav class="tools" aria-label="Publication links">{site_links("")}</nav>
       </div>
       <p class="kicker">{escape(site["tagline"] or "Independent digital-asset intelligence")}</p>
       <h1>{escape(site["title"])}</h1>
       <p class="lede">{escape(site["description"])}</p>
       <div class="mast-actions"><a class="primary-link" href="#notes">Explore investigations <span class="cr-arrow" aria-hidden="true"></span></a><a href="#methodology">Our research approach <span class="cr-arrow" aria-hidden="true"></span></a></div>
-      <nav class="topic-nav" aria-label="Browse by topic">{topic_links}</nav>
     </div>
   </header>
   <main id="main-content" tabindex="-1">
@@ -1101,18 +1203,23 @@ def render_home(notes: list[dict], site: dict) -> str:
     <section class="feature wrap" aria-labelledby="feature-title" data-featured-search data-slug="{escape(featured["slug"], quote=True)}" data-topic="{escape(featured["topic"], quote=True)}" data-research-type="{escape(featured["research_type"], quote=True)}" data-assets="{escape(' '.join(featured["assets"]), quote=True)}">
       <a class="feature-art" href="{escape(featured["slug"], quote=True)}/" aria-label="Read featured investigation: {escape(featured["title"], quote=True)}">{feature_art}</a>
       <div class="feature-copy">
-        <p class="section-label">Featured investigation <span aria-hidden="true">/</span> {escape(featured["topic_label"])}</p>
+        <p class="section-label">Editor's pick <span aria-hidden="true">/</span> {escape(featured["topic_label"])}</p>
         <h2 id="feature-title"><a href="{escape(featured["slug"], quote=True)}/">{escape(featured["title"])}</a></h2>
         <p class="dek">{escape(featured["dek"])}</p>
-        <p class="entry-meta"><time datetime="{escape(featured["date"], quote=True)}">{escape(pretty_date(featured["date"]))}</time><span>{escape(featured["research_type_label"])}</span></p>
+        <p class="entry-meta"><time datetime="{escape(featured["date"], quote=True)}">{escape(pretty_date(featured["date"]))}</time><span>{escape(featured["research_type_label"])}</span>{card_reading_time(featured)}</p>
       </div>
     </section>
+    {shelf_section}
     <section class="latest wrap" id="latest" aria-labelledby="latest-title" data-latest-section>
       <div class="section-heading"><div><p class="section-label">The current edition</p><h2 id="latest-title">Latest research</h2></div><a href="#notes">View the full archive <span class="cr-arrow" aria-hidden="true"></span></a></div>
       <div class="latest-grid">{"".join(latest_entries)}</div>
     </section>
+    <section class="hubs wrap" id="topics" aria-labelledby="hubs-title" data-latest-section>
+      <div class="section-heading"><div><p class="section-label">Browse by topic</p><h2 id="hubs-title">Topic hubs</h2></div></div>
+      <ul class="hub-grid">{topic_hubs}</ul>
+    </section>
     <section class="archive wrap" id="notes" aria-labelledby="archive-title">
-      <div class="archive-heading"><div><p class="section-label">Browse the archive</p><h2 id="archive-title">The research archive</h2></div><p class="count" data-result-count>{label}</p></div>
+      <div class="archive-heading"><div><p class="section-label">Browse the archive</p><h2 id="archive-title">The research archive</h2><p class="archive-guidance">Newest first. Search titles, tickers, and topics, or combine the filters below.</p></div><p class="count" data-result-count>{label}</p></div>
       <form class="filters" role="search" aria-label="Search research" data-search-form>
         <label class="search-field"><span class="sr-only">Search by topic, asset ticker, or title</span><input type="search" name="q" placeholder="Search topics, tickers, or titles" autocomplete="off"></label>
         <label><span class="sr-only">Filter by topic</span><select name="topic"><option value="">All topics</option>{topics}</select></label>
@@ -1134,12 +1241,7 @@ def render_home(notes: list[dict], site: dict) -> str:
       </div>
     </section>
   </main>
-  <footer>
-    <div class="wrap colophon">
-      <div class="footer-identity"><span class="footer-mark">IMN</span><p>{escape(site["title"])}<br><span>Independent digital-asset research. Read the evidence.</span></p></div>
-      <div><a href="#notes">Research archive</a><a href="#methodology">Methodology</a><a href="methodology/">Full methodology</a><a href="about/">About</a><a href="feed.xml">Subscribe via RSS</a><a href="#main-content">Back to top</a></div>
-    </div>
-  </footer>"""
+  {site_footer(site, "", '<a href="#main-content">Back to top</a>')}"""
     home = page_shell(
         site,
         document_title=site["home_title"],
@@ -1180,8 +1282,9 @@ def render_topic_hub(topic: str, notes: list[dict], site: dict) -> str:
     entries = "\n".join(
         f"""<article class="entry">
       <a class="entry-link" href="../../{escape(n["slug"], quote=True)}/">
+        {card_image(n, "../../")}
         <div class="entry-copy">
-          <p class="entry-meta"><span>{escape(n["research_type_label"])}</span><time datetime="{escape(n["date"], quote=True)}">{escape(pretty_date(n["date"]))}</time></p>
+          <p class="entry-meta"><span>{escape(n["research_type_label"])}</span><time datetime="{escape(n["date"], quote=True)}">{escape(pretty_date(n["date"]))}</time>{card_reading_time(n)}</p>
           <h3>{escape(n["title"])}</h3>
           <p class="dek">{escape(n["dek"])}</p>
         </div>
@@ -1198,7 +1301,7 @@ def render_topic_hub(topic: str, notes: list[dict], site: dict) -> str:
     <div class="wrap">
       <div class="topline">
         <a class="publication-mark" href="../../">IMN <span>Independent research journal</span></a>
-        <nav class="tools" aria-label="Publication links"><a href="../../">Home</a><a href="../../#notes">Archive</a><a href="../../about/">About</a><a href="../../methodology/">Methodology</a></nav>
+        <nav class="tools" aria-label="Publication links">{site_links("../../")}</nav>
       </div>
       <nav aria-label="Breadcrumb"><a href="../../">Home</a> / {escape(label)}</nav>
       <h1>{escape(label)}</h1>
@@ -1214,7 +1317,8 @@ def render_topic_hub(topic: str, notes: list[dict], site: dict) -> str:
       </div>
       <nav class="topic-nav" aria-label="Other topics">{others}</nav>
     </section>
-  </main>"""
+  </main>
+  {site_footer(site, "../../")}"""
     data = {
         "@context": "https://schema.org",
         "@graph": [
@@ -1269,22 +1373,42 @@ STATIC_PAGES = {
         "lede": "What this publication covers and how it works.",
         "schema_type": "AboutPage",
     },
+    "start-here": {
+        "title": "Start here",
+        "description": "A reading order for new readers of Independent Market Notes: seven explainers on liquidity, token supply, wallets, ETF flows and on-chain tracing.",
+        "lede": "Seven explainers, in the order to read them.",
+    },
+    "glossary": {
+        "title": "Glossary",
+        "description": "Plain definitions of the derivatives and on-chain terms used in Independent Market Notes.",
+        "lede": "The derivatives and on-chain terms these notes use.",
+    },
 }
 
 
-def render_static_page(slug: str, site: dict) -> str:
+def render_static_page(slug: str, site: dict, notes: list[dict] | None = None) -> str:
     """Render a standalone site page from content/pages/<slug>.html (inner main content)."""
     page = STATIC_PAGES[slug]
     source = CONTENT / "pages" / f"{slug}.html"
     if not source.is_file():
         die(f"missing page source: {source.relative_to(ROOT)}")
     body = source.read_text(encoding="utf-8")
+    if "<!-- cr-start-here -->" in body:
+        notes = notes if notes is not None else load_notes()
+        by_slug = {note["slug"]: note for note in notes}
+        also = "".join(
+            f'<li><a href="../{slug}/">{escape(by_slug[slug]["title"])}</a></li>'
+            for slug in ALSO_WORTH_READING
+            if slug in by_slug
+        )
+        body = body.replace("<!-- cr-start-here -->", start_here_cards(notes, "../"))
+        body = body.replace("<!-- cr-also-worth-reading -->", f"<ul>{also}</ul>")
     canonical = f"{site['url']}/{slug}/"
     main = f"""<header class="mast">
     <div class="wrap">
       <div class="topline">
         <a class="publication-mark" href="../">IMN <span>Independent research journal</span></a>
-        <nav class="tools" aria-label="Publication links"><a href="../">Home</a><a href="../#notes">Archive</a><a href="../about/">About</a><a href="../methodology/">Methodology</a></nav>
+        <nav class="tools" aria-label="Publication links">{site_links("../")}</nav>
       </div>
       <nav aria-label="Breadcrumb"><a href="../">Home</a> / {escape(page["title"])}</nav>
       <h1>{escape(page["title"])}</h1>
@@ -1293,7 +1417,8 @@ def render_static_page(slug: str, site: dict) -> str:
   </header>
   <main id="main-content" tabindex="-1">
     {body}
-  </main>"""
+  </main>
+  {site_footer(site, "../")}"""
     data = {
         "@context": "https://schema.org",
         "@graph": [
@@ -1326,13 +1451,18 @@ def render_static_page(slug: str, site: dict) -> str:
 
 
 def render_404(site: dict) -> str:
-    main = f"""<main id="main-content" class="wrap missing" tabindex="-1">
+    base = site["url"] + "/"
+    main = f"""<header class="mast"><div class="wrap"><div class="topline">
+      <a class="publication-mark" href="{escape(base, quote=True)}">IMN <span>Independent research journal</span></a>
+      <nav class="tools" aria-label="Publication links">{site_links(base)}</nav>
+    </div></div></header>
+  <main id="main-content" class="wrap missing" tabindex="-1">
     <p class="kicker">Missing page</p>
     <h1>That page is not on this site.</h1>
     <p class="lede">The research notes are collected on the home page.</p>
     <p><a class="back" href="{escape(site["url"] + "/", quote=True)}">Back to {escape(site["title"])}</a></p>
-    <p><a href="{escape(site["url"] + "/about/", quote=True)}">About</a> · <a href="{escape(site["url"] + "/methodology/", quote=True)}">Methodology</a></p>
-  </main>"""
+  </main>
+  {site_footer(site, base)}"""
     return page_shell(
         site,
         document_title=f"Page not found · {site['title']}",
@@ -1543,6 +1673,7 @@ def verify(notes: list[dict]) -> None:
         related_parser.close()
         expected_hrefs = [f"../{item['slug']}/" for item in rank_related_notes(note, notes)["notes"]]
         expected_hrefs.append("../")
+        expected_hrefs.extend(site_link("../", path) for path, _ in SITE_LINKS)
         if related_parser.hrefs != expected_hrefs:
             die(f"{note['slug']} related notes links do not match the catalog ranking")
         for href in related_parser.hrefs:
@@ -1605,7 +1736,7 @@ def main() -> None:
     for page_slug in STATIC_PAGES:
         page_out = DIST / page_slug / "index.html"
         page_out.parent.mkdir(parents=True, exist_ok=True)
-        page_out.write_text(render_static_page(page_slug, site), encoding="utf-8")
+        page_out.write_text(render_static_page(page_slug, site, notes), encoding="utf-8")
     (DIST / "index.html").write_text(render_home(notes, site), encoding="utf-8")
     (DIST / "404.html").write_text(render_404(site), encoding="utf-8")
     (DIST / "feed.xml").write_text(render_feed(notes, site), encoding="utf-8")

@@ -3,7 +3,7 @@
   const grid = document.querySelector("[data-archive-grid]");
   const featured = document.querySelector("[data-featured-search]");
   const featureSlot = document.querySelector("[data-feature-slot]");
-  const latest = document.querySelector("[data-latest-section]");
+  const browse = document.querySelectorAll("[data-latest-section]");
   if (!(form instanceof HTMLFormElement) || !(grid instanceof HTMLElement)) return;
 
   const cards = [...grid.querySelectorAll(".entry")];
@@ -71,7 +71,7 @@
     const selectedTopic = topic.value;
     const selectedType = researchType.value;
     const filtering = query.length > 0 || Boolean(selectedTopic) || Boolean(selectedType);
-    if (latest instanceof HTMLElement) latest.hidden = filtering;
+    for (const section of browse) section.hidden = filtering;
     const matches = records
       .map((record) => ({ record, rank: score(record, query) }))
       .filter(({ record, rank }) => rank >= 0 && (!selectedTopic || record.topic === selectedTopic) && (!selectedType || record.researchType === selectedType))

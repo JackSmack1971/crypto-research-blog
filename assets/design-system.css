@@ -110,7 +110,7 @@
 /* Essays style bare time elements with their own muted ink; keep the bar legible on its dark ground. */
 #cr-sitebar .cr-context > time { color: inherit; }
 #cr-sitebar .cr-outline { flex-basis: 100%; padding-top: 4px; }
-#cr-sitebar .cr-identity { display: inline-flex; gap: 16px; }
+#cr-sitebar .cr-identity { display: inline-flex; flex-wrap: wrap; gap: 0 16px; }
 #cr-sitebar .cr-identity a { display: inline-block; padding: 12px 0; font-weight: 400; }
 #cr-sitebar summary { cursor: pointer; width: fit-content; padding: 12px 0; min-height: 44px; color: var(--cr-bar-text); }
 #cr-sitebar ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; margin: 0; padding: 0 0 12px 20px; }
@@ -390,3 +390,40 @@ body.cr-article .cr-jumpnav li { margin-block-end: var(--cr-s1); }
 body.cr-article .cr-secondary { margin-block: var(--cr-s3); }
 body.cr-article .cr-secondary > summary { cursor: pointer; font-family: var(--cr-sans); font-size: var(--cr-small); }
 body.cr-article .cr-gloss { font-size: 0.92em; }
+
+/* WP-5: start-here shelf, topic hubs, card thumbnails and site-wide footer links. */
+#cr-sitebar .cr-disclosure { flex-basis: 100%; }
+#cr-related .cr-sitefooter { width: min(var(--cr-container), calc(100% - 48px)); margin-inline: auto; padding: 20px 0 32px; border-top: 1px solid var(--cr-line); font: 400 13px/1.6 var(--cr-sans); }
+#cr-related .cr-sitefooter p { margin: 0; color: var(--cr-muted); }
+#cr-related .cr-sitefooter .cr-footer-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
+body.cr-home .tools { flex-wrap: wrap; }
+body.cr-home .archive-guidance { max-width: 42rem; margin: 9px 0 0; color: #c9bbdc; font: 400 0.9rem/1.45 var(--cr-sans); }
+body.cr-home :is(.start-here,.hubs) { padding-top: var(--cr-space); scroll-margin-top: 24px; }
+body.cr-home .card-thumb { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 10px; }
+body.cr-home .latest-entry .card-thumb { margin-bottom: 16px; }
+body.cr-home .latest-entry .latest-number { flex-basis: 100%; }
+body.cr-home .entry-link:has(> .card-thumb) { display: grid; grid-template-columns: 180px minmax(0,1fr); align-items: start; gap: 24px; }
+body.cr-home .shelf, body.cr-home .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+body.cr-home :is(.shelf-card, .hub-grid > li) { min-width: 0; border: 1px solid #59466f; border-radius: 16px; background: #2a2139; }
+body.cr-home .shelf-card a { display: block; height: 100%; padding: 16px; border-radius: 16px; text-decoration: none; }
+body.cr-home .shelf-card h3 { margin: 8px 0 12px; font-size: 21px; line-height: 1.25; letter-spacing: -.02em; }
+body.cr-home .shelf-best { margin: 12px 0 0; color: #8de4f4; font: 500 12px/1.5 var(--cr-sans); }
+body.cr-home .hub-grid > li { padding: 20px; }
+body.cr-home .hub-grid h3 { margin: 0 0 8px; font-size: 22px; }
+body.cr-home .hub-grid p { margin: 0 0 8px; color: #d0c5df; font: 400 14px/1.6 var(--cr-sans); }
+body.cr-home .prose-page { padding-block: 32px 56px; }
+body.cr-home .prose-page .shelf { margin-block: 24px; }
+
+@media (max-width: 639px) {
+  #cr-related .cr-sitefooter { width: calc(100% - 32px); }
+  body.cr-home .tools { gap: 0 18px; }
+  body.cr-home .entry-link:has(> .card-thumb) { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  /* Start-here cards become compact rows so Latest is not pushed far down on phones. */
+  body.cr-home .start-here .shelf { gap: 8px; }
+  body.cr-home .start-here .shelf-card a { padding: 12px; }
+  body.cr-home .start-here .shelf-card a:has(> .card-thumb) { display: grid; grid-template-columns: 72px minmax(0,1fr); grid-template-rows: auto auto 1fr; column-gap: 12px; }
+  body.cr-home .start-here .card-thumb { grid-row: 1 / span 3; border-radius: 6px; }
+  body.cr-home .start-here .shelf-best { margin: 0; font-size: 11px; }
+  body.cr-home .start-here .shelf-card h3 { margin: 2px 0 4px; font-size: 17px; }
+  body.cr-home .start-here .shelf-card .entry-meta { margin: 0; gap: 0 10px; line-height: 1.6; }
+}
