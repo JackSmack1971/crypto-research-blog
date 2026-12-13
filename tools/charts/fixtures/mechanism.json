@@ -1,0 +1,16 @@
+{
+  "id": "example-mechanism",
+  "subtitle": "Synthetic example values, arbitrary units",
+  "description": "Synthetic fixture used to test the template.",
+  "source": "synthetic test fixture (not market data)",
+  "title": "Input A leads to Output C in the example",
+  "nodes": [
+    "Input A",
+    "Step B",
+    "Output C"
+  ],
+  "links": [
+    "feeds",
+    "yields"
+  ]
+}

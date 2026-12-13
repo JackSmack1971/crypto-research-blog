@@ -1,0 +1,27 @@
+{
+  "id": "example-heatmap",
+  "subtitle": "Synthetic example values, arbitrary units",
+  "description": "Synthetic fixture used to test the template.",
+  "source": "synthetic test fixture (not market data)",
+  "title": "Indicator B is stronger than Indicator A",
+  "columns": [
+    "P1",
+    "P2"
+  ],
+  "rows": [
+    {
+      "label": "Indicator A",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Indicator B",
+      "levels": [
+        4,
+        5
+      ]
+    }
+  ]
+}

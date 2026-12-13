@@ -204,6 +204,7 @@ body.cr-article .cr-figure :is(svg, img) { display: block; max-width: 100%; heig
 body.cr-article .cr-figure__title { margin: 0 0 var(--cr-s1); color: var(--cr-ink); font: 600 1.05rem/1.35 var(--cr-sans); }
 body.cr-article .cr-figure__subtitle { margin: 0 0 var(--cr-s2); color: var(--cr-muted); font: 400 var(--cr-small)/1.5 var(--cr-sans); }
 body.cr-article .cr-figure__source { margin-top: var(--cr-s1); color: var(--cr-muted); font: 400 var(--cr-caption)/1.65 var(--cr-sans); }
+body.cr-article .cr-figure details { margin-block-start: var(--cr-s1); font-family: var(--cr-sans); font-size: var(--cr-small); }
 body.cr-article .cr-term { text-decoration: underline dotted; text-underline-offset: 3px; }
 body.cr-article .cr-ladder { max-width: var(--cr-measure); margin-block: var(--cr-s4); padding: 0; list-style-position: inside; }
 body.cr-article .cr-ladder > li { margin-block-end: var(--cr-s1); padding: var(--cr-s1) var(--cr-s2); border-left: 3px solid var(--cr-accent); background: var(--cr-surface); color: var(--cr-ink); font-family: var(--cr-sans); font-size: var(--cr-small); }

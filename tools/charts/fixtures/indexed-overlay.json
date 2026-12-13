@@ -1,0 +1,33 @@
+{
+  "id": "example-indexed-overlay",
+  "subtitle": "Synthetic example values, arbitrary units",
+  "description": "Synthetic fixture used to test the template.",
+  "source": "synthetic test fixture (not market data)",
+  "title": "Series B outran Series A from a shared start",
+  "index": true,
+  "x": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "series": [
+    {
+      "name": "Series A",
+      "values": [
+        50,
+        55,
+        60
+      ],
+      "role": "muted"
+    },
+    {
+      "name": "Series B",
+      "values": [
+        4,
+        6,
+        7
+      ],
+      "role": "accent"
+    }
+  ]
+}

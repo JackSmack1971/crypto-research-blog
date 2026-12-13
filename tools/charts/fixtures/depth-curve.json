@@ -1,0 +1,23 @@
+{
+  "id": "example-depth-curve",
+  "subtitle": "Synthetic example values, arbitrary units",
+  "description": "Synthetic fixture used to test the template.",
+  "source": "synthetic test fixture (not market data)",
+  "title": "Slippage grows as the example order grows",
+  "unit": "Order size",
+  "order_size": 1000,
+  "points": [
+    {
+      "size": 100,
+      "slippage": 0.1
+    },
+    {
+      "size": 1000,
+      "slippage": 0.4
+    },
+    {
+      "size": 5000,
+      "slippage": 2.0
+    }
+  ]
+}

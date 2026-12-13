@@ -1,0 +1,22 @@
+{
+  "id": "example-diverging-bars",
+  "subtitle": "Synthetic example values, arbitrary units",
+  "description": "Synthetic fixture used to test the template.",
+  "source": "synthetic test fixture (not market data)",
+  "title": "Outflows exceed inflows in the example",
+  "unit": "Net flow",
+  "bars": [
+    {
+      "label": "P1",
+      "value": 5
+    },
+    {
+      "label": "P2",
+      "value": -8
+    },
+    {
+      "label": "P3",
+      "value": 2
+    }
+  ]
+}

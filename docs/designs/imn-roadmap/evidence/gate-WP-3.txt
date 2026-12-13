@@ -1,0 +1,10 @@
+IMN quality gate | mode=enforce | checks=G1-G5,G9,G12,G13 | HEAD=6687dfe
+G1  PASS build ok=True, unittest exit=0, ran 135
+G2  PASS 107 pages checked, 0 URLs crawled
+G3  PASS 214 files scanned
+G4  PASS 105 baseline URLs, 106 current
+G5  PASS changed fixture keys=62, changed test files=['tests/test_rss_stability.py']
+G9  PASS 11 distinct colours, 49 migrated articles
+G12 PASS 117 baseline SVGs compared
+G13 PASS 100 migrated charts
+TOTAL PASS=8 FAIL=0 SKIP=0
