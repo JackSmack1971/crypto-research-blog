@@ -11,12 +11,12 @@
 |---|---|---|---|---|---|---|---|
 | [WP-0](#wp-0-preflight-baseline-capture--repo-sync) | Preflight, Baseline Capture & Repo Sync | [x] done | 18 / 18 | report 5/6/5; G1,G16 enforce PASS | imn/wp-0-preflight | 46cbdf7 | Q1 approved 2026-12-13 |
 | [WP-1](#wp-1-live-site-hygiene--trust-fixes) | Live Site Hygiene & Trust Fixes | [x] done, merged (#63, 6bc0b4b) | 24 / 24 | PASS 9/9 | imn/wp-1-hygiene | c28adef, 7fdbec7 | merged by owner 2026-12-13 |
-| [WP-2](#wp-2-unified-design-system--shared-stylesheet) | Unified Design System & Shared Stylesheet | [~] in progress | 2 / 16 | — | — | — | — |
+| [WP-2](#wp-2-unified-design-system--shared-stylesheet) | Unified Design System & Shared Stylesheet | [x] done; PR awaiting owner review | 16 / 16 | PASS 6, SKIP 1 (G11) | imn/wp-2-design-system | fe87bd9…3e7fc2d | needed |
 | [WP-3](#wp-3-standardized-data-visualization--chart-color-system) | Standardized Data Visualization & Chart Color System | [ ] not started | 0 / 24 | — | — | — | — |
 | [WP-4](#wp-4-editorial-scannability--general-audience-accessibility) | Editorial Scannability & General-Audience Accessibility | [ ] not started | 0 / 21 | — | — | — | — |
 | [WP-5](#wp-5-site-ux-discovery--reader-navigation) | Site UX, Discovery & Reader Navigation | [ ] not started | 0 / 17 | — | — | — | — |
 | [WP-6](#wp-6-automated-regression-suite--anti-gaming-verification-gate) | Automated Regression Suite & Anti-Gaming Verification Gate | [ ] not started | 0 / 24 | — | — | — | — |
-| **Total** | | | **44 / 144** | | | | |
+| **Total** | | | **58 / 144** | | | | |
 
 Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) · `[!]` blocked / needs owner. Update this table and the item checkboxes after **every** item.
 
@@ -26,6 +26,7 @@ Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) �
 - 2026-12-13 · Claude Code (Sonnet 5.5) · WP-1 · WP1-01…24 done; paused for /about/ wording and push approval · gate PASS 9/9 · c28adef, 7fdbec7
 - 2026-12-13 · Owner · /about/ wording approved as written; push and one combined WP-0/WP-1 PR approved; merge waits for owner preview check; new test files approved; Q4: leave `updated` unset, revisit the test in WP-4 · draft marker removed, allow_draft_about tightened to false · gate PASS 9/9
 - 2026-12-13 · Owner · PR #63 merged (6bc0b4b); proceed with WP-2 on imn/wp-2-design-system, D6–D8 as approved with no per-tier pause; open a PR and pause before merge · Pages deploy success; production /, /about/ and one article HTTP 200
+- 2026-12-13 · Claude Code (Sonnet 5.5) · WP-2 · WP2-01…16 done, 97/97 article styles migrated · gate PASS 6, FAIL 0, SKIP 1 (G11, needs WP-4) · fe87bd9…3e7fc2d
 
 ---
 
@@ -392,37 +393,37 @@ python3 tools/imn_quality_gate.py --mode enforce --checks G1,G2,G3,G4,G5 --out d
 
 **Checklist** (16 items)
 - [x] **WP2-01** Owner confirmation recorded for D7 (tier scope) — AGENTS.md rule 2 override is explicit and written\
-  Evidence: owner kickoff D7 (T1–T3 approved, batches ≤15) and owner message 2026-12-13 'Follow D6–D8 as approved (no need to pause per migration tier)'; this is the express request AGENTS.md rule 2 requires (roadmap §4.2) · Commit: @@C@@
+  Evidence: owner kickoff D7 (T1–T3 approved, batches ≤15) and owner message 2026-12-13 'Follow D6–D8 as approved (no need to pause per migration tier)'; this is the express request AGENTS.md rule 2 requires (roadmap §4.2) · Commit: fe87bd9
 - [x] **WP2-02** Style inventory of all article <style> blocks saved (evidence/style-inventory.json)\
-  Evidence: scratchpad inventory.py wrote evidence/style-inventory.json: 97 articles, style bytes/classes/font declarations/max-widths/colour counts per article · Commit: @@C@@
-- [ ] **WP2-03** Article tokens (type scale, spacing, measure, table, figure) added under .cr-article\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-04** No new fonts, CDNs or network dependencies added\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-05** Components added: .cr-takeaways, .cr-callout, .cr-table, .cr-figure (+title/subtitle/source), .cr-term, .cr-ladder, .cr-readers-q\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-06** Scroll-region accessibility preserved (tests/test_scroll_regions.py passes)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-07** No horizontal overflow at 320/390/768 on migrated pages (screenshot or measured evidence)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-08** Tier 1 (7 standouts) migrated: 7 articles, each listed with its before/after <style> byte size\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-09** Tier 1 text unchanged: content-signature diff limited to style content; explained\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-10** Tier 1 screenshots reviewed (or not_run with reason); owner sign-off recorded before Tier 2\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-11** Tier 2 (7 hold-back + 2 honourable mentions) migrated after sign-off\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-12** Tier 3 (remaining articles) migrated in batches of ≤15 after sign-off\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-13** Distinct font-family first-choices across articles reduced to the shared stacks (gate G10)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-14** Visual baselines updated only for reviewed targets with documented command\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-15** build + unittest pass; gate saved to evidence/gate-WP-2.txt\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP2-16** Master Progress Tracker updated; commit hash(es) recorded\
-  Evidence: _pending_ · Commit: _pending_
+  Evidence: scratchpad inventory.py wrote evidence/style-inventory.json: 97 articles, style bytes/classes/font declarations/max-widths/colour counts per article · Commit: fe87bd9
+- [x] **WP2-03** Article tokens (type scale, spacing, measure, table, figure) added under .cr-article\
+  Evidence: design-system.css: .cr-article tokens (--cr-text, --cr-lead, --cr-small, --cr-caption, --cr-table-size, --cr-h1/h2/h3/dek, --cr-s1…s5, --cr-surface) and one shared type scale; measure stays --cr-measure · Commit: fe87bd9
+- [x] **WP2-04** No new fonts, CDNs or network dependencies added\
+  Evidence: git diff main...HEAD -- assets/design-system.css adds no @font-face, @import or url(); G3 PASS; no new script or link element · Commit: fe87bd9
+- [x] **WP2-05** Components added: .cr-takeaways, .cr-callout, .cr-table, .cr-figure (+title/subtitle/source), .cr-term, .cr-ladder, .cr-readers-q\
+  Evidence: .cr-takeaways, .cr-callout (--warning/--definition), .cr-table, .cr-figure (+__title/__subtitle/__source), .cr-term, .cr-ladder, .cr-readers-q defined; no article uses the new-only classes yet (WP-4 content); existing .callout/.table-wrap classes map by selector, no source class renames · Commit: fe87bd9
+- [x] **WP2-06** Scroll-region accessibility preserved (tests/test_scroll_regions.py passes)\
+  Evidence: unit suite inside gate G1 at 3e7fc2d: exit 0, 131 tests, includes tests/test_scroll_regions.py (unchanged) · Commit: 3e7fc2d
+- [x] **WP2-07** No horizontal overflow at 320/390/768 on migrated pages (screenshot or measured evidence)\
+  Evidence: measured with local Playwright on all 97: 0 pages with horizontal overflow at 320/390/768/1440 (evidence/wp2-layout-check.md) · Commit: 3e7fc2d
+- [x] **WP2-08** Tier 1 (7 standouts) migrated: 7 articles, each listed with its before/after <style> byte size\
+  Evidence: 7 migrated, style bytes before->after: liquidity-basics 2633->2121; tokenomics-supply 2101->1617; fdv 3858->3364; wallet-ownership 2739->2292; etf-flows 2169->1709; on-chain-forensics 2423->2321; binance-takeover 2148->1546 (all 97: evidence/style-sizes.json, 374213->325947) · Commit: 7295e1e
+- [x] **WP2-09** Tier 1 text unchanged: content-signature diff limited to style content; explained\
+  Evidence: batch check before commit: visible body text identical; content-signature changes limited to svgSha256 on 3 of the 7 (SVG font-family attributes removed); metadata.json unchanged; G12 PASS 117 SVGs · Commit: 7295e1e
+- [x] **WP2-10** Tier 1 screenshots reviewed (or not_run with reason); owner sign-off recorded before Tier 2\
+  Evidence: agent reviewed before/after screenshots of all 7 (sampled sections); per-tier owner sign-off waived by owner message 2026-12-13 'no need to pause per migration tier'; owner review is the PR preview before merge · Commit: 7295e1e
+- [x] **WP2-11** Tier 2 (7 hold-back + 2 honourable mentions) migrated after sign-off\
+  Evidence: 9 articles (7 hold-backs + gamestop, token-unlocks) migrated; fixtures svgSha256 only; G3,G10,G12 PASS; sign-off per the owner waiver above · Commit: 2708a90
+- [x] **WP2-12** Tier 3 (remaining articles) migrated in batches of ≤15 after sign-off\
+  Evidence: 81 articles in 6 commits (15,15,15,15,15,6): 537ffb6 c91e9f2 abc97b7 95d1c63 d04601e 3e7fc2d; each checked G3,G10,G12 PASS with fixtures limited to svgSha256 · Commit: 3e7fc2d
+- [x] **WP2-13** Distinct font-family first-choices across articles reduced to the shared stacks (gate G10)\
+  Evidence: gate G10 enforce PASS: 97 migrated; every font declaration in article sources is var(--cr-serif|sans) or inherit (before: 588 declarations) · Commit: 3e7fc2d
+- [x] **WP2-14** Visual baselines updated only for reviewed targets with documented command\
+  Evidence: no baseline updated. The 4 targets fail 12/12 locally including home, whose built HTML is byte-identical to main; refresh needs an owner decision (evidence/wp2-layout-check.md) · Commit: 3e7fc2d
+- [x] **WP2-15** build + unittest pass; gate saved to evidence/gate-WP-2.txt\
+  Evidence: evidence/gate-WP-2.txt: G1 PASS (build ok, unittest exit 0, 131 tests), G2-G5 and G10 PASS, G11 SKIP (no paragraph migration until WP-4; ratchet 104/104); gate run on every commit, no FAIL (gate-WP-2-per-commit.txt) · Commit: 3e7fc2d
+- [x] **WP2-16** Master Progress Tracker updated; commit hash(es) recorded\
+  Evidence: tracker row, run log and handback-WP-2-2026-12-13.md updated; commits fe87bd9, 7295e1e, 2708a90, 537ffb6, c91e9f2, abc97b7, 95d1c63, d04601e, 3e7fc2d · Commit: 3e7fc2d
 
 **Verification command / acceptance criteria.**
 ```bash
