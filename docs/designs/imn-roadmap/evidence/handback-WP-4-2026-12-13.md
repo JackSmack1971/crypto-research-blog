@@ -1,27 +1,24 @@
 # IMN ROADMAP HANDBACK — WP-4 (2026-12-13)
 
-**Status:** 20 / 21 items done; WP4-16 partial. PR to be opened; not merged.
+**Status:** 21 / 21 items done; quality gate 15 / 15. PR #66 open, not merged.
 **Session:** Claude Code (Sonnet 5.5). **Branch:** `imn/wp-4-readability`, from main `ebe84af`; work commit `4930ad1`.
 
 ## Completed
 WP4-01…15, 17…21, and WP3-16 (owner approved retroactively). Evidence is on each roadmap item.
 
-## Blocked or partial
-- **WP4-16:** 10 glosses in 5 of 6 priority articles. `bitcoin-55130-who-bought-the-flush` already
-  defines CVD. "perpetual", "liquidation" and "basis" have no IMN definition and were not glossed.
-
-## Owner decisions needed
-1. **G14 (Q5):** fails on `main` and on this branch for the same 56 articles (WP-3 chart titles
-   lack allowlist entries). Add reviewed entries, or re-baseline G14?
-2. **`updated` policy (Q4):** seven articles now show "Updated December 13, 2026". Veto if unwanted.
-3. **WP4-16:** accept as partial, or supply definitions for the three terms.
-4. **Takeaways:** the sentences are verbatim, but which three were picked is editorial judgment.
+## Owner decisions (2026-12-13, second round)
+- Hold the merge. Add reviewed G14 entries for WP-3 and keep the baseline: done, 250 entries
+  (245 titles, source lines and data tables; 5 colour names). Review in `evidence/g14-wp3-entries.md`.
+- Replace takeaway bullets that repeat the dek: done, 64 bullets in 49 boxes. Log in
+  `evidence/takeaways-log.md`.
+- `updated` on 7 articles: approved.
+- WP4-16: approved as complete. "perpetual", "liquidation" and "basis" go into the WP-5 glossary.
 
 ## Commands and outcomes (Windows, Python 3.14)
 - `python build.py` — exit 0.
 - `python -m unittest discover -s tests -p 'test_*.py'` — 141 tests pass (gate G1).
-- `python tools/imn_quality_gate.py --mode enforce --checks G1-G14,G16` — PASS 14, FAIL 1 (G14).
-  Output: `evidence/gate-WP-4.txt` (run before the commit, so it records HEAD `ebe84af`).
+- `python tools/imn_quality_gate.py --mode enforce --checks G1-G14,G16` — PASS 15, FAIL 0.
+  Output: `evidence/gate-WP-4.txt` (run before the commit, so it records the parent HEAD).
 - `G8,G14` on a clean `origin/main` worktree — both fail there (39 and 56 problems).
 - Headless Chromium, all 97 articles at 390px and 1280px — no horizontal overflow. It found one
   takeaway box between an image and its caption (fixed); a source scan found one before a
@@ -57,4 +54,4 @@ every article (a sample was viewed).
 Push of this branch and one PR, as requested. No merge, no deployment.
 
 ## Next step
-Review the PR and Netlify preview, decide the four items above, then merge. WP-5 waits for that.
+Review the PR and Netlify preview, then merge. Decide Q2 (the WIP branch) before WP-5.

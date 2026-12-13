@@ -13,10 +13,10 @@
 | [WP-1](#wp-1-live-site-hygiene--trust-fixes) | Live Site Hygiene & Trust Fixes | [x] done, merged (#63, 6bc0b4b) | 24 / 24 | PASS 9/9 | imn/wp-1-hygiene | c28adef, 7fdbec7 | merged by owner 2026-12-13 |
 | [WP-2](#wp-2-unified-design-system--shared-stylesheet) | Unified Design System & Shared Stylesheet | [x] done, merged (#64, 8a1806d) | 16 / 16 | PASS 6, SKIP 1 (G11) | imn/wp-2-design-system | fe87bd9…3e7fc2d | needed |
 | [WP-3](#wp-3-standardized-data-visualization--chart-color-system) | Standardized Data Visualization & Chart Color System | [x] done, merged (#65, ebe84af) | 24 / 24 | PASS 8, SKIP 0 | imn/wp-3-charts | 451ce6d…6687dfe | approved 2026-12-13 |
-| [WP-4](#wp-4-editorial-scannability--general-audience-accessibility) | Editorial Scannability & General-Audience Accessibility | [~] PR open; G14 and WP4-16 need owner | 20 / 21 | PASS 14, FAIL 1 (G14) | imn/wp-4-readability | 4930ad1 | needed (merge; Q5; WP4-16) |
+| [WP-4](#wp-4-editorial-scannability--general-audience-accessibility) | Editorial Scannability & General-Audience Accessibility | [~] 21/21; PR #66 awaiting merge | 21 / 21 | PASS 15, FAIL 0 | imn/wp-4-readability | 4930ad1… | needed (merge) |
 | [WP-5](#wp-5-site-ux-discovery--reader-navigation) | Site UX, Discovery & Reader Navigation | [ ] not started | 0 / 17 | — | — | — | — |
 | [WP-6](#wp-6-automated-regression-suite--anti-gaming-verification-gate) | Automated Regression Suite & Anti-Gaming Verification Gate | [ ] not started | 0 / 24 | — | — | — | — |
-| **Total** | | | **102 / 144** | | | | |
+| **Total** | | | **103 / 144** | | | | |
 
 Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) · `[!]` blocked / needs owner. Update this table and the item checkboxes after **every** item.
 
@@ -29,6 +29,8 @@ Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) �
 - 2026-12-13 · Claude Code (Sonnet 5.5) · WP-2 · WP2-01…16 done, 97/97 article styles migrated · gate PASS 6, FAIL 0, SKIP 1 (G11, needs WP-4) · fe87bd9…3e7fc2d
 - 2026-12-13 · Owner · PR #65 merged; WP3-16 and chart titles approved; 9 table-less charts stay; address `updated` policy in WP-4; open a PR and pause before merge
 - 2026-12-13 · Claude Code (Sonnet 5.5) · WP-4 · 20 done, WP4-16 partial · gate PASS 14, FAIL 1 (G14, pre-existing) · 4930ad1
+- 2026-12-13 · Owner · hold PR #66; add WP-3 G14 entries, replace dek-repeating takeaways, `updated` approved, WP4-16 approved as complete (definitions to WP-5 glossary)
+- 2026-12-13 · Claude Code (Sonnet 5.5) · WP-4 · 21/21, 64 takeaway bullets replaced · gate PASS 15, FAIL 0 · PR #66
 
 ---
 
@@ -194,8 +196,8 @@ Also stop when: AGENTS.md/CLAUDE.md conflict with a step; the tree has foreign c
 - **Q1 (closed 2026-12-13):** `lastBuildDate` now comes from the newest catalog `updated`/`date`.
 - **Q2 (closed 2026-12-13):** leave wip/local-home-edits-pre-sync untouched; show a diff summary of its two commits before starting WP-5.
 - **Q3 (closed 2026-12-13):** follow D6–D8. Pause only for /about/ wording, and before any push, merge to main or deploy (this narrows D17).
-- **Q4 (resolved 2026-12-13, WP-4; owner may veto in review):** `updated` marks a change to an article's own body sentences. Reader chrome, takeaway boxes, glosses, headings, chart titles, data tables and paragraph breaks do not count. Set on the six articles whose provenance wording changed in WP-1 and on `stablecoin-dry-powder-what-supply-measures`. `tests/test_dates.py` lists every shipped value.
-- **Q5 (open):** G14 compares against the WP-0 baseline. It fails on `main` for 56 articles, mostly on chart titles added in WP-3 without `evidence/text-allowlist.json` entries. WP-4 adds none. Options: add reviewed WP-3 entries to the allowlist, or re-baseline G14.
+- **Q4 (resolved 2026-12-13, WP-4; approved by the owner 2026-12-13):** `updated` marks a change to an article's own body sentences. Reader chrome, takeaway boxes, glosses, headings, chart titles, data tables and paragraph breaks do not count. Set on the six articles whose provenance wording changed in WP-1 and on `stablecoin-dry-powder-what-supply-measures`. `tests/test_dates.py` lists every shipped value.
+- **Q5 (resolved 2026-12-13):** owner asked for reviewed allowlist entries, baseline unchanged. 250 WP-3 entries added to `evidence/text-allowlist.json`; review in `evidence/g14-wp3-entries.md`. G14 passes.
 - **Owner note (2026-12-13):** use `PYTHONUTF8=1` on Windows, no encoding refactor. G8 accepts `aria-label` or `<title>` on legacy SVGs; new or migrated charts require `<title>`.
 
 ---
@@ -559,7 +561,7 @@ python3 tools/imn_quality_gate.py --mode enforce --checks G1-G5,G9,G12,G13 --out
 - [x] **WP4-05** Key Takeaways component normalised on the 7 existing articles (Appendix C)\
   Evidence: 7 existing blocks wrapped as .cr-takeaways; words unchanged (removals listed in text-allowlist.json) · Commit: 4930ad1
 - [x] **WP4-06** Tier 1 Key Takeaways (7 standouts) drafted extractively; source-sentence log in evidence/takeaways-tier1.md\
-  Evidence: 90 boxes of 3 sentences copied verbatim from each article; tests/test_takeaways.py; log is evidence/takeaways-log.md (one file for all tiers, not takeaways-tier1.md). Optional "What this means for you" not added: it needs new wording · Commit: 4930ad1
+  Evidence: 90 boxes of 3 sentences copied verbatim from each article; tests/test_takeaways.py; log is evidence/takeaways-log.md (one file for all tiers, not takeaways-tier1.md). Optional "What this means for you" not added: it needs new wording. 64 bullets in 49 boxes replaced on 2026-12-13 because they repeated the dek · Commit: 4930ad1
 - [x] **WP4-07** Owner approved Tier 1 takeaways (D8) before commit\
   Evidence: Owner override §4.1 (D7/D8: extractive with evidence log, no per-tier review) · Commit: 4930ad1
 - [x] **WP4-08** Tier 2 takeaways (hold-back + honourable mentions) done + approved\
@@ -578,8 +580,8 @@ python3 tools/imn_quality_gate.py --mode enforce --checks G1-G5,G9,G12,G13 --out
   Evidence: 13 supplementary tables inside <details>; the frozen 2026 forecast table stays open; long paragraph split · Commit: 4930ad1
 - [x] **WP4-15** crypto-due-diligence-checklist: summary + jump nav added; split decision recorded (D19)\
   Evidence: Takeaway box plus "Jump to a section" list; no split (D19) · Commit: 4930ad1
-- [!] **WP4-16** Jargon glosses added to the 6 priority high-density articles; definitions sourced from IMN explainers\
-  Evidence: evidence/glosses.md: 10 glosses in 5 of the 6 articles. bitcoin-55130 already defines CVD in its text. "perpetual", "liquidation" and "basis" are not glossed: no IMN definition was found, and none was written · Commit: 4930ad1
+- [x] **WP4-16** Jargon glosses added to the 6 priority high-density articles; definitions sourced from IMN explainers\
+  Evidence: evidence/glosses.md: 10 glosses in 5 of the 6 articles. bitcoin-55130 already defines CVD in its text. "perpetual", "liquidation" and "basis" are not glossed: no IMN definition was found, and none was written. Owner approved as complete on 2026-12-13; canonical definitions for those three terms move to the WP-5 glossary · Commit: 4930ad1
 - [x] **WP4-17** 'What would change my view' endings preserved; none invented\
   Evidence: No closing section removed or added; main-to-branch word comparison shows only listed changes · Commit: 4930ad1
 - [x] **WP4-18** Standout explainers' wording unchanged apart from approved components (normalised-text diff)\
@@ -620,6 +622,7 @@ python3 tools/imn_quality_gate.py --mode enforce --checks G1-G8,G14 --out docs/d
 2. **Homepage hierarchy**: featured → Start here → latest 3 → topic hubs → archive. Cards show the existing featured image thumbnail (all 97 have one upstream), topic, type, date, reading time. Lazy-load images with width/height set (no CLS).
 3. **Difficulty / format filter (optional, D13-adjacent)**: only via an approved catalog field; otherwise use research_type + topic which already exist.
 4. **Glossary** `/glossary/` via `render_static_page`; terms from the jargon list in WP-4 with definitions taken from IMN explainers; `.cr-term` links from articles (no JS required; optional `<abbr title>`).
+   Owner requirement (2026-12-13): write canonical definitions for **perpetual**, **liquidation** and **basis** in the glossary and link their first use in the six WP4-16 articles.
 5. **Consistent chrome**: header and footer on every page link Home, Archive, Start here, Methodology, About, Glossary, RSS; one disclosure line ("Research, not investment advice" — reuse existing site wording) in the footer and near the top of market-snapshot articles.
 6. **Related reading**: keep `RELATED_LINKS = 3` and ranking; add a "Start here" link block on explainer-type pages only if approved.
 7. **OG/social**: keep featured artwork; chart-led OG cards only per D15.
