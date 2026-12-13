@@ -12,7 +12,7 @@
 | **Liquidation** | **Newly written at the owner's request.** No IMN sentence defines it. |
 | **Basis** | **Newly written at the owner's request.** No IMN sentence defines it. |
 
-The three new definitions contain no figures and need owner review.
+The three new definitions contain no figures. The owner approved them, and the 7-term list, as written on 2026-12-13.
 
 ## Links
 

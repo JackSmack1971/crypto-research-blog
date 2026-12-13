@@ -14,9 +14,9 @@
 | [WP-2](#wp-2-unified-design-system--shared-stylesheet) | Unified Design System & Shared Stylesheet | [x] done, merged (#64, 8a1806d) | 16 / 16 | PASS 6, SKIP 1 (G11) | imn/wp-2-design-system | fe87bd9…3e7fc2d | needed |
 | [WP-3](#wp-3-standardized-data-visualization--chart-color-system) | Standardized Data Visualization & Chart Color System | [x] done, merged (#65, ebe84af) | 24 / 24 | PASS 8, SKIP 0 | imn/wp-3-charts | 451ce6d…6687dfe | approved 2026-12-13 |
 | [WP-4](#wp-4-editorial-scannability--general-audience-accessibility) | Editorial Scannability & General-Audience Accessibility | [x] done, merged (#66, c648f9e) | 21 / 21 | PASS 15, FAIL 0 | imn/wp-4-readability | 4930ad1… | merged by owner 2026-12-13 |
-| [WP-5](#wp-5-site-ux-discovery--reader-navigation) | Site UX, Discovery & Reader Navigation | [~] 16/17; term list awaits owner | 16 / 17 | PASS 16, FAIL 0 | imn/wp-5-navigation | 6cf871c | needed |
+| [WP-5](#wp-5-site-ux-discovery--reader-navigation) | Site UX, Discovery & Reader Navigation | [x] done, PR #67 awaiting merge | 17 / 17 | PASS 16, FAIL 0 | imn/wp-5-navigation | 6cf871c, 46905b7 | term list and definitions approved 2026-12-13; merge pending |
 | [WP-6](#wp-6-automated-regression-suite--anti-gaming-verification-gate) | Automated Regression Suite & Anti-Gaming Verification Gate | [ ] not started | 0 / 24 | — | — | — | — |
-| **Total** | | | **119 / 144** | | | | |
+| **Total** | | | **120 / 144** | | | | |
 
 Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) · `[!]` blocked / needs owner. Update this table and the item checkboxes after **every** item.
 
@@ -33,6 +33,8 @@ Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) �
 - 2026-12-13 · Claude Code (Sonnet 5.5) · WP-4 · 21/21, 64 takeaway bullets replaced · gate PASS 15, FAIL 0 · PR #66
 - 2026-12-13 · Owner · PR #66 merged; do not merge the WIP branch, re-apply the two f2fe604 home page copy edits in WP-5; proceed with WP-5, open a PR and pause before merge
 - 2026-12-13 · Claude Code (Sonnet 5.5) · WP-5 · 16/17, WP5-07 awaits term-list approval · gate PASS 16, FAIL 0 · 6cf871c
+- 2026-12-13 · Owner · approved the 3 new definitions and 7-term list; mark WP-5 17/17; make Start here cards compact on mobile
+- 2026-12-13 · Claude Code (Sonnet 5.5) · WP-5 · 17/17, compact mobile rows · gate PASS 16, FAIL 0 · 46905b7
 
 ---
 
@@ -644,8 +646,8 @@ python3 tools/imn_quality_gate.py --mode enforce --checks G1-G8,G14 --out docs/d
   Evidence: Reading time on every card with topic/type/date · Commit: 6cf871c
 - [x] **WP5-06** search.js behaviours preserved (ticker/title/dek/topic, combined filters, reset, URL params, empty state)\
   Evidence: Chromium check: ticker, combined filters, reset, URL params and empty state behave; the only change is that start-here and hubs hide while filtering, like latest · Commit: 6cf871c
-- [~] **WP5-07** Glossary page built; term list approved; definitions sourced from IMN explainers\
-  Evidence: /glossary/ built with 7 terms; 4 copied from articles, perpetual, liquidation and basis newly written (evidence/glossary-sources.md). Term list and new wording await owner approval · Commit: 6cf871c
+- [x] **WP5-07** Glossary page built; term list approved; definitions sourced from IMN explainers\
+  Evidence: /glossary/ built with 7 terms; 4 copied from articles, perpetual, liquidation and basis newly written (evidence/glossary-sources.md). Owner approved the 7-term list and the three new definitions as written on 2026-12-13 · Commit: 6cf871c
 - [x] **WP5-08** Articles link first-use terms to glossary in migrated tiers\
   Evidence: First use linked in the six WP4-16 articles, as the owner scoped it (not all migrated articles); basis linked in the 2 that use the derivative sense · Commit: 6cf871c
 - [x] **WP5-09** Header/footer on every page links Home, Archive, Start here, Methodology, About, Glossary, RSS\
