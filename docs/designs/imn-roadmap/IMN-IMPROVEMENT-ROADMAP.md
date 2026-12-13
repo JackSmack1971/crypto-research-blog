@@ -9,19 +9,20 @@
 
 | WP | Title | Status | Done / Total | Gate run | Branch | Commit(s) | Owner sign-off |
 |---|---|---|---|---|---|---|---|
-| [WP-0](#wp-0-preflight-baseline-capture--repo-sync) | Preflight, Baseline Capture & Repo Sync | [!] paused for owner | 17 / 18 | report: 5 PASS / 6 FAIL / 5 SKIP | imn/wp-0-preflight | 46cbdf7 | needed (Q1) |
+| [WP-0](#wp-0-preflight-baseline-capture--repo-sync) | Preflight, Baseline Capture & Repo Sync | [x] done | 18 / 18 | report 5/6/5; G1,G16 enforce PASS | imn/wp-0-preflight | 46cbdf7 | Q1 approved 2026-12-13 |
 | [WP-1](#wp-1-live-site-hygiene--trust-fixes) | Live Site Hygiene & Trust Fixes | [ ] not started | 0 / 24 | — | — | — | — |
 | [WP-2](#wp-2-unified-design-system--shared-stylesheet) | Unified Design System & Shared Stylesheet | [ ] not started | 0 / 16 | — | — | — | — |
 | [WP-3](#wp-3-standardized-data-visualization--chart-color-system) | Standardized Data Visualization & Chart Color System | [ ] not started | 0 / 24 | — | — | — | — |
 | [WP-4](#wp-4-editorial-scannability--general-audience-accessibility) | Editorial Scannability & General-Audience Accessibility | [ ] not started | 0 / 21 | — | — | — | — |
 | [WP-5](#wp-5-site-ux-discovery--reader-navigation) | Site UX, Discovery & Reader Navigation | [ ] not started | 0 / 17 | — | — | — | — |
 | [WP-6](#wp-6-automated-regression-suite--anti-gaming-verification-gate) | Automated Regression Suite & Anti-Gaming Verification Gate | [ ] not started | 0 / 24 | — | — | — | — |
-| **Total** | | | **17 / 144** | | | | |
+| **Total** | | | **18 / 144** | | | | |
 
 Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) · `[!]` blocked / needs owner. Update this table and the item checkboxes after **every** item.
 
 **Run log** (append one line per session): `YYYY-MM-DD HH:MM EST · agent · WP · items moved · gate result · HEAD`
 - 2026-12-12 18:58 EST · Claude Code (Sonnet 5.5) · WP-0 · WP0-01…16, 18 done; 17 blocked (Q1) · gate report 5 PASS / 6 FAIL / 5 SKIP · base 3c91b7e (origin/main moved past d30f722 by #62, #43; catalog unchanged at 97). Roadmap moved from docs/ to docs/designs/imn-roadmap/.
+- 2026-12-13 · Claude Code (Sonnet 5.5) · WP-0 · WP0-17 done, WP-0 18/18 · G1,G16 PASS · ec4618f
 
 ---
 
@@ -184,9 +185,10 @@ Also stop when: AGENTS.md/CLAUDE.md conflict with a step; the tree has foreign c
 ### 4.2 Conflicts recorded and open questions
 - CLAUDE.md casts Claude as navigator, not driver. The owner's message assigns implementation, and owner messages rank first. No action needed.
 - AGENTS.md rules 2 and 5 restrict design rewrites and inserted hero images. D7 and D5 are the express requests those rules require.
-- **Q1 (open, blocks WP-0 exit):** `feed.xml` `lastBuildDate` is wall-clock time, so builds are never byte-identical.
-- **Q2 (open, needed before WP-5):** wip/local-home-edits-pre-sync holds home page commits that are not on main.
-- **Q3 (open, needed before WP-2):** the kickoff stop-list (tier starts, palette lock, takeaway/chart-title review) disagrees with D6–D8.
+- **Q1 (closed 2026-12-13):** `lastBuildDate` now comes from the newest catalog `updated`/`date`.
+- **Q2 (closed 2026-12-13):** leave wip/local-home-edits-pre-sync untouched; show a diff summary of its two commits before starting WP-5.
+- **Q3 (closed 2026-12-13):** follow D6–D8. Pause only for /about/ wording, and before any push, merge to main or deploy (this narrows D17).
+- **Owner note (2026-12-13):** use `PYTHONUTF8=1` on Windows, no encoding refactor. G8 accepts `aria-label` or `<title>` on legacy SVGs; new or migrated charts require `<title>`.
 
 ---
 
@@ -248,8 +250,8 @@ Order follows dependency and ROI: hygiene (cheap, high trust) → shared design 
   Evidence: `… --mode report --out …/gate-WP-0.txt` exit 0: PASS 5, FAIL 6, SKIP 5 · Commit: 46cbdf7
 - [x] **WP0-16** Optional: local Playwright screenshots of home + the 7 standout articles at 390/768/1440 saved, or marked not_run with reason\
   Evidence: not_run: optional; browser capture is reproducible from 3c91b7e if WP-2 needs before/after images · Commit: 46cbdf7
-- [!] **WP0-17** Two consecutive builds byte-identical (`diff -r`) recorded\
-  Evidence: two builds + `diff -r`: feed.xml `<lastBuildDate>` differs (build.py:1307). Needs owner decision Q1 (§4.2) · Commit: 46cbdf7
+- [x] **WP0-17** Two consecutive builds byte-identical (`diff -r`) recorded\
+  Evidence: baseline differed in feed.xml; after the fix `diff -r` of two builds prints nothing and `… --mode enforce --checks G1,G16` exit 0 (125 tests; evidence/gate-WP-0-determinism.txt) · Commit: ec4618f
 - [x] **WP0-18** Master Progress Tracker updated; WP-0 commit hash recorded\
   Evidence: §0 tracker and run log updated; commit hash recorded · Commit: 46cbdf7
 
