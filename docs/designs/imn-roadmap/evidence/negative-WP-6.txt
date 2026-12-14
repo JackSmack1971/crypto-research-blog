@@ -1,10 +1,10 @@
 == clean copy (must pass) ==
-IMN quality gate | mode=enforce | checks=all | HEAD=bbfd89a
-G1  PASS build ok=True, unittest exit=0, ran 148
+IMN quality gate | mode=enforce | checks=all | HEAD=a8110ef
+G1  PASS build ok=True, unittest exit=0, ran 151
 G2  PASS 109 pages checked, 223 URLs crawled
 G3  PASS 219 files scanned
 G4  PASS 105 baseline URLs, 108 current
-G5  PASS changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py'], new G14 allowlist entries=0
+G5  PASS changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts'], new G14 allowlist entries=0
 G6  PASS takeaways on 97/97, approved=97
 G7  PASS byline 97/97, reading time 97/97
 G8  PASS 109 pages
@@ -18,27 +18,27 @@ G15 PASS 109 pages, required ['about', 'methodology', 'glossary', 'start-here']
 G16 PASS 228 files compared
 TOTAL PASS=16 FAIL=0 SKIP=0
 == G2 without --base-url (must not pass): OK ==
-IMN quality gate | mode=enforce | checks=G2 | HEAD=bbfd89a
+IMN quality gate | mode=enforce | checks=G2 | HEAD=a8110ef
 G2  SKIP 109 pages checked, 0 URLs crawled
 TOTAL PASS=0 FAIL=0 SKIP=1
 == G4 without --base-url (must not pass): OK ==
-IMN quality gate | mode=enforce | checks=G4 | HEAD=bbfd89a
+IMN quality gate | mode=enforce | checks=G4 | HEAD=a8110ef
 G4  SKIP 105 baseline URLs, 108 current
 TOTAL PASS=0 FAIL=0 SKIP=1
 == G1: a failing unit test: FAILS AS IT SHOULD ==
-G1  FAIL build ok=True, unittest exit=1, ran 149; 1 problem(s)
+G1  FAIL build ok=True, unittest exit=1, ran 152; 1 problem(s)
       - unittest exit 1
 TOTAL PASS=0 FAIL=1 SKIP=0
-   previous gate on the same copy: G1  FAIL build ok=True, unittest exit=1, ran 149; 1 problem(s)
+   previous gate on the same copy: G1  FAIL build ok=True, unittest exit=1, ran 152; 1 problem(s)
 == G1: a test file removed, so fewer tests run: FAILS AS IT SHOULD ==
-G1  FAIL build ok=True, unittest exit=0, ran 141; 1 problem(s)
-      - ran 141 tests, fewer than 148
+G1  FAIL build ok=True, unittest exit=0, ran 144; 1 problem(s)
+      - ran 144 tests, fewer than 151
 TOTAL PASS=0 FAIL=1 SKIP=0
-   previous gate on the same copy: G1  FAIL build ok=True, unittest exit=0, ran 141; 1 problem(s)
+   previous gate on the same copy: G1  FAIL build ok=True, unittest exit=0, ran 144; 1 problem(s)
 == G2: a link to a page that does not exist: FAILS AS IT SHOULD ==
 G2  FAIL 109 pages checked, 224 URLs crawled; 2 problem(s)
       - error: about\index.html has a broken link: ../no-such-page/
-      - http://127.0.0.1:62962/no-such-page/ -> HTTP Error 404: File not found
+      - http://127.0.0.1:57915/no-such-page/ -> HTTP Error 404: File not found
 TOTAL PASS=0 FAIL=1 SKIP=0
    previous gate on the same copy: G2  FAIL 109 pages checked, 224 URLs crawled; 2 problem(s)
 == G3: placeholder text in a source page: FAILS AS IT SHOULD ==
@@ -53,41 +53,41 @@ G4  FAIL 105 baseline URLs, 108 current; 1 problem(s)
 TOTAL PASS=0 FAIL=1 SKIP=0
    previous gate on the same copy: G4  FAIL 105 baseline URLs, 108 current; 1 problem(s)
 == G5: an entry added to known-defects.json: FAILS AS IT SHOULD ==
-G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py'], new G14 allowlist entries=0; 1 problem(s)
+G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts'], new G14 allowlist entries=0; 1 problem(s)
       - tests/fixtures/known-defects.json changed
 TOTAL PASS=0 FAIL=1 SKIP=0
-   previous gate on the same copy: G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py']; 1 problem(s)
+   previous gate on the same copy: G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts']; 1 problem(s)
 == G5: a skip added to a test: FAILS AS IT SHOULD ==
-G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py'], new G14 allowlist entries=0; 1 problem(s)
+G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts'], new G14 allowlist entries=0; 1 problem(s)
       - tests/test_dates.py: skip/expectedFailure added
 TOTAL PASS=0 FAIL=1 SKIP=0
-   previous gate on the same copy: G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py']; 1 problem(s)
+   previous gate on the same copy: G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts']; 1 problem(s)
 == G5: a test file added after WP-0 deleted: FAILS AS IT SHOULD ==
-G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py'], new G14 allowlist entries=0; 1 problem(s)
+G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts'], new G14 allowlist entries=0; 1 problem(s)
       - test file deleted: tests/test_navigation.py
 TOTAL PASS=0 FAIL=1 SKIP=0
-   previous gate on the same copy: G5  PASS changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py']
+   previous gate on the same copy: G5  PASS changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts']
 == G5: a threshold loosened: FAILS AS IT SHOULD ==
-G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py'], new G14 allowlist entries=0; 2 problem(s)
+G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts'], new G14 allowlist entries=0; 2 problem(s)
       - threshold loosened since HEAD: max_long_paragraphs 0 -> 5
       - threshold loosened since e43bd20: max_long_paragraphs 0 -> 5
 TOTAL PASS=0 FAIL=1 SKIP=0
-   previous gate on the same copy: G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py']; 1 problem(s)
+   previous gate on the same copy: G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts']; 1 problem(s)
 == G5: an article dropped from migrated.json: FAILS AS IT SHOULD ==
-G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py'], new G14 allowlist entries=0; 1 problem(s)
+G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts'], new G14 allowlist entries=0; 1 problem(s)
       - migrated.json charts: removed ['allora-unlock-accounting-versus-selling']
 TOTAL PASS=0 FAIL=1 SKIP=0
-   previous gate on the same copy: G5  PASS changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py']
+   previous gate on the same copy: G5  PASS changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts']
 == G5: a colour added to the chart palette: FAILS AS IT SHOULD ==
-G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py'], new G14 allowlist entries=0; 1 problem(s)
+G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts'], new G14 allowlist entries=0; 1 problem(s)
       - chart palette: colours added ['#ff0000']
 TOTAL PASS=0 FAIL=1 SKIP=0
-   previous gate on the same copy: G5  PASS changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py']
+   previous gate on the same copy: G5  PASS changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts']
 == G5: the SVG fingerprint baseline rewritten: FAILS AS IT SHOULD ==
-G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py'], new G14 allowlist entries=0; 1 problem(s)
+G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts'], new G14 allowlist entries=0; 1 problem(s)
       - locked baseline changed: svg-data-fingerprint.json
 TOTAL PASS=0 FAIL=1 SKIP=0
-   previous gate on the same copy: G5  PASS changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py']
+   previous gate on the same copy: G5  PASS changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts']
 == G6: a takeaway box removed: FAILS AS IT SHOULD ==
 G6  FAIL takeaways on 96/97, approved=97; 2 problem(s)
       - 96 articles with takeaways, ratchet is 97

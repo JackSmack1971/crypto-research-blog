@@ -2,11 +2,16 @@
 """Show that every gate check fails on a broken copy (WP6-17). Standard library only.
 
     python3 tools/imn_gate_negative.py [--out FILE] [--previous-gate OLD_SCRIPT]
+                                       [--cases FIRST-LAST]
 
 Clones this repository into a temporary directory, confirms the clean clone passes
 all checks, then breaks it one way at a time and runs the one check that must fail.
 Nothing in this repository is changed. With --previous-gate the same broken copy is
 also run through an earlier gate script, to show what that version did.
+
+A full run takes over half an hour. --cases runs it in slices: the slice starting at 1
+also runs the clean-copy checks, and each later slice continues the same --out file, so
+the finished file and its problem count cover every slice.
 """
 
 from __future__ import annotations
@@ -198,9 +203,20 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out")
     parser.add_argument("--previous-gate", type=Path)
+    parser.add_argument("--cases", help="FIRST-LAST, counted from 1")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     lines: list[str] = []
+    first, last = map(int, args.cases.split("-")) if args.cases else (1, None)
+    bad = 0
+    if first > 1:
+        if not args.out:
+            raise SystemExit("--cases starting after 1 needs the --out file of the earlier slices")
+        lines = Path(args.out).read_text("utf-8").splitlines()
+        done = sum(bool(re.match(r"== G\d+: ", line)) for line in lines)
+        if done != first - 1:
+            raise SystemExit(f"{args.out} holds {done} cases, so the next slice starts at {done + 1}")
+        bad = int(lines.pop().removeprefix("DEMONSTRATIONS WITH A PROBLEM: "))
 
     def say(line: str) -> None:
         line = "\n".join(part[:240].rstrip() for part in line.split("\n"))
@@ -221,19 +237,19 @@ def main() -> int:
         server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
         threading.Thread(target=server.serve_forever, daemon=True).start()
         url = f"http://127.0.0.1:{server.server_address[1]}/"
-        bad = 0
         try:
-            code, output = run_gate(gate, copy, "all", url)
-            say("== clean copy (must pass) ==")
-            say(output.rstrip())
-            bad += code != 0
-            for check in ("G2", "G4"):
+            if first == 1:
+                code, output = run_gate(gate, copy, "all", url)
+                say("== clean copy (must pass) ==")
+                say(output.rstrip())
+                bad += code != 0
+            for check in ("G2", "G4") if first == 1 else ():
                 code, output = run_gate(gate, copy, check, None)
                 ok = code == 1 and f"{check:<4}SKIP" in output
                 bad += not ok
                 say(f"== {check} without --base-url (must not pass): {'OK' if ok else 'PROBLEM'} ==")
                 say(output.rstrip())
-            for check, what, expected, mutate in cases(copy):
+            for check, what, expected, mutate in cases(copy)[first - 1:last]:
                 mutate()
                 code, output = run_gate(gate, copy, check, url)
                 ok = code == 1 and f"{check:<4}FAIL" in output and expected in output
