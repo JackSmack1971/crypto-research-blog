@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Bitcoin PPI Short Looked Convincing—Until the Test Ran</title>
+  <meta name="description" content="A hot-PPI Bitcoin short failed its locked historical test: two triggers, two losses and negative expectancy even before trading costs.">
+  <meta name="author" content="Bret Tousignant">
+  <style>
+    :root {
+      --ink: #211b30;
+      --muted: #625b70;
+      --accent: #6c36c9;
+      --negative: #b23a48;
+      --line: #e0d9ea;
+      --surface: #f6f4fa;
+      --paper: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--cr-serif, Georgia, serif); }
+    main { width: min(100% - 2rem, 72.5rem); margin-inline: auto; padding-block: clamp(1.5rem, 5vw, 4rem); }
+    article { max-width: 48rem; margin-inline: auto; }
+    header { padding-block: 1.5rem 2rem; border-top: 4px solid var(--ink); border-bottom: 1px solid var(--line); }
+    .eyebrow { margin: 0; color: var(--accent); font-family: var(--cr-sans, system-ui, sans-serif); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    h1 { margin-block: .7rem 1rem; }
+    .dek { margin: 0 0 1rem; }
+    .byline, .scope { margin: .25rem 0 0; color: var(--muted); font-family: var(--cr-sans, system-ui, sans-serif); }
+    a { color: var(--accent); text-decoration-thickness: .08em; text-underline-offset: .18em; }
+    a:hover { text-decoration-thickness: .14em; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .cr-takeaways { margin-block: 2rem; }
+    .cr-takeaways ul { margin-bottom: 0; padding-left: 1.25rem; }
+    .cr-takeaways li + li { margin-top: .65rem; }
+    .evidence { margin-block: 2rem; padding: 1.25rem 1.5rem; border-left: 3px solid var(--accent); background: var(--paper); }
+    .evidence strong { display: block; margin-bottom: .35rem; font-family: var(--cr-sans, system-ui, sans-serif); }
+    .cr-table { overflow-x: auto; border-block: 1px solid var(--line); }
+    table { min-width: 38rem; width: 100%; border-collapse: collapse; }
+    caption { padding: .85rem 0; color: var(--muted); text-align: left; font-family: var(--cr-sans, system-ui, sans-serif); }
+    th, td { padding: .75rem; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+    th:first-child, td:first-child { text-align: left; }
+    thead th { color: var(--muted); font-family: var(--cr-sans, system-ui, sans-serif); }
+    tbody th { font-weight: 600; }
+    .cr-figure { padding-block: 1.5rem; border-block: 1px solid var(--line); }
+    .cr-figure svg { width: 100%; background: var(--paper); }
+    .cr-figure details { margin-top: .8rem; }
+    .cr-figure summary { min-height: 44px; padding-block: .65rem; cursor: pointer; color: var(--accent); }
+    .cr-figure table { min-width: 30rem; }
+    .formula { overflow-x: auto; padding: 1rem; border: 1px solid var(--line); background: var(--paper); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .sources { margin-top: 3rem; padding-top: 1.5rem; border-top: 3px solid var(--ink); }
+    .sources li + li { margin-top: .7rem; }
+    @media (max-width: 40rem) {
+      main { width: min(100% - 1.25rem, 72.5rem); }
+      header { padding-top: 1rem; }
+      .evidence { padding-inline: 1rem; }
+      th, td { padding: .6rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+    }
+    @media print {
+      body { background: #ffffff; }
+      main { width: 100%; padding: 0; }
+      .cr-table { overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+<main id="main-content">
+<article>
+  <header>
+    <p class="eyebrow">Bitcoin · Investigative analysis · BTC</p>
+    <h1>A Bitcoin PPI Short Looked Convincing—Until the Test Ran</h1>
+    <p class="dek">The setup promised a clean macro short below $46,200. Across 24 locked releases, it triggered twice and lost both times.</p>
+    <p class="byline">By Bret Tousignant, Lead Quant Researcher</p>
+    <p class="scope">Data as of December 14, 2026, 13:31 UTC.</p>
+  </header>
+
+  <aside class="cr-takeaways" data-cr-extractive aria-labelledby="cr-takeaways-title">
+    <h2 id="cr-takeaways-title">Key takeaways</h2>
+    <ul>
+      <li>Across the sealed 24-release sample, the rule triggered twice and lost both times after costs.</li>
+      <li>The same setup remained negative even when transaction costs were reduced to zero.</li>
+      <li>My conclusion is simple: the PPI breakdown short does not deserve a live-trade recommendation.</li>
+    </ul>
+  </aside>
+
+  <p>Would a hotter-than-expected producer-price report make a break below $46,200 the cleanest Bitcoin short of the session? That was the question.</p>
+  <p>No. Once I forced the idea into a locked historical rule and kept every eligible release, the apparent edge disappeared. The test produced two trades, two losses and an average return of −0.835% after modeled costs.</p>
+  <p>That answer is less exciting than the setup. It is also more useful. The market evidence around the trade was not imaginary. Futures positioning looked unstable, options models suggested that hedging could amplify price moves, and a visible band of liquidity sat around the proposed breakdown level. The mistake would have been treating a coherent story as a demonstrated advantage.</p>
+
+  <h2 id="why-it-looked-plausible">Why the short looked plausible</h2>
+  <p>Bitcoin traded near $46,926 on Coinbase at 13:31 UTC on December 14. The proposed trigger sat at $46,200, roughly 1.5% lower. A full Coinbase BTC-USD order-book snapshot showed about $1.34 million of displayed bids between $46,150 and $46,250.</p>
+  <p>That was enough liquidity to make the level visible, but not enough to make it safe. Coinbase displayed $5.06 million of bids within 50 basis points of the midpoint, against $3.35 million of asks. The ratio favored bids by 1.51 to one. On OKX, the top 20 BTC-USDT levels showed a 2.40 bid-to-ask ratio at roughly the same time.</p>
+  <p>Those snapshots argued against an already-empty path lower. They did not guarantee that the bids would remain. Displayed orders can be canceled before execution, and a static book cannot reconstruct the order in which liquidity disappears.</p>
+  <div class="evidence">
+    <strong>What the $46,200 level actually meant</strong>
+    The level was a conditional test, not a prediction. A slide required executed bids, persistent selling and declining open interest. A fast reclaim with replenished bids would have supported the opposite interpretation.
+  </div>
+  <p>The flow evidence was conflicted too. One seven-day estimate supplied for the analysis showed $1.28 billion of futures buying while spot flow was negative and aggregate open interest was falling. A separate 48-observation fallback instead showed approximately $640 million of net selling. Because the venue set and clock were not identical, those figures could not be combined or used to declare one side correct.</p>
+  <p>The defensible inference was narrower: aggressive futures buying was not producing expanding open interest. That pattern can describe short covering, closing trades or leverage leaving the market. It does not identify who owned the positions or prove that late buyers were trapped.</p>
+
+  <h2 id="options-could-amplify">Options could amplify a move without predicting it</h2>
+  <p>Public options models agreed on one broad point. Bitcoin was probably trading in a negative-gamma regime, where dealer hedging may reinforce rather than resist a move. Their magnitudes differed sharply.</p>
+  <p><a href="https://newhedge.io/bitcoin/derivatives/options?tab=gex&amp;venue=deribit">Newhedge</a> estimated roughly −$49 million of Deribit gamma exposure per 1% move in its December 14 snapshot. <a href="https://gammaflip.io/gex/btc/deribit">GammaFlip</a> estimated −$45.6 million for Deribit and −$59.5 million across five exchanges. <a href="https://www.f1ow.com/options/btc/gamma">f1ow</a> produced a much larger estimate near −$133 million.</p>
+  <p>The disagreement matters because none of those models observes every dealer’s book. Public open interest shows contracts, not which participant holds each side. <a href="https://askthetape.com/m/btc-dealer-gamma/">Ask the Tape</a> showed why the sign remained uncertain: screen trades leaned toward put buying, but block trades made up 58% of volume and left the aggregate side statistically indistinguishable from a coin flip.</p>
+  <p>My estimate was a 70% probability that dealers were net short gamma. That was a probability about market mechanics, not a forecast that Bitcoin would fall. Negative gamma can magnify a rally just as readily as a selloff.</p>
+  <p>The December 25 expiry concentrated much of the modeled exposure near $45,000 and $50,000. Historical liquidation maps also placed modeled downside clusters around $44,680 and $44,840, with upside clusters beginning near $48,650. These were estimated pressure points, not observed future liquidations.</p>
+
+  <h2 id="macro-trigger">The macro trigger had a familiar story</h2>
+  <p>The scheduled catalyst was core PPI. The expected monthly increase was 0.2%. Historically, a hot release has often pushed Bitcoin lower at first: the <a href="https://www.clometrix.com/reports/core-ppi">Clometrix event history</a> counted a decline in the first 15 minutes after 17 of 26 above-consensus releases since 2021.</p>
+  <p>That 65% directional count was tempting, but it answered the wrong question. It measured the immediate reaction to hot inflation data. It did not test whether a break of four-hour support, entered on a closed five-minute bar and held until noon, earned money after costs.</p>
+  <p>The broader reaction history also warned against assuming persistence. In another 23-release sample, the first move held through the close only about half the time. A macro surprise could set direction, reverse, or be overwhelmed by another release arriving at the same minute.</p>
+
+  <h2 id="locked-rule">The rule was locked before the test</h2>
+  <p>I defined support as the lowest Bitstamp BTC-USD price during the four hours before the 8:30 a.m. ET release. A trade required core PPI to exceed the contemporaneous consensus and the first closed five-minute bar below that support to occur within one hour.</p>
+  <p>The simulated short entered at that five-minute close. Its stop was 1.2% above entry, its target was 3.1% below entry, and any open position exited at noon ET. The calculation deducted 20 basis points for a round trip. If a one-minute bar touched the target and stop together, the stop won the tie.</p>
+  <p>Every release remained in the denominator, including cold prints, inline prints and hot releases that never broke support. That distinction prevents a rare trigger from looking more common than it was.</p>
+  <p>The source file carried a “2012-2025” name but ended on January 7, 2025. An initial window that reached farther into 2025 therefore contained 4,510 missing event minutes. I rejected that calculation rather than recording missing observations as zero-return sessions.</p>
+  <p>The replacement test used all 24 releases in 2022 and 2023. It contained 10,824 expected minute bars and no missing minutes. First-print core PPI values were compared with the consensus available at release time; later revisions were excluded from the signal.</p>
+
+  <h2 id="results">Two trades were enough to reject the recommendation</h2>
+  <p>Across the sealed 24-release sample, the rule triggered twice and lost both times after costs.</p>
+  <p>Seven releases were hot. Five never broke the prior four-hour low during the trigger window. The remaining two produced a trade, so the trigger rate was 28.6% among hot releases and 8.3% across the complete event set.</p>
+
+  <figure class="cr-figure" aria-labelledby="triggered-trades-title">
+    <p class="cr-figure__title" id="triggered-trades-title">Three of four triggered trades lost after costs.</p>
+    <p class="cr-figure__subtitle">Net return by triggered event, percent of simulated position value; 20 basis points deducted.</p>
+    <svg viewBox="0 0 720 360" role="img" aria-labelledby="trade-chart-title trade-chart-desc">
+      <title id="trade-chart-title">Net returns for four triggered core PPI breakdown trades</title>
+      <desc id="trade-chart-desc">The sealed December 2022 trade lost 0.27%, the sealed February 2023 trade lost 1.40%, the exposed March 2024 diagnostic gained 1.80%, and the exposed September 2024 diagnostic lost 1.40%.</desc>
+      <rect x="0" y="0" width="720" height="360" fill="#ffffff"/>
+      <line x1="120" y1="294" x2="680" y2="294" stroke="#211b30" stroke-width="2"/>
+      <line x1="344" y1="54" x2="344" y2="304" stroke="#625b70" stroke-width="2"/>
+      <line x1="120" y1="54" x2="120" y2="294" stroke="#e0d9ea" stroke-width="1"/>
+      <line x1="680" y1="54" x2="680" y2="294" stroke="#e0d9ea" stroke-width="1"/>
+      <text x="120" y="325" fill="#625b70" font-size="15" text-anchor="middle">−2%</text>
+      <text x="344" y="325" fill="#625b70" font-size="15" text-anchor="middle">0%</text>
+      <text x="680" y="325" fill="#625b70" font-size="15" text-anchor="middle">+3%</text>
+      <text x="16" y="92" fill="#211b30" font-size="16">Dec. 2022 · sealed</text>
+      <rect x="314" y="72" width="30" height="28" fill="#b23a48"/>
+      <text x="306" y="92" fill="#b23a48" font-size="15" text-anchor="end">−0.27%</text>
+      <text x="16" y="152" fill="#211b30" font-size="16">Feb. 2023 · sealed</text>
+      <rect x="187" y="132" width="157" height="28" fill="#b23a48"/>
+      <text x="179" y="152" fill="#b23a48" font-size="15" text-anchor="end">−1.40%</text>
+      <text x="16" y="212" fill="#211b30" font-size="16">Mar. 2024 · exposed</text>
+      <rect x="344" y="192" width="202" height="28" fill="#6c36c9"/>
+      <text x="554" y="212" fill="#6c36c9" font-size="15">+1.80%</text>
+      <text x="16" y="272" fill="#211b30" font-size="16">Sep. 2024 · exposed</text>
+      <rect x="187" y="252" width="157" height="28" fill="#b23a48"/>
+      <text x="179" y="272" fill="#b23a48" font-size="15" text-anchor="end">−1.40%</text>
+    </svg>
+    <details>
+      <summary>Data table</summary>
+      <div class="cr-table" role="region" aria-label="Triggered trade return data" tabindex="0">
+        <table>
+          <caption>Triggered hot-core-PPI support breaks</caption>
+          <thead><tr><th scope="col">Release</th><th scope="col">Test status</th><th scope="col">Entry</th><th scope="col">Exit</th><th scope="col">Net return</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Dec. 9, 2022</th><td>Sealed</td><td>$17,149</td><td>$17,161 at noon</td><td>−0.27%</td></tr>
+            <tr><th scope="row">Feb. 16, 2023</th><td>Sealed</td><td>$24,448</td><td>$24,741 stop</td><td>−1.40%</td></tr>
+            <tr><th scope="row">Mar. 14, 2024</th><td>Exposed diagnostic</td><td>$72,453</td><td>$71,004 at noon</td><td>+1.80%</td></tr>
+            <tr><th scope="row">Sept. 12, 2024</th><td>Exposed diagnostic</td><td>$57,757</td><td>$58,450 stop</td><td>−1.40%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <p class="cr-figure__source">Source: Bitstamp BTC-USD minute history and contemporaneous core PPI releases · IMN analysis · data as of December 14, 2026</p>
+  </figure>
+
+  <p>The December 2022 trade entered at $17,149 and exited at noon at $17,161. After costs, it lost 0.27%. The February 2023 trade entered at $24,448 and hit its $24,741 stop, losing 1.40% after costs.</p>
+  <p>The mean loss was 0.835% per triggered trade. Spread across all 24 eligible releases, including abstentions, the average was −0.0696% per event. A 20,000-draw event-level bootstrap placed the 95% interval between −0.1975% and zero.</p>
+  <p>That interval does not prove the true expectancy is negative. Only two trades carry the economic result, and the 95% Wilson interval for the win rate stretches from zero to 65.8%. The result is too sparse to certify a profitable alternative. It is still sufficient to reject a recommendation built on an assumed 60% success probability.</p>
+
+  <h2 id="diagnostic">The broader diagnostic did not rescue it</h2>
+  <p>Two already-exposed 2024 observations added one winner and one stopped loss. The March trade earned 1.80% after costs. The September trade lost 1.40%. Combined with the sealed sample, the rule won once in four triggers and lost 1.27% in total.</p>
+  <p>The same setup remained negative even when transaction costs were reduced to zero.</p>
+  <div class="cr-table" role="region" aria-label="Cost sensitivity table" tabindex="0">
+    <table>
+      <caption>Four-trigger diagnostic across 2022–2024</caption>
+      <thead><tr><th scope="col">Round-trip cost</th><th scope="col">Winners</th><th scope="col">Mean per trade</th><th scope="col">Total return</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0 bps</th><td>1 of 4</td><td>−0.1175%</td><td>−0.47%</td></tr>
+        <tr><th scope="row">10 bps</th><td>1 of 4</td><td>−0.2175%</td><td>−0.87%</td></tr>
+        <tr><th scope="row">20 bps</th><td>1 of 4</td><td>−0.3175%</td><td>−1.27%</td></tr>
+        <tr><th scope="row">30 bps</th><td>1 of 4</td><td>−0.4175%</td><td>−1.67%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The combined 25% win rate remained below the estimated 39.3% breakeven rate. A uniform-prior beta calculation assigned approximately a 35% probability that the underlying win rate exceeded that threshold. That probability is a model output, not evidence that the next trade has a 35% chance of success.</p>
+
+  <h2 id="rival-case">The strongest case against the rejection</h2>
+  <p>The test used Bitstamp spot prices, while the proposed instrument was a linear <a class="cr-term" href="../glossary/#perpetual">perpetual</a>. It could not reconstruct historical futures <a class="cr-term" href="../glossary/#cvd">CVD</a>, <a class="cr-term" href="../glossary/#open-interest">open interest</a>, <a class="cr-term" href="../glossary/#funding">funding rate</a>, basis, liquidation flow or executable depth around each release.</p>
+  <p>That mismatch is the strongest rival explanation. A futures confirmation filter might reject the two losing spot triggers or identify a different subset. It might also be another layer chosen after seeing the failures, which would make the historical result look cleaner without improving its forward value.</p>
+  <p>I assign a 25% probability that a venue-matched perpetual replication reverses the sign. The claim would need at least 20 additional releases, frozen thresholds, complete no-trade accounting and positive expectancy after fees, slippage and funding. Anything less would be another promising fragment.</p>
+  <p>The contemporaneous Nasdaq relationship offers little rescue. Across 1,379 five-minute observations, BTC and QQQ had a 0.406 same-window correlation. Nonzero lead-lag correlations were small; the strongest measured BTC lead at 15 minutes was only 0.068. A reported short-window correlation of 0.71 did not establish that Nasdaq reliably led Bitcoin by a tradable interval.</p>
+  <p>The options-versus-prediction-market comparison was similarly unhelpful. A market priced a 23.5% chance of Bitcoin finishing above $48,000 at the specified Tuesday fixing. A simple options-based estimate was about 23.6%. The difference was too small to call a mispricing after spread and model uncertainty.</p>
+
+  <h2 id="what-would-change">What would change my mind</h2>
+  <p>A genuine reversal would require a new sample, not another explanation for the old one. I would want 20 or more unseen releases on the intended futures venue, every eligible event retained, the same entry and exit clocks, and costs tied to that venue.</p>
+  <p>The rule would need positive net expectancy with an uncertainty interval that no longer includes zero. It would also need to survive reasonable changes in cost and support definition without selecting the favorable version after the fact.</p>
+  <p>My conclusion is simple: the PPI breakdown short does not deserve a live-trade recommendation.</p>
+  <p>The more important lesson is not that inflation data cannot move Bitcoin. It plainly can. The lesson is that a plausible catalyst, a visible technical level and a convincing derivatives story can all be true while the proposed trade still fails its own test.</p>
+
+  <footer class="sources">
+    <h2 id="sources">Sources and limits</h2>
+    <ul>
+      <li><a href="https://www.bls.gov/bls/news-release/ppi.htm">U.S. Bureau of Labor Statistics PPI release archive</a> for official release documentation.</li>
+      <li><a href="https://www.clometrix.com/reports/core-ppi">Clometrix Core PPI event history</a> for first-print figures, contemporaneous consensus and published Bitcoin reaction counts.</li>
+      <li>Bitstamp BTC-USD minute history for the locked event test. The local file ended January 7, 2025, despite a filename implying broader 2025 coverage.</li>
+      <li>Coinbase BTC-USD and OKX BTC-USDT displayed order books observed on December 14, 2026. Snapshots describe displayed liquidity, not guaranteed fills.</li>
+      <li><a href="https://newhedge.io/bitcoin/derivatives/options?tab=gex&amp;venue=deribit">Newhedge</a>, <a href="https://gammaflip.io/gex/btc/deribit">GammaFlip</a>, <a href="https://www.f1ow.com/options/btc/gamma">f1ow</a> and <a href="https://askthetape.com/m/btc-dealer-gamma/">Ask the Tape</a> for competing December 14 options-gamma estimates and positioning assumptions.</li>
+    </ul>
+    <p>All returns are historical simulations, not executed trades. Costs are modeled. Static order-book depth can be canceled, signed dealer gamma is inferred from assumptions, and the effective number of triggered PPI trades is small.</p>
+  </footer>
+</article>
+</main>
+</body>
+</html>

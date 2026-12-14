@@ -1,4 +1,421 @@
 {
+  "bitcoin-ppi-short-failed-test": {
+    "text": "Bitcoin · Investigative analysis · BTC A Bitcoin PPI Short Looked Convincing—Until the Test Ran The setup promised a clean macro short below $46,200. Across 24 locked releases, it triggered twice and lost both times. By Bret Tousignant, Lead Quant Researcher Data as of December 14, 2026, 13:31 UTC. Key takeaways Across the sealed 24-release sample, the rule triggered twice and lost both times after costs. The same setup remained negative even when transaction costs were reduced to zero. My conclusion is simple: the PPI breakdown short does not deserve a live-trade recommendation. Would a hotter-than-expected producer-price report make a break below $46,200 the cleanest Bitcoin short of the session? That was the question. No. Once I forced the idea into a locked historical rule and kept every eligible release, the apparent edge disappeared. The test produced two trades, two losses and an average return of −0.835% after modeled costs. That answer is less exciting than the setup. It is also more useful. The market evidence around the trade was not imaginary. Futures positioning looked unstable, options models suggested that hedging could amplify price moves, and a visible band of liquidity sat around the proposed breakdown level. The mistake would have been treating a coherent story as a demonstrated advantage. Why the short looked plausible Bitcoin traded near $46,926 on Coinbase at 13:31 UTC on December 14. The proposed trigger sat at $46,200, roughly 1.5% lower. A full Coinbase BTC-USD order-book snapshot showed about $1.34 million of displayed bids between $46,150 and $46,250. That was enough liquidity to make the level visible, but not enough to make it safe. Coinbase displayed $5.06 million of bids within 50 basis points of the midpoint, against $3.35 million of asks. The ratio favored bids by 1.51 to one. On OKX, the top 20 BTC-USDT levels showed a 2.40 bid-to-ask ratio at roughly the same time. Those snapshots argued against an already-empty path lower. They did not guarantee that the bids would remain. Displayed orders can be canceled before execution, and a static book cannot reconstruct the order in which liquidity disappears. What the $46,200 level actually meant The level was a conditional test, not a prediction. A slide required executed bids, persistent selling and declining open interest. A fast reclaim with replenished bids would have supported the opposite interpretation. The flow evidence was conflicted too. One seven-day estimate supplied for the analysis showed $1.28 billion of futures buying while spot flow was negative and aggregate open interest was falling. A separate 48-observation fallback instead showed approximately $640 million of net selling. Because the venue set and clock were not identical, those figures could not be combined or used to declare one side correct. The defensible inference was narrower: aggressive futures buying was not producing expanding open interest. That pattern can describe short covering, closing trades or leverage leaving the market. It does not identify who owned the positions or prove that late buyers were trapped. Options could amplify a move without predicting it Public options models agreed on one broad point. Bitcoin was probably trading in a negative-gamma regime, where dealer hedging may reinforce rather than resist a move. Their magnitudes differed sharply. Newhedge estimated roughly −$49 million of Deribit gamma exposure per 1% move in its December 14 snapshot. GammaFlip estimated −$45.6 million for Deribit and −$59.5 million across five exchanges. f1ow produced a much larger estimate near −$133 million. The disagreement matters because none of those models observes every dealer’s book. Public open interest shows contracts, not which participant holds each side. Ask the Tape showed why the sign remained uncertain: screen trades leaned toward put buying, but block trades made up 58% of volume and left the aggregate side statistically indistinguishable from a coin flip. My estimate was a 70% probability that dealers were net short gamma. That was a probability about market mechanics, not a forecast that Bitcoin would fall. Negative gamma can magnify a rally just as readily as a selloff. The December 25 expiry concentrated much of the modeled exposure near $45,000 and $50,000. Historical liquidation maps also placed modeled downside clusters around $44,680 and $44,840, with upside clusters beginning near $48,650. These were estimated pressure points, not observed future liquidations. The macro trigger had a familiar story The scheduled catalyst was core PPI. The expected monthly increase was 0.2%. Historically, a hot release has often pushed Bitcoin lower at first: the Clometrix event history counted a decline in the first 15 minutes after 17 of 26 above-consensus releases since 2021. That 65% directional count was tempting, but it answered the wrong question. It measured the immediate reaction to hot inflation data. It did not test whether a break of four-hour support, entered on a closed five-minute bar and held until noon, earned money after costs. The broader reaction history also warned against assuming persistence. In another 23-release sample, the first move held through the close only about half the time. A macro surprise could set direction, reverse, or be overwhelmed by another release arriving at the same minute. The rule was locked before the test I defined support as the lowest Bitstamp BTC-USD price during the four hours before the 8:30 a.m. ET release. A trade required core PPI to exceed the contemporaneous consensus and the first closed five-minute bar below that support to occur within one hour. The simulated short entered at that five-minute close. Its stop was 1.2% above entry, its target was 3.1% below entry, and any open position exited at noon ET. The calculation deducted 20 basis points for a round trip. If a one-minute bar touched the target and stop together, the stop won the tie. Every release remained in the denominator, including cold prints, inline prints and hot releases that never broke support. That distinction prevents a rare trigger from looking more common than it was. The source file carried a “2012-2025” name but ended on January 7, 2025. An initial window that reached farther into 2025 therefore contained 4,510 missing event minutes. I rejected that calculation rather than recording missing observations as zero-return sessions. The replacement test used all 24 releases in 2022 and 2023. It contained 10,824 expected minute bars and no missing minutes. First-print core PPI values were compared with the consensus available at release time; later revisions were excluded from the signal. Two trades were enough to reject the recommendation Across the sealed 24-release sample, the rule triggered twice and lost both times after costs. Seven releases were hot. Five never broke the prior four-hour low during the trigger window. The remaining two produced a trade, so the trigger rate was 28.6% among hot releases and 8.3% across the complete event set. Three of four triggered trades lost after costs. Net return by triggered event, percent of simulated position value; 20 basis points deducted. Net returns for four triggered core PPI breakdown trades The sealed December 2022 trade lost 0.27%, the sealed February 2023 trade lost 1.40%, the exposed March 2024 diagnostic gained 1.80%, and the exposed September 2024 diagnostic lost 1.40%. −2% 0% +3% Dec. 2022 · sealed −0.27% Feb. 2023 · sealed −1.40% Mar. 2024 · exposed +1.80% Sep. 2024 · exposed −1.40% Data table Triggered hot-core-PPI support breaks ReleaseTest statusEntryExitNet return Dec. 9, 2022Sealed$17,149$17,161 at noon−0.27% Feb. 16, 2023Sealed$24,448$24,741 stop−1.40% Mar. 14, 2024Exposed diagnostic$72,453$71,004 at noon+1.80% Sept. 12, 2024Exposed diagnostic$57,757$58,450 stop−1.40% Source: Bitstamp BTC-USD minute history and contemporaneous core PPI releases · IMN analysis · data as of December 14, 2026 The December 2022 trade entered at $17,149 and exited at noon at $17,161. After costs, it lost 0.27%. The February 2023 trade entered at $24,448 and hit its $24,741 stop, losing 1.40% after costs. The mean loss was 0.835% per triggered trade. Spread across all 24 eligible releases, including abstentions, the average was −0.0696% per event. A 20,000-draw event-level bootstrap placed the 95% interval between −0.1975% and zero. That interval does not prove the true expectancy is negative. Only two trades carry the economic result, and the 95% Wilson interval for the win rate stretches from zero to 65.8%. The result is too sparse to certify a profitable alternative. It is still sufficient to reject a recommendation built on an assumed 60% success probability. The broader diagnostic did not rescue it Two already-exposed 2024 observations added one winner and one stopped loss. The March trade earned 1.80% after costs. The September trade lost 1.40%. Combined with the sealed sample, the rule won once in four triggers and lost 1.27% in total. The same setup remained negative even when transaction costs were reduced to zero. Four-trigger diagnostic across 2022–2024 Round-trip costWinnersMean per tradeTotal return 0 bps1 of 4−0.1175%−0.47% 10 bps1 of 4−0.2175%−0.87% 20 bps1 of 4−0.3175%−1.27% 30 bps1 of 4−0.4175%−1.67% The combined 25% win rate remained below the estimated 39.3% breakeven rate. A uniform-prior beta calculation assigned approximately a 35% probability that the underlying win rate exceeded that threshold. That probability is a model output, not evidence that the next trade has a 35% chance of success. The strongest case against the rejection The test used Bitstamp spot prices, while the proposed instrument was a linear perpetual. It could not reconstruct historical futures CVD, open interest, funding rate, basis, liquidation flow or executable depth around each release. That mismatch is the strongest rival explanation. A futures confirmation filter might reject the two losing spot triggers or identify a different subset. It might also be another layer chosen after seeing the failures, which would make the historical result look cleaner without improving its forward value. I assign a 25% probability that a venue-matched perpetual replication reverses the sign. The claim would need at least 20 additional releases, frozen thresholds, complete no-trade accounting and positive expectancy after fees, slippage and funding. Anything less would be another promising fragment. The contemporaneous Nasdaq relationship offers little rescue. Across 1,379 five-minute observations, BTC and QQQ had a 0.406 same-window correlation. Nonzero lead-lag correlations were small; the strongest measured BTC lead at 15 minutes was only 0.068. A reported short-window correlation of 0.71 did not establish that Nasdaq reliably led Bitcoin by a tradable interval. The options-versus-prediction-market comparison was similarly unhelpful. A market priced a 23.5% chance of Bitcoin finishing above $48,000 at the specified Tuesday fixing. A simple options-based estimate was about 23.6%. The difference was too small to call a mispricing after spread and model uncertainty. What would change my mind A genuine reversal would require a new sample, not another explanation for the old one. I would want 20 or more unseen releases on the intended futures venue, every eligible event retained, the same entry and exit clocks, and costs tied to that venue. The rule would need positive net expectancy with an uncertainty interval that no longer includes zero. It would also need to survive reasonable changes in cost and support definition without selecting the favorable version after the fact. My conclusion is simple: the PPI breakdown short does not deserve a live-trade recommendation. The more important lesson is not that inflation data cannot move Bitcoin. It plainly can. The lesson is that a plausible catalyst, a visible technical level and a convincing derivatives story can all be true while the proposed trade still fails its own test. Sources and limits U.S. Bureau of Labor Statistics PPI release archive for official release documentation. Clometrix Core PPI event history for first-print figures, contemporaneous consensus and published Bitcoin reaction counts. Bitstamp BTC-USD minute history for the locked event test. The local file ended January 7, 2025, despite a filename implying broader 2025 coverage. Coinbase BTC-USD and OKX BTC-USDT displayed order books observed on December 14, 2026. Snapshots describe displayed liquidity, not guaranteed fills. Newhedge, GammaFlip, f1ow and Ask the Tape for competing December 14 options-gamma estimates and positioning assumptions. All returns are historical simulations, not executed trades. Costs are modeled. Static order-book depth can be canceled, signed dealer gamma is inferred from assumptions, and the effective number of triggered PPI trades is small.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "A Bitcoin PPI Short Looked Convincing—Until the Test Ran"
+      },
+      {
+        "tag": "h2",
+        "text": "Key takeaways"
+      },
+      {
+        "tag": "h2",
+        "text": "Why the short looked plausible"
+      },
+      {
+        "tag": "h2",
+        "text": "Options could amplify a move without predicting it"
+      },
+      {
+        "tag": "h2",
+        "text": "The macro trigger had a familiar story"
+      },
+      {
+        "tag": "h2",
+        "text": "The rule was locked before the test"
+      },
+      {
+        "tag": "h2",
+        "text": "Two trades were enough to reject the recommendation"
+      },
+      {
+        "tag": "h2",
+        "text": "The broader diagnostic did not rescue it"
+      },
+      {
+        "tag": "h2",
+        "text": "The strongest case against the rejection"
+      },
+      {
+        "tag": "h2",
+        "text": "What would change my mind"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources and limits"
+      }
+    ],
+    "links": [
+      {
+        "href": "https://newhedge.io/bitcoin/derivatives/options?tab=gex&venue=deribit",
+        "text": "Newhedge"
+      },
+      {
+        "href": "https://gammaflip.io/gex/btc/deribit",
+        "text": "GammaFlip"
+      },
+      {
+        "href": "https://www.f1ow.com/options/btc/gamma",
+        "text": "f1ow"
+      },
+      {
+        "href": "https://askthetape.com/m/btc-dealer-gamma/",
+        "text": "Ask the Tape"
+      },
+      {
+        "href": "https://www.clometrix.com/reports/core-ppi",
+        "text": "Clometrix event history"
+      },
+      {
+        "href": "../glossary/#perpetual",
+        "text": "perpetual"
+      },
+      {
+        "href": "../glossary/#cvd",
+        "text": "CVD"
+      },
+      {
+        "href": "../glossary/#open-interest",
+        "text": "open interest"
+      },
+      {
+        "href": "../glossary/#funding",
+        "text": "funding rate"
+      },
+      {
+        "href": "https://www.bls.gov/bls/news-release/ppi.htm",
+        "text": "U.S. Bureau of Labor Statistics PPI release archive"
+      },
+      {
+        "href": "https://www.clometrix.com/reports/core-ppi",
+        "text": "Clometrix Core PPI event history"
+      },
+      {
+        "href": "https://newhedge.io/bitcoin/derivatives/options?tab=gex&venue=deribit",
+        "text": "Newhedge"
+      },
+      {
+        "href": "https://gammaflip.io/gex/btc/deribit",
+        "text": "GammaFlip"
+      },
+      {
+        "href": "https://www.f1ow.com/options/btc/gamma",
+        "text": "f1ow"
+      },
+      {
+        "href": "https://askthetape.com/m/btc-dealer-gamma/",
+        "text": "Ask the Tape"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Bitcoin · Investigative analysis · BTC"
+      },
+      {
+        "tag": "p",
+        "text": "The setup promised a clean macro short below $46,200. Across 24 locked releases, it triggered twice and lost both times."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher"
+      },
+      {
+        "tag": "p",
+        "text": "Data as of December 14, 2026, 13:31 UTC."
+      },
+      {
+        "tag": "li",
+        "text": "Across the sealed 24-release sample, the rule triggered twice and lost both times after costs."
+      },
+      {
+        "tag": "li",
+        "text": "The same setup remained negative even when transaction costs were reduced to zero."
+      },
+      {
+        "tag": "li",
+        "text": "My conclusion is simple: the PPI breakdown short does not deserve a live-trade recommendation."
+      },
+      {
+        "tag": "p",
+        "text": "Would a hotter-than-expected producer-price report make a break below $46,200 the cleanest Bitcoin short of the session? That was the question."
+      },
+      {
+        "tag": "p",
+        "text": "No. Once I forced the idea into a locked historical rule and kept every eligible release, the apparent edge disappeared. The test produced two trades, two losses and an average return of −0.835% after modeled costs."
+      },
+      {
+        "tag": "p",
+        "text": "That answer is less exciting than the setup. It is also more useful. The market evidence around the trade was not imaginary. Futures positioning looked unstable, options models suggested that hedging could amplify price moves, and a visible band of liquidity sat around the proposed breakdown level. The mistake would have been treating a coherent story as a demonstrated advantage."
+      },
+      {
+        "tag": "p",
+        "text": "Bitcoin traded near $46,926 on Coinbase at 13:31 UTC on December 14. The proposed trigger sat at $46,200, roughly 1.5% lower. A full Coinbase BTC-USD order-book snapshot showed about $1.34 million of displayed bids between $46,150 and $46,250."
+      },
+      {
+        "tag": "p",
+        "text": "That was enough liquidity to make the level visible, but not enough to make it safe. Coinbase displayed $5.06 million of bids within 50 basis points of the midpoint, against $3.35 million of asks. The ratio favored bids by 1.51 to one. On OKX, the top 20 BTC-USDT levels showed a 2.40 bid-to-ask ratio at roughly the same time."
+      },
+      {
+        "tag": "p",
+        "text": "Those snapshots argued against an already-empty path lower. They did not guarantee that the bids would remain. Displayed orders can be canceled before execution, and a static book cannot reconstruct the order in which liquidity disappears."
+      },
+      {
+        "tag": "p",
+        "text": "The flow evidence was conflicted too. One seven-day estimate supplied for the analysis showed $1.28 billion of futures buying while spot flow was negative and aggregate open interest was falling. A separate 48-observation fallback instead showed approximately $640 million of net selling. Because the venue set and clock were not identical, those figures could not be combined or used to declare one side correct."
+      },
+      {
+        "tag": "p",
+        "text": "The defensible inference was narrower: aggressive futures buying was not producing expanding open interest. That pattern can describe short covering, closing trades or leverage leaving the market. It does not identify who owned the positions or prove that late buyers were trapped."
+      },
+      {
+        "tag": "p",
+        "text": "Public options models agreed on one broad point. Bitcoin was probably trading in a negative-gamma regime, where dealer hedging may reinforce rather than resist a move. Their magnitudes differed sharply."
+      },
+      {
+        "tag": "p",
+        "text": "Newhedge estimated roughly −$49 million of Deribit gamma exposure per 1% move in its December 14 snapshot. GammaFlip estimated −$45.6 million for Deribit and −$59.5 million across five exchanges. f1ow produced a much larger estimate near −$133 million."
+      },
+      {
+        "tag": "p",
+        "text": "The disagreement matters because none of those models observes every dealer’s book. Public open interest shows contracts, not which participant holds each side. Ask the Tape showed why the sign remained uncertain: screen trades leaned toward put buying, but block trades made up 58% of volume and left the aggregate side statistically indistinguishable from a coin flip."
+      },
+      {
+        "tag": "p",
+        "text": "My estimate was a 70% probability that dealers were net short gamma. That was a probability about market mechanics, not a forecast that Bitcoin would fall. Negative gamma can magnify a rally just as readily as a selloff."
+      },
+      {
+        "tag": "p",
+        "text": "The December 25 expiry concentrated much of the modeled exposure near $45,000 and $50,000. Historical liquidation maps also placed modeled downside clusters around $44,680 and $44,840, with upside clusters beginning near $48,650. These were estimated pressure points, not observed future liquidations."
+      },
+      {
+        "tag": "p",
+        "text": "The scheduled catalyst was core PPI. The expected monthly increase was 0.2%. Historically, a hot release has often pushed Bitcoin lower at first: the Clometrix event history counted a decline in the first 15 minutes after 17 of 26 above-consensus releases since 2021."
+      },
+      {
+        "tag": "p",
+        "text": "That 65% directional count was tempting, but it answered the wrong question. It measured the immediate reaction to hot inflation data. It did not test whether a break of four-hour support, entered on a closed five-minute bar and held until noon, earned money after costs."
+      },
+      {
+        "tag": "p",
+        "text": "The broader reaction history also warned against assuming persistence. In another 23-release sample, the first move held through the close only about half the time. A macro surprise could set direction, reverse, or be overwhelmed by another release arriving at the same minute."
+      },
+      {
+        "tag": "p",
+        "text": "I defined support as the lowest Bitstamp BTC-USD price during the four hours before the 8:30 a.m. ET release. A trade required core PPI to exceed the contemporaneous consensus and the first closed five-minute bar below that support to occur within one hour."
+      },
+      {
+        "tag": "p",
+        "text": "The simulated short entered at that five-minute close. Its stop was 1.2% above entry, its target was 3.1% below entry, and any open position exited at noon ET. The calculation deducted 20 basis points for a round trip. If a one-minute bar touched the target and stop together, the stop won the tie."
+      },
+      {
+        "tag": "p",
+        "text": "Every release remained in the denominator, including cold prints, inline prints and hot releases that never broke support. That distinction prevents a rare trigger from looking more common than it was."
+      },
+      {
+        "tag": "p",
+        "text": "The source file carried a “2012-2025” name but ended on January 7, 2025. An initial window that reached farther into 2025 therefore contained 4,510 missing event minutes. I rejected that calculation rather than recording missing observations as zero-return sessions."
+      },
+      {
+        "tag": "p",
+        "text": "The replacement test used all 24 releases in 2022 and 2023. It contained 10,824 expected minute bars and no missing minutes. First-print core PPI values were compared with the consensus available at release time; later revisions were excluded from the signal."
+      },
+      {
+        "tag": "p",
+        "text": "Across the sealed 24-release sample, the rule triggered twice and lost both times after costs."
+      },
+      {
+        "tag": "p",
+        "text": "Seven releases were hot. Five never broke the prior four-hour low during the trigger window. The remaining two produced a trade, so the trigger rate was 28.6% among hot releases and 8.3% across the complete event set."
+      },
+      {
+        "tag": "p",
+        "text": "Three of four triggered trades lost after costs."
+      },
+      {
+        "tag": "p",
+        "text": "Net return by triggered event, percent of simulated position value; 20 basis points deducted."
+      },
+      {
+        "tag": "caption",
+        "text": "Triggered hot-core-PPI support breaks"
+      },
+      {
+        "tag": "p",
+        "text": "Source: Bitstamp BTC-USD minute history and contemporaneous core PPI releases · IMN analysis · data as of December 14, 2026"
+      },
+      {
+        "tag": "p",
+        "text": "The December 2022 trade entered at $17,149 and exited at noon at $17,161. After costs, it lost 0.27%. The February 2023 trade entered at $24,448 and hit its $24,741 stop, losing 1.40% after costs."
+      },
+      {
+        "tag": "p",
+        "text": "The mean loss was 0.835% per triggered trade. Spread across all 24 eligible releases, including abstentions, the average was −0.0696% per event. A 20,000-draw event-level bootstrap placed the 95% interval between −0.1975% and zero."
+      },
+      {
+        "tag": "p",
+        "text": "That interval does not prove the true expectancy is negative. Only two trades carry the economic result, and the 95% Wilson interval for the win rate stretches from zero to 65.8%. The result is too sparse to certify a profitable alternative. It is still sufficient to reject a recommendation built on an assumed 60% success probability."
+      },
+      {
+        "tag": "p",
+        "text": "Two already-exposed 2024 observations added one winner and one stopped loss. The March trade earned 1.80% after costs. The September trade lost 1.40%. Combined with the sealed sample, the rule won once in four triggers and lost 1.27% in total."
+      },
+      {
+        "tag": "p",
+        "text": "The same setup remained negative even when transaction costs were reduced to zero."
+      },
+      {
+        "tag": "caption",
+        "text": "Four-trigger diagnostic across 2022–2024"
+      },
+      {
+        "tag": "p",
+        "text": "The combined 25% win rate remained below the estimated 39.3% breakeven rate. A uniform-prior beta calculation assigned approximately a 35% probability that the underlying win rate exceeded that threshold. That probability is a model output, not evidence that the next trade has a 35% chance of success."
+      },
+      {
+        "tag": "p",
+        "text": "The test used Bitstamp spot prices, while the proposed instrument was a linear perpetual. It could not reconstruct historical futures CVD, open interest, funding rate, basis, liquidation flow or executable depth around each release."
+      },
+      {
+        "tag": "p",
+        "text": "That mismatch is the strongest rival explanation. A futures confirmation filter might reject the two losing spot triggers or identify a different subset. It might also be another layer chosen after seeing the failures, which would make the historical result look cleaner without improving its forward value."
+      },
+      {
+        "tag": "p",
+        "text": "I assign a 25% probability that a venue-matched perpetual replication reverses the sign. The claim would need at least 20 additional releases, frozen thresholds, complete no-trade accounting and positive expectancy after fees, slippage and funding. Anything less would be another promising fragment."
+      },
+      {
+        "tag": "p",
+        "text": "The contemporaneous Nasdaq relationship offers little rescue. Across 1,379 five-minute observations, BTC and QQQ had a 0.406 same-window correlation. Nonzero lead-lag correlations were small; the strongest measured BTC lead at 15 minutes was only 0.068. A reported short-window correlation of 0.71 did not establish that Nasdaq reliably led Bitcoin by a tradable interval."
+      },
+      {
+        "tag": "p",
+        "text": "The options-versus-prediction-market comparison was similarly unhelpful. A market priced a 23.5% chance of Bitcoin finishing above $48,000 at the specified Tuesday fixing. A simple options-based estimate was about 23.6%. The difference was too small to call a mispricing after spread and model uncertainty."
+      },
+      {
+        "tag": "p",
+        "text": "A genuine reversal would require a new sample, not another explanation for the old one. I would want 20 or more unseen releases on the intended futures venue, every eligible event retained, the same entry and exit clocks, and costs tied to that venue."
+      },
+      {
+        "tag": "p",
+        "text": "The rule would need positive net expectancy with an uncertainty interval that no longer includes zero. It would also need to survive reasonable changes in cost and support definition without selecting the favorable version after the fact."
+      },
+      {
+        "tag": "p",
+        "text": "My conclusion is simple: the PPI breakdown short does not deserve a live-trade recommendation."
+      },
+      {
+        "tag": "p",
+        "text": "The more important lesson is not that inflation data cannot move Bitcoin. It plainly can. The lesson is that a plausible catalyst, a visible technical level and a convincing derivatives story can all be true while the proposed trade still fails its own test."
+      },
+      {
+        "tag": "li",
+        "text": "U.S. Bureau of Labor Statistics PPI release archive for official release documentation."
+      },
+      {
+        "tag": "li",
+        "text": "Clometrix Core PPI event history for first-print figures, contemporaneous consensus and published Bitcoin reaction counts."
+      },
+      {
+        "tag": "li",
+        "text": "Bitstamp BTC-USD minute history for the locked event test. The local file ended January 7, 2025, despite a filename implying broader 2025 coverage."
+      },
+      {
+        "tag": "li",
+        "text": "Coinbase BTC-USD and OKX BTC-USDT displayed order books observed on December 14, 2026. Snapshots describe displayed liquidity, not guaranteed fills."
+      },
+      {
+        "tag": "li",
+        "text": "Newhedge, GammaFlip, f1ow and Ask the Tape for competing December 14 options-gamma estimates and positioning assumptions."
+      },
+      {
+        "tag": "p",
+        "text": "All returns are historical simulations, not executed trades. Costs are modeled. Static order-book depth can be canceled, signed dealer gamma is inferred from assumptions, and the effective number of triggered PPI trades is small."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Release",
+          "Test status",
+          "Entry",
+          "Exit",
+          "Net return"
+        ],
+        [
+          "Dec. 9, 2022",
+          "Sealed",
+          "$17,149",
+          "$17,161 at noon",
+          "−0.27%"
+        ],
+        [
+          "Feb. 16, 2023",
+          "Sealed",
+          "$24,448",
+          "$24,741 stop",
+          "−1.40%"
+        ],
+        [
+          "Mar. 14, 2024",
+          "Exposed diagnostic",
+          "$72,453",
+          "$71,004 at noon",
+          "+1.80%"
+        ],
+        [
+          "Sept. 12, 2024",
+          "Exposed diagnostic",
+          "$57,757",
+          "$58,450 stop",
+          "−1.40%"
+        ]
+      ],
+      [
+        [
+          "Round-trip cost",
+          "Winners",
+          "Mean per trade",
+          "Total return"
+        ],
+        [
+          "0 bps",
+          "1 of 4",
+          "−0.1175%",
+          "−0.47%"
+        ],
+        [
+          "10 bps",
+          "1 of 4",
+          "−0.2175%",
+          "−0.87%"
+        ],
+        [
+          "20 bps",
+          "1 of 4",
+          "−0.3175%",
+          "−1.27%"
+        ],
+        [
+          "30 bps",
+          "1 of 4",
+          "−0.4175%",
+          "−1.67%"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 1,
+    "svgSha256": [
+      "daf46aa0696f6ee6b39068808a3b2b1481a1d7aea948a12c357365749580b9bd"
+    ],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 0,
+    "scriptSha256": []
+  },
   "bitcoin-drawdown-tradeoff": {
     "text": "Bitcoin / InvestigationThe Price of Protecting Bitcoin From Its Own VolatilityOne rule cut Bitcoin’s worst drawdown by 56% in a nine-year simulation. It also gave up more than half the upside in Bitcoin’s winning months.By Bret Tousignant · Historical simulations through November 2026 Key takeaways The model’s largest fall from a previous peak was 36.9%, compared with 83.9% for holding Bitcoin throughout. On Gemini the defensive rule lost 5.8% against a 37.0% loss for holding Bitcoin. None of the nine alternatives established superior risk-adjusted returns after correcting for multiple comparisons. The most interesting entry in the trading ledger is a blank year. On December 29, 2021, a simulated Bitcoin portfolio moved entirely into cash. Its next purchase came on January 14, 2023. In between, Bitcoin lost 64.6% on Bitstamp. The model earned exactly zero. For once, zero was an extraordinary result. Then came the bill. Bitcoin gained 157.1% in 2023. The model gained 54.4%. If I showed you just the first year, I could make a persuasive case for getting out of Bitcoin’s way. If I showed you just the second, you’d have every reason to ask why anyone would bother. I wanted to know whether a mechanical rule could keep at least 70% of Bitcoin’s upside and cut its worst loss in half. Across nine years of spot prices, none of ten portfolios managed both. The closest thing to a convincing defense came from a rule simple enough to describe in two sentences. The long route to that result started with a much more ambitious idea. A bearish story with a hole in it In December 2026, the case for betting against Bitcoin sounded coherent. The Federal Reserve raised its target range by a quarter point on December 9, to 4%–4.25%. The October inflation report put annual core PCE inflation at 3.3%. US spot Bitcoin funds lost a combined $238 million on December 10 and 11. There was one inconvenient detail in Farside’s daily totals. Inflows of $214 million, $418.2 million and $177.1 million over the first three sessions more than covered those withdrawals. The week ended with $571.3 million in net inflows. A strategy requiring five-session outflows would have stayed flat. That distinction mattered twice. First, the week contradicted a premise of the trade. Second, adding plausible conditions to a trading rule can quietly eliminate every opportunity to find out whether it works. Consider 19 failed rallies in a 2024 pilot. These were hourly reversals near a moving average or a volume-weighted price, inside a downtrend. Five coincided with at least a 0.5% hourly increase in open interest, the amount of outstanding futures contracts. Four of those five simulated shorts won. Their mean return after modeled costs was 1.93%. None of the five also passed the fund-flow test. Requiring funding, open interest, aggressive trading flow and ETF confirmation together produced zero trades. The ETF history used an assumed publication delay, so even that result depends on what information was available when. What became of the 80% win rate? Over 2022–2024, the same open-interest rule picked 13 failed rallies. Five won. The mean fell to 0.107% and turned negative when fees and slippage doubled. In 2025 the largest one-hour increase among 22 candidates was about 0.485%. A threshold of 0.50% excluded every one. It’s tempting to shave the threshold after seeing that number. There were already 480 combinations of lookback, threshold, holding time, cost and setup in the comparison. Eighteen seemingly significant results in 2025 traced back to four distinct market events. Changing the exit clock or the fee assumption gave the same events more rows in a spreadsheet. Removing restrictions hardly helped. Dropping the requirement for three prior touches of support increased qualifying breakdowns from two to 19. The extra 17 lost an average of 0.049% each. Across 112 failed rallies, a structural stop and an eight-hour limit left just 0.36 basis points per event. One basis point is one hundredth of a percentage point. What happened without the stop at nine holding periods? Each short began at the next quarter-hour open after confirmation. The table shows mean basis points of position value. The controls used comparable trend, time and volatility conditions. A positive difference can still mean losing less money.On small screens, scroll the table sideways for more columns.Binance BTCUSDT · 112 failed rallies, 2022–2025HoldGrossNetControl net15m−3.25−21.25−18.0730m1.14−16.86−18.181h7.32−10.59−17.642h7.44−10.35−16.944h9.07−8.63−18.078h8.34−9.15−23.2912h4.68−12.53−18.7224h−2.98−19.41−21.9248h−55.42−70.31−31.05Historical simulations using Binance perpetual candles and funding. Net includes modeled fees, slippage and funding. Without the stop, the eight-hour short beat matched random entries by 14.13 basis points and still lost 9.15. The distinction is easy to miss. The signal appeared to pick better moments for a bad bet. All nine holding periods, from 15 minutes to 48 hours, lost money on average after costs on both Binance perpetuals and the longer Bitstamp price comparison. Even a promising excursion could be hard to collect. Within eight hours the median best move in the short’s favor was 0.96%. The median worst move against it was 0.67%. Those two numbers don’t tell you which happened first. With the stop one hourly average true range away and the profit target equally distant, 57 of 112 events hit the target first, 46 hit the stop first, eight reached neither and one touched both in the same 15-minute candle. A price touch is no guarantee of a fill. One indicator survived long enough to be interesting A wider search put ten familiar ideas through the same exercise, including breakouts, volatility squeezes, failed breaks of prior highs and lows, and momentum. Two directions, nine holding periods and four ways of grouping volatility produced 720 comparisons. Of the 702 with at least 100 observations, 55 made money on average and 18 survived doubled costs. Thirteen of those 18 had at least 30 later observations. All 13 lost money in that later window. Two smaller exceptions caught my attention. Both bought the same 25 signals, one for 24 hours and one for 48. Bitcoin’s 50-hour exponential average had to exceed its 200-hour average. Volatility had to be in the top third of its recent range. The trigger was a recovery through 40 on the 14-hour relative strength index, or RSI, a measure of recent gains relative to losses. The 24-hour version averaged 0.459% across 151 matched Binance events in 2022–2025 and 0.509% in the first eleven months of 2026. The adjusted statistical test gave little reason to trust the apparent advantage. But the harder question was whether a portfolio could actually earn those averages. What did the RSI trigger add on its own? In the full 2022–2025 Binance sample, a 24-hour long after RSI recovery alone averaged −0.085% after costs. Adding the high-volatility requirement lifted the mean to 0.331%. Requiring the bullish trend as well raised it to 0.472%. Simply entering at every hour with that trend and volatility averaged 0.031%. That left a 0.441 percentage point difference, with a 95% interval from −0.042 to +0.923 points. Of 23 nearby settings, 19 were profitable in that period and 12 in January–November 2026. On Bitstamp, 19 were profitable but only three beat the corresponding market conditions without the timing trigger. It matters which question you ask. How many times can you buy the same rebound? Suppose the first signal arrives at noon and the second at four. Both can count the evening rally in a study of individual entries. A portfolio already fully invested at noon has no spare cash for the second signal. Counting both can make one good evening look like two independent decisions. Including signals that lacked enough matched controls brought the first sample to 152 and the later one to 26. With each position occupying the portfolio for 24 hours, those counts fell to 81 and 17. The later mean slipped from +0.493% to −0.012%. Removing the five largest winners from the original 26 instead pushed the mean to −0.399%. On small screens, scroll the table sideways for more columns.Compounded simulations · Separate windowsMarket and yearsRegime onlyRSI timingBinance 2022–25−6.1%32.8%Binance Feb 2020–2117.3%−22.7%Binance Jan–Nov 20267.1%−0.6%Bitstamp 2016–24504.7%−19.8%Gemini 2022–2534.2%25.0% Earlier portfolio study. Binance used BTCUSDT perpetuals with funding. Bitstamp and Gemini used BTC/USD spot. The regime remained invested while both trend and volatility qualified. RSI positions lasted 24 hours. Dates overlap across venues. For the same 2022–2025 comparison, continuous Binance perpetual exposure gained 42.22% with a 68.39% drawdown. A separate Gemini spot buy-and-hold simulation gained 89.05% with a 67.39% drawdown. Perpetual holders paid funding on balance. Differences in venue, quote currency and window boundaries also matter, so I can’t attribute that entire return gap to funding.The strongest case for RSI is the first row. The timed portfolio earned 32.83% while invested just 5.55% of the time. Its worst decline was 14.70%. Even after doubling fees and slippage, it gained 14.81%. That is a good argument for waiting. It leaves open whether RSI identified the right times to wait. Then there are the other four rows. Continuous participation in the same bullish, volatile conditions beat RSI timing in every one. Even in the favorable first row, about 6.5% of 2,000 randomly timed portfolios matched or beat the return. Those portfolios had the same quarterly trade counts and the same time in the market. My reading is that timing deserves less credit than the first result suggests. A rule that spends most of its life in cash has already made a consequential decision before the indicator fires. How much of Bitcoin should it own in the first place? The rule that sat out 2022 Hold cash whenever Bitcoin closes at or below its 200-day simple moving average. Above that line, divide a 30% volatility target by Bitcoin’s recent annualized volatility and cap the allocation at 100%. At 60% volatility, the model holds half its capital in Bitcoin. At 100%, it holds 30%. The calculation uses the sample standard deviation of 30 completed daily log returns, multiplied by the square root of 365. The trend rule runs daily. The size resets on Mondays and on reentry. That 30% is a target for the variability of returns. It puts no ceiling on losses. The model’s largest fall from a previous peak was 36.9%, compared with 83.9% for holding Bitcoin throughout. The difference is 47 percentage points, or a 56% relative reduction. The price of a smaller fallBuy and holdUpside captured100.0%Worst fall83.9%Trend + volatilityUpside captured41.5%Worst fall36.9%3% trading bandUpside captured74.4%Worst fall66.1%Half permanentUpside captured87.5%Worst fall75.8%Bitstamp spot simulations, 2016–2024. Each bar runs from 0% to 100%. Upside capture divides the sum of strategy returns in positive Bitcoin months by the sum of Bitcoin returns in those months. Worst fall measures the largest peak-to-trough decline at hourly marks. Shorter loss bars and longer upside bars are preferable. The quiet year is easy to admire in hindsight. What makes the rule hard to live with is the cost of being right about risk while Bitcoin keeps going up. In 2017, the defensive portfolio more than tripled. Bitcoin rose more than fourteenfold. Both statements can be true while the same rule looks brilliant in a crash. Compare all nine calendar yearsOn small screens, scroll the table sideways for more columns.Annual simulated returns · Bitstamp BTC/USDYearBuy and holdTrend + volatility2016123.8%107.8%20171310.6%226.4%2018−72.9%−14.8%201993.6%19.5%2020306.5%104.2%202160.5%−11.7%2022−64.6%0.0%2023157.1%54.4%2024121.6%58.3%Simulated USD returns after costs, compounded from hourly portfolio values. The cash assumption is zero interest. Ten ways to own Bitcoin The alternatives included simply holding Bitcoin, scaling down after a loss and holding a permanent half-position. I’ve kept the rules in their original order. Which column matters most depends on whether the objective is to finish with the greatest wealth or to limit the worst loss along the way. On small screens, scroll the table sideways for more columns.Bitstamp BTC/USD · 2016–2024RuleCAGRWorst fallUpsideSharpeTurnover¹Buy and hold81.8%83.9%100.0%1.200.2×200-day average75.6%68.8%75.0%1.285.8×50/200 crossover76.4%75.9%75.3%1.251.8×Volatility target49.1%56.0%55.8%1.293.7×Trend + volatility46.1%36.9%41.5%1.505.2×Drawdown throttle53.5%46.1%49.0%1.353.0×Monthly momentum76.3%71.6%76.8%1.261.8×3% trading band80.5%66.1%74.4%1.332.9×Half permanent82.1%75.8%87.5%1.303.1×RSI recovery−3.1%43.6%0.2%-0.0848.4× ¹ Annual turnover counts both purchases and sales relative to portfolio value. CAGR is compound annual growth. Sharpe divides average daily excess return by its standard deviation and annualizes the result, using zero cash yield. All results are simulations. The half-permanent rule finished marginally ahead of buy-and-hold. It held half in Bitcoin below the 200-day line and all of it above, resetting monthly or when the trend changed. It still suffered a 75.8% drawdown. Calling that a defensive portfolio would take considerable nerve. A different rule bought only after a close 3% above the trend line and exited 3% below it. Between those boundaries it did nothing. It retained 74.4% of the upside while cutting the worst fall to 66.1%. That was the smallest drawdown among the rules capturing at least 70% of the upside. It was still more than twice the 30% limit. How the other allocations worked The crossover required the 50-day average to exceed the 200-day average. Volatility targeting alone sized the position weekly without the trend condition. The drawdown throttle held full exposure until losses reached 10% from the running daily portfolio peak, half exposure from 10% to below 20%, then a quarter. It reset weekly. Monthly momentum put one third of capital in Bitcoin for each positive return over the previous three, six and twelve months. The RSI rule used hourly average true range, a measure of trading range that accounts for the prior close. Its 14-hour value divided by price had to exceed the prior 720-hour two-thirds quantile. Could less Bitcoin do the same job? This is the objection I take most seriously. The defensive model’s average exposure was just 36.5%. A much simpler mix of Bitcoin and cash could also produce a smoother ride. For comparison, a monthly rebalanced portfolio needed about 38.6% in Bitcoin to match the defensive model’s realized volatility. Its Sharpe ratio was 1.19 against 1.50 for the model. That comparison gives the simpler portfolio the benefit of hindsight because the matching weight was calculated after the period ended. Even so, the apparent advantage was uncertain. Resampling the same 30-day stretches for both the trend-plus-volatility rule and buy-and-hold put the 95% interval for their Sharpe difference between −0.19 and +0.77. Zero sits comfortably inside. None of the nine alternatives established superior risk-adjusted returns after correcting for multiple comparisons. A second exchange and a different market Over the same 2021–2024 dates, the defensive rule gained 116.5% on Bitstamp and 117.3% on Gemini. That agreement is useful for checking sensitivity to the exchange. Both venues lived through the same Bitcoin cycle. On small screens, scroll the table sideways for more columns.Gemini BTC/USD · January 2025 through November 2026RuleTotal returnWorst fallBuy and hold−37.0%55.7%200-day average−11.3%31.6%50/200 crossover−46.3%56.0%Volatility target−32.3%48.6%Trend + volatility−5.8%23.6%Drawdown throttle−11.6%30.1%Monthly momentum−27.3%43.8%3% trading band−8.8%27.1%Half permanent−23.2%37.9%RSI recovery16.0%7.5% Later historical comparison, with the same spot allocation rules and costs. Returns span the full period. These dates were already familiar from earlier research. On Gemini the defensive rule lost 5.8% against a 37.0% loss for holding Bitcoin. Its maximum drawdown fell to 23.6% from 55.7%. That was a second substantial reduction in loss, and a second reminder that losing less can still mean losing money. The RSI strategy, meanwhile, gained 16.0%. I wouldn’t bury that result. I also wouldn’t let it erase a nine-year Bitstamp loss of 24.7%. This spot comparison starts a year earlier than the 2026 Binance replication, uses a different market and applies a common one-hour execution delay. Each choice changes what the figures measure. What would change my mind The formal screen also required a Sharpe ratio of at least 0.80, compound annual growth of at least half the maximum drawdown, annual turnover no greater than 12 times portfolio value and positive compounded growth at twice the assumed costs. The defensive rule cleared those four tests on Bitstamp. It missed two that mattered more to me, the loss ceiling and upside participation.A rule that kept 70% of the upside, halved the worst decline and held the drawdown below 30% through an unseen market cycle would challenge my conclusion. So would a timing advantage that remained convincing against equally exposed portfolios after realistic costs. The histories here cannot supply that evidence. I keep coming back to the blank year. Anyone willing to give the model credit for staying out in 2022 has to give it responsibility for missing much of 2023. They were the same decision, made by the same rule. The price of protection only becomes visible when the market turns around. Sources and limits The simulations use the Bitstamp BTC/USD minute history aggregated to hourly bars, Gemini hourly BTC/USD data from CryptoDataDownload and Binance historical futures files. The Binance archive documentation describes the candle fields. Calculations, comparisons and charts are historical model outputs. None represents executed trades. The final spot comparison used unleveraged portfolios, no interest or taxes, and 0.06% fees plus 0.03% slippage on each traded amount. Signals used completed bars with simulated trades an hour later. Earlier Binance studies used a 15-minute delay, settled funding rates and a price proxy. The earlier spot short comparison omitted borrowing costs. Actual spreads, fills and market impact could differ. Across 2021–2024, 114 hourly close comparisons differed by more than 0.5% between venues. Some modeled transactions landed in hours with no reported volume, including one Gemini trend-plus-volatility adjustment. Their fill prices are uncertain. A separate Bitstamp extension with three gaps was excluded. The later dates provide a historical cross-check, with no untouched prospective test.",
     "headings": [
