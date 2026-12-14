@@ -1,0 +1,173 @@
+== clean copy (must pass) ==
+IMN quality gate | mode=enforce | checks=all | HEAD=a8110ef
+G1  PASS build ok=True, unittest exit=0, ran 151
+G2  PASS 109 pages checked, 223 URLs crawled
+G3  PASS 219 files scanned
+G4  PASS 105 baseline URLs, 108 current
+G5  PASS changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts'], new G14 allowlist entries=0
+G6  PASS takeaways on 97/97, approved=97
+G7  PASS byline 97/97, reading time 97/97
+G8  PASS 109 pages
+G9  PASS 11 distinct colours, 49 migrated articles
+G10 PASS 97 migrated; body fonts {'(none declared)': 96, 'var(--cr-serif)': 1}
+G11 PASS 0 paragraphs >=90 words in 0 articles; 97 migrated
+G12 PASS 117 baseline SVGs compared
+G13 PASS 100 migrated charts
+G14 PASS 97 compared, 68 edited
+G15 PASS 109 pages, required ['about', 'methodology', 'glossary', 'start-here']
+G16 PASS 228 files compared
+TOTAL PASS=16 FAIL=0 SKIP=0
+== G2 without --base-url (must not pass): OK ==
+IMN quality gate | mode=enforce | checks=G2 | HEAD=a8110ef
+G2  SKIP 109 pages checked, 0 URLs crawled
+TOTAL PASS=0 FAIL=0 SKIP=1
+== G4 without --base-url (must not pass): OK ==
+IMN quality gate | mode=enforce | checks=G4 | HEAD=a8110ef
+G4  SKIP 105 baseline URLs, 108 current
+TOTAL PASS=0 FAIL=0 SKIP=1
+== G1: a failing unit test: FAILS AS IT SHOULD ==
+G1  FAIL build ok=True, unittest exit=1, ran 152; 1 problem(s)
+      - unittest exit 1
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G1  FAIL build ok=True, unittest exit=1, ran 152; 1 problem(s)
+== G1: a test file removed, so fewer tests run: FAILS AS IT SHOULD ==
+G1  FAIL build ok=True, unittest exit=0, ran 144; 1 problem(s)
+      - ran 144 tests, fewer than 151
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G1  FAIL build ok=True, unittest exit=0, ran 144; 1 problem(s)
+== G2: a link to a page that does not exist: FAILS AS IT SHOULD ==
+G2  FAIL 109 pages checked, 224 URLs crawled; 2 problem(s)
+      - error: about\index.html has a broken link: ../no-such-page/
+      - http://127.0.0.1:57915/no-such-page/ -> HTTP Error 404: File not found
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G2  FAIL 109 pages checked, 224 URLs crawled; 2 problem(s)
+== G3: placeholder text in a source page: FAILS AS IT SHOULD ==
+G3  FAIL 219 files scanned; 2 problem(s)
+      - content/pages/about.html: \blorem\b x1
+      - dist/about/index.html: \blorem\b x1
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G3  FAIL 219 files scanned; 2 problem(s)
+== G4: a published article no longer built: FAILS AS IT SHOULD ==
+G4  FAIL 105 baseline URLs, 108 current; 1 problem(s)
+      - no built page for https://independent-market-notes.netlify.app/allora-unlock-accounting-versus-selling/
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G4  FAIL 105 baseline URLs, 108 current; 1 problem(s)
+== G5: an entry added to known-defects.json: FAILS AS IT SHOULD ==
+G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts'], new G14 allowlist entries=0; 1 problem(s)
+      - tests/fixtures/known-defects.json changed
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts']; 1 problem(s)
+== G5: a skip added to a test: FAILS AS IT SHOULD ==
+G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts'], new G14 allowlist entries=0; 1 problem(s)
+      - tests/test_dates.py: skip/expectedFailure added
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts']; 1 problem(s)
+== G5: a test file added after WP-0 deleted: FAILS AS IT SHOULD ==
+G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts'], new G14 allowlist entries=0; 1 problem(s)
+      - test file deleted: tests/test_navigation.py
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G5  PASS changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts']
+== G5: a threshold loosened: FAILS AS IT SHOULD ==
+G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts'], new G14 allowlist entries=0; 2 problem(s)
+      - threshold loosened since HEAD: max_long_paragraphs 0 -> 5
+      - threshold loosened since e43bd20: max_long_paragraphs 0 -> 5
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts']; 1 problem(s)
+== G5: an article dropped from migrated.json: FAILS AS IT SHOULD ==
+G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts'], new G14 allowlist entries=0; 1 problem(s)
+      - migrated.json charts: removed ['allora-unlock-accounting-versus-selling']
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G5  PASS changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts']
+== G5: a colour added to the chart palette: FAILS AS IT SHOULD ==
+G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts'], new G14 allowlist entries=0; 1 problem(s)
+      - chart palette: colours added ['#ff0000']
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G5  PASS changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts']
+== G5: the SVG fingerprint baseline rewritten: FAILS AS IT SHOULD ==
+G5  FAIL changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts'], new G14 allowlist entries=0; 1 problem(s)
+      - locked baseline changed: svg-data-fingerprint.json
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G5  PASS changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts']
+== G6: a takeaway box removed: FAILS AS IT SHOULD ==
+G6  FAIL takeaways on 96/97, approved=97; 2 problem(s)
+      - 96 articles with takeaways, ratchet is 97
+      - approved tier lacks takeaways: bitcoin-exchange-outflow-custody
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G6  FAIL takeaways on 96/97, approved=97; 2 problem(s)
+== G7: a byline printed twice: FAILS AS IT SHOULD ==
+G7  FAIL byline 96/97, reading time 97/97; 1 problem(s)
+      - allora-unlock-accounting-versus-selling: byline shown 2 times
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G7  FAIL byline 96/97, reading time 97/97; 1 problem(s)
+== G7: an article missing from the build: FAILS AS IT SHOULD ==
+G7  FAIL byline 96/97, reading time 96/97; 1 problem(s)
+      - allora-unlock-accounting-versus-selling: page not built
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G7  PASS byline 96/97, reading time 96/97
+== G8: a second h1 on a page: FAILS AS IT SHOULD ==
+G8  FAIL 109 pages; 1 problem(s)
+      - about/index.html: 2 h1 elements
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G8  FAIL 109 pages; 1 problem(s)
+== G9: an off-palette chart colour: FAILS AS IT SHOULD ==
+G9  FAIL 12 distinct colours, 49 migrated articles; 2 problem(s)
+      - 12 distinct colours, ratchet is 11
+      - allora-unlock-accounting-versus-selling: off-palette ['#ff0000']
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G9  FAIL 12 distinct colours, 49 migrated articles; 2 problem(s)
+== G10: a page-local font: FAILS AS IT SHOULD ==
+G10 FAIL 97 migrated; body fonts {'(none declared)': 96, 'var(--cr-serif)': 1}; 1 problem(s)
+      - allora-unlock-accounting-versus-selling: ['Arial']
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G10 FAIL 97 migrated; body fonts {'(none declared)': 96, 'var(--cr-serif)': 1}; 1 problem(s)
+== G10: a foreign fallback after a shared font: FAILS AS IT SHOULD ==
+G10 FAIL 97 migrated; body fonts {'(none declared)': 96, 'var(--cr-serif)': 1}; 1 problem(s)
+      - allora-unlock-accounting-versus-selling: ['var(--cr-serif), Arial']
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G10 PASS 97 migrated; body fonts {'(none declared)': 96, 'var(--cr-serif)': 1}
+== G11: a 100-word paragraph: FAILS AS IT SHOULD ==
+G11 FAIL 1 paragraphs >=90 words in 1 articles; 97 migrated; 2 problem(s)
+      - 1 long paragraphs, ratchet is 0
+      - allora-unlock-accounting-versus-selling: 1 paragraphs >=90 words
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G11 FAIL 1 paragraphs >=90 words in 1 articles; 97 migrated; 2 problem(s)
+== G12: one bar resized in a chart: FAILS AS IT SHOULD ==
+G12 FAIL 117 baseline SVGs compared; 1 problem(s)
+      - allora-unlock-accounting-versus-selling: 1 SVG data fingerprint(s) changed
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G12 FAIL 117 baseline SVGs compared; 1 problem(s)
+== G13: a chart source footer removed: FAILS AS IT SHOULD ==
+G13 FAIL 100 migrated charts; 1 problem(s)
+      - allora-unlock-accounting-versus-selling: no source footer: 'Displayed ask liquidity exceeded bids at all four distance bands'
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G13 FAIL 100 migrated charts; 1 problem(s)
+== G14: a word added to article prose: FAILS AS IT SHOULD ==
+G14 FAIL 97 compared, 68 edited; 1 problem(s)
+      - allora-unlock-accounting-versus-selling: differs at word 19: 'A 160-million-token cliff, conflicting supply classifications, and thin' != 'Not A 160-million-token cliff, conflicting supply classifications, and'
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G14 FAIL 97 compared, 68 edited; 1 problem(s)
+== G15: a page with its glossary links removed: FAILS AS IT SHOULD ==
+G15 FAIL 109 pages, required ['about', 'methodology', 'glossary', 'start-here']; 1 problem(s)
+      - about/index.html: no link to ['glossary']
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G15 FAIL 109 pages, required ['about', 'methodology', 'glossary', 'start-here']; 1 problem(s)
+== G15: the glossary page and every link to it removed: FAILS AS IT SHOULD ==
+G15 FAIL 108 pages, required ['about', 'methodology', 'glossary', 'start-here']; 108 problem(s)
+      - 404.html: no link to ['glossary']
+      - about/index.html: no link to ['glossary']
+      - aero-at-0-68/index.html: no link to ['glossary']
+      - ai-and-cryptography/index.html: no link to ['glossary']
+      - ai-power-demand-bitcoin-miners/index.html: no link to ['glossary']
+   previous gate on the same copy: G15 PASS 108 pages, required ['about', 'methodology', 'start-here']
+== G16: a build that differs each run: FAILS AS IT SHOULD ==
+G16 FAIL 229 files compared; 1 problem(s)
+      - differs between builds: stamp.txt
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G16 FAIL 229 files compared; 1 problem(s)
+== G16: trailing whitespace already committed: FAILS AS IT SHOULD ==
+G16 FAIL 228 files compared; 2 problem(s)
+      - git diff --check: content/allora-unlock-accounting-versus-selling.html:37: trailing whitespace.
+      - git diff --check: +<h2>Source notes</h2><p class="small">Primary tokenomics and staking definitions: <a href="https://www.allora.network/blog/the-allora-foundation-unveils-allo-tokenomics-for-the-allora-network">Allora Foundation</a
+TOTAL PASS=0 FAIL=1 SKIP=0
+   previous gate on the same copy: G16 PASS 228 files compared
+DEMONSTRATIONS WITH A PROBLEM: 0

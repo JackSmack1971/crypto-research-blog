@@ -1190,7 +1190,7 @@ def render_home(notes: list[dict], site: dict) -> str:
     <div class="wrap">
       <div class="topline">
         <a class="publication-mark" href="./">IMN <span>Independent research journal</span></a>
-        <nav class="tools" aria-label="Publication links">{site_links("")}</nav>
+        <nav class="tools" aria-label="Publication links"><a href="./#latest">Latest</a>{site_links("")}</nav>
       </div>
       <p class="kicker">{escape(site["tagline"] or "Independent digital-asset intelligence")}</p>
       <h1>{escape(site["title"])}</h1>

@@ -14,9 +14,9 @@
 | [WP-2](#wp-2-unified-design-system--shared-stylesheet) | Unified Design System & Shared Stylesheet | [x] done, merged (#64, 8a1806d) | 16 / 16 | PASS 6, SKIP 1 (G11) | imn/wp-2-design-system | fe87bd9…3e7fc2d | needed |
 | [WP-3](#wp-3-standardized-data-visualization--chart-color-system) | Standardized Data Visualization & Chart Color System | [x] done, merged (#65, ebe84af) | 24 / 24 | PASS 8, SKIP 0 | imn/wp-3-charts | 451ce6d…6687dfe | approved 2026-12-13 |
 | [WP-4](#wp-4-editorial-scannability--general-audience-accessibility) | Editorial Scannability & General-Audience Accessibility | [x] done, merged (#66, c648f9e) | 21 / 21 | PASS 15, FAIL 0 | imn/wp-4-readability | 4930ad1… | merged by owner 2026-12-13 |
-| [WP-5](#wp-5-site-ux-discovery--reader-navigation) | Site UX, Discovery & Reader Navigation | [x] done, PR #67 awaiting merge | 17 / 17 | PASS 16, FAIL 0 | imn/wp-5-navigation | 6cf871c, 46905b7 | term list and definitions approved 2026-12-13; merge pending |
-| [WP-6](#wp-6-automated-regression-suite--anti-gaming-verification-gate) | Automated Regression Suite & Anti-Gaming Verification Gate | [ ] not started | 0 / 24 | — | — | — | — |
-| **Total** | | | **120 / 144** | | | | |
+| [WP-5](#wp-5-site-ux-discovery--reader-navigation) | Site UX, Discovery & Reader Navigation | [x] done, merged (#67, e43bd20) | 17 / 17 | PASS 16, FAIL 0 | imn/wp-5-navigation | 6cf871c, 46905b7 | term list and definitions approved; merged by owner 2026-12-13 |
+| [WP-6](#wp-6-automated-regression-suite--anti-gaming-verification-gate) | Automated Regression Suite & Anti-Gaming Verification Gate | [x] done, awaiting merge (#68) | 24 / 24 | PASS 16, FAIL 0 | imn/wp-6-verification | 3c413b3, 08c674e, 9c17384 | D10 test files added; merge needed |
+| **Total** | | | **144 / 144** | | | | |
 
 Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) · `[!]` blocked / needs owner. Update this table and the item checkboxes after **every** item.
 
@@ -35,6 +35,10 @@ Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) �
 - 2026-12-13 · Claude Code (Sonnet 5.5) · WP-5 · 16/17, WP5-07 awaits term-list approval · gate PASS 16, FAIL 0 · 6cf871c
 - 2026-12-13 · Owner · approved the 3 new definitions and 7-term list; mark WP-5 17/17; make Start here cards compact on mobile
 - 2026-12-13 · Claude Code (Sonnet 5.5) · WP-5 · 17/17, compact mobile rows · gate PASS 16, FAIL 0 · 46905b7
+- 2026-12-13 · Owner · PR #67 merged; proceed with WP-6, no new tests/test_*.py in CI or Netlify without sign-off; open a PR and pause before merge
+- 2026-12-13 · Claude Code (Sonnet 5.5) · WP-6 · 23/24, WP6-19 awaits D10 sign-off · gate PASS 16, FAIL 0 · 3c413b3
+- 2026-12-13 · Owner · add the two drafted tests under tests/, finish WP-6 as 144/144, push to PR #68, pause before merge
+- 2026-12-13 · Claude Code (Sonnet 5.5) · WP-6 · 24/24, "Latest" link restored, footer browser test updated · gate PASS 16, FAIL 0; 27/27 broken copies fail · 08c674e, 9c17384
 
 ---
 
@@ -100,6 +104,7 @@ The 24 live articles absent from the stale clone: `ai-and-cryptography`, `ai-pow
 | F27 | Strengths to preserve | first-person investigator voice; "What would change my view" endings (16 articles with a counter-view section); "Questions readers ask" (28); dated provenance lines; accessible inline SVG with title/desc | — | Invariants |
 
 ### 2.3 Scorecard baseline (reviewer scores 1–5, re-score in WP-6)
+Re-scored 2026-12-13: see `evidence/scorecard-WP-6.md`.
 | Dimension | IMN | Glassnode | Coin Metrics | Galaxy | Bankless | IMN target |
 |---|---|---|---|---|---|---|
 | Hook and lede | 4 | 4 | 3 | 3 | 4 | 4–5 |
@@ -715,54 +720,54 @@ Checks (each prints PASS/FAIL with counts and offending slugs):
 Anti-gaming rules: thresholds live in `gate-thresholds.json` and may only tighten; the agent records sha256 of the gate script and thresholds after each WP; any change to a check's logic needs its own commit with rationale and must make the baseline FAIL where it should (show the failing run). Checks run on built `dist/`, not on helper return values. Do not add entries to `known-defects.json`, raise screenshot tolerances, skip tests, or special-case slugs to pass.
 
 **Checklist** (24 items)
-- [ ] **WP6-01** G1 build/unit/test-count check enforced\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-02** G2 internal link/asset 404 check enforced (static + local crawl)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-03** G3 banned-string check enforced on content/ and dist/\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-04** G4 sitemap preservation + /about/ /methodology/ 200 enforced\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-05** G5 fixture/known-defects/test-weakening check enforced\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-06** G6 key-takeaways ratchet enforced\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-07** G7 byline + reading time + JSON-LD author consistency enforced (97/97)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-08** G8 HTML sanity check enforced\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-09** G9 chart palette compliance + colour ratchet enforced\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-10** G10 font-stack check enforced\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-11** G11 paragraph pacing ratchet enforced\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-12** G12 SVG data fingerprint check enforced\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-13** G13 chart title/source/fallback check enforced\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-14** G14 text preservation check enforced\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-15** G15 navigation link check enforced\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-16** G16 determinism + git diff --check enforced\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-17** Each check demonstrated to FAIL on a deliberately broken temp copy (not committed); output saved\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-18** gate-thresholds.json locked; sha256 of gate + thresholds recorded\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-19** Focused unittest files added (about, identity, reader chrome, palette) — after D10 approval\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-20** CI/Netlify wiring left unchanged unless D10 approved (record decision)\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-21** Optional Playwright/axe run recorded or not_run with reason\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-22** Final full gate run: all enforced checks PASS; saved to evidence/gate-WP-6.txt\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-23** Scorecard re-scored (8 rows, §2.3) with evidence; review numbers in §2 re-measured\
-  Evidence: _pending_ · Commit: _pending_
-- [ ] **WP6-24** Master Progress Tracker updated; commit hash(es) recorded\
-  Evidence: _pending_ · Commit: _pending_
+- [x] **WP6-01** G1 build/unit/test-count check enforced\
+  Evidence: gate-WP-6.txt G1 PASS: build ok, 151 tests, ratchet 151. Fails on a failing test and on a removed test file (evidence/negative-WP-6.txt) · Commit: 3c413b3
+- [x] **WP6-02** G2 internal link/asset 404 check enforced (static + local crawl)\
+  Evidence: G2 PASS: 109 pages, 223 URLs crawled; SKIP without --base-url. Fails on a link to a missing page · Commit: 3c413b3
+- [x] **WP6-03** G3 banned-string check enforced on content/ and dist/\
+  Evidence: G3 PASS: 219 files. Fails on placeholder text in a source page · Commit: 3c413b3
+- [x] **WP6-04** G4 sitemap preservation + /about/ /methodology/ 200 enforced\
+  Evidence: G4 PASS: 105 baseline URLs; SKIP without --base-url. Fails when a published article is not built · Commit: 3c413b3
+- [x] **WP6-05** G5 fixture/known-defects/test-weakening check enforced\
+  Evidence: G5 PASS. Fails on 7 broken copies: known-defects entry, added skip, deleted later test, loosened threshold, dropped migrated article, added palette colour, rewritten fingerprint baseline. Limits in evidence/gate-change-WP-6.md · Commit: 3c413b3
+- [x] **WP6-06** G6 key-takeaways ratchet enforced\
+  Evidence: G6 PASS 97/97. Fails when a takeaway box is deleted · Commit: 3c413b3
+- [x] **WP6-07** G7 byline + reading time + JSON-LD author consistency enforced (97/97)\
+  Evidence: G7 PASS byline and reading time 97/97. Fails on a doubled byline and on an unbuilt article · Commit: 3c413b3
+- [x] **WP6-08** G8 HTML sanity check enforced\
+  Evidence: G8 PASS 109 pages. Fails on a second h1 · Commit: 3c413b3
+- [x] **WP6-09** G9 chart palette compliance + colour ratchet enforced\
+  Evidence: G9 PASS 11 colours (ratchet 11). Fails on an off-palette fill · Commit: 3c413b3
+- [x] **WP6-10** G10 font-stack check enforced\
+  Evidence: G10 PASS 97 migrated. Fails on a page font and on a foreign fallback after a shared token · Commit: 3c413b3
+- [x] **WP6-11** G11 paragraph pacing ratchet enforced\
+  Evidence: G11 PASS 0 long paragraphs. Fails on a 100-word paragraph · Commit: 3c413b3
+- [x] **WP6-12** G12 SVG data fingerprint check enforced\
+  Evidence: G12 PASS 117 SVGs. Fails when one bar is resized · Commit: 3c413b3
+- [x] **WP6-13** G13 chart title/source/fallback check enforced\
+  Evidence: G13 PASS 100 charts. Fails when a source footer is removed · Commit: 3c413b3
+- [x] **WP6-14** G14 text preservation check enforced\
+  Evidence: G14 PASS 97 compared. Fails when one word is added to article prose · Commit: 3c413b3
+- [x] **WP6-15** G15 navigation link check enforced\
+  Evidence: G15 PASS 109 pages, all four links required. Fails on removed glossary links and on a removed glossary page · Commit: 3c413b3
+- [x] **WP6-16** G16 determinism + git diff --check enforced\
+  Evidence: G16 PASS 228 files. Fails on a build that differs each run and on committed trailing whitespace · Commit: 3c413b3
+- [x] **WP6-17** Each check demonstrated to FAIL on a deliberately broken temp copy (not committed); output saved\
+  Evidence: evidence/negative-WP-6.txt: clean clone 16/16 PASS; 27 broken copies each FAIL the intended check, 0 problems; reproducible with tools/imn_gate_negative.py (run in three --cases slices: 1-6, 7-16, 17-27) · Commit: 3c413b3, 9c17384
+- [x] **WP6-18** gate-thresholds.json locked; sha256 of gate + thresholds recorded\
+  Evidence: gate-thresholds.json ratcheted (min_tests 151, max colours 11); G5 rejects loosening; sha256 of gate, thresholds and harness in evidence/gate-hashes.txt · Commit: 3c413b3, 08c674e, 9c17384
+- [x] **WP6-19** Focused unittest files added (about, identity, reader chrome, palette) — after D10 approval\
+  Evidence: D10 approved by the owner; test_publication_identity.py and test_chart_palette.py moved from proposed-tests/ to tests/, so CI and Netlify run them (148 → 151 tests). about and reader-chrome tests exist since WP-1. Before the move both were shown passing on the tree and failing on broken copies · Commit: 08c674e
+- [x] **WP6-20** CI/Netlify wiring left unchanged unless D10 approved (record decision)\
+  Evidence: netlify.toml and .github are unchanged from main; D10 approved for the two test files only, which the existing unittest command discovers. The gate itself is not wired in · Commit: 08c674e
+- [x] **WP6-21** Optional Playwright/axe run recorded or not_run with reason\
+  Evidence: Local Chromium, Playwright without screenshot tests: 715 passed, 0 failed, axe checks included, in four shards with one worker (179, 179, 179, 178). An earlier run had 2 failures, fixed in 08c674e. 12 pixel baselines not_run: they need the pinned Linux fonts · Commit: 3c413b3, 08c674e
+- [x] **WP6-22** Final full gate run: all enforced checks PASS; saved to evidence/gate-WP-6.txt\
+  Evidence: evidence/gate-WP-6.txt: mode=enforce, checks=all, HEAD 9c17384, PASS 16, FAIL 0, SKIP 0 · Commit: 9c17384
+- [x] **WP6-23** Scorecard re-scored (8 rows, §2.3) with evidence; review numbers in §2 re-measured\
+  Evidence: evidence/scorecard-WP-6.md: 8 rows re-scored (agent judgment) and section 2 measures re-taken; jargon and up-front summary remain short of target · Commit: 3c413b3
+- [x] **WP6-24** Master Progress Tracker updated; commit hash(es) recorded\
+  Evidence: Tracker, run log and handback-WP-6 updated; gate change commit 3c413b3; completion commits 08c674e, 9c17384 · Commit: 9c17384
 
 **Verification command / acceptance criteria.**
 ```bash

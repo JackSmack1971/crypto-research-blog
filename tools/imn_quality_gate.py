@@ -7,6 +7,7 @@
 
 report mode always exits 0. enforce mode exits 1 unless every selected check is PASS;
 a check with nothing to inspect yet reports SKIP, which is not a pass.
+G2 and G4 need --base-url (a server over dist/) and report SKIP without it.
 """
 
 from __future__ import annotations
@@ -325,6 +326,14 @@ class Gate:
         self.build_log = proc.stderr
         return proc.returncode == 0
 
+    def anchors(self) -> list[str]:
+        """Commits a branch may not loosen: where it left main, and its own HEAD."""
+        for main in ("origin/main", "main"):
+            proc = self.run("git", "merge-base", "HEAD", main)
+            if proc.returncode == 0:
+                return [proc.stdout.strip(), "HEAD"]
+        raise RuntimeError("no main branch to compare against")
+
     def git_show(self, ref: str, relative: str) -> str | None:
         proc = self.run("git", "show", f"{ref}:{relative}")
         return proc.stdout if proc.returncode == 0 else None
@@ -391,7 +400,8 @@ def g2(gate):
                         problems.append(f"{url} -> {response.status}")
             except OSError as exc:
                 problems.append(f"{url} -> {exc}")
-    return result(problems, f"{len(gate.pages())} pages checked, {crawled} URLs crawled")
+    return result(problems, f"{len(gate.pages())} pages checked, {crawled} URLs crawled",
+                  checked=bool(gate.base_url))
 
 
 def g3(gate):
@@ -434,7 +444,8 @@ def g4(gate):
                 urllib.request.urlopen(urljoin(gate.base_url, page + "/"), timeout=10).close()
             except OSError as exc:
                 problems.append(f"/{page}/ -> {exc}")
-    return result(problems, f"{len(baseline)} baseline URLs, {len(current)} current")
+    return result(problems, f"{len(baseline)} baseline URLs, {len(current)} current",
+                  checked=bool(gate.base_url))
 
 
 def fixture_entries(name: str, data: dict) -> dict:
@@ -481,33 +492,34 @@ def g5(gate):
                 if key not in allowed and key.removeprefix("rss:") not in allowed:
                     problems.append(f"{name}: unlisted change in '{key}'")
 
-    listing = gate.run("git", "ls-tree", "-r", "--name-only", base, "tests").stdout.split()
-    changed_tests = []
+    anchors = gate.anchors()
+    changed_tests = set()
     weaken = re.compile(r"@(?:unittest\.)?(?:skip\w*|expectedFailure)|\.skip\(|\btest\.(?:skip|fixme)\b|SkipTest")
     ratio = re.compile(r"maxDiffPixelRatio\s*:\s*([\d.]+)")
-    for path in listing:
-        if path.startswith("tests/fixtures/") or not path.endswith((".py", ".ts")):
-            continue
-        old = gate.git_show(base, path)
-        if not (gate.root / path).is_file():
-            problems.append(f"test file deleted: {path}")
-            continue
-        new = gate.read(path)
-        if old == new:
-            continue
-        changed_tests.append(path)
-        names = re.compile(r"(?:def (test_\w+)|test\(\s*[`'\"]([^`'\"]+))")
-        lost = set(names.findall(old)) - set(names.findall(new))
-        if lost:
-            problems.append(f"{path}: tests removed or renamed {sorted(''.join(n) for n in lost)}")
-        if len(weaken.findall(new)) > len(weaken.findall(old)):
-            problems.append(f"{path}: skip/expectedFailure added")
-        if max(map(float, ratio.findall(new)), default=0) > max(map(float, ratio.findall(old)), default=0):
-            problems.append(f"{path}: maxDiffPixelRatio raised")
+    names = re.compile(r"(?:def (test_\w+)|test\(\s*[`'\"]([^`'\"]+))")
+    for ref in (base, *anchors):
+        for path in gate.run("git", "ls-tree", "-r", "--name-only", ref, "tests").stdout.split():
+            if path.startswith("tests/fixtures/") or not path.endswith((".py", ".ts")):
+                continue
+            old = gate.git_show(ref, path)
+            if not (gate.root / path).is_file():
+                problems.append(f"test file deleted: {path}")
+                continue
+            new = gate.read(path)
+            if old == new:
+                continue
+            changed_tests.add(path)
+            lost = set(names.findall(old)) - set(names.findall(new))
+            if lost:
+                problems.append(f"{path}: tests removed or renamed {sorted(''.join(n) for n in lost)}")
+            if len(weaken.findall(new)) > len(weaken.findall(old)):
+                problems.append(f"{path}: skip/expectedFailure added")
+            if max(map(float, ratio.findall(new)), default=0) > max(map(float, ratio.findall(old)), default=0):
+                problems.append(f"{path}: maxDiffPixelRatio raised")
 
-    path = ROADMAP + "/gate-thresholds.json"
-    for ref in (base, "HEAD"):
-        old = gate.git_show(ref, path)
+    thresholds = ROADMAP + "/gate-thresholds.json"
+    for ref in (base, *anchors):
+        old = gate.git_show(ref, thresholds)
         if old:
             for key, value in json.loads(old).items():
                 now = gate.thresholds.get(key)
@@ -516,7 +528,34 @@ def g5(gate):
                           (key.startswith("allow_") and now and not value))
                 if looser:
                     problems.append(f"threshold loosened since {ref[:7]}: {key} {value} -> {now}")
-    return result(problems, f"changed fixture keys={len(changed_keys)}, changed test files={changed_tests or 'none'}")
+
+    allowlisted = 0
+    for ref in anchors:
+        for name in ("baseline.json", "sitemap-baseline.txt", "svg-data-fingerprint.json"):
+            old = gate.git_show(ref, f"{EVIDENCE}/{name}")
+            if old is None:
+                continue
+            path = gate.root / EVIDENCE / name
+            if not path.is_file() or gate.read(f"{EVIDENCE}/{name}") != old:
+                problems.append(f"locked baseline changed: {name}")
+        old = gate.git_show(ref, ROADMAP + "/migrated.json")
+        for group, slugs in json.loads(old or "{}").items():
+            dropped = sorted(set(slugs) - set(gate.migrated.get(group, [])))
+            if dropped:
+                problems.append(f"migrated.json {group}: removed {dropped[:3]}")
+        old = gate.git_show(ref, "assets/chart-palette.json")
+        if old:
+            current = gate.read("assets/chart-palette.json")
+            added = {c.lower() for c in HEX.findall(current)} - {c.lower() for c in HEX.findall(old)}
+            if added:
+                problems.append(f"chart palette: colours added {sorted(added)}")
+        old = gate.git_show(ref, EVIDENCE + "/text-allowlist.json")
+        if old and ref != "HEAD":
+            before = sum(map(len, json.loads(old).values()))
+            after = gate.load_json(EVIDENCE + "/text-allowlist.json", {})
+            allowlisted = sum(map(len, after.values())) - before
+    return result(sorted(set(problems)), f"changed fixture keys={len(changed_keys)}, changed test files="
+                  f"{sorted(changed_tests) or 'none'}, new G14 allowlist entries={allowlisted}")
 
 
 def g6(gate):
@@ -534,7 +573,8 @@ def g6(gate):
 def g7(gate):
     line = gate.thresholds.get("byline", "")
     name = line.removeprefix("By ").split(",")[0]
-    problems, bylines, times = [], 0, 0
+    bylines, times = 0, 0
+    problems = [f"{s}: page not built" for s in gate.sources if s not in gate.built]
     for slug, html in gate.built.items():
         root = parse(html)
         shown = body_of(root).text().count(line) if line else 0
@@ -634,12 +674,17 @@ def g9(gate):
                   checked=bool(charts))
 
 
+def outside_shared_fonts(declaration: str) -> bool:
+    value = re.sub(r"(?:clamp|calc|min|max)\([^()]*\)", "1px", declaration)
+    token = re.compile(r"var\(--cr-(?:serif|sans)\)|\binherit\b")
+    return not all(token.search(family) for family in value.split(","))
+
+
 def g10(gate):
-    allowed = re.compile(r"var\(--cr-(?:serif|sans)\)|\binherit\b")
     wanted = gate.migrated.get("styles", [])
     problems = []
     for slug in wanted:
-        bad = [d for d in font_declarations(parse(gate.sources[slug])) if not allowed.search(d)]
+        bad = [d for d in font_declarations(parse(gate.sources[slug])) if outside_shared_fonts(d)]
         if bad:
             problems.append(f"{slug}: {bad[:3]}")
     families = collections.Counter(m["body_font"] for m in gate.metrics.values())
@@ -744,8 +789,7 @@ def g14(gate):
 
 
 def g15(gate):
-    required = ["about", "methodology"]
-    required += [p for p in ("glossary", "start-here") if (gate.dist / p / "index.html").is_file()]
+    required = ["about", "methodology", "glossary", "start-here"]
     problems = []
     origin = json.loads(gate.read("site.json"))["url"].rstrip("/") + "/"
     for page in gate.pages():
@@ -781,7 +825,7 @@ def g16(gate):
     second = snapshot()
     problems += [f"differs between builds: {k}" for k in sorted(set(first) | set(second))
                  if first.get(k) != second.get(k)]
-    check = gate.run("git", "diff", "--check", "HEAD")
+    check = gate.run("git", "diff", "--check", gate.anchors()[0])
     if check.returncode != 0:
         problems += ["git diff --check: " + line for line in check.stdout.splitlines()]
     return result(problems, f"{len(first)} files compared")
