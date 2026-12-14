@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""PROPOSED (WP6-19, needs owner sign-off): one publication name, no leaked workflow text.
-
-Not discovered by CI or Netlify while it lives outside tests/.
-"""
+"""One publication name, no leaked workflow text (WP6-19)."""
 
 from __future__ import annotations
 

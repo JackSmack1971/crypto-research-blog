@@ -1,9 +1,9 @@
-IMN quality gate | mode=enforce | checks=all | HEAD=3c413b3
-G1  PASS build ok=True, unittest exit=0, ran 148
+IMN quality gate | mode=enforce | checks=all | HEAD=c600e45
+G1  PASS build ok=True, unittest exit=0, ran 151
 G2  PASS 109 pages checked, 223 URLs crawled
 G3  PASS 219 files scanned
 G4  PASS 105 baseline URLs, 108 current
-G5  PASS changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py'], new G14 allowlist entries=0
+G5  PASS changed fixture keys=97, changed test files=['tests/test_dates.py', 'tests/test_rss_stability.py', 'tests/visual.spec.ts'], new G14 allowlist entries=0
 G6  PASS takeaways on 97/97, approved=97
 G7  PASS byline 97/97, reading time 97/97
 G8  PASS 109 pages

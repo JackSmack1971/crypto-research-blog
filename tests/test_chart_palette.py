@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""PROPOSED (WP6-19, needs owner sign-off): migrated charts paint only palette colours.
-
-Not discovered by CI or Netlify while it lives outside tests/.
-"""
+"""Migrated charts paint only palette colours (WP6-19)."""
 
 from __future__ import annotations
 
