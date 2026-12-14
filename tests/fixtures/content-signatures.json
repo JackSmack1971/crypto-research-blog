@@ -678,6 +678,427 @@
     "scriptCount": 0,
     "scriptSha256": []
   },
+  "bitcoin-six-month-cycle-warning": {
+    "text": "Bitcoin · Investigation · BTCBitcoin’s Six-Month Candle Warning Has a Sample-Size ProblemThree Bitcoin cycles preserved the same long-horizon threshold. The pattern is real—but the bearish prediction attached to it has never produced a historical test case.By Bret Tousignant, Lead Quant ResearcherData as of December 13, 2026 at 17:14:26 UTC. Key takeaways Bitcoin did, in fact, preserve those prior closing highs across three post-breakout regimes under the chart’s apparent definition. If a null model can recreate the full three-cycle pattern roughly one time in four, the pattern is not rare enough to carry the predictive weight the chart places on it. Under the primary rule, the historical sample contains zero such breaches after breakout. A Bitcoin chart circulated on December 12 with a simple warning: every cycle had kept its six-month candles above the previous cycle’s high, and the current candle was drifting dangerously close to the line. The chart showed Bitcoin at $47,638. The implied threshold sat around $46,000. If the year ended below it, the post argued, that would “not look good.” The visual is persuasive because it compresses more than a decade of Bitcoin history into four clean boxes. Three past regimes respect a rising floor. A fourth approaches the edge. It looks less like a hypothesis than a law waiting to break. But a pattern and a prediction are not the same thing. The historical observation can be true while the bearish conclusion remains unsupported. That distinction is the center of this investigation. In this investigation What the chart actually measures The three-cycle replication Where the pattern breaks How often chance can imitate it Why “bearish” remains untested The live year-end risk The chart’s “high” is a close, not Bitcoin’s actual high The first ambiguity is the most important. Bitcoin’s late-2021 intraperiod high was near $69,000 on the Bitstamp series. The chart’s green boundary sits much lower, near $46,000. That means “previous cycle high” cannot refer to the wick high. It refers to the highest completed six-month close. On Bitstamp, the H2 2021 candle closed at $46,214.37. That number closely matches the line in the social chart. A CoinGecko daily-price series placed the nominal semester endpoint at $47,204.90, however—2.14% higher. That disagreement is not a trivial footnote. With Bitcoin observed at $47,657 at 17:14:26 UTC on December 13, the cushion above the Bitstamp reference was about 3.12%. Against the CoinGecko endpoint, it was only 0.96%. The warning line is exchange- and sampling-dependent. A level can be visually precise while remaining definitionally unstable. The chart also needs a cycle rule. I used two definitions fixed before testing. The first grouped the market by Bitcoin halving epochs. The second used a causal drawdown rule: a completed-bar peak was locked only after a later completed bar fell at least 50% below it, and the next regime began with the first completed close above that locked peak. The second rule most closely reproduces the boxes in the original chart without using future information to identify a peak. The narrow pattern survives all three completed transitions Under that causal, close-based definition, the pattern passes. The 2013 reference was $732; the lowest subsequent six-month close after breakout was $966.30. The 2017 reference was $13,880; the later minimum was $19,924.89. The 2021 reference was $46,214.37; the lowest completed Bitstamp six-month close available in the next regime was $62,676. All three post-breakout regimes retained a positive margin Lowest later six-month close as a percentage above the prior cycle’s highest six-month close Margins above prior-cycle six-month close references Three vertical bars show positive margins of 32.0 percent after the 2013 reference, 43.6 percent after the 2017 reference, and 35.6 percent after the 2021 reference. 0% 10% 20% 30% 40% +32.0% +43.6% +35.6% 2013 reference 2017 reference 2021 reference Calculated from supplied Bitstamp BTC/USD minute OHLC data aggregated into completed UTC calendar half-years. Positive margins indicate that the lowest later six-month close remained above the locked reference. Data table Cycle references and later six-month closing minima Reference periodReference closeFirst later breakoutLowest later closeMargin 2013 H2$732.002016 H2$966.30+$234.30 / +32.0% 2017 H2$13,880.002020 H2$19,924.89+$6,044.89 / +43.6% 2021 H2$46,214.372024 H1$62,676.00+$16,461.63 / +35.6% Source: Bitstamp BTC/USD minute OHLC archive, January 1, 2012 through January 7, 2025 · IMN analysis · data as of January 7, 2025 CoinGecko’s independent aggregate series pointed in the same direction. Its corresponding reference/minimum pairs were $755.16/$966.57, $14,839.59/$20,122.43 and $47,204.90/$60,152.36. The exact numbers differ because the series are not constructed identically, but the three pass/fail outcomes agree. So the literal historical claim deserves a narrow “supported.” Bitcoin did, in fact, preserve those prior closing highs across three post-breakout regimes under the chart’s apparent definition. The confidence attached to that verdict should remain low. There are only three transitions, they are not independent draws from a stable machine, and the definition begins evaluation only after price has already closed above the reference. The first positive margin is guaranteed by construction. The meaningful question is whether later closes stay there. The pattern weakens when the chart is asked a different question A durable market regularity should not disappear because the calendar moves by a month or because “high” means the price that actually traded rather than the closing print. That is where the clean chart becomes less clean. Summary of every eligible robustness family Variant familyPassedEligible variantsInterpretation Bitstamp close references141687.5% agreement Bitstamp wick references101662.5% agreement CoinGecko close proxy141593.3% agreement All eligible variants384780.9% agreement The combined grid barely cleared a predeclared 80% robustness threshold. But that headline average hides the main weakness. Both weekly and monthly Bitstamp versions failed. Several shifted wick variants failed. The exact calendar six-month close is the strongest expression of the pattern; the broader claim that Bitcoin simply “never loses the previous cycle high” is not supported. The halving definition creates another problem. When the next halving epoch is evaluated from its beginning, rather than from the first breakout, the second transition fails: a $13,880 reference faced a raw next-epoch minimum of $9,132.96. The pattern passes again only after requiring the later breakout first. The selection problem “After Bitcoin first closes above the old high, it remains above the old high” is not a useless statement. But it is partly self-selecting. The breakout condition removes every earlier observation below the threshold, which makes the resulting boxes look more inevitable than the full halving cycle actually was. A one-in-four null result is not cycle law evidence The strongest falsification test was not another chart setting. It was asking how often a Bitcoin-like random process could manufacture the same three-cycle visual. A Student-t GARCH(1,1) model was fitted to 4,755 Bitstamp daily log returns. That model preserves three features a simple coin flip would miss: positive historical drift, volatility clustering and fat-tailed shocks. The same causal drawdown and breakout algorithm was then applied to 20,000 simulated paths, each 5,114 days long. Only 194 simulations generated at least three eligible cycles. Among those, 26.8% produced three consecutive passes. The Monte Carlo interval was 20.6%–33.0%. If a null model can recreate the full three-cycle pattern roughly one time in four, the pattern is not rare enough to carry the predictive weight the chart places on it. This does not prove the pattern is meaningless. The model is only an approximation, and conditioning on paths that generated three cycles leaves an effective simulation sample of 194. It does show that three visually perfect repetitions are compatible with chance plus Bitcoin-like trend and volatility. That finding changes the burden of proof. The chart no longer asks us to explain a near-impossible historical regularity. It asks whether a modestly unusual path feature has economic content beyond the drawdown, the trend and the way the cycles were defined. The bearish implication has never faced its own test The original post’s most consequential claim is not that the pattern exists. It is that a close below the line would be bearish. Under the primary rule, the historical sample contains zero such breaches after breakout. That means there are no independent episodes from which to calculate forward three-, six- or 12-month returns. There are no breach drawdowns to compare with matched drawdowns that held above the line. There is no treated group at all. Historical pattern Supported narrowly, low confidence. Three close-based transitions pass, but robustness and null-model evidence substantially weaken the claim of a durable law. Bearish implication Untestable from this history. The effective sample is zero prior primary-rule breaches. It would be easy to rescue a sample by pooling weekly failures, monthly failures, wick failures and shifted-window failures. That would also change the treatment after seeing the data. Those events answer different questions, overlap heavily and would multiply nominal observations without creating independent Bitcoin cycles. The most defensible interpretation is descriptive. A completed H2 close below a four-year-old breakout level, after a cycle that traded around $100,000, would document severe deterioration in long-horizon momentum. It may well coincide with a weak market. What the evidence cannot establish is that this threshold itself adds predictive information beyond the large drawdown already required to reach it. The year-end breach was plausible, not predetermined The chart price was also accurate at the time it circulated. It showed $47,638. A timestamped CoinGecko observation later on December 13 was $47,657, a difference of just $19, or 0.040%. Starting from that observation, two deliberately simple risk estimates put the probability of a December 31 close below the Bitstamp reference in the low thirties. Estimated probability of closing below $46,214.37 MethodWindow / sampleEstimated probability Student-t GARCH simulation100,000 paths, 18 days33.6% Student-t GARCH simulation100,000 paths, 19 days33.3% Historical 18-day returns4,738 overlapping windows32.7% Historical returns since 20201,834 overlapping windows31.4% Those figures are scenarios, not market-implied odds. The historical windows overlap, the model assumes the return process remains stable, and the Bitstamp archive used for calibration ended on January 7, 2025. No qualified options surface was available for an independent options-implied distribution. My interpretation is therefore a range, not a point forecast: roughly 31%–34% under the tested historical and parametric methods. That is high enough to take the closing risk seriously and far too low to treat a breach as predetermined. The chart is most useful when stripped of its prophecy The strongest case for the chart is also the simplest. Bitcoin has repeatedly converted old six-month closing highs into long-horizon floors after a confirmed breakout. That is a genuine description of three major transitions. It gives the market a clear reference and forces attention away from noisy intraday moves. The strongest case against it is that three is a tiny number, the cycle boundaries help manufacture the appearance of persistence, and the exact result weakens under other defensible definitions. The null model’s roughly one-in-four replication rate makes the visual less mysterious. The absence of prior breaches makes the bearish prediction impossible to validate from Bitcoin’s own history. What stands out to me is not that the line should be ignored. It is that the line should be used honestly. A year-end close beneath it would be a major long-horizon momentum event. It would not retroactively turn three observations into a statistically proven forecasting rule. Bitcoin’s next six-month close will add one more block to the evidence. It will not solve the sample-size problem. Sources and methodology Bitstamp BTC/USD minute OHLC archive supplied for analysis, covering January 1, 2012 through January 7, 2025. The archive contained 6,847,200 timestamped rows. It had no absent minute slots, but 1,305,607 rows were unchanged-price, zero-volume observations; those source-side stale rows were retained and disclosed, not newly interpolated. CoinGecko Bitcoin market page and its historical BTC/USD market-chart series, used as an aggregate daily-price cross-check. The live observation cited in this article was timestamped December 13, 2026 at 17:14:26 UTC. Calculations used UTC calendar bars, a causal 50% completed-bar drawdown confirmation, a complete predeclared frequency/shift/reference grid, and seeded Student-t GARCH simulations. Simulation parameters and pass/fail rules are described in the article; figures are rounded for publication. Data and interpretation: This article examines historical observations and a dated December 13, 2026 market snapshot. It does not present current prices after that timestamp. Simulated probabilities are model-dependent scenarios, not observed frequencies, options-implied odds or investment recommendations. The second historical source is an aggregate daily-price proxy rather than a second exchange’s complete OHLC record, so cross-exchange robustness remains incomplete.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Bitcoin’s Six-Month Candle Warning Has a Sample-Size Problem"
+      },
+      {
+        "tag": "h2",
+        "text": "Key takeaways"
+      },
+      {
+        "tag": "h2",
+        "text": "The chart’s “high” is a close, not Bitcoin’s actual high"
+      },
+      {
+        "tag": "h2",
+        "text": "The narrow pattern survives all three completed transitions"
+      },
+      {
+        "tag": "h2",
+        "text": "The pattern weakens when the chart is asked a different question"
+      },
+      {
+        "tag": "h3",
+        "text": "The selection problem"
+      },
+      {
+        "tag": "h2",
+        "text": "A one-in-four null result is not cycle law evidence"
+      },
+      {
+        "tag": "h2",
+        "text": "The bearish implication has never faced its own test"
+      },
+      {
+        "tag": "h2",
+        "text": "The year-end breach was plausible, not predetermined"
+      },
+      {
+        "tag": "h2",
+        "text": "The chart is most useful when stripped of its prophecy"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources and methodology"
+      }
+    ],
+    "links": [
+      {
+        "href": "#what-chart-means",
+        "text": "What the chart actually measures"
+      },
+      {
+        "href": "#replication",
+        "text": "The three-cycle replication"
+      },
+      {
+        "href": "#robustness",
+        "text": "Where the pattern breaks"
+      },
+      {
+        "href": "#null-model",
+        "text": "How often chance can imitate it"
+      },
+      {
+        "href": "#bearish",
+        "text": "Why “bearish” remains untested"
+      },
+      {
+        "href": "#live-risk",
+        "text": "The live year-end risk"
+      },
+      {
+        "href": "https://www.coingecko.com/en/coins/bitcoin",
+        "text": "CoinGecko Bitcoin market page"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Bitcoin · Investigation · BTC"
+      },
+      {
+        "tag": "p",
+        "text": "Three Bitcoin cycles preserved the same long-horizon threshold. The pattern is real—but the bearish prediction attached to it has never produced a historical test case."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher"
+      },
+      {
+        "tag": "p",
+        "text": "Data as of December 13, 2026 at 17:14:26 UTC."
+      },
+      {
+        "tag": "li",
+        "text": "Bitcoin did, in fact, preserve those prior closing highs across three post-breakout regimes under the chart’s apparent definition."
+      },
+      {
+        "tag": "li",
+        "text": "If a null model can recreate the full three-cycle pattern roughly one time in four, the pattern is not rare enough to carry the predictive weight the chart places on it."
+      },
+      {
+        "tag": "li",
+        "text": "Under the primary rule, the historical sample contains zero such breaches after breakout."
+      },
+      {
+        "tag": "p",
+        "text": "A Bitcoin chart circulated on December 12 with a simple warning: every cycle had kept its six-month candles above the previous cycle’s high, and the current candle was drifting dangerously close to the line. The chart showed Bitcoin at $47,638. The implied threshold sat around $46,000. If the year ended below it, the post argued, that would “not look good.”"
+      },
+      {
+        "tag": "p",
+        "text": "The visual is persuasive because it compresses more than a decade of Bitcoin history into four clean boxes. Three past regimes respect a rising floor. A fourth approaches the edge. It looks less like a hypothesis than a law waiting to break."
+      },
+      {
+        "tag": "p",
+        "text": "But a pattern and a prediction are not the same thing. The historical observation can be true while the bearish conclusion remains unsupported. That distinction is the center of this investigation."
+      },
+      {
+        "tag": "li",
+        "text": "What the chart actually measures"
+      },
+      {
+        "tag": "li",
+        "text": "The three-cycle replication"
+      },
+      {
+        "tag": "li",
+        "text": "Where the pattern breaks"
+      },
+      {
+        "tag": "li",
+        "text": "How often chance can imitate it"
+      },
+      {
+        "tag": "li",
+        "text": "Why “bearish” remains untested"
+      },
+      {
+        "tag": "li",
+        "text": "The live year-end risk"
+      },
+      {
+        "tag": "p",
+        "text": "The first ambiguity is the most important. Bitcoin’s late-2021 intraperiod high was near $69,000 on the Bitstamp series. The chart’s green boundary sits much lower, near $46,000. That means “previous cycle high” cannot refer to the wick high. It refers to the highest completed six-month close."
+      },
+      {
+        "tag": "p",
+        "text": "On Bitstamp, the H2 2021 candle closed at $46,214.37. That number closely matches the line in the social chart. A CoinGecko daily-price series placed the nominal semester endpoint at $47,204.90, however—2.14% higher."
+      },
+      {
+        "tag": "p",
+        "text": "That disagreement is not a trivial footnote. With Bitcoin observed at $47,657 at 17:14:26 UTC on December 13, the cushion above the Bitstamp reference was about 3.12%. Against the CoinGecko endpoint, it was only 0.96%. The warning line is exchange- and sampling-dependent."
+      },
+      {
+        "tag": "p",
+        "text": "A level can be visually precise while remaining definitionally unstable."
+      },
+      {
+        "tag": "blockquote",
+        "text": "A level can be visually precise while remaining definitionally unstable."
+      },
+      {
+        "tag": "p",
+        "text": "The chart also needs a cycle rule. I used two definitions fixed before testing. The first grouped the market by Bitcoin halving epochs. The second used a causal drawdown rule: a completed-bar peak was locked only after a later completed bar fell at least 50% below it, and the next regime began with the first completed close above that locked peak. The second rule most closely reproduces the boxes in the original chart without using future information to identify a peak."
+      },
+      {
+        "tag": "p",
+        "text": "Under that causal, close-based definition, the pattern passes. The 2013 reference was $732; the lowest subsequent six-month close after breakout was $966.30. The 2017 reference was $13,880; the later minimum was $19,924.89. The 2021 reference was $46,214.37; the lowest completed Bitstamp six-month close available in the next regime was $62,676."
+      },
+      {
+        "tag": "p",
+        "text": "All three post-breakout regimes retained a positive margin"
+      },
+      {
+        "tag": "p",
+        "text": "Lowest later six-month close as a percentage above the prior cycle’s highest six-month close"
+      },
+      {
+        "tag": "figcaption",
+        "text": "Calculated from supplied Bitstamp BTC/USD minute OHLC data aggregated into completed UTC calendar half-years. Positive margins indicate that the lowest later six-month close remained above the locked reference."
+      },
+      {
+        "tag": "caption",
+        "text": "Cycle references and later six-month closing minima"
+      },
+      {
+        "tag": "p",
+        "text": "Source: Bitstamp BTC/USD minute OHLC archive, January 1, 2012 through January 7, 2025 · IMN analysis · data as of January 7, 2025"
+      },
+      {
+        "tag": "p",
+        "text": "CoinGecko’s independent aggregate series pointed in the same direction. Its corresponding reference/minimum pairs were $755.16/$966.57, $14,839.59/$20,122.43 and $47,204.90/$60,152.36. The exact numbers differ because the series are not constructed identically, but the three pass/fail outcomes agree."
+      },
+      {
+        "tag": "p",
+        "text": "So the literal historical claim deserves a narrow “supported.” Bitcoin did, in fact, preserve those prior closing highs across three post-breakout regimes under the chart’s apparent definition."
+      },
+      {
+        "tag": "p",
+        "text": "The confidence attached to that verdict should remain low. There are only three transitions, they are not independent draws from a stable machine, and the definition begins evaluation only after price has already closed above the reference. The first positive margin is guaranteed by construction. The meaningful question is whether later closes stay there."
+      },
+      {
+        "tag": "p",
+        "text": "A durable market regularity should not disappear because the calendar moves by a month or because “high” means the price that actually traded rather than the closing print. That is where the clean chart becomes less clean."
+      },
+      {
+        "tag": "caption",
+        "text": "Summary of every eligible robustness family"
+      },
+      {
+        "tag": "p",
+        "text": "The combined grid barely cleared a predeclared 80% robustness threshold. But that headline average hides the main weakness. Both weekly and monthly Bitstamp versions failed. Several shifted wick variants failed. The exact calendar six-month close is the strongest expression of the pattern; the broader claim that Bitcoin simply “never loses the previous cycle high” is not supported."
+      },
+      {
+        "tag": "p",
+        "text": "The halving definition creates another problem. When the next halving epoch is evaluated from its beginning, rather than from the first breakout, the second transition fails: a $13,880 reference faced a raw next-epoch minimum of $9,132.96. The pattern passes again only after requiring the later breakout first."
+      },
+      {
+        "tag": "p",
+        "text": "“After Bitcoin first closes above the old high, it remains above the old high” is not a useless statement. But it is partly self-selecting. The breakout condition removes every earlier observation below the threshold, which makes the resulting boxes look more inevitable than the full halving cycle actually was."
+      },
+      {
+        "tag": "p",
+        "text": "The strongest falsification test was not another chart setting. It was asking how often a Bitcoin-like random process could manufacture the same three-cycle visual."
+      },
+      {
+        "tag": "p",
+        "text": "A Student-t GARCH(1,1) model was fitted to 4,755 Bitstamp daily log returns. That model preserves three features a simple coin flip would miss: positive historical drift, volatility clustering and fat-tailed shocks. The same causal drawdown and breakout algorithm was then applied to 20,000 simulated paths, each 5,114 days long."
+      },
+      {
+        "tag": "p",
+        "text": "Only 194 simulations generated at least three eligible cycles. Among those, 26.8% produced three consecutive passes. The Monte Carlo interval was 20.6%–33.0%."
+      },
+      {
+        "tag": "p",
+        "text": "If a null model can recreate the full three-cycle pattern roughly one time in four, the pattern is not rare enough to carry the predictive weight the chart places on it."
+      },
+      {
+        "tag": "blockquote",
+        "text": "If a null model can recreate the full three-cycle pattern roughly one time in four, the pattern is not rare enough to carry the predictive weight the chart places on it."
+      },
+      {
+        "tag": "p",
+        "text": "This does not prove the pattern is meaningless. The model is only an approximation, and conditioning on paths that generated three cycles leaves an effective simulation sample of 194. It does show that three visually perfect repetitions are compatible with chance plus Bitcoin-like trend and volatility."
+      },
+      {
+        "tag": "p",
+        "text": "That finding changes the burden of proof. The chart no longer asks us to explain a near-impossible historical regularity. It asks whether a modestly unusual path feature has economic content beyond the drawdown, the trend and the way the cycles were defined."
+      },
+      {
+        "tag": "p",
+        "text": "The original post’s most consequential claim is not that the pattern exists. It is that a close below the line would be bearish."
+      },
+      {
+        "tag": "p",
+        "text": "Under the primary rule, the historical sample contains zero such breaches after breakout. That means there are no independent episodes from which to calculate forward three-, six- or 12-month returns. There are no breach drawdowns to compare with matched drawdowns that held above the line. There is no treated group at all."
+      },
+      {
+        "tag": "p",
+        "text": "It would be easy to rescue a sample by pooling weekly failures, monthly failures, wick failures and shifted-window failures. That would also change the treatment after seeing the data. Those events answer different questions, overlap heavily and would multiply nominal observations without creating independent Bitcoin cycles."
+      },
+      {
+        "tag": "p",
+        "text": "The most defensible interpretation is descriptive. A completed H2 close below a four-year-old breakout level, after a cycle that traded around $100,000, would document severe deterioration in long-horizon momentum. It may well coincide with a weak market. What the evidence cannot establish is that this threshold itself adds predictive information beyond the large drawdown already required to reach it."
+      },
+      {
+        "tag": "p",
+        "text": "The chart price was also accurate at the time it circulated. It showed $47,638. A timestamped CoinGecko observation later on December 13 was $47,657, a difference of just $19, or 0.040%."
+      },
+      {
+        "tag": "p",
+        "text": "Starting from that observation, two deliberately simple risk estimates put the probability of a December 31 close below the Bitstamp reference in the low thirties."
+      },
+      {
+        "tag": "caption",
+        "text": "Estimated probability of closing below $46,214.37"
+      },
+      {
+        "tag": "p",
+        "text": "Those figures are scenarios, not market-implied odds. The historical windows overlap, the model assumes the return process remains stable, and the Bitstamp archive used for calibration ended on January 7, 2025. No qualified options surface was available for an independent options-implied distribution."
+      },
+      {
+        "tag": "p",
+        "text": "My interpretation is therefore a range, not a point forecast: roughly 31%–34% under the tested historical and parametric methods. That is high enough to take the closing risk seriously and far too low to treat a breach as predetermined."
+      },
+      {
+        "tag": "p",
+        "text": "The strongest case for the chart is also the simplest. Bitcoin has repeatedly converted old six-month closing highs into long-horizon floors after a confirmed breakout. That is a genuine description of three major transitions. It gives the market a clear reference and forces attention away from noisy intraday moves."
+      },
+      {
+        "tag": "p",
+        "text": "The strongest case against it is that three is a tiny number, the cycle boundaries help manufacture the appearance of persistence, and the exact result weakens under other defensible definitions. The null model’s roughly one-in-four replication rate makes the visual less mysterious. The absence of prior breaches makes the bearish prediction impossible to validate from Bitcoin’s own history."
+      },
+      {
+        "tag": "p",
+        "text": "What stands out to me is not that the line should be ignored. It is that the line should be used honestly. A year-end close beneath it would be a major long-horizon momentum event. It would not retroactively turn three observations into a statistically proven forecasting rule."
+      },
+      {
+        "tag": "p",
+        "text": "Bitcoin’s next six-month close will add one more block to the evidence. It will not solve the sample-size problem."
+      },
+      {
+        "tag": "li",
+        "text": "Bitstamp BTC/USD minute OHLC archive supplied for analysis, covering January 1, 2012 through January 7, 2025. The archive contained 6,847,200 timestamped rows. It had no absent minute slots, but 1,305,607 rows were unchanged-price, zero-volume observations; those source-side stale rows were retained and disclosed, not newly interpolated."
+      },
+      {
+        "tag": "li",
+        "text": "CoinGecko Bitcoin market page and its historical BTC/USD market-chart series, used as an aggregate daily-price cross-check. The live observation cited in this article was timestamped December 13, 2026 at 17:14:26 UTC."
+      },
+      {
+        "tag": "li",
+        "text": "Calculations used UTC calendar bars, a causal 50% completed-bar drawdown confirmation, a complete predeclared frequency/shift/reference grid, and seeded Student-t GARCH simulations. Simulation parameters and pass/fail rules are described in the article; figures are rounded for publication."
+      },
+      {
+        "tag": "p",
+        "text": "Data and interpretation: This article examines historical observations and a dated December 13, 2026 market snapshot. It does not present current prices after that timestamp. Simulated probabilities are model-dependent scenarios, not observed frequencies, options-implied odds or investment recommendations. The second historical source is an aggregate daily-price proxy rather than a second exchange’s complete OHLC record, so cross-exchange robustness remains incomplete."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Reference period",
+          "Reference close",
+          "First later breakout",
+          "Lowest later close",
+          "Margin"
+        ],
+        [
+          "2013 H2",
+          "$732.00",
+          "2016 H2",
+          "$966.30",
+          "+$234.30 / +32.0%"
+        ],
+        [
+          "2017 H2",
+          "$13,880.00",
+          "2020 H2",
+          "$19,924.89",
+          "+$6,044.89 / +43.6%"
+        ],
+        [
+          "2021 H2",
+          "$46,214.37",
+          "2024 H1",
+          "$62,676.00",
+          "+$16,461.63 / +35.6%"
+        ]
+      ],
+      [
+        [
+          "Variant family",
+          "Passed",
+          "Eligible variants",
+          "Interpretation"
+        ],
+        [
+          "Bitstamp close references",
+          "14",
+          "16",
+          "87.5% agreement"
+        ],
+        [
+          "Bitstamp wick references",
+          "10",
+          "16",
+          "62.5% agreement"
+        ],
+        [
+          "CoinGecko close proxy",
+          "14",
+          "15",
+          "93.3% agreement"
+        ],
+        [
+          "All eligible variants",
+          "38",
+          "47",
+          "80.9% agreement"
+        ]
+      ],
+      [
+        [
+          "Method",
+          "Window / sample",
+          "Estimated probability"
+        ],
+        [
+          "Student-t GARCH simulation",
+          "100,000 paths, 18 days",
+          "33.6%"
+        ],
+        [
+          "Student-t GARCH simulation",
+          "100,000 paths, 19 days",
+          "33.3%"
+        ],
+        [
+          "Historical 18-day returns",
+          "4,738 overlapping windows",
+          "32.7%"
+        ],
+        [
+          "Historical returns since 2020",
+          "1,834 overlapping windows",
+          "31.4%"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 1,
+    "svgSha256": [
+      "28ba4e87dd1f85e087d03957aa92d13ab5b1f81113ffa4fa79661cae3457c28a"
+    ],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 0,
+    "scriptSha256": []
+  },
   "bitcoin-exchange-outflow-custody": {
     "text": "Bitcoin · Investigation · BTCBitcoin’s Exchange Outflow: What the Wallet Trail Can Actually ShowA very large address movement makes a custody explanation worth investigating, but neither the provider’s address mapping nor the destination’s beneficial owner is known.By Bret Tousignant, Lead Quant ResearcherData as of December 12, 2026, 14:00 UTC. The market window runs from December 9, 14:00 UTC, through December 12, 14:00 UTC; the exchange-flow figures cover two separate UTC calendar days. This is a historical snapshot, 70 minutes old at the December 12, 15:10 UTC Coin Metrics refresh and 88 minutes old at 15:28 UTC. Key takeaways Bottom line: Coin Metrics reported roughly 393,339 bitcoin of net outflow from labeled exchanges over December 10 and 11. Binance’s aggressive spot and perpetual flow diverged during the rebound, but those measurements do not establish which market caused it. The most decisive custody test is provider-confirmed historical label membership combined with complete transaction pagination and reliable evidence of who controls the relevant destinations. Bottom line: Coin Metrics reported roughly 393,339 bitcoin of net outflow from labeled exchanges over December 10 and 11. A very large address movement makes a custody explanation worth investigating, but neither the provider’s address mapping nor the destination’s beneficial owner is known. The same evidence leaves open real customer withdrawals. Binance’s aggressive spot and perpetual flow diverged during the rebound, but those measurements do not establish which market caused it. Two days, one provisional number Coin Metrics’ community data reported 232,317.96 BTC leaving and 26,186.96 BTC entering its labeled exchange universe on December 10. On December 11, it reported 216,557.15 BTC out and 29,349.62 BTC in. Subtracting outflow from inflow on each day and adding them gives net flow of approximately −393,339 BTC. Both days were marked flash, the provider’s provisional status. A refresh around 15:10 UTC on December 12 returned the same numbers. Agreement over that short interval says little about later revisions. The aggregate depends on the provider’s exchange address labels; it does not directly record customers’ intentions or purchases. An exchange outflow can reflect coins moving to self-custody. It can also reflect a change in custody arrangements or an incomplete boundary between labeled addresses. The aggregate alone cannot distinguish these cases. A withdrawal may be made by a long-time holder, so even a genuine move to personal custody would not necessarily indicate fresh buying. The address and the missing link An address publicly attributed to Binance, 3M219K…xRP6, had a zero confirmed balance in the saved explorer snapshot. Its latest 25 confirmed transactions show a net address balance change of −19,013.877 BTC on December 10 and −164,069.391 BTC on December 11. Those sums cover only the latest 25 transactions, not its full daily history. The address had 738 historical transactions in the saved response. Several large spends appear in Bitcoin block 979,677, with a block-header time of 11:32 UTC on December 11. One transaction is visible through an explorer. The two saved explorer views agree on the selected transaction data and balances, though both index the same Bitcoin chain and neither independently verifies ownership. One receiving address still held 100,000 BTC at the snapshot; another examined recipient had no confirmed balance remaining. Two of the block’s spends contain outputs of 50,000 and 30,000 BTC to the funded recipient, alongside other inputs. Bitcoin transactions do not assign a particular input to a particular output, so the full recipient balance cannot simply be attributed to the source address. The funded balance does not tell us who controls it. The critical gap is between this address trace and Coin Metrics’ aggregate. The provider’s historical label membership for the source and recipients was unavailable. I cannot say that this address contributed a particular share of the 393,339 BTC, or that its recipients were internal exchange wallets. The timing and scale make custody reorganization a serious hypothesis, not a measured explanation of the total. A blockchain transfer does not by itself establish a sale or identify a beneficial owner. The same distinction is examined in this note on wallet ownership. Spot selling and perpetual buying The market record presents another split. Over the 72 completed hours ending December 12 at 14:00 UTC, Binance BTCUSDT spot cumulative volume delta was approximately −272.9 million USDT, while its BTCUSDT USD-M perpetual was +548.9 million USDT. The calculation sums aggressive buyer-initiated quote volume less aggressive seller-initiated quote volume using the exchange’s hourly data. Binance’s public archive supplies the underlying venue data. The sign difference is informative, but the magnitudes have different denominators: about 4.47 billion USDT of spot turnover versus 41.71 billion in perpetual turnover. A negative spot delta still has buyers: it says more of the measured volume was initiated by sellers. Passive buyers may have absorbed it. Perpetual buyers may have opened positions, closed shorts, or hedged other exposures; the data do not identify their motives. For the final 24 hours of the window, Coinbase BTC-USD rose approximately 2.75%, while the Binance spot delta was −81.5 million USDT and the perpetual delta was +114.7 million. Across the full 72 hours, Coinbase’s price fell approximately 3.54%. A previous Bitcoin rebound analysis examined the limits of spot-demand evidence in a different episode. The shorter rebound and the longer decline are different observations. Their coexistence with the flow split does not prove which market led price or caused the bounce. Coinbase candle documentation A cross-check makes the venue distinction clearer. Over the 58 hours from December 9 at 14:00 UTC to December 12 at 00:00 UTC, Binance perpetual delta was approximately +433.7 million USDT, while Bybit’s BTCUSDT perpetual trade archive yielded +44.8 million USDT. The Bybit record does not cover the final 14 hours of the 72-hour window, and an independent check of 12,010,930 archived trade rows found no duplicate trade IDs; that check cannot prove the archive contains every trade. It supports a positive reading at a second venue over the common span, not an equally strong or market-wide causal impulse. Losses and option prices in context Short-term-holder measures add context without resolving custody. CoinGlass’s December 10 STH-SOPR reading was 0.93221; Black Almanak’s December 12 partial-day reading was 0.9945 as of its 07:30 UTC update. Below one, this cohort measure is consistent with coins being spent at an aggregate loss under the provider’s method. The two readings use different dates, clocks, and providers, so they are not a synchronized series. CoinGlass · Black Almanak For December 11, CoinGlass reported short-term-holder MVRV of 0.7599 and Black Almanak 0.7603. These provider-specific estimates suggest the cohort’s market value was below its modeled realized value, but definitions and vintages differ. They describe a loss context, not a count of investors accumulating. CoinGlass · Black Almanak Deribit option marks also showed downside protection priced above comparable upside: the estimated 25-delta put-minus-call skew was 11.9 volatility points for December 18 and 14.5 for December 25. Interpolated ten-day implied volatility was 61.8% annualized. These are model-derived prices at the snapshot, not a forecast of direction or evidence of dealer positioning. Deribit option market data The other side Real customer withdrawals are a strong alternative. Customers might have moved coins into new self-custody or third-party custody while the exchange reorganized other reserves. Both mechanisms could occur at once. A funded recipient alone cannot distinguish them, and a withdrawal by an existing holder need not be a new purchase. The market alternative is equally material: spot buyers on Binance could have provided passive liquidity while aggressive spot orders sold, and purchases on other venues or outside the observed markets could have supported the move. Perpetual demand could have led, followed, or hedged it. The hourly observations do not separate these mechanisms. What would change my view A revision exceeding 10% in Coin Metrics’ two-day net figure would warrant rebuilding the calculation and checking historical labels on both sides of the transfers. A completed STH-SOPR reading crossing one would change the observed profit-or-loss context for the relevant cohort, with its own clock. Sustained positive spot taker flow across independently checked venues would weaken the negative-spot-flow reading. None of these changes alone proves accumulation or price causation. The most decisive custody test is provider-confirmed historical label membership combined with complete transaction pagination and reliable evidence of who controls the relevant destinations. For price formation, synchronized trades and event-sequenced order books across venues would be needed to test whether one market consistently led the other. Sources and method Coin Metrics exchange flows: daily UTC inflows and outflows, provisional flash values and a December 12 refresh. Net flow is inflow less outflow; the two daily values are summed.Blockstream address record and mempool.space transaction: saved Bitcoin mainnet indexer views, sampled address history and recipient balances. Labels and beneficial ownership remain unverified.Binance and Bybit: venue-specific signed quote notional. The Binance panel contains 72 completed hourly rows; the comparison with Bybit contains 58. The Bybit archive’s trade identifiers were checked for duplicates across that matched span; archive completeness remains unverified.Coinbase, CoinGlass, Black Almanak, and Deribit: price, cohort and options context on the distinct clocks stated above. Independent Market Notes publishes independent research and historical analysis. It is not investment, legal or tax advice, and nothing here is a recommendation to buy, sell or hold any asset. Figures are dated snapshots, not live quotes. Methodology and editorial standards",
     "headings": [
