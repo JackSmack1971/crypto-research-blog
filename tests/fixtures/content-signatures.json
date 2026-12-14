@@ -1,4 +1,806 @@
 {
+  "quantum-upgrade-scorecard": {
+    "text": "Protocol Research · Investigative analysis · BTC · ETH · ZEC · SOL · BNBThe Quantum Upgrade Scorecard: What Five Blockchains Have Actually ShippedBitcoin, Ethereum, Zcash, Solana and BNB Chain are pursuing different routes to post-quantum security. Their actual deployments tell a more complicated story than their roadmaps.By Bret Tousignant, Lead Quant ResearcherData as of December 14, 2026, 19:04 UTC.Key takeawaysZcash has activated quantum-recoverability infrastructure, but recoverability is not the same as quantum resistance.The published Bitcoin exposure estimates differ by 4.1 percentage points, and the Ethereum estimates disagree by nearly 47 million ETH.No network in this comparison has established comprehensive post-quantum protection. Which of the five major blockchains has actually changed the rules protecting its users against a future quantum computer? The answer depends on whether we mean a new cryptographic primitive, a working application, a consensus upgrade or a mechanism for recovering old funds. My reading of the evidence is that the migration gap is real, but it is not a simple race to install a signature algorithm. Zcash has a documented mainnet recovery milestone. Ethereum and Solana have moved into implementation and testing. Bitcoin and BNB Chain have formal plans whose native signature replacements remain unproven on mainnet. Zcash has activated quantum-recoverability infrastructure, but recoverability is not the same as quantum resistance. The distinction matters because a blockchain can adopt one stronger cryptographic component while leaving the rest of its security architecture exposed. I would rather see a modest, precisely documented deployment than a sweeping claim that cannot survive scrutiny. What counts as a quantum upgrade? Shor's algorithm threatens elliptic-curve authentication, including ECDSA, Schnorr, Ed25519 and BLS. Hash functions face a different type of quantum speedup. Replacing signatures is therefore only one part of a migration; proof systems, commitments, validator communications and recovery keys may require separate treatment. NIST finalized FIPS 203, 204 and 205 on August 13, 2024. ML-DSA and SLH-DSA are signature standards; ML-KEM is for key encapsulation. Falcon-derived FN-DSA is a separate standardization effort. NIST's IR 8547 transition report was reported final on October 27, 2026. None of these dates predicts the arrival of a cryptographically relevant quantum computer. I distinguish research, formal specifications, prototypes, released but inactive code, activated functionality and measurable adoption. A release tag by itself does not establish a production activation; a functioning application does not prove native consensus security. Deployment evidence at the research cutoffNetworkStrongest documented milestoneScopeZcash (ZEC)NU6.3 / Ironwood activationLimited protocol recoverabilityEthereum (ETH)Multi-client PQ devnetsTestingSolana (SOL)Falcon-512 application signing reported; Agave prototypeApplication report / testingBitcoin (BTC)BIP-360 and BIP-361Draft specificationsBNB Chain (BNB)BEP-713 and BEP-736Proposal / draft Bitcoin: the problem of old ownership rules Bitcoin's proof-of-work architecture avoids the same validator-signature migration required by proof-of-stake systems. Its vulnerability lies primarily in how the network proves the right to spend coins. Existing ECDSA and Taproot Schnorr authorization remain quantum-sensitive. BIP-360 proposes Pay-to-Merkle-Root (P2MR), an output design that removes the Taproot-style key-path mechanism. It reduces persistent public-key exposure without independently resolving exposure during spending. It remains a draft, not an activated post-quantum signature replacement. BIP-361 proposes phasing out legacy signatures. One proposed milestone falls about 160,000 blocks after activation, roughly three years at ordinary block production rates. That raises a difficult question: how should a network distinguish legitimate ownership from forged authorization after the underlying signature system becomes unreliable? A December 3 developer statement prioritized new signature schemes, script integration and output types. Bitcoin Core's 32.1 release notes also illustrate an important nuance: version 32.0 was tagged but not fully released. No native PQ signature activation was established in the release evidence considered here. Glassnode reported 6.64 million BTC in exposed unspent outputs on December 10, about 33% of issued supply. BitcoinYears reported 6.35 million BTC, or 31.6%, on December 13. Gate Research reported 6.84 million BTC (33.99%) on December 9; secondary reporting of ChainQuery data cited 7.19 million BTC (35.7%) on December 6. BitcoinYears attributed 1,694,219 BTC to pay-to-public-key outputs. Dividing that by its rounded 6.35 million exposed total gives approximately 26.7%. That is a share of one provider's exposure estimate, not a percentage of all Bitcoin supply. Bitcoin exposure estimates span 31.6% to 35.7%.Reported share of issued supply with exposed public keys; provider definitions not harmonized.Bitcoin exposure estimates span 31.6% to 35.7%.BitcoinYears: 31.6%; Glassnode: 33%; Gate Research: 33.99%; ChainQuery (reported): 35.7%BitcoinYears31.6%Glassnode33%Gate Research33.99%ChainQuery (reported)35.7%Data tableBitcoin exposure estimates span 31.6% to 35.7%.CategoryValueBitcoinYears31.6%Glassnode33%Gate Research33.99%ChainQuery (reported)35.7%Source: BitcoinYears (Dec 13), Glassnode (Dec 10), Gate Research (Dec 9), ChainQuery via secondary reporting (Dec 6), 2026 · IMN analysis · data as of December 6–13, 2026 The reported coin totals span 6.35 to 7.19 million BTC, a difference of approximately 840,000 BTC. Output classification, key reuse and snapshot dates may contribute. I would not average incompatible measurements into an apparently more accurate figure. Bitcoin's hard decision is not simply choosing a stronger signature. It is reaching agreement about the treatment of funds that never migrate. Ethereum: the breadth of the engineering problem Ethereum must address ECDSA for externally owned accounts, BLS for validator signatures and KZG commitments for blob data. Rollups, bridges, smart-account recovery mechanisms and administrative keys also need their own assessments. A quantum-resistant account is not enough if its recovery or upgrade path remains vulnerable. The Ethereum post-quantum roadmap identifies execution-layer Daisugi testing on November 18, followed by pq-devnet-1 on November 27 across eight consensus clients. On December 8, pq-devnet-2 used a 65,536-validator test configuration. Further development networks followed on December 10 and 12. These are meaningful interoperability experiments, not migrated mainnet validators. The roadmap references EIP-8141, EIP-7851, EIP-8151, EIP-8483 and EIP-8288 for transaction framing, account migration, key registration and aggregation work. Individual client revision histories and activation status remain incompletely audited. Ethereum is also weighing different approaches to consensus migration, including hash-based aggregation and modified validator participation. That creates trade-offs among speed, proof complexity and decentralization. The project targets quantum-resistant mainnet transactions in the first half of 2027; its earlier full-stack roadmap pointed to December 2029. Conventional Ethereum accounts expose recoverable public-key information when signing transactions. Project Eleven reported approximately 88.1 million ETH, or 72.11% of circulating supply, as potentially exposed in November. December 4 secondary reporting cited 88.97 million ETH, or 72.77%. A November 23 CoinDesk report cited 42 million ETH. The difference between 42 million and 88.97 million ETH is 46.97 million. Direct account exposure and indirect authority dependencies may be classified differently, and the underlying definitions have not been reconciled. A separate Ethereum Foundation estimate near 0.1% concerns a narrower dormant or abandoned-funds category, not total exposure. These percentages are not estimates of immediately stealable funds. Account balances, validator stake, withdrawal authority and contract dependencies must be measured separately, with overlaps removed. Zcash: recoverability has reached mainnet Among these networks, Zcash offers the strongest documentary evidence of an activated purpose-built quantum migration mechanism. The ZIP registry identifies ZIP 2005, Ironwood Quantum Recoverability, and ZIP 258, NU6.3 deployment. Official upgrade documentation records activation on July 28, 2026, at block 3,428,143. Ironwood changes shielded-note construction to support a future recovery protocol if existing cryptographic assumptions fail. The design preserves a possible route to establish legitimate ownership; it does not itself make existing authorization, proofs or confidentiality quantum-resistant. A future recovery mechanism remains a separate dependency. SoChain's December 14 snapshot reported roughly 4.42 million ZEC in Ironwood, 243,829 in Orchard, 256,212 in Sapling and 12,224 in Sprout. These rounded balances sum to 4,932,265 ZEC. Ironwood represents 89.61% of that shielded total, or about 26% of total ZEC supply as reported. Ironwood holds nearly nine-tenths of shielded ZEC.Share of reported shielded pool balance, calculated from rounded ZEC inputs.Ironwood holds nearly nine-tenths of shielded ZEC.Ironwood: 89.61%; Orchard: 4.94%; Sapling: 5.19%; Sprout: 0.25%Ironwood89.61%Orchard4.94%Sapling5.19%Sprout0.25%Data tableIronwood holds nearly nine-tenths of shielded ZEC.CategoryValueIronwood89.61%Orchard4.94%Sapling5.19%Sprout0.25%Source: SoChain · IMN analysis · data as of December 14, 2026 The remaining legacy shielded pools hold approximately 512,265 ZEC. Neither the Ironwood balance nor the legacy balance establishes total quantum-vulnerable supply. Transparent balances and shielded confidentiality require separate analysis. NU8 is the next consequential test ZIP 280 describes NU8, incorporating ZIP 248 extensible version 7 transactions, ZIP 273 post-quantum transparent authorization, ZIP 274 Bonsai signatures and ZIP 219 Sapling closure provisions. Zebra v8.0.0-rc.0, dated December 10, includes testnet support. The testnet activation height is 4,726,000. The planned mainnet activation is block 3,685,000, expected around December 17 at 03:15 UTC. At the December 14 cutoff, that is a future event, not shipped mainnet functionality. The Sapling provision disables new value entering the pool; it should not be described as immediate confiscation or a complete freeze of existing balances. The release notes account for a single-key PQ spend as 53 logical actions under the fee policy. That signals real resource and economic considerations, but does not imply every transaction becomes 53 times more expensive. The decisive tests are activation, valid transaction support, wallet migration and security audits. Solana: speed of development meets persistent exposure Conventional Solana signer addresses encode Ed25519 public keys directly. That means their public keys are exposed by definition, rather than first becoming recoverable when a hashed-address account signs. Program-derived accounts and their authority structures are different; it would be wrong to conclude that 100% of SOL supply is directly exposed. The Solana Foundation's December 14 update reported sustained throughput of 18,000 transactions per second in an Agave post-quantum prototype cluster. That number is an experimental result, not a mainnet benchmark or independent replication across realistic validator hardware. The same update reported Falcon-512 signing by Squads on mainnet, ML-DSA signing on devnet, Blueshift Vector tooling, STARKraft verification and experimental PQ swaps and transfers. The exact Squads deployment version, independent transaction evidence and complete authority dependencies remain unverified. The SIMD registry includes proposals 0759, 0742 and 0714. SIMD-0759 addresses signing and fee payment; SIMD-0742 proposes raising version 1 transaction capacity from 4,096 to 8,192 bytes, a doubling. Larger post-quantum signatures make those constraints important. Quantumglow consensus research was published July 30, 2026. December announcements set a March 31, 2027 target for mainnet asset security and an end-2027 consensus target. A December 9 ecosystem working group brings wallet providers and other infrastructure participants into the migration. I give Solana credit for the concrete experimental work, not for a native upgrade that has yet to be independently demonstrated. The exposure of conventional signer accounts makes migration adoption as important as implementation speed. BNB Chain: the staged EVM path BNB Smart Chain's strategy separates verification infrastructure, communication security, account migration and consensus changes. Its EVM compatibility offers programmable-account options, but does not remove classical EOA or validator authorization dependencies. The BEP registry identifies BEP-736 as a draft for post-quantum verification precompiles, including ML-DSA and SLH-DSA. BEP-713 sets out a broader phased migration, including future account-key registration while retaining addresses. BNB Chain's December announcement targeted testnet functionality in four to eight weeks, around January 2027, without naming a mainnet activation date. The December 8 upgrade schedule in the BSC release repository includes BEP-703, which cannot be treated as evidence that BEP-736 is active. The exact PQ implementation commit and latest relevant stable-client tag remain unverified. No qualifying activation on BSC, Beacon Chain or opBNB was established. Nor is there a reconciled balance-weighted native-BNB exposure estimate. How much money is exposed? The published Bitcoin exposure estimates differ by 4.1 percentage points, and the Ethereum estimates disagree by nearly 47 million ETH. Bitcoin's 33% Glassnode estimate and the 72.77% Ethereum estimate from Project Eleven via secondary reporting measure different populations. They are useful indicators of the scale of the problem, but not directly comparable estimates of loss or risk. Reported exposure differs between Bitcoin and Ethereum.Provider-defined potential exposure as percentage of supply; different estimands.Reported exposure differs between Bitcoin and Ethereum.Bitcoin: 33%; Ethereum: 72.77%Bitcoin33%Ethereum72.77%Data tableReported exposure differs between Bitcoin and Ethereum.CategoryValueBitcoin33%Ethereum72.77%Source: Glassnode (December 10, 2026); Project Eleven via secondary reporting (December 4, 2026) · IMN analysis · data as of December 4–10, 2026 Exposure is not expected lossNetworkExposure mechanismBalance-weighted estimateBTCVisible keys in unspent outputs, including reuse and structurally exposed types31.6–35.7% reportedETHSigning history and account authority dependencies42–88.97M ETH reported; conflictedZECTransparent and shielded authorization; proof and privacy dependenciesUnknown; 26% in recoverability pool is not a risk estimateSOLDirect public-key addresses for conventional signersUnknownBNBPreviously signing EOAs and indirect authoritiesUnknown A reproducible Bitcoin census would sum exposed unspent-output values at a pinned block and divide by the chosen UTXO denominator. An EVM census would sum balances of classified accounts at a finalized block, measuring indirect authority dependencies separately. Zcash pool balances can be reconciled from aggregate changes without attributing individual users. Solana requires an authority-aware classification of signer, program-derived, stake and program-controlled accounts. No independent chain-wide reconstruction has been established here. Missing estimates are not zero exposure. A scorecard is useful only when its limits are visible To compare the migration effort, I use five dimensions: asset authorization (30%), consensus (20%), legacy migration (25%), implementation testing (15%) and coordination (10%). Each receives a judgment from zero to five. Zero means no qualifying evidence in the review; five means mature operational coverage. The intermediate grades are research (1), specification (2), demonstrated testing or inactive released code (3), and limited operational functionality (4). The asset grade for Zcash reflects NU8 testing, not activated PQ spending. Solana's reported application milestone is not promoted to native activation. The weighted index is the sum of each dimension's weight multiplied by its maturity grade divided by five. It is an analyst-assigned maturity index, not a security certification or a probability of surviving an attack. Zcash leads the baseline migration maturity index.Analyst-assigned index, points out of 100; not a probability.Zcash leads the baseline migration maturity index.Zcash: 63.0; Ethereum: 57.0; Solana: 57.0; BNB Chain: 38.0; Bitcoin: 31.0Zcash63Ethereum57Solana57BNB Chain38Bitcoin31Data tableZcash leads the baseline migration maturity index.CategoryValueZcash63Ethereum57Solana57BNB Chain38Bitcoin31Source: Disclosed maturity judgments · IMN analysis · data as of December 14, 2026 Fixed maturity inputs and weight sensitivityNetworkAssetConsensusLegacyTestingCoordinationScoreNo consensusZcash324346368.75Ethereum332345756.25Solana332345756.25BNB Chain212233842.50Bitcoin202133138.75 The baseline is 63 for Zcash, 57 each for Ethereum and Solana, 38 for BNB Chain and 31 for Bitcoin. Excluding the consensus dimension and renormalizing produces 68.75, 56.25, 56.25, 42.50 and 38.75 respectively. The ordering survives that sensitivity check, but the gap changes. Bitcoin's zero in consensus migration is an evidence score, not a claim that proof of work is intrinsically weaker than proof of stake. Zcash's higher legacy score credits recoverability rather than comprehensive resistance. Disclosure practices and architectural differences make exact rankings low-confidence judgments. Explore the weighting assumptionsChange the five weights (0–100 each); the calculator normalizes their sum. Fixed maturity grades are shown above.Readiness prioritiesAsset authorizationConsensus migrationLegacy migrationImplementation testingCoordinationReset weightsBaseline weights; total 100.Interactive result (points out of 100)NetworkAdjusted scoreZcash63.00Ethereum57.00Solana57.00BNB Chain38.00Bitcoin31.00The interactive calculator requires JavaScript. The baseline and sensitivity results remain available above. Did the quantum headlines move markets? Reuters described a December 3 sell-off following calls from major technology companies for stronger cryptographic security. Talos reported a December 4 Bitcoin daily return of −14.8%, ETH/BTC relative performance of +10.7% across Wednesday–Sunday closes, and Bitcoin gross exchange inflows 3.6 times November's daily average during December 3–5. Reuters/LSEG reported a December 5 Bitcoin low of $40,952.89. These are historical reported observations, not current quotes. They establish a market episode worth investigating; they do not establish the size of a quantum-specific price effect. Weak employment data, thin weekend liquidity, pre-existing market weakness and leverage amplification are rival explanations. Custodial transfers are another confounder: an exchange inflow is not necessarily a sale. Synchronized spot, order-book and derivative observations were not independently validated for this event. A confirmatory study would estimate abnormal returns against a common market benchmark around verified announcement times, controlling for macro releases, sector exposure, funding, open interest and liquidity. Without those tests, causal attribution remains inconclusive. I see no reason to convert this analysis into a trade recommendation or valuation forecast. What would change the ranking? There is a credible rival explanation for the apparent gap: some networks may disclose development more thoroughly than others. Bitcoin's architectural simplicity may also offset some of its slower governance. Neither argument erases Zcash's documented activation, but both challenge the precision of the weighted index. Three migration scenarios illustrate the uncertainty. None is a forecast of quantum hardware arrival or a probability-weighted loss model. Fast migration — upgrades precede quantum capabilityBitcoin agrees on legacy treatment; Ethereum upgrades transactions, consensus and commitments; Zcash completes transparent protection and shielded recovery; Solana achieves native asset and validator migration; BNB Chain phases in verification and key rotation. Wallet and custodian adoption keeps pace. Base migration — overlapping cryptographic generationsBitcoin continues governance and implementation work. Ethereum proceeds in stages. Zcash deploys transparent protection before comprehensive shielded protection. Solana's opt-in security precedes consensus migration. BNB Chain introduces verification tools before native account and validator changes. Slow migration or early quantum arrivalBitcoin faces legacy ownership disputes, Ethereum faces simultaneous account and consensus pressure, Zcash may require emergency recovery, Solana faces persistent signer exposure, and BNB Chain retains classical authority dependencies. No reliable expected-loss estimate follows from these assumptions. Reported project targets, not guaranteesMilestoneReported scheduleEvidence neededZcash NU8December 17, 2026Activation and transaction classBitcoin signature proposalsEnd of January 2027Published specification and client implementationBNB testnet verificationAround January 2027Testnet evidence and mainnet planSolana asset securityMarch 31, 2027Native feature activation and wallet supportEthereum transactionsFirst half of 2027Mainnet activation and interoperabilitySolana consensusEnd of 2027Validator migration and finality New NIST standards, independent cryptanalysis, release tags, activation votes and audited wallet releases all justify reassessment. The immediate priority is Zcash NU8; the most consequential measurement work is reconciling Ethereum's conflicting exposure totals and independently verifying Solana's reported mainnet application support. The measure that matters No network in this comparison has established comprehensive post-quantum protection. The evidence supports differentiated migration maturity with medium confidence, while the precise numerical ranking warrants low confidence. The full historical proposal archive, independent node-level supply scans and complete client audit remain unfinished. What I want to know is not who publishes the most impressive roadmap. I want to know how much existing economic activity, monetary ownership and consensus infrastructure will remain secure when the old assumptions stop working. Until that question has a measurable answer, a quantum upgrade is a milestone—not a finish line. Sources and measurement notesPrimary source locators: official registries and release repositories are linked in the text. Historical claims are bounded to the stated research cutoff; some report-level attributions below lack a preserved direct article URL.NIST, FIPS 203–205 (August 13, 2024), IR 8547 (reported October 27, 2026).Bitcoin BIP registry: BIP-360 and BIP-361; Bitcoin Core 32.1 release notes; developer statement, December 3, 2026.Glassnode quantum exposure dashboard (December 10); BitcoinYears (December 13); Gate Research (December 9); ChainQuery via secondary reporting (December 6), 2026.Ethereum Foundation PQ roadmap and December 8 update; Project Eleven November analysis and December 4 dashboard reporting; CoinDesk, November 23, 2026.Zcash ZIP 2005, 258, 280, 248, 273, 274 and 219; Zebra v8.0.0-rc.0, December 10; SoChain pool balances, December 14, 2026.Solana Foundation December 14 update, July 30 Quantumglow research, December 3 and 9 announcements; SIMD-0759, SIMD-0742 and SIMD-0714.BNB Chain December migration announcement; BEP-713, BEP-736 and BSC release schedule, December 8, 2026.Reuters/LSEG December 3–5 market reporting and Talos historical market commentary. Independent event-time causal estimates are unavailable.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "The Quantum Upgrade Scorecard: What Five Blockchains Have Actually Shipped"
+      },
+      {
+        "tag": "h2",
+        "text": "Key takeaways"
+      },
+      {
+        "tag": "h2",
+        "text": "What counts as a quantum upgrade?"
+      },
+      {
+        "tag": "h2",
+        "text": "Bitcoin: the problem of old ownership rules"
+      },
+      {
+        "tag": "h2",
+        "text": "Ethereum: the breadth of the engineering problem"
+      },
+      {
+        "tag": "h2",
+        "text": "Zcash: recoverability has reached mainnet"
+      },
+      {
+        "tag": "h3",
+        "text": "NU8 is the next consequential test"
+      },
+      {
+        "tag": "h2",
+        "text": "Solana: speed of development meets persistent exposure"
+      },
+      {
+        "tag": "h2",
+        "text": "BNB Chain: the staged EVM path"
+      },
+      {
+        "tag": "h2",
+        "text": "How much money is exposed?"
+      },
+      {
+        "tag": "h2",
+        "text": "A scorecard is useful only when its limits are visible"
+      },
+      {
+        "tag": "h3",
+        "text": "Explore the weighting assumptions"
+      },
+      {
+        "tag": "h2",
+        "text": "Did the quantum headlines move markets?"
+      },
+      {
+        "tag": "h2",
+        "text": "What would change the ranking?"
+      },
+      {
+        "tag": "h2",
+        "text": "The measure that matters"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources and measurement notes"
+      }
+    ],
+    "links": [
+      {
+        "href": "https://csrc.nist.gov/",
+        "text": "NIST"
+      },
+      {
+        "href": "https://github.com/bitcoin/bips",
+        "text": "BIP-360"
+      },
+      {
+        "href": "https://bitcoincore.org/",
+        "text": "32.1 release notes"
+      },
+      {
+        "href": "https://pq.ethereum.org/",
+        "text": "Ethereum post-quantum roadmap"
+      },
+      {
+        "href": "https://zips.z.cash/",
+        "text": "ZIP registry"
+      },
+      {
+        "href": "https://github.com/ZcashFoundation/zebra/releases",
+        "text": "v8.0.0-rc.0"
+      },
+      {
+        "href": "https://solana.com/",
+        "text": "Solana Foundation"
+      },
+      {
+        "href": "https://github.com/solana-foundation/solana-improvement-documents",
+        "text": "SIMD registry"
+      },
+      {
+        "href": "https://github.com/bnb-chain/BEPs",
+        "text": "BEP registry"
+      },
+      {
+        "href": "https://github.com/bnb-chain/bsc/releases",
+        "text": "BSC release repository"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Protocol Research · Investigative analysis · BTC · ETH · ZEC · SOL · BNB"
+      },
+      {
+        "tag": "p",
+        "text": "Bitcoin, Ethereum, Zcash, Solana and BNB Chain are pursuing different routes to post-quantum security. Their actual deployments tell a more complicated story than their roadmaps."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher"
+      },
+      {
+        "tag": "p",
+        "text": "Data as of December 14, 2026, 19:04 UTC."
+      },
+      {
+        "tag": "li",
+        "text": "Zcash has activated quantum-recoverability infrastructure, but recoverability is not the same as quantum resistance."
+      },
+      {
+        "tag": "li",
+        "text": "The published Bitcoin exposure estimates differ by 4.1 percentage points, and the Ethereum estimates disagree by nearly 47 million ETH."
+      },
+      {
+        "tag": "li",
+        "text": "No network in this comparison has established comprehensive post-quantum protection."
+      },
+      {
+        "tag": "p",
+        "text": "Which of the five major blockchains has actually changed the rules protecting its users against a future quantum computer? The answer depends on whether we mean a new cryptographic primitive, a working application, a consensus upgrade or a mechanism for recovering old funds."
+      },
+      {
+        "tag": "p",
+        "text": "My reading of the evidence is that the migration gap is real, but it is not a simple race to install a signature algorithm. Zcash has a documented mainnet recovery milestone. Ethereum and Solana have moved into implementation and testing. Bitcoin and BNB Chain have formal plans whose native signature replacements remain unproven on mainnet."
+      },
+      {
+        "tag": "p",
+        "text": "Zcash has activated quantum-recoverability infrastructure, but recoverability is not the same as quantum resistance."
+      },
+      {
+        "tag": "p",
+        "text": "The distinction matters because a blockchain can adopt one stronger cryptographic component while leaving the rest of its security architecture exposed. I would rather see a modest, precisely documented deployment than a sweeping claim that cannot survive scrutiny."
+      },
+      {
+        "tag": "p",
+        "text": "Shor's algorithm threatens elliptic-curve authentication, including ECDSA, Schnorr, Ed25519 and BLS. Hash functions face a different type of quantum speedup. Replacing signatures is therefore only one part of a migration; proof systems, commitments, validator communications and recovery keys may require separate treatment."
+      },
+      {
+        "tag": "p",
+        "text": "NIST finalized FIPS 203, 204 and 205 on August 13, 2024. ML-DSA and SLH-DSA are signature standards; ML-KEM is for key encapsulation. Falcon-derived FN-DSA is a separate standardization effort. NIST's IR 8547 transition report was reported final on October 27, 2026. None of these dates predicts the arrival of a cryptographically relevant quantum computer."
+      },
+      {
+        "tag": "p",
+        "text": "I distinguish research, formal specifications, prototypes, released but inactive code, activated functionality and measurable adoption. A release tag by itself does not establish a production activation; a functioning application does not prove native consensus security."
+      },
+      {
+        "tag": "caption",
+        "text": "Deployment evidence at the research cutoff"
+      },
+      {
+        "tag": "p",
+        "text": "Bitcoin's proof-of-work architecture avoids the same validator-signature migration required by proof-of-stake systems. Its vulnerability lies primarily in how the network proves the right to spend coins. Existing ECDSA and Taproot Schnorr authorization remain quantum-sensitive."
+      },
+      {
+        "tag": "p",
+        "text": "BIP-360 proposes Pay-to-Merkle-Root (P2MR), an output design that removes the Taproot-style key-path mechanism. It reduces persistent public-key exposure without independently resolving exposure during spending. It remains a draft, not an activated post-quantum signature replacement."
+      },
+      {
+        "tag": "p",
+        "text": "BIP-361 proposes phasing out legacy signatures. One proposed milestone falls about 160,000 blocks after activation, roughly three years at ordinary block production rates. That raises a difficult question: how should a network distinguish legitimate ownership from forged authorization after the underlying signature system becomes unreliable?"
+      },
+      {
+        "tag": "p",
+        "text": "A December 3 developer statement prioritized new signature schemes, script integration and output types. Bitcoin Core's 32.1 release notes also illustrate an important nuance: version 32.0 was tagged but not fully released. No native PQ signature activation was established in the release evidence considered here."
+      },
+      {
+        "tag": "p",
+        "text": "Glassnode reported 6.64 million BTC in exposed unspent outputs on December 10, about 33% of issued supply. BitcoinYears reported 6.35 million BTC, or 31.6%, on December 13. Gate Research reported 6.84 million BTC (33.99%) on December 9; secondary reporting of ChainQuery data cited 7.19 million BTC (35.7%) on December 6."
+      },
+      {
+        "tag": "p",
+        "text": "BitcoinYears attributed 1,694,219 BTC to pay-to-public-key outputs. Dividing that by its rounded 6.35 million exposed total gives approximately 26.7%. That is a share of one provider's exposure estimate, not a percentage of all Bitcoin supply."
+      },
+      {
+        "tag": "p",
+        "text": "Bitcoin exposure estimates span 31.6% to 35.7%."
+      },
+      {
+        "tag": "p",
+        "text": "Reported share of issued supply with exposed public keys; provider definitions not harmonized."
+      },
+      {
+        "tag": "caption",
+        "text": "Bitcoin exposure estimates span 31.6% to 35.7%."
+      },
+      {
+        "tag": "p",
+        "text": "Source: BitcoinYears (Dec 13), Glassnode (Dec 10), Gate Research (Dec 9), ChainQuery via secondary reporting (Dec 6), 2026 · IMN analysis · data as of December 6–13, 2026"
+      },
+      {
+        "tag": "p",
+        "text": "The reported coin totals span 6.35 to 7.19 million BTC, a difference of approximately 840,000 BTC. Output classification, key reuse and snapshot dates may contribute. I would not average incompatible measurements into an apparently more accurate figure."
+      },
+      {
+        "tag": "p",
+        "text": "Bitcoin's hard decision is not simply choosing a stronger signature. It is reaching agreement about the treatment of funds that never migrate."
+      },
+      {
+        "tag": "p",
+        "text": "Ethereum must address ECDSA for externally owned accounts, BLS for validator signatures and KZG commitments for blob data. Rollups, bridges, smart-account recovery mechanisms and administrative keys also need their own assessments. A quantum-resistant account is not enough if its recovery or upgrade path remains vulnerable."
+      },
+      {
+        "tag": "p",
+        "text": "The Ethereum post-quantum roadmap identifies execution-layer Daisugi testing on November 18, followed by pq-devnet-1 on November 27 across eight consensus clients. On December 8, pq-devnet-2 used a 65,536-validator test configuration. Further development networks followed on December 10 and 12."
+      },
+      {
+        "tag": "p",
+        "text": "These are meaningful interoperability experiments, not migrated mainnet validators. The roadmap references EIP-8141, EIP-7851, EIP-8151, EIP-8483 and EIP-8288 for transaction framing, account migration, key registration and aggregation work. Individual client revision histories and activation status remain incompletely audited."
+      },
+      {
+        "tag": "p",
+        "text": "Ethereum is also weighing different approaches to consensus migration, including hash-based aggregation and modified validator participation. That creates trade-offs among speed, proof complexity and decentralization. The project targets quantum-resistant mainnet transactions in the first half of 2027; its earlier full-stack roadmap pointed to December 2029."
+      },
+      {
+        "tag": "p",
+        "text": "Conventional Ethereum accounts expose recoverable public-key information when signing transactions. Project Eleven reported approximately 88.1 million ETH, or 72.11% of circulating supply, as potentially exposed in November. December 4 secondary reporting cited 88.97 million ETH, or 72.77%. A November 23 CoinDesk report cited 42 million ETH."
+      },
+      {
+        "tag": "p",
+        "text": "The difference between 42 million and 88.97 million ETH is 46.97 million. Direct account exposure and indirect authority dependencies may be classified differently, and the underlying definitions have not been reconciled. A separate Ethereum Foundation estimate near 0.1% concerns a narrower dormant or abandoned-funds category, not total exposure."
+      },
+      {
+        "tag": "p",
+        "text": "These percentages are not estimates of immediately stealable funds. Account balances, validator stake, withdrawal authority and contract dependencies must be measured separately, with overlaps removed."
+      },
+      {
+        "tag": "p",
+        "text": "Among these networks, Zcash offers the strongest documentary evidence of an activated purpose-built quantum migration mechanism. The ZIP registry identifies ZIP 2005, Ironwood Quantum Recoverability, and ZIP 258, NU6.3 deployment. Official upgrade documentation records activation on July 28, 2026, at block 3,428,143."
+      },
+      {
+        "tag": "p",
+        "text": "Ironwood changes shielded-note construction to support a future recovery protocol if existing cryptographic assumptions fail. The design preserves a possible route to establish legitimate ownership; it does not itself make existing authorization, proofs or confidentiality quantum-resistant. A future recovery mechanism remains a separate dependency."
+      },
+      {
+        "tag": "p",
+        "text": "SoChain's December 14 snapshot reported roughly 4.42 million ZEC in Ironwood, 243,829 in Orchard, 256,212 in Sapling and 12,224 in Sprout. These rounded balances sum to 4,932,265 ZEC. Ironwood represents 89.61% of that shielded total, or about 26% of total ZEC supply as reported."
+      },
+      {
+        "tag": "p",
+        "text": "Ironwood holds nearly nine-tenths of shielded ZEC."
+      },
+      {
+        "tag": "p",
+        "text": "Share of reported shielded pool balance, calculated from rounded ZEC inputs."
+      },
+      {
+        "tag": "caption",
+        "text": "Ironwood holds nearly nine-tenths of shielded ZEC."
+      },
+      {
+        "tag": "p",
+        "text": "Source: SoChain · IMN analysis · data as of December 14, 2026"
+      },
+      {
+        "tag": "p",
+        "text": "The remaining legacy shielded pools hold approximately 512,265 ZEC. Neither the Ironwood balance nor the legacy balance establishes total quantum-vulnerable supply. Transparent balances and shielded confidentiality require separate analysis."
+      },
+      {
+        "tag": "p",
+        "text": "ZIP 280 describes NU8, incorporating ZIP 248 extensible version 7 transactions, ZIP 273 post-quantum transparent authorization, ZIP 274 Bonsai signatures and ZIP 219 Sapling closure provisions. Zebra v8.0.0-rc.0, dated December 10, includes testnet support. The testnet activation height is 4,726,000."
+      },
+      {
+        "tag": "p",
+        "text": "The planned mainnet activation is block 3,685,000, expected around December 17 at 03:15 UTC. At the December 14 cutoff, that is a future event, not shipped mainnet functionality. The Sapling provision disables new value entering the pool; it should not be described as immediate confiscation or a complete freeze of existing balances."
+      },
+      {
+        "tag": "p",
+        "text": "The release notes account for a single-key PQ spend as 53 logical actions under the fee policy. That signals real resource and economic considerations, but does not imply every transaction becomes 53 times more expensive. The decisive tests are activation, valid transaction support, wallet migration and security audits."
+      },
+      {
+        "tag": "p",
+        "text": "Conventional Solana signer addresses encode Ed25519 public keys directly. That means their public keys are exposed by definition, rather than first becoming recoverable when a hashed-address account signs. Program-derived accounts and their authority structures are different; it would be wrong to conclude that 100% of SOL supply is directly exposed."
+      },
+      {
+        "tag": "p",
+        "text": "The Solana Foundation's December 14 update reported sustained throughput of 18,000 transactions per second in an Agave post-quantum prototype cluster. That number is an experimental result, not a mainnet benchmark or independent replication across realistic validator hardware."
+      },
+      {
+        "tag": "p",
+        "text": "The same update reported Falcon-512 signing by Squads on mainnet, ML-DSA signing on devnet, Blueshift Vector tooling, STARKraft verification and experimental PQ swaps and transfers. The exact Squads deployment version, independent transaction evidence and complete authority dependencies remain unverified."
+      },
+      {
+        "tag": "p",
+        "text": "The SIMD registry includes proposals 0759, 0742 and 0714. SIMD-0759 addresses signing and fee payment; SIMD-0742 proposes raising version 1 transaction capacity from 4,096 to 8,192 bytes, a doubling. Larger post-quantum signatures make those constraints important."
+      },
+      {
+        "tag": "p",
+        "text": "Quantumglow consensus research was published July 30, 2026. December announcements set a March 31, 2027 target for mainnet asset security and an end-2027 consensus target. A December 9 ecosystem working group brings wallet providers and other infrastructure participants into the migration."
+      },
+      {
+        "tag": "p",
+        "text": "I give Solana credit for the concrete experimental work, not for a native upgrade that has yet to be independently demonstrated. The exposure of conventional signer accounts makes migration adoption as important as implementation speed."
+      },
+      {
+        "tag": "p",
+        "text": "BNB Smart Chain's strategy separates verification infrastructure, communication security, account migration and consensus changes. Its EVM compatibility offers programmable-account options, but does not remove classical EOA or validator authorization dependencies."
+      },
+      {
+        "tag": "p",
+        "text": "The BEP registry identifies BEP-736 as a draft for post-quantum verification precompiles, including ML-DSA and SLH-DSA. BEP-713 sets out a broader phased migration, including future account-key registration while retaining addresses."
+      },
+      {
+        "tag": "p",
+        "text": "BNB Chain's December announcement targeted testnet functionality in four to eight weeks, around January 2027, without naming a mainnet activation date. The December 8 upgrade schedule in the BSC release repository includes BEP-703, which cannot be treated as evidence that BEP-736 is active."
+      },
+      {
+        "tag": "p",
+        "text": "The exact PQ implementation commit and latest relevant stable-client tag remain unverified. No qualifying activation on BSC, Beacon Chain or opBNB was established. Nor is there a reconciled balance-weighted native-BNB exposure estimate."
+      },
+      {
+        "tag": "p",
+        "text": "The published Bitcoin exposure estimates differ by 4.1 percentage points, and the Ethereum estimates disagree by nearly 47 million ETH."
+      },
+      {
+        "tag": "p",
+        "text": "Bitcoin's 33% Glassnode estimate and the 72.77% Ethereum estimate from Project Eleven via secondary reporting measure different populations. They are useful indicators of the scale of the problem, but not directly comparable estimates of loss or risk."
+      },
+      {
+        "tag": "p",
+        "text": "Reported exposure differs between Bitcoin and Ethereum."
+      },
+      {
+        "tag": "p",
+        "text": "Provider-defined potential exposure as percentage of supply; different estimands."
+      },
+      {
+        "tag": "caption",
+        "text": "Reported exposure differs between Bitcoin and Ethereum."
+      },
+      {
+        "tag": "p",
+        "text": "Source: Glassnode (December 10, 2026); Project Eleven via secondary reporting (December 4, 2026) · IMN analysis · data as of December 4–10, 2026"
+      },
+      {
+        "tag": "caption",
+        "text": "Exposure is not expected loss"
+      },
+      {
+        "tag": "p",
+        "text": "A reproducible Bitcoin census would sum exposed unspent-output values at a pinned block and divide by the chosen UTXO denominator. An EVM census would sum balances of classified accounts at a finalized block, measuring indirect authority dependencies separately. Zcash pool balances can be reconciled from aggregate changes without attributing individual users."
+      },
+      {
+        "tag": "p",
+        "text": "Solana requires an authority-aware classification of signer, program-derived, stake and program-controlled accounts. No independent chain-wide reconstruction has been established here. Missing estimates are not zero exposure."
+      },
+      {
+        "tag": "p",
+        "text": "To compare the migration effort, I use five dimensions: asset authorization (30%), consensus (20%), legacy migration (25%), implementation testing (15%) and coordination (10%). Each receives a judgment from zero to five. Zero means no qualifying evidence in the review; five means mature operational coverage."
+      },
+      {
+        "tag": "p",
+        "text": "The intermediate grades are research (1), specification (2), demonstrated testing or inactive released code (3), and limited operational functionality (4). The asset grade for Zcash reflects NU8 testing, not activated PQ spending. Solana's reported application milestone is not promoted to native activation."
+      },
+      {
+        "tag": "p",
+        "text": "The weighted index is the sum of each dimension's weight multiplied by its maturity grade divided by five. It is an analyst-assigned maturity index, not a security certification or a probability of surviving an attack."
+      },
+      {
+        "tag": "p",
+        "text": "Zcash leads the baseline migration maturity index."
+      },
+      {
+        "tag": "p",
+        "text": "Analyst-assigned index, points out of 100; not a probability."
+      },
+      {
+        "tag": "caption",
+        "text": "Zcash leads the baseline migration maturity index."
+      },
+      {
+        "tag": "p",
+        "text": "Source: Disclosed maturity judgments · IMN analysis · data as of December 14, 2026"
+      },
+      {
+        "tag": "caption",
+        "text": "Fixed maturity inputs and weight sensitivity"
+      },
+      {
+        "tag": "p",
+        "text": "The baseline is 63 for Zcash, 57 each for Ethereum and Solana, 38 for BNB Chain and 31 for Bitcoin. Excluding the consensus dimension and renormalizing produces 68.75, 56.25, 56.25, 42.50 and 38.75 respectively. The ordering survives that sensitivity check, but the gap changes."
+      },
+      {
+        "tag": "p",
+        "text": "Bitcoin's zero in consensus migration is an evidence score, not a claim that proof of work is intrinsically weaker than proof of stake. Zcash's higher legacy score credits recoverability rather than comprehensive resistance. Disclosure practices and architectural differences make exact rankings low-confidence judgments."
+      },
+      {
+        "tag": "p",
+        "text": "Change the five weights (0–100 each); the calculator normalizes their sum. Fixed maturity grades are shown above."
+      },
+      {
+        "tag": "p",
+        "text": "Baseline weights; total 100."
+      },
+      {
+        "tag": "caption",
+        "text": "Interactive result (points out of 100)"
+      },
+      {
+        "tag": "p",
+        "text": "The interactive calculator requires JavaScript. The baseline and sensitivity results remain available above."
+      },
+      {
+        "tag": "p",
+        "text": "Reuters described a December 3 sell-off following calls from major technology companies for stronger cryptographic security. Talos reported a December 4 Bitcoin daily return of −14.8%, ETH/BTC relative performance of +10.7% across Wednesday–Sunday closes, and Bitcoin gross exchange inflows 3.6 times November's daily average during December 3–5."
+      },
+      {
+        "tag": "p",
+        "text": "Reuters/LSEG reported a December 5 Bitcoin low of $40,952.89. These are historical reported observations, not current quotes. They establish a market episode worth investigating; they do not establish the size of a quantum-specific price effect."
+      },
+      {
+        "tag": "p",
+        "text": "Weak employment data, thin weekend liquidity, pre-existing market weakness and leverage amplification are rival explanations. Custodial transfers are another confounder: an exchange inflow is not necessarily a sale. Synchronized spot, order-book and derivative observations were not independently validated for this event."
+      },
+      {
+        "tag": "p",
+        "text": "A confirmatory study would estimate abnormal returns against a common market benchmark around verified announcement times, controlling for macro releases, sector exposure, funding, open interest and liquidity. Without those tests, causal attribution remains inconclusive. I see no reason to convert this analysis into a trade recommendation or valuation forecast."
+      },
+      {
+        "tag": "p",
+        "text": "There is a credible rival explanation for the apparent gap: some networks may disclose development more thoroughly than others. Bitcoin's architectural simplicity may also offset some of its slower governance. Neither argument erases Zcash's documented activation, but both challenge the precision of the weighted index."
+      },
+      {
+        "tag": "p",
+        "text": "Three migration scenarios illustrate the uncertainty. None is a forecast of quantum hardware arrival or a probability-weighted loss model."
+      },
+      {
+        "tag": "p",
+        "text": "Bitcoin agrees on legacy treatment; Ethereum upgrades transactions, consensus and commitments; Zcash completes transparent protection and shielded recovery; Solana achieves native asset and validator migration; BNB Chain phases in verification and key rotation. Wallet and custodian adoption keeps pace."
+      },
+      {
+        "tag": "p",
+        "text": "Bitcoin continues governance and implementation work. Ethereum proceeds in stages. Zcash deploys transparent protection before comprehensive shielded protection. Solana's opt-in security precedes consensus migration. BNB Chain introduces verification tools before native account and validator changes."
+      },
+      {
+        "tag": "p",
+        "text": "Bitcoin faces legacy ownership disputes, Ethereum faces simultaneous account and consensus pressure, Zcash may require emergency recovery, Solana faces persistent signer exposure, and BNB Chain retains classical authority dependencies. No reliable expected-loss estimate follows from these assumptions."
+      },
+      {
+        "tag": "caption",
+        "text": "Reported project targets, not guarantees"
+      },
+      {
+        "tag": "p",
+        "text": "New NIST standards, independent cryptanalysis, release tags, activation votes and audited wallet releases all justify reassessment. The immediate priority is Zcash NU8; the most consequential measurement work is reconciling Ethereum's conflicting exposure totals and independently verifying Solana's reported mainnet application support."
+      },
+      {
+        "tag": "p",
+        "text": "No network in this comparison has established comprehensive post-quantum protection. The evidence supports differentiated migration maturity with medium confidence, while the precise numerical ranking warrants low confidence. The full historical proposal archive, independent node-level supply scans and complete client audit remain unfinished."
+      },
+      {
+        "tag": "p",
+        "text": "What I want to know is not who publishes the most impressive roadmap. I want to know how much existing economic activity, monetary ownership and consensus infrastructure will remain secure when the old assumptions stop working. Until that question has a measurable answer, a quantum upgrade is a milestone—not a finish line."
+      },
+      {
+        "tag": "p",
+        "text": "Primary source locators: official registries and release repositories are linked in the text. Historical claims are bounded to the stated research cutoff; some report-level attributions below lack a preserved direct article URL."
+      },
+      {
+        "tag": "li",
+        "text": "NIST, FIPS 203–205 (August 13, 2024), IR 8547 (reported October 27, 2026)."
+      },
+      {
+        "tag": "li",
+        "text": "Bitcoin BIP registry: BIP-360 and BIP-361; Bitcoin Core 32.1 release notes; developer statement, December 3, 2026."
+      },
+      {
+        "tag": "li",
+        "text": "Glassnode quantum exposure dashboard (December 10); BitcoinYears (December 13); Gate Research (December 9); ChainQuery via secondary reporting (December 6), 2026."
+      },
+      {
+        "tag": "li",
+        "text": "Ethereum Foundation PQ roadmap and December 8 update; Project Eleven November analysis and December 4 dashboard reporting; CoinDesk, November 23, 2026."
+      },
+      {
+        "tag": "li",
+        "text": "Zcash ZIP 2005, 258, 280, 248, 273, 274 and 219; Zebra v8.0.0-rc.0, December 10; SoChain pool balances, December 14, 2026."
+      },
+      {
+        "tag": "li",
+        "text": "Solana Foundation December 14 update, July 30 Quantumglow research, December 3 and 9 announcements; SIMD-0759, SIMD-0742 and SIMD-0714."
+      },
+      {
+        "tag": "li",
+        "text": "BNB Chain December migration announcement; BEP-713, BEP-736 and BSC release schedule, December 8, 2026."
+      },
+      {
+        "tag": "li",
+        "text": "Reuters/LSEG December 3–5 market reporting and Talos historical market commentary. Independent event-time causal estimates are unavailable."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Network",
+          "Strongest documented milestone",
+          "Scope"
+        ],
+        [
+          "Zcash (ZEC)",
+          "NU6.3 / Ironwood activation",
+          "Limited protocol recoverability"
+        ],
+        [
+          "Ethereum (ETH)",
+          "Multi-client PQ devnets",
+          "Testing"
+        ],
+        [
+          "Solana (SOL)",
+          "Falcon-512 application signing reported; Agave prototype",
+          "Application report / testing"
+        ],
+        [
+          "Bitcoin (BTC)",
+          "BIP-360 and BIP-361",
+          "Draft specifications"
+        ],
+        [
+          "BNB Chain (BNB)",
+          "BEP-713 and BEP-736",
+          "Proposal / draft"
+        ]
+      ],
+      [
+        [
+          "Category",
+          "Value"
+        ],
+        [
+          "BitcoinYears",
+          "31.6%"
+        ],
+        [
+          "Glassnode",
+          "33%"
+        ],
+        [
+          "Gate Research",
+          "33.99%"
+        ],
+        [
+          "ChainQuery (reported)",
+          "35.7%"
+        ]
+      ],
+      [
+        [
+          "Category",
+          "Value"
+        ],
+        [
+          "Ironwood",
+          "89.61%"
+        ],
+        [
+          "Orchard",
+          "4.94%"
+        ],
+        [
+          "Sapling",
+          "5.19%"
+        ],
+        [
+          "Sprout",
+          "0.25%"
+        ]
+      ],
+      [
+        [
+          "Category",
+          "Value"
+        ],
+        [
+          "Bitcoin",
+          "33%"
+        ],
+        [
+          "Ethereum",
+          "72.77%"
+        ]
+      ],
+      [
+        [
+          "Network",
+          "Exposure mechanism",
+          "Balance-weighted estimate"
+        ],
+        [
+          "BTC",
+          "Visible keys in unspent outputs, including reuse and structurally exposed types",
+          "31.6–35.7% reported"
+        ],
+        [
+          "ETH",
+          "Signing history and account authority dependencies",
+          "42–88.97M ETH reported; conflicted"
+        ],
+        [
+          "ZEC",
+          "Transparent and shielded authorization; proof and privacy dependencies",
+          "Unknown; 26% in recoverability pool is not a risk estimate"
+        ],
+        [
+          "SOL",
+          "Direct public-key addresses for conventional signers",
+          "Unknown"
+        ],
+        [
+          "BNB",
+          "Previously signing EOAs and indirect authorities",
+          "Unknown"
+        ]
+      ],
+      [
+        [
+          "Category",
+          "Value"
+        ],
+        [
+          "Zcash",
+          "63"
+        ],
+        [
+          "Ethereum",
+          "57"
+        ],
+        [
+          "Solana",
+          "57"
+        ],
+        [
+          "BNB Chain",
+          "38"
+        ],
+        [
+          "Bitcoin",
+          "31"
+        ]
+      ],
+      [
+        [
+          "Network",
+          "Asset",
+          "Consensus",
+          "Legacy",
+          "Testing",
+          "Coordination",
+          "Score",
+          "No consensus"
+        ],
+        [
+          "Zcash",
+          "3",
+          "2",
+          "4",
+          "3",
+          "4",
+          "63",
+          "68.75"
+        ],
+        [
+          "Ethereum",
+          "3",
+          "3",
+          "2",
+          "3",
+          "4",
+          "57",
+          "56.25"
+        ],
+        [
+          "Solana",
+          "3",
+          "3",
+          "2",
+          "3",
+          "4",
+          "57",
+          "56.25"
+        ],
+        [
+          "BNB Chain",
+          "2",
+          "1",
+          "2",
+          "2",
+          "3",
+          "38",
+          "42.50"
+        ],
+        [
+          "Bitcoin",
+          "2",
+          "0",
+          "2",
+          "1",
+          "3",
+          "31",
+          "38.75"
+        ]
+      ],
+      [
+        [
+          "Network",
+          "Adjusted score"
+        ],
+        [
+          "Zcash",
+          "63.00"
+        ],
+        [
+          "Ethereum",
+          "57.00"
+        ],
+        [
+          "Solana",
+          "57.00"
+        ],
+        [
+          "BNB Chain",
+          "38.00"
+        ],
+        [
+          "Bitcoin",
+          "31.00"
+        ]
+      ],
+      [
+        [
+          "Milestone",
+          "Reported schedule",
+          "Evidence needed"
+        ],
+        [
+          "Zcash NU8",
+          "December 17, 2026",
+          "Activation and transaction class"
+        ],
+        [
+          "Bitcoin signature proposals",
+          "End of January 2027",
+          "Published specification and client implementation"
+        ],
+        [
+          "BNB testnet verification",
+          "Around January 2027",
+          "Testnet evidence and mainnet plan"
+        ],
+        [
+          "Solana asset security",
+          "March 31, 2027",
+          "Native feature activation and wallet support"
+        ],
+        [
+          "Ethereum transactions",
+          "First half of 2027",
+          "Mainnet activation and interoperability"
+        ],
+        [
+          "Solana consensus",
+          "End of 2027",
+          "Validator migration and finality"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 4,
+    "svgSha256": [
+      "52280ca6a4db90015fd975ea188a8b408371dbf72fd3aade06a79ec52d09a830",
+      "89d56e0d96700ff931c8ec9a2894ed546a5bc0ab7e47f1a6a126493aa337c308",
+      "49f2af8f1f364ddd60f2a0540cfdfd80fab4242e2941cdf1b501668e2f296013",
+      "62da57c7d7e4295864146e23461e9a886f696a4f90c19d318d1ad62dd56b8646"
+    ],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 1,
+    "scriptSha256": [
+      "0b461ff7528ec53abbc6985ef1efa6ef389fc86087c7897f2625ba39fe637484"
+    ]
+  },
   "bitcoin-ppi-short-failed-test": {
     "text": "Bitcoin · Investigative analysis · BTC A Bitcoin PPI Short Looked Convincing—Until the Test Ran The setup promised a clean macro short below $46,200. Across 24 locked releases, it triggered twice and lost both times. By Bret Tousignant, Lead Quant Researcher Data as of December 14, 2026, 13:31 UTC. Key takeaways Across the sealed 24-release sample, the rule triggered twice and lost both times after costs. The same setup remained negative even when transaction costs were reduced to zero. My conclusion is simple: the PPI breakdown short does not deserve a live-trade recommendation. Would a hotter-than-expected producer-price report make a break below $46,200 the cleanest Bitcoin short of the session? That was the question. No. Once I forced the idea into a locked historical rule and kept every eligible release, the apparent edge disappeared. The test produced two trades, two losses and an average return of −0.835% after modeled costs. That answer is less exciting than the setup. It is also more useful. The market evidence around the trade was not imaginary. Futures positioning looked unstable, options models suggested that hedging could amplify price moves, and a visible band of liquidity sat around the proposed breakdown level. The mistake would have been treating a coherent story as a demonstrated advantage. Why the short looked plausible Bitcoin traded near $46,926 on Coinbase at 13:31 UTC on December 14. The proposed trigger sat at $46,200, roughly 1.5% lower. A full Coinbase BTC-USD order-book snapshot showed about $1.34 million of displayed bids between $46,150 and $46,250. That was enough liquidity to make the level visible, but not enough to make it safe. Coinbase displayed $5.06 million of bids within 50 basis points of the midpoint, against $3.35 million of asks. The ratio favored bids by 1.51 to one. On OKX, the top 20 BTC-USDT levels showed a 2.40 bid-to-ask ratio at roughly the same time. Those snapshots argued against an already-empty path lower. They did not guarantee that the bids would remain. Displayed orders can be canceled before execution, and a static book cannot reconstruct the order in which liquidity disappears. What the $46,200 level actually meant The level was a conditional test, not a prediction. A slide required executed bids, persistent selling and declining open interest. A fast reclaim with replenished bids would have supported the opposite interpretation. The flow evidence was conflicted too. One seven-day estimate supplied for the analysis showed $1.28 billion of futures buying while spot flow was negative and aggregate open interest was falling. A separate 48-observation fallback instead showed approximately $640 million of net selling. Because the venue set and clock were not identical, those figures could not be combined or used to declare one side correct. The defensible inference was narrower: aggressive futures buying was not producing expanding open interest. That pattern can describe short covering, closing trades or leverage leaving the market. It does not identify who owned the positions or prove that late buyers were trapped. Options could amplify a move without predicting it Public options models agreed on one broad point. Bitcoin was probably trading in a negative-gamma regime, where dealer hedging may reinforce rather than resist a move. Their magnitudes differed sharply. Newhedge estimated roughly −$49 million of Deribit gamma exposure per 1% move in its December 14 snapshot. GammaFlip estimated −$45.6 million for Deribit and −$59.5 million across five exchanges. f1ow produced a much larger estimate near −$133 million. The disagreement matters because none of those models observes every dealer’s book. Public open interest shows contracts, not which participant holds each side. Ask the Tape showed why the sign remained uncertain: screen trades leaned toward put buying, but block trades made up 58% of volume and left the aggregate side statistically indistinguishable from a coin flip. My estimate was a 70% probability that dealers were net short gamma. That was a probability about market mechanics, not a forecast that Bitcoin would fall. Negative gamma can magnify a rally just as readily as a selloff. The December 25 expiry concentrated much of the modeled exposure near $45,000 and $50,000. Historical liquidation maps also placed modeled downside clusters around $44,680 and $44,840, with upside clusters beginning near $48,650. These were estimated pressure points, not observed future liquidations. The macro trigger had a familiar story The scheduled catalyst was core PPI. The expected monthly increase was 0.2%. Historically, a hot release has often pushed Bitcoin lower at first: the Clometrix event history counted a decline in the first 15 minutes after 17 of 26 above-consensus releases since 2021. That 65% directional count was tempting, but it answered the wrong question. It measured the immediate reaction to hot inflation data. It did not test whether a break of four-hour support, entered on a closed five-minute bar and held until noon, earned money after costs. The broader reaction history also warned against assuming persistence. In another 23-release sample, the first move held through the close only about half the time. A macro surprise could set direction, reverse, or be overwhelmed by another release arriving at the same minute. The rule was locked before the test I defined support as the lowest Bitstamp BTC-USD price during the four hours before the 8:30 a.m. ET release. A trade required core PPI to exceed the contemporaneous consensus and the first closed five-minute bar below that support to occur within one hour. The simulated short entered at that five-minute close. Its stop was 1.2% above entry, its target was 3.1% below entry, and any open position exited at noon ET. The calculation deducted 20 basis points for a round trip. If a one-minute bar touched the target and stop together, the stop won the tie. Every release remained in the denominator, including cold prints, inline prints and hot releases that never broke support. That distinction prevents a rare trigger from looking more common than it was. The source file carried a “2012-2025” name but ended on January 7, 2025. An initial window that reached farther into 2025 therefore contained 4,510 missing event minutes. I rejected that calculation rather than recording missing observations as zero-return sessions. The replacement test used all 24 releases in 2022 and 2023. It contained 10,824 expected minute bars and no missing minutes. First-print core PPI values were compared with the consensus available at release time; later revisions were excluded from the signal. Two trades were enough to reject the recommendation Across the sealed 24-release sample, the rule triggered twice and lost both times after costs. Seven releases were hot. Five never broke the prior four-hour low during the trigger window. The remaining two produced a trade, so the trigger rate was 28.6% among hot releases and 8.3% across the complete event set. Three of four triggered trades lost after costs. Net return by triggered event, percent of simulated position value; 20 basis points deducted. Net returns for four triggered core PPI breakdown trades The sealed December 2022 trade lost 0.27%, the sealed February 2023 trade lost 1.40%, the exposed March 2024 diagnostic gained 1.80%, and the exposed September 2024 diagnostic lost 1.40%. −2% 0% +3% Dec. 2022 · sealed −0.27% Feb. 2023 · sealed −1.40% Mar. 2024 · exposed +1.80% Sep. 2024 · exposed −1.40% Data table Triggered hot-core-PPI support breaks ReleaseTest statusEntryExitNet return Dec. 9, 2022Sealed$17,149$17,161 at noon−0.27% Feb. 16, 2023Sealed$24,448$24,741 stop−1.40% Mar. 14, 2024Exposed diagnostic$72,453$71,004 at noon+1.80% Sept. 12, 2024Exposed diagnostic$57,757$58,450 stop−1.40% Source: Bitstamp BTC-USD minute history and contemporaneous core PPI releases · IMN analysis · data as of December 14, 2026 The December 2022 trade entered at $17,149 and exited at noon at $17,161. After costs, it lost 0.27%. The February 2023 trade entered at $24,448 and hit its $24,741 stop, losing 1.40% after costs. The mean loss was 0.835% per triggered trade. Spread across all 24 eligible releases, including abstentions, the average was −0.0696% per event. A 20,000-draw event-level bootstrap placed the 95% interval between −0.1975% and zero. That interval does not prove the true expectancy is negative. Only two trades carry the economic result, and the 95% Wilson interval for the win rate stretches from zero to 65.8%. The result is too sparse to certify a profitable alternative. It is still sufficient to reject a recommendation built on an assumed 60% success probability. The broader diagnostic did not rescue it Two already-exposed 2024 observations added one winner and one stopped loss. The March trade earned 1.80% after costs. The September trade lost 1.40%. Combined with the sealed sample, the rule won once in four triggers and lost 1.27% in total. The same setup remained negative even when transaction costs were reduced to zero. Four-trigger diagnostic across 2022–2024 Round-trip costWinnersMean per tradeTotal return 0 bps1 of 4−0.1175%−0.47% 10 bps1 of 4−0.2175%−0.87% 20 bps1 of 4−0.3175%−1.27% 30 bps1 of 4−0.4175%−1.67% The combined 25% win rate remained below the estimated 39.3% breakeven rate. A uniform-prior beta calculation assigned approximately a 35% probability that the underlying win rate exceeded that threshold. That probability is a model output, not evidence that the next trade has a 35% chance of success. The strongest case against the rejection The test used Bitstamp spot prices, while the proposed instrument was a linear perpetual. It could not reconstruct historical futures CVD, open interest, funding rate, basis, liquidation flow or executable depth around each release. That mismatch is the strongest rival explanation. A futures confirmation filter might reject the two losing spot triggers or identify a different subset. It might also be another layer chosen after seeing the failures, which would make the historical result look cleaner without improving its forward value. I assign a 25% probability that a venue-matched perpetual replication reverses the sign. The claim would need at least 20 additional releases, frozen thresholds, complete no-trade accounting and positive expectancy after fees, slippage and funding. Anything less would be another promising fragment. The contemporaneous Nasdaq relationship offers little rescue. Across 1,379 five-minute observations, BTC and QQQ had a 0.406 same-window correlation. Nonzero lead-lag correlations were small; the strongest measured BTC lead at 15 minutes was only 0.068. A reported short-window correlation of 0.71 did not establish that Nasdaq reliably led Bitcoin by a tradable interval. The options-versus-prediction-market comparison was similarly unhelpful. A market priced a 23.5% chance of Bitcoin finishing above $48,000 at the specified Tuesday fixing. A simple options-based estimate was about 23.6%. The difference was too small to call a mispricing after spread and model uncertainty. What would change my mind A genuine reversal would require a new sample, not another explanation for the old one. I would want 20 or more unseen releases on the intended futures venue, every eligible event retained, the same entry and exit clocks, and costs tied to that venue. The rule would need positive net expectancy with an uncertainty interval that no longer includes zero. It would also need to survive reasonable changes in cost and support definition without selecting the favorable version after the fact. My conclusion is simple: the PPI breakdown short does not deserve a live-trade recommendation. The more important lesson is not that inflation data cannot move Bitcoin. It plainly can. The lesson is that a plausible catalyst, a visible technical level and a convincing derivatives story can all be true while the proposed trade still fails its own test. Sources and limits U.S. Bureau of Labor Statistics PPI release archive for official release documentation. Clometrix Core PPI event history for first-print figures, contemporaneous consensus and published Bitcoin reaction counts. Bitstamp BTC-USD minute history for the locked event test. The local file ended January 7, 2025, despite a filename implying broader 2025 coverage. Coinbase BTC-USD and OKX BTC-USDT displayed order books observed on December 14, 2026. Snapshots describe displayed liquidity, not guaranteed fills. Newhedge, GammaFlip, f1ow and Ask the Tape for competing December 14 options-gamma estimates and positioning assumptions. All returns are historical simulations, not executed trades. Costs are modeled. Static order-book depth can be canceled, signed dealer gamma is inferred from assumptions, and the effective number of triggered PPI trades is small.",
     "headings": [
