@@ -16,7 +16,7 @@ through the previous one (`git show e43bd20:tools/imn_quality_gate.py`).
 | G15 | `glossary/` and `start-here/` are always required | page and all its links removed |
 | G16 | `git diff --check` covers committed changes since `main`, not only uncommitted ones | committed trailing whitespace |
 
-Thresholds: `min_tests` 124 → 148, `max_distinct_chart_colours` 350 → 11.
+Thresholds: `min_tests` 124 → 151, `max_distinct_chart_colours` 350 → 11.
 
 ## What the gate still cannot detect
 
@@ -25,4 +25,5 @@ Thresholds: `min_tests` 124 → 148, `max_distinct_chart_colours` 350 → 11.
 - Text added inside an element with class `cr-jumpnav`, which G14 skips.
 - A change already merged into `main`: tamper checks compare against where the branch left `main`,
   plus the fixed WP-0 baseline.
-- The gate is not part of CI or Netlify (decision D10), so it protects only when someone runs it.
+- The gate is not part of CI or Netlify, so it protects only when someone runs it. D10 approval covered
+  the two test files only.

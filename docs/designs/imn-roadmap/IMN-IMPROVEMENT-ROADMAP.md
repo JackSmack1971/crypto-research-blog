@@ -15,8 +15,8 @@
 | [WP-3](#wp-3-standardized-data-visualization--chart-color-system) | Standardized Data Visualization & Chart Color System | [x] done, merged (#65, ebe84af) | 24 / 24 | PASS 8, SKIP 0 | imn/wp-3-charts | 451ce6d…6687dfe | approved 2026-12-13 |
 | [WP-4](#wp-4-editorial-scannability--general-audience-accessibility) | Editorial Scannability & General-Audience Accessibility | [x] done, merged (#66, c648f9e) | 21 / 21 | PASS 15, FAIL 0 | imn/wp-4-readability | 4930ad1… | merged by owner 2026-12-13 |
 | [WP-5](#wp-5-site-ux-discovery--reader-navigation) | Site UX, Discovery & Reader Navigation | [x] done, merged (#67, e43bd20) | 17 / 17 | PASS 16, FAIL 0 | imn/wp-5-navigation | 6cf871c, 46905b7 | term list and definitions approved; merged by owner 2026-12-13 |
-| [WP-6](#wp-6-automated-regression-suite--anti-gaming-verification-gate) | Automated Regression Suite & Anti-Gaming Verification Gate | [!] WP6-19 awaits sign-off | 23 / 24 | PASS 16, FAIL 0 | imn/wp-6-verification | 3c413b3 | needed: D10 for two test files; merge |
-| **Total** | | | **143 / 144** | | | | |
+| [WP-6](#wp-6-automated-regression-suite--anti-gaming-verification-gate) | Automated Regression Suite & Anti-Gaming Verification Gate | [x] done, awaiting merge (#68) | 24 / 24 | PASS 16, FAIL 0 | imn/wp-6-verification | 3c413b3, 08c674e, 9c17384 | D10 test files added; merge needed |
+| **Total** | | | **144 / 144** | | | | |
 
 Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) · `[!]` blocked / needs owner. Update this table and the item checkboxes after **every** item.
 
@@ -37,6 +37,8 @@ Status values: `[ ]` not started · `[~]` in progress · `[x]` done (verified) �
 - 2026-12-13 · Claude Code (Sonnet 5.5) · WP-5 · 17/17, compact mobile rows · gate PASS 16, FAIL 0 · 46905b7
 - 2026-12-13 · Owner · PR #67 merged; proceed with WP-6, no new tests/test_*.py in CI or Netlify without sign-off; open a PR and pause before merge
 - 2026-12-13 · Claude Code (Sonnet 5.5) · WP-6 · 23/24, WP6-19 awaits D10 sign-off · gate PASS 16, FAIL 0 · 3c413b3
+- 2026-12-13 · Owner · add the two drafted tests under tests/, finish WP-6 as 144/144, push to PR #68, pause before merge
+- 2026-12-13 · Claude Code (Sonnet 5.5) · WP-6 · 24/24, "Latest" link restored, footer browser test updated · gate PASS 16, FAIL 0; 27/27 broken copies fail · 08c674e, 9c17384
 
 ---
 
@@ -719,7 +721,7 @@ Anti-gaming rules: thresholds live in `gate-thresholds.json` and may only tighte
 
 **Checklist** (24 items)
 - [x] **WP6-01** G1 build/unit/test-count check enforced\
-  Evidence: gate-WP-6.txt G1 PASS: build ok, 148 tests, ratchet 148. Fails on a failing test and on a removed test file (evidence/negative-WP-6.txt) · Commit: 3c413b3
+  Evidence: gate-WP-6.txt G1 PASS: build ok, 151 tests, ratchet 151. Fails on a failing test and on a removed test file (evidence/negative-WP-6.txt) · Commit: 3c413b3
 - [x] **WP6-02** G2 internal link/asset 404 check enforced (static + local crawl)\
   Evidence: G2 PASS: 109 pages, 223 URLs crawled; SKIP without --base-url. Fails on a link to a missing page · Commit: 3c413b3
 - [x] **WP6-03** G3 banned-string check enforced on content/ and dist/\
@@ -751,21 +753,21 @@ Anti-gaming rules: thresholds live in `gate-thresholds.json` and may only tighte
 - [x] **WP6-16** G16 determinism + git diff --check enforced\
   Evidence: G16 PASS 228 files. Fails on a build that differs each run and on committed trailing whitespace · Commit: 3c413b3
 - [x] **WP6-17** Each check demonstrated to FAIL on a deliberately broken temp copy (not committed); output saved\
-  Evidence: evidence/negative-WP-6.txt: clean clone 16/16 PASS; 27 broken copies each FAIL the intended check, 0 problems; reproducible with tools/imn_gate_negative.py. That run predates a change to how the script prints long lines · Commit: 3c413b3
+  Evidence: evidence/negative-WP-6.txt: clean clone 16/16 PASS; 27 broken copies each FAIL the intended check, 0 problems; reproducible with tools/imn_gate_negative.py (run in three --cases slices: 1-6, 7-16, 17-27) · Commit: 3c413b3, 9c17384
 - [x] **WP6-18** gate-thresholds.json locked; sha256 of gate + thresholds recorded\
-  Evidence: gate-thresholds.json ratcheted (min_tests 148, max colours 11); G5 rejects loosening; sha256 of gate, thresholds and harness in evidence/gate-hashes.txt · Commit: 3c413b3
-- [!] **WP6-19** Focused unittest files added (about, identity, reader chrome, palette) — after D10 approval\
-  Evidence: needs owner sign-off (D10). about and reader-chrome tests exist since WP-1; identity and palette tests are drafted in proposed-tests/, outside tests/, shown passing on the tree and failing on broken copies · Commit: pending sign-off
+  Evidence: gate-thresholds.json ratcheted (min_tests 151, max colours 11); G5 rejects loosening; sha256 of gate, thresholds and harness in evidence/gate-hashes.txt · Commit: 3c413b3, 08c674e, 9c17384
+- [x] **WP6-19** Focused unittest files added (about, identity, reader chrome, palette) — after D10 approval\
+  Evidence: D10 approved by the owner; test_publication_identity.py and test_chart_palette.py moved from proposed-tests/ to tests/, so CI and Netlify run them (148 → 151 tests). about and reader-chrome tests exist since WP-1. Before the move both were shown passing on the tree and failing on broken copies · Commit: 08c674e
 - [x] **WP6-20** CI/Netlify wiring left unchanged unless D10 approved (record decision)\
-  Evidence: netlify.toml, .github and tests/ are unchanged from main; D10 not approved, so no new test is auto-discovered · Commit: 3c413b3
+  Evidence: netlify.toml and .github are unchanged from main; D10 approved for the two test files only, which the existing unittest command discovers. The gate itself is not wired in · Commit: 08c674e
 - [x] **WP6-21** Optional Playwright/axe run recorded or not_run with reason\
-  Evidence: Local Chromium, Playwright without screenshot tests: 713 passed, 2 failed (16.9 min), axe checks included. Both failures are stale expectations since WP-5 (see handback). Pixel baselines not_run: they need the pinned Linux fonts · Commit: 3c413b3
+  Evidence: Local Chromium, Playwright without screenshot tests: 715 passed, 0 failed, axe checks included, in four shards with one worker (179, 179, 179, 178). An earlier run had 2 failures, fixed in 08c674e. 12 pixel baselines not_run: they need the pinned Linux fonts · Commit: 3c413b3, 08c674e
 - [x] **WP6-22** Final full gate run: all enforced checks PASS; saved to evidence/gate-WP-6.txt\
-  Evidence: evidence/gate-WP-6.txt: mode=enforce, checks=all, HEAD 3c413b3, PASS 16, FAIL 0, SKIP 0 · Commit: 3c413b3
+  Evidence: evidence/gate-WP-6.txt: mode=enforce, checks=all, HEAD 9c17384, PASS 16, FAIL 0, SKIP 0 · Commit: 9c17384
 - [x] **WP6-23** Scorecard re-scored (8 rows, §2.3) with evidence; review numbers in §2 re-measured\
   Evidence: evidence/scorecard-WP-6.md: 8 rows re-scored (agent judgment) and section 2 measures re-taken; jargon and up-front summary remain short of target · Commit: 3c413b3
 - [x] **WP6-24** Master Progress Tracker updated; commit hash(es) recorded\
-  Evidence: Tracker, run log and handback-WP-6 updated; gate change commit 3c413b3 · Commit: 3c413b3
+  Evidence: Tracker, run log and handback-WP-6 updated; gate change commit 3c413b3; completion commits 08c674e, 9c17384 · Commit: 9c17384
 
 **Verification command / acceptance criteria.**
 ```bash
