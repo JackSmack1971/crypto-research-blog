@@ -1,4 +1,683 @@
 {
+  "bitcoin-drawdown-tradeoff": {
+    "text": "Bitcoin / InvestigationThe Price of Protecting Bitcoin From Its Own VolatilityOne rule cut Bitcoin’s worst drawdown by 56% in a nine-year simulation. It also gave up more than half the upside in Bitcoin’s winning months.By Bret Tousignant · Historical simulations through November 2026 Key takeaways The model’s largest fall from a previous peak was 36.9%, compared with 83.9% for holding Bitcoin throughout. On Gemini the defensive rule lost 5.8% against a 37.0% loss for holding Bitcoin. None of the nine alternatives established superior risk-adjusted returns after correcting for multiple comparisons. The most interesting entry in the trading ledger is a blank year. On December 29, 2021, a simulated Bitcoin portfolio moved entirely into cash. Its next purchase came on January 14, 2023. In between, Bitcoin lost 64.6% on Bitstamp. The model earned exactly zero. For once, zero was an extraordinary result. Then came the bill. Bitcoin gained 157.1% in 2023. The model gained 54.4%. If I showed you just the first year, I could make a persuasive case for getting out of Bitcoin’s way. If I showed you just the second, you’d have every reason to ask why anyone would bother. I wanted to know whether a mechanical rule could keep at least 70% of Bitcoin’s upside and cut its worst loss in half. Across nine years of spot prices, none of ten portfolios managed both. The closest thing to a convincing defense came from a rule simple enough to describe in two sentences. The long route to that result started with a much more ambitious idea. A bearish story with a hole in it In December 2026, the case for betting against Bitcoin sounded coherent. The Federal Reserve raised its target range by a quarter point on December 9, to 4%–4.25%. The October inflation report put annual core PCE inflation at 3.3%. US spot Bitcoin funds lost a combined $238 million on December 10 and 11. There was one inconvenient detail in Farside’s daily totals. Inflows of $214 million, $418.2 million and $177.1 million over the first three sessions more than covered those withdrawals. The week ended with $571.3 million in net inflows. A strategy requiring five-session outflows would have stayed flat. That distinction mattered twice. First, the week contradicted a premise of the trade. Second, adding plausible conditions to a trading rule can quietly eliminate every opportunity to find out whether it works. Consider 19 failed rallies in a 2024 pilot. These were hourly reversals near a moving average or a volume-weighted price, inside a downtrend. Five coincided with at least a 0.5% hourly increase in open interest, the amount of outstanding futures contracts. Four of those five simulated shorts won. Their mean return after modeled costs was 1.93%. None of the five also passed the fund-flow test. Requiring funding, open interest, aggressive trading flow and ETF confirmation together produced zero trades. The ETF history used an assumed publication delay, so even that result depends on what information was available when. What became of the 80% win rate? Over 2022–2024, the same open-interest rule picked 13 failed rallies. Five won. The mean fell to 0.107% and turned negative when fees and slippage doubled. In 2025 the largest one-hour increase among 22 candidates was about 0.485%. A threshold of 0.50% excluded every one. It’s tempting to shave the threshold after seeing that number. There were already 480 combinations of lookback, threshold, holding time, cost and setup in the comparison. Eighteen seemingly significant results in 2025 traced back to four distinct market events. Changing the exit clock or the fee assumption gave the same events more rows in a spreadsheet. Removing restrictions hardly helped. Dropping the requirement for three prior touches of support increased qualifying breakdowns from two to 19. The extra 17 lost an average of 0.049% each. Across 112 failed rallies, a structural stop and an eight-hour limit left just 0.36 basis points per event. One basis point is one hundredth of a percentage point. What happened without the stop at nine holding periods? Each short began at the next quarter-hour open after confirmation. The table shows mean basis points of position value. The controls used comparable trend, time and volatility conditions. A positive difference can still mean losing less money.On small screens, scroll the table sideways for more columns.Binance BTCUSDT · 112 failed rallies, 2022–2025HoldGrossNetControl net15m−3.25−21.25−18.0730m1.14−16.86−18.181h7.32−10.59−17.642h7.44−10.35−16.944h9.07−8.63−18.078h8.34−9.15−23.2912h4.68−12.53−18.7224h−2.98−19.41−21.9248h−55.42−70.31−31.05Historical simulations using Binance perpetual candles and funding. Net includes modeled fees, slippage and funding. Without the stop, the eight-hour short beat matched random entries by 14.13 basis points and still lost 9.15. The distinction is easy to miss. The signal appeared to pick better moments for a bad bet. All nine holding periods, from 15 minutes to 48 hours, lost money on average after costs on both Binance perpetuals and the longer Bitstamp price comparison. Even a promising excursion could be hard to collect. Within eight hours the median best move in the short’s favor was 0.96%. The median worst move against it was 0.67%. Those two numbers don’t tell you which happened first. With the stop one hourly average true range away and the profit target equally distant, 57 of 112 events hit the target first, 46 hit the stop first, eight reached neither and one touched both in the same 15-minute candle. A price touch is no guarantee of a fill. One indicator survived long enough to be interesting A wider search put ten familiar ideas through the same exercise, including breakouts, volatility squeezes, failed breaks of prior highs and lows, and momentum. Two directions, nine holding periods and four ways of grouping volatility produced 720 comparisons. Of the 702 with at least 100 observations, 55 made money on average and 18 survived doubled costs. Thirteen of those 18 had at least 30 later observations. All 13 lost money in that later window. Two smaller exceptions caught my attention. Both bought the same 25 signals, one for 24 hours and one for 48. Bitcoin’s 50-hour exponential average had to exceed its 200-hour average. Volatility had to be in the top third of its recent range. The trigger was a recovery through 40 on the 14-hour relative strength index, or RSI, a measure of recent gains relative to losses. The 24-hour version averaged 0.459% across 151 matched Binance events in 2022–2025 and 0.509% in the first eleven months of 2026. The adjusted statistical test gave little reason to trust the apparent advantage. But the harder question was whether a portfolio could actually earn those averages. What did the RSI trigger add on its own? In the full 2022–2025 Binance sample, a 24-hour long after RSI recovery alone averaged −0.085% after costs. Adding the high-volatility requirement lifted the mean to 0.331%. Requiring the bullish trend as well raised it to 0.472%. Simply entering at every hour with that trend and volatility averaged 0.031%. That left a 0.441 percentage point difference, with a 95% interval from −0.042 to +0.923 points. Of 23 nearby settings, 19 were profitable in that period and 12 in January–November 2026. On Bitstamp, 19 were profitable but only three beat the corresponding market conditions without the timing trigger. It matters which question you ask. How many times can you buy the same rebound? Suppose the first signal arrives at noon and the second at four. Both can count the evening rally in a study of individual entries. A portfolio already fully invested at noon has no spare cash for the second signal. Counting both can make one good evening look like two independent decisions. Including signals that lacked enough matched controls brought the first sample to 152 and the later one to 26. With each position occupying the portfolio for 24 hours, those counts fell to 81 and 17. The later mean slipped from +0.493% to −0.012%. Removing the five largest winners from the original 26 instead pushed the mean to −0.399%. On small screens, scroll the table sideways for more columns.Compounded simulations · Separate windowsMarket and yearsRegime onlyRSI timingBinance 2022–25−6.1%32.8%Binance Feb 2020–2117.3%−22.7%Binance Jan–Nov 20267.1%−0.6%Bitstamp 2016–24504.7%−19.8%Gemini 2022–2534.2%25.0% Earlier portfolio study. Binance used BTCUSDT perpetuals with funding. Bitstamp and Gemini used BTC/USD spot. The regime remained invested while both trend and volatility qualified. RSI positions lasted 24 hours. Dates overlap across venues. For the same 2022–2025 comparison, continuous Binance perpetual exposure gained 42.22% with a 68.39% drawdown. A separate Gemini spot buy-and-hold simulation gained 89.05% with a 67.39% drawdown. Perpetual holders paid funding on balance. Differences in venue, quote currency and window boundaries also matter, so I can’t attribute that entire return gap to funding.The strongest case for RSI is the first row. The timed portfolio earned 32.83% while invested just 5.55% of the time. Its worst decline was 14.70%. Even after doubling fees and slippage, it gained 14.81%. That is a good argument for waiting. It leaves open whether RSI identified the right times to wait. Then there are the other four rows. Continuous participation in the same bullish, volatile conditions beat RSI timing in every one. Even in the favorable first row, about 6.5% of 2,000 randomly timed portfolios matched or beat the return. Those portfolios had the same quarterly trade counts and the same time in the market. My reading is that timing deserves less credit than the first result suggests. A rule that spends most of its life in cash has already made a consequential decision before the indicator fires. How much of Bitcoin should it own in the first place? The rule that sat out 2022 Hold cash whenever Bitcoin closes at or below its 200-day simple moving average. Above that line, divide a 30% volatility target by Bitcoin’s recent annualized volatility and cap the allocation at 100%. At 60% volatility, the model holds half its capital in Bitcoin. At 100%, it holds 30%. The calculation uses the sample standard deviation of 30 completed daily log returns, multiplied by the square root of 365. The trend rule runs daily. The size resets on Mondays and on reentry. That 30% is a target for the variability of returns. It puts no ceiling on losses. The model’s largest fall from a previous peak was 36.9%, compared with 83.9% for holding Bitcoin throughout. The difference is 47 percentage points, or a 56% relative reduction. The price of a smaller fallBuy and holdUpside captured100.0%Worst fall83.9%Trend + volatilityUpside captured41.5%Worst fall36.9%3% trading bandUpside captured74.4%Worst fall66.1%Half permanentUpside captured87.5%Worst fall75.8%Bitstamp spot simulations, 2016–2024. Each bar runs from 0% to 100%. Upside capture divides the sum of strategy returns in positive Bitcoin months by the sum of Bitcoin returns in those months. Worst fall measures the largest peak-to-trough decline at hourly marks. Shorter loss bars and longer upside bars are preferable. The quiet year is easy to admire in hindsight. What makes the rule hard to live with is the cost of being right about risk while Bitcoin keeps going up. In 2017, the defensive portfolio more than tripled. Bitcoin rose more than fourteenfold. Both statements can be true while the same rule looks brilliant in a crash. Compare all nine calendar yearsOn small screens, scroll the table sideways for more columns.Annual simulated returns · Bitstamp BTC/USDYearBuy and holdTrend + volatility2016123.8%107.8%20171310.6%226.4%2018−72.9%−14.8%201993.6%19.5%2020306.5%104.2%202160.5%−11.7%2022−64.6%0.0%2023157.1%54.4%2024121.6%58.3%Simulated USD returns after costs, compounded from hourly portfolio values. The cash assumption is zero interest. Ten ways to own Bitcoin The alternatives included simply holding Bitcoin, scaling down after a loss and holding a permanent half-position. I’ve kept the rules in their original order. Which column matters most depends on whether the objective is to finish with the greatest wealth or to limit the worst loss along the way. On small screens, scroll the table sideways for more columns.Bitstamp BTC/USD · 2016–2024RuleCAGRWorst fallUpsideSharpeTurnover¹Buy and hold81.8%83.9%100.0%1.200.2×200-day average75.6%68.8%75.0%1.285.8×50/200 crossover76.4%75.9%75.3%1.251.8×Volatility target49.1%56.0%55.8%1.293.7×Trend + volatility46.1%36.9%41.5%1.505.2×Drawdown throttle53.5%46.1%49.0%1.353.0×Monthly momentum76.3%71.6%76.8%1.261.8×3% trading band80.5%66.1%74.4%1.332.9×Half permanent82.1%75.8%87.5%1.303.1×RSI recovery−3.1%43.6%0.2%-0.0848.4× ¹ Annual turnover counts both purchases and sales relative to portfolio value. CAGR is compound annual growth. Sharpe divides average daily excess return by its standard deviation and annualizes the result, using zero cash yield. All results are simulations. The half-permanent rule finished marginally ahead of buy-and-hold. It held half in Bitcoin below the 200-day line and all of it above, resetting monthly or when the trend changed. It still suffered a 75.8% drawdown. Calling that a defensive portfolio would take considerable nerve. A different rule bought only after a close 3% above the trend line and exited 3% below it. Between those boundaries it did nothing. It retained 74.4% of the upside while cutting the worst fall to 66.1%. That was the smallest drawdown among the rules capturing at least 70% of the upside. It was still more than twice the 30% limit. How the other allocations worked The crossover required the 50-day average to exceed the 200-day average. Volatility targeting alone sized the position weekly without the trend condition. The drawdown throttle held full exposure until losses reached 10% from the running daily portfolio peak, half exposure from 10% to below 20%, then a quarter. It reset weekly. Monthly momentum put one third of capital in Bitcoin for each positive return over the previous three, six and twelve months. The RSI rule used hourly average true range, a measure of trading range that accounts for the prior close. Its 14-hour value divided by price had to exceed the prior 720-hour two-thirds quantile. Could less Bitcoin do the same job? This is the objection I take most seriously. The defensive model’s average exposure was just 36.5%. A much simpler mix of Bitcoin and cash could also produce a smoother ride. For comparison, a monthly rebalanced portfolio needed about 38.6% in Bitcoin to match the defensive model’s realized volatility. Its Sharpe ratio was 1.19 against 1.50 for the model. That comparison gives the simpler portfolio the benefit of hindsight because the matching weight was calculated after the period ended. Even so, the apparent advantage was uncertain. Resampling the same 30-day stretches for both the trend-plus-volatility rule and buy-and-hold put the 95% interval for their Sharpe difference between −0.19 and +0.77. Zero sits comfortably inside. None of the nine alternatives established superior risk-adjusted returns after correcting for multiple comparisons. A second exchange and a different market Over the same 2021–2024 dates, the defensive rule gained 116.5% on Bitstamp and 117.3% on Gemini. That agreement is useful for checking sensitivity to the exchange. Both venues lived through the same Bitcoin cycle. On small screens, scroll the table sideways for more columns.Gemini BTC/USD · January 2025 through November 2026RuleTotal returnWorst fallBuy and hold−37.0%55.7%200-day average−11.3%31.6%50/200 crossover−46.3%56.0%Volatility target−32.3%48.6%Trend + volatility−5.8%23.6%Drawdown throttle−11.6%30.1%Monthly momentum−27.3%43.8%3% trading band−8.8%27.1%Half permanent−23.2%37.9%RSI recovery16.0%7.5% Later historical comparison, with the same spot allocation rules and costs. Returns span the full period. These dates were already familiar from earlier research. On Gemini the defensive rule lost 5.8% against a 37.0% loss for holding Bitcoin. Its maximum drawdown fell to 23.6% from 55.7%. That was a second substantial reduction in loss, and a second reminder that losing less can still mean losing money. The RSI strategy, meanwhile, gained 16.0%. I wouldn’t bury that result. I also wouldn’t let it erase a nine-year Bitstamp loss of 24.7%. This spot comparison starts a year earlier than the 2026 Binance replication, uses a different market and applies a common one-hour execution delay. Each choice changes what the figures measure. What would change my mind The formal screen also required a Sharpe ratio of at least 0.80, compound annual growth of at least half the maximum drawdown, annual turnover no greater than 12 times portfolio value and positive compounded growth at twice the assumed costs. The defensive rule cleared those four tests on Bitstamp. It missed two that mattered more to me, the loss ceiling and upside participation.A rule that kept 70% of the upside, halved the worst decline and held the drawdown below 30% through an unseen market cycle would challenge my conclusion. So would a timing advantage that remained convincing against equally exposed portfolios after realistic costs. The histories here cannot supply that evidence. I keep coming back to the blank year. Anyone willing to give the model credit for staying out in 2022 has to give it responsibility for missing much of 2023. They were the same decision, made by the same rule. The price of protection only becomes visible when the market turns around. Sources and limits The simulations use the Bitstamp BTC/USD minute history aggregated to hourly bars, Gemini hourly BTC/USD data from CryptoDataDownload and Binance historical futures files. The Binance archive documentation describes the candle fields. Calculations, comparisons and charts are historical model outputs. None represents executed trades. The final spot comparison used unleveraged portfolios, no interest or taxes, and 0.06% fees plus 0.03% slippage on each traded amount. Signals used completed bars with simulated trades an hour later. Earlier Binance studies used a 15-minute delay, settled funding rates and a price proxy. The earlier spot short comparison omitted borrowing costs. Actual spreads, fills and market impact could differ. Across 2021–2024, 114 hourly close comparisons differed by more than 0.5% between venues. Some modeled transactions landed in hours with no reported volume, including one Gemini trend-plus-volatility adjustment. Their fill prices are uncertain. A separate Bitstamp extension with three gaps was excluded. The later dates provide a historical cross-check, with no untouched prospective test.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "The Price of Protecting Bitcoin From Its Own Volatility"
+      },
+      {
+        "tag": "h2",
+        "text": "Key takeaways"
+      },
+      {
+        "tag": "h2",
+        "text": "A bearish story with a hole in it"
+      },
+      {
+        "tag": "h2",
+        "text": "What became of the 80% win rate?"
+      },
+      {
+        "tag": "h2",
+        "text": "One indicator survived long enough to be interesting"
+      },
+      {
+        "tag": "h2",
+        "text": "How many times can you buy the same rebound?"
+      },
+      {
+        "tag": "h2",
+        "text": "The rule that sat out 2022"
+      },
+      {
+        "tag": "h3",
+        "text": "Buy and hold"
+      },
+      {
+        "tag": "h3",
+        "text": "Trend + volatility"
+      },
+      {
+        "tag": "h3",
+        "text": "3% trading band"
+      },
+      {
+        "tag": "h3",
+        "text": "Half permanent"
+      },
+      {
+        "tag": "h2",
+        "text": "Ten ways to own Bitcoin"
+      },
+      {
+        "tag": "h2",
+        "text": "Could less Bitcoin do the same job?"
+      },
+      {
+        "tag": "h2",
+        "text": "A second exchange and a different market"
+      },
+      {
+        "tag": "h2",
+        "text": "What would change my mind"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources and limits"
+      }
+    ],
+    "links": [
+      {
+        "href": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+        "text": "Federal Reserve raised its target range"
+      },
+      {
+        "href": "https://bea.gov/news/2026/personal-income-and-outlays-october-2026",
+        "text": "October inflation report"
+      },
+      {
+        "href": "https://farside.co.uk/bitcoin-etf-flow-all-data/",
+        "text": "Farside’s daily totals"
+      },
+      {
+        "href": "https://www.cryptodatadownload.com/cdd/Gemini_BTCUSD_1h.csv",
+        "text": "Gemini hourly BTC/USD data from CryptoDataDownload"
+      },
+      {
+        "href": "https://data.binance.vision/",
+        "text": "Binance historical futures files"
+      },
+      {
+        "href": "https://github.com/binance/binance-public-data",
+        "text": "Binance archive documentation"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Bitcoin / Investigation"
+      },
+      {
+        "tag": "p",
+        "text": "One rule cut Bitcoin’s worst drawdown by 56% in a nine-year simulation. It also gave up more than half the upside in Bitcoin’s winning months."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant · Historical simulations through November 2026"
+      },
+      {
+        "tag": "li",
+        "text": "The model’s largest fall from a previous peak was 36.9%, compared with 83.9% for holding Bitcoin throughout."
+      },
+      {
+        "tag": "li",
+        "text": "On Gemini the defensive rule lost 5.8% against a 37.0% loss for holding Bitcoin."
+      },
+      {
+        "tag": "li",
+        "text": "None of the nine alternatives established superior risk-adjusted returns after correcting for multiple comparisons."
+      },
+      {
+        "tag": "p",
+        "text": "The most interesting entry in the trading ledger is a blank year."
+      },
+      {
+        "tag": "p",
+        "text": "On December 29, 2021, a simulated Bitcoin portfolio moved entirely into cash. Its next purchase came on January 14, 2023. In between, Bitcoin lost 64.6% on Bitstamp. The model earned exactly zero. For once, zero was an extraordinary result."
+      },
+      {
+        "tag": "p",
+        "text": "Then came the bill. Bitcoin gained 157.1% in 2023. The model gained 54.4%. If I showed you just the first year, I could make a persuasive case for getting out of Bitcoin’s way. If I showed you just the second, you’d have every reason to ask why anyone would bother."
+      },
+      {
+        "tag": "p",
+        "text": "I wanted to know whether a mechanical rule could keep at least 70% of Bitcoin’s upside and cut its worst loss in half. Across nine years of spot prices, none of ten portfolios managed both. The closest thing to a convincing defense came from a rule simple enough to describe in two sentences. The long route to that result started with a much more ambitious idea."
+      },
+      {
+        "tag": "p",
+        "text": "In December 2026, the case for betting against Bitcoin sounded coherent. The Federal Reserve raised its target range by a quarter point on December 9, to 4%–4.25%. The October inflation report put annual core PCE inflation at 3.3%. US spot Bitcoin funds lost a combined $238 million on December 10 and 11."
+      },
+      {
+        "tag": "p",
+        "text": "There was one inconvenient detail in Farside’s daily totals. Inflows of $214 million, $418.2 million and $177.1 million over the first three sessions more than covered those withdrawals. The week ended with $571.3 million in net inflows. A strategy requiring five-session outflows would have stayed flat."
+      },
+      {
+        "tag": "p",
+        "text": "That distinction mattered twice. First, the week contradicted a premise of the trade. Second, adding plausible conditions to a trading rule can quietly eliminate every opportunity to find out whether it works."
+      },
+      {
+        "tag": "p",
+        "text": "Consider 19 failed rallies in a 2024 pilot. These were hourly reversals near a moving average or a volume-weighted price, inside a downtrend. Five coincided with at least a 0.5% hourly increase in open interest, the amount of outstanding futures contracts. Four of those five simulated shorts won. Their mean return after modeled costs was 1.93%."
+      },
+      {
+        "tag": "p",
+        "text": "None of the five also passed the fund-flow test. Requiring funding, open interest, aggressive trading flow and ETF confirmation together produced zero trades. The ETF history used an assumed publication delay, so even that result depends on what information was available when."
+      },
+      {
+        "tag": "p",
+        "text": "Over 2022–2024, the same open-interest rule picked 13 failed rallies. Five won. The mean fell to 0.107% and turned negative when fees and slippage doubled. In 2025 the largest one-hour increase among 22 candidates was about 0.485%. A threshold of 0.50% excluded every one."
+      },
+      {
+        "tag": "p",
+        "text": "It’s tempting to shave the threshold after seeing that number. There were already 480 combinations of lookback, threshold, holding time, cost and setup in the comparison. Eighteen seemingly significant results in 2025 traced back to four distinct market events. Changing the exit clock or the fee assumption gave the same events more rows in a spreadsheet."
+      },
+      {
+        "tag": "p",
+        "text": "Removing restrictions hardly helped. Dropping the requirement for three prior touches of support increased qualifying breakdowns from two to 19. The extra 17 lost an average of 0.049% each. Across 112 failed rallies, a structural stop and an eight-hour limit left just 0.36 basis points per event. One basis point is one hundredth of a percentage point."
+      },
+      {
+        "tag": "p",
+        "text": "Each short began at the next quarter-hour open after confirmation. The table shows mean basis points of position value. The controls used comparable trend, time and volatility conditions. A positive difference can still mean losing less money."
+      },
+      {
+        "tag": "p",
+        "text": "On small screens, scroll the table sideways for more columns."
+      },
+      {
+        "tag": "caption",
+        "text": "Binance BTCUSDT · 112 failed rallies, 2022–2025"
+      },
+      {
+        "tag": "p",
+        "text": "Historical simulations using Binance perpetual candles and funding. Net includes modeled fees, slippage and funding."
+      },
+      {
+        "tag": "p",
+        "text": "Without the stop, the eight-hour short beat matched random entries by 14.13 basis points and still lost 9.15. The distinction is easy to miss. The signal appeared to pick better moments for a bad bet. All nine holding periods, from 15 minutes to 48 hours, lost money on average after costs on both Binance perpetuals and the longer Bitstamp price comparison."
+      },
+      {
+        "tag": "p",
+        "text": "Even a promising excursion could be hard to collect. Within eight hours the median best move in the short’s favor was 0.96%. The median worst move against it was 0.67%. Those two numbers don’t tell you which happened first. With the stop one hourly average true range away and the profit target equally distant, 57 of 112 events hit the target first, 46 hit the stop first, eight reached neither and one touched both in the same 15-minute candle. A price touch is no guarantee of a fill."
+      },
+      {
+        "tag": "p",
+        "text": "A wider search put ten familiar ideas through the same exercise, including breakouts, volatility squeezes, failed breaks of prior highs and lows, and momentum. Two directions, nine holding periods and four ways of grouping volatility produced 720 comparisons. Of the 702 with at least 100 observations, 55 made money on average and 18 survived doubled costs. Thirteen of those 18 had at least 30 later observations. All 13 lost money in that later window."
+      },
+      {
+        "tag": "p",
+        "text": "Two smaller exceptions caught my attention. Both bought the same 25 signals, one for 24 hours and one for 48. Bitcoin’s 50-hour exponential average had to exceed its 200-hour average. Volatility had to be in the top third of its recent range. The trigger was a recovery through 40 on the 14-hour relative strength index, or RSI, a measure of recent gains relative to losses."
+      },
+      {
+        "tag": "p",
+        "text": "The 24-hour version averaged 0.459% across 151 matched Binance events in 2022–2025 and 0.509% in the first eleven months of 2026. The adjusted statistical test gave little reason to trust the apparent advantage. But the harder question was whether a portfolio could actually earn those averages."
+      },
+      {
+        "tag": "p",
+        "text": "In the full 2022–2025 Binance sample, a 24-hour long after RSI recovery alone averaged −0.085% after costs. Adding the high-volatility requirement lifted the mean to 0.331%. Requiring the bullish trend as well raised it to 0.472%. Simply entering at every hour with that trend and volatility averaged 0.031%. That left a 0.441 percentage point difference, with a 95% interval from −0.042 to +0.923 points."
+      },
+      {
+        "tag": "p",
+        "text": "Of 23 nearby settings, 19 were profitable in that period and 12 in January–November 2026. On Bitstamp, 19 were profitable but only three beat the corresponding market conditions without the timing trigger. It matters which question you ask."
+      },
+      {
+        "tag": "p",
+        "text": "Suppose the first signal arrives at noon and the second at four. Both can count the evening rally in a study of individual entries. A portfolio already fully invested at noon has no spare cash for the second signal. Counting both can make one good evening look like two independent decisions."
+      },
+      {
+        "tag": "p",
+        "text": "Including signals that lacked enough matched controls brought the first sample to 152 and the later one to 26. With each position occupying the portfolio for 24 hours, those counts fell to 81 and 17. The later mean slipped from +0.493% to −0.012%. Removing the five largest winners from the original 26 instead pushed the mean to −0.399%."
+      },
+      {
+        "tag": "p",
+        "text": "On small screens, scroll the table sideways for more columns."
+      },
+      {
+        "tag": "caption",
+        "text": "Compounded simulations · Separate windows"
+      },
+      {
+        "tag": "p",
+        "text": "Earlier portfolio study. Binance used BTCUSDT perpetuals with funding. Bitstamp and Gemini used BTC/USD spot. The regime remained invested while both trend and volatility qualified. RSI positions lasted 24 hours. Dates overlap across venues."
+      },
+      {
+        "tag": "p",
+        "text": "For the same 2022–2025 comparison, continuous Binance perpetual exposure gained 42.22% with a 68.39% drawdown. A separate Gemini spot buy-and-hold simulation gained 89.05% with a 67.39% drawdown. Perpetual holders paid funding on balance. Differences in venue, quote currency and window boundaries also matter, so I can’t attribute that entire return gap to funding."
+      },
+      {
+        "tag": "p",
+        "text": "The strongest case for RSI is the first row. The timed portfolio earned 32.83% while invested just 5.55% of the time. Its worst decline was 14.70%. Even after doubling fees and slippage, it gained 14.81%. That is a good argument for waiting. It leaves open whether RSI identified the right times to wait."
+      },
+      {
+        "tag": "p",
+        "text": "Then there are the other four rows. Continuous participation in the same bullish, volatile conditions beat RSI timing in every one. Even in the favorable first row, about 6.5% of 2,000 randomly timed portfolios matched or beat the return. Those portfolios had the same quarterly trade counts and the same time in the market."
+      },
+      {
+        "tag": "p",
+        "text": "My reading is that timing deserves less credit than the first result suggests. A rule that spends most of its life in cash has already made a consequential decision before the indicator fires. How much of Bitcoin should it own in the first place?"
+      },
+      {
+        "tag": "p",
+        "text": "Hold cash whenever Bitcoin closes at or below its 200-day simple moving average. Above that line, divide a 30% volatility target by Bitcoin’s recent annualized volatility and cap the allocation at 100%."
+      },
+      {
+        "tag": "p",
+        "text": "At 60% volatility, the model holds half its capital in Bitcoin. At 100%, it holds 30%. The calculation uses the sample standard deviation of 30 completed daily log returns, multiplied by the square root of 365. The trend rule runs daily. The size resets on Mondays and on reentry."
+      },
+      {
+        "tag": "p",
+        "text": "That 30% is a target for the variability of returns. It puts no ceiling on losses. The model’s largest fall from a previous peak was 36.9%, compared with 83.9% for holding Bitcoin throughout. The difference is 47 percentage points, or a 56% relative reduction."
+      },
+      {
+        "tag": "p",
+        "text": "The price of a smaller fall"
+      },
+      {
+        "tag": "figcaption",
+        "text": "Bitstamp spot simulations, 2016–2024. Each bar runs from 0% to 100%. Upside capture divides the sum of strategy returns in positive Bitcoin months by the sum of Bitcoin returns in those months. Worst fall measures the largest peak-to-trough decline at hourly marks. Shorter loss bars and longer upside bars are preferable."
+      },
+      {
+        "tag": "p",
+        "text": "The quiet year is easy to admire in hindsight. What makes the rule hard to live with is the cost of being right about risk while Bitcoin keeps going up. In 2017, the defensive portfolio more than tripled. Bitcoin rose more than fourteenfold. Both statements can be true while the same rule looks brilliant in a crash."
+      },
+      {
+        "tag": "p",
+        "text": "On small screens, scroll the table sideways for more columns."
+      },
+      {
+        "tag": "caption",
+        "text": "Annual simulated returns · Bitstamp BTC/USD"
+      },
+      {
+        "tag": "p",
+        "text": "Simulated USD returns after costs, compounded from hourly portfolio values. The cash assumption is zero interest."
+      },
+      {
+        "tag": "p",
+        "text": "The alternatives included simply holding Bitcoin, scaling down after a loss and holding a permanent half-position. I’ve kept the rules in their original order. Which column matters most depends on whether the objective is to finish with the greatest wealth or to limit the worst loss along the way."
+      },
+      {
+        "tag": "p",
+        "text": "On small screens, scroll the table sideways for more columns."
+      },
+      {
+        "tag": "caption",
+        "text": "Bitstamp BTC/USD · 2016–2024"
+      },
+      {
+        "tag": "p",
+        "text": "¹ Annual turnover counts both purchases and sales relative to portfolio value. CAGR is compound annual growth. Sharpe divides average daily excess return by its standard deviation and annualizes the result, using zero cash yield. All results are simulations."
+      },
+      {
+        "tag": "p",
+        "text": "The half-permanent rule finished marginally ahead of buy-and-hold. It held half in Bitcoin below the 200-day line and all of it above, resetting monthly or when the trend changed. It still suffered a 75.8% drawdown. Calling that a defensive portfolio would take considerable nerve."
+      },
+      {
+        "tag": "p",
+        "text": "A different rule bought only after a close 3% above the trend line and exited 3% below it. Between those boundaries it did nothing. It retained 74.4% of the upside while cutting the worst fall to 66.1%. That was the smallest drawdown among the rules capturing at least 70% of the upside. It was still more than twice the 30% limit."
+      },
+      {
+        "tag": "p",
+        "text": "The crossover required the 50-day average to exceed the 200-day average. Volatility targeting alone sized the position weekly without the trend condition. The drawdown throttle held full exposure until losses reached 10% from the running daily portfolio peak, half exposure from 10% to below 20%, then a quarter. It reset weekly."
+      },
+      {
+        "tag": "p",
+        "text": "Monthly momentum put one third of capital in Bitcoin for each positive return over the previous three, six and twelve months. The RSI rule used hourly average true range, a measure of trading range that accounts for the prior close. Its 14-hour value divided by price had to exceed the prior 720-hour two-thirds quantile."
+      },
+      {
+        "tag": "p",
+        "text": "This is the objection I take most seriously. The defensive model’s average exposure was just 36.5%. A much simpler mix of Bitcoin and cash could also produce a smoother ride."
+      },
+      {
+        "tag": "p",
+        "text": "For comparison, a monthly rebalanced portfolio needed about 38.6% in Bitcoin to match the defensive model’s realized volatility. Its Sharpe ratio was 1.19 against 1.50 for the model. That comparison gives the simpler portfolio the benefit of hindsight because the matching weight was calculated after the period ended."
+      },
+      {
+        "tag": "p",
+        "text": "Even so, the apparent advantage was uncertain. Resampling the same 30-day stretches for both the trend-plus-volatility rule and buy-and-hold put the 95% interval for their Sharpe difference between −0.19 and +0.77. Zero sits comfortably inside. None of the nine alternatives established superior risk-adjusted returns after correcting for multiple comparisons."
+      },
+      {
+        "tag": "p",
+        "text": "Over the same 2021–2024 dates, the defensive rule gained 116.5% on Bitstamp and 117.3% on Gemini. That agreement is useful for checking sensitivity to the exchange. Both venues lived through the same Bitcoin cycle."
+      },
+      {
+        "tag": "p",
+        "text": "On small screens, scroll the table sideways for more columns."
+      },
+      {
+        "tag": "caption",
+        "text": "Gemini BTC/USD · January 2025 through November 2026"
+      },
+      {
+        "tag": "p",
+        "text": "Later historical comparison, with the same spot allocation rules and costs. Returns span the full period. These dates were already familiar from earlier research."
+      },
+      {
+        "tag": "p",
+        "text": "On Gemini the defensive rule lost 5.8% against a 37.0% loss for holding Bitcoin. Its maximum drawdown fell to 23.6% from 55.7%. That was a second substantial reduction in loss, and a second reminder that losing less can still mean losing money."
+      },
+      {
+        "tag": "p",
+        "text": "The RSI strategy, meanwhile, gained 16.0%. I wouldn’t bury that result. I also wouldn’t let it erase a nine-year Bitstamp loss of 24.7%. This spot comparison starts a year earlier than the 2026 Binance replication, uses a different market and applies a common one-hour execution delay. Each choice changes what the figures measure."
+      },
+      {
+        "tag": "p",
+        "text": "The formal screen also required a Sharpe ratio of at least 0.80, compound annual growth of at least half the maximum drawdown, annual turnover no greater than 12 times portfolio value and positive compounded growth at twice the assumed costs. The defensive rule cleared those four tests on Bitstamp. It missed two that mattered more to me, the loss ceiling and upside participation."
+      },
+      {
+        "tag": "p",
+        "text": "A rule that kept 70% of the upside, halved the worst decline and held the drawdown below 30% through an unseen market cycle would challenge my conclusion. So would a timing advantage that remained convincing against equally exposed portfolios after realistic costs. The histories here cannot supply that evidence."
+      },
+      {
+        "tag": "p",
+        "text": "I keep coming back to the blank year. Anyone willing to give the model credit for staying out in 2022 has to give it responsibility for missing much of 2023. They were the same decision, made by the same rule. The price of protection only becomes visible when the market turns around."
+      },
+      {
+        "tag": "p",
+        "text": "The simulations use the Bitstamp BTC/USD minute history aggregated to hourly bars, Gemini hourly BTC/USD data from CryptoDataDownload and Binance historical futures files. The Binance archive documentation describes the candle fields. Calculations, comparisons and charts are historical model outputs. None represents executed trades."
+      },
+      {
+        "tag": "p",
+        "text": "The final spot comparison used unleveraged portfolios, no interest or taxes, and 0.06% fees plus 0.03% slippage on each traded amount. Signals used completed bars with simulated trades an hour later. Earlier Binance studies used a 15-minute delay, settled funding rates and a price proxy. The earlier spot short comparison omitted borrowing costs. Actual spreads, fills and market impact could differ."
+      },
+      {
+        "tag": "p",
+        "text": "Across 2021–2024, 114 hourly close comparisons differed by more than 0.5% between venues. Some modeled transactions landed in hours with no reported volume, including one Gemini trend-plus-volatility adjustment. Their fill prices are uncertain. A separate Bitstamp extension with three gaps was excluded. The later dates provide a historical cross-check, with no untouched prospective test."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Hold",
+          "Gross",
+          "Net",
+          "Control net"
+        ],
+        [
+          "15m",
+          "−3.25",
+          "−21.25",
+          "−18.07"
+        ],
+        [
+          "30m",
+          "1.14",
+          "−16.86",
+          "−18.18"
+        ],
+        [
+          "1h",
+          "7.32",
+          "−10.59",
+          "−17.64"
+        ],
+        [
+          "2h",
+          "7.44",
+          "−10.35",
+          "−16.94"
+        ],
+        [
+          "4h",
+          "9.07",
+          "−8.63",
+          "−18.07"
+        ],
+        [
+          "8h",
+          "8.34",
+          "−9.15",
+          "−23.29"
+        ],
+        [
+          "12h",
+          "4.68",
+          "−12.53",
+          "−18.72"
+        ],
+        [
+          "24h",
+          "−2.98",
+          "−19.41",
+          "−21.92"
+        ],
+        [
+          "48h",
+          "−55.42",
+          "−70.31",
+          "−31.05"
+        ]
+      ],
+      [
+        [
+          "Market and years",
+          "Regime only",
+          "RSI timing"
+        ],
+        [
+          "Binance 2022–25",
+          "−6.1%",
+          "32.8%"
+        ],
+        [
+          "Binance Feb 2020–21",
+          "17.3%",
+          "−22.7%"
+        ],
+        [
+          "Binance Jan–Nov 2026",
+          "7.1%",
+          "−0.6%"
+        ],
+        [
+          "Bitstamp 2016–24",
+          "504.7%",
+          "−19.8%"
+        ],
+        [
+          "Gemini 2022–25",
+          "34.2%",
+          "25.0%"
+        ]
+      ],
+      [
+        [
+          "Year",
+          "Buy and hold",
+          "Trend + volatility"
+        ],
+        [
+          "2016",
+          "123.8%",
+          "107.8%"
+        ],
+        [
+          "2017",
+          "1310.6%",
+          "226.4%"
+        ],
+        [
+          "2018",
+          "−72.9%",
+          "−14.8%"
+        ],
+        [
+          "2019",
+          "93.6%",
+          "19.5%"
+        ],
+        [
+          "2020",
+          "306.5%",
+          "104.2%"
+        ],
+        [
+          "2021",
+          "60.5%",
+          "−11.7%"
+        ],
+        [
+          "2022",
+          "−64.6%",
+          "0.0%"
+        ],
+        [
+          "2023",
+          "157.1%",
+          "54.4%"
+        ],
+        [
+          "2024",
+          "121.6%",
+          "58.3%"
+        ]
+      ],
+      [
+        [
+          "Rule",
+          "CAGR",
+          "Worst fall",
+          "Upside",
+          "Sharpe",
+          "Turnover¹"
+        ],
+        [
+          "Buy and hold",
+          "81.8%",
+          "83.9%",
+          "100.0%",
+          "1.20",
+          "0.2×"
+        ],
+        [
+          "200-day average",
+          "75.6%",
+          "68.8%",
+          "75.0%",
+          "1.28",
+          "5.8×"
+        ],
+        [
+          "50/200 crossover",
+          "76.4%",
+          "75.9%",
+          "75.3%",
+          "1.25",
+          "1.8×"
+        ],
+        [
+          "Volatility target",
+          "49.1%",
+          "56.0%",
+          "55.8%",
+          "1.29",
+          "3.7×"
+        ],
+        [
+          "Trend + volatility",
+          "46.1%",
+          "36.9%",
+          "41.5%",
+          "1.50",
+          "5.2×"
+        ],
+        [
+          "Drawdown throttle",
+          "53.5%",
+          "46.1%",
+          "49.0%",
+          "1.35",
+          "3.0×"
+        ],
+        [
+          "Monthly momentum",
+          "76.3%",
+          "71.6%",
+          "76.8%",
+          "1.26",
+          "1.8×"
+        ],
+        [
+          "3% trading band",
+          "80.5%",
+          "66.1%",
+          "74.4%",
+          "1.33",
+          "2.9×"
+        ],
+        [
+          "Half permanent",
+          "82.1%",
+          "75.8%",
+          "87.5%",
+          "1.30",
+          "3.1×"
+        ],
+        [
+          "RSI recovery",
+          "−3.1%",
+          "43.6%",
+          "0.2%",
+          "-0.08",
+          "48.4×"
+        ]
+      ],
+      [
+        [
+          "Rule",
+          "Total return",
+          "Worst fall"
+        ],
+        [
+          "Buy and hold",
+          "−37.0%",
+          "55.7%"
+        ],
+        [
+          "200-day average",
+          "−11.3%",
+          "31.6%"
+        ],
+        [
+          "50/200 crossover",
+          "−46.3%",
+          "56.0%"
+        ],
+        [
+          "Volatility target",
+          "−32.3%",
+          "48.6%"
+        ],
+        [
+          "Trend + volatility",
+          "−5.8%",
+          "23.6%"
+        ],
+        [
+          "Drawdown throttle",
+          "−11.6%",
+          "30.1%"
+        ],
+        [
+          "Monthly momentum",
+          "−27.3%",
+          "43.8%"
+        ],
+        [
+          "3% trading band",
+          "−8.8%",
+          "27.1%"
+        ],
+        [
+          "Half permanent",
+          "−23.2%",
+          "37.9%"
+        ],
+        [
+          "RSI recovery",
+          "16.0%",
+          "7.5%"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 0,
+    "svgSha256": [],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 0,
+    "scriptSha256": []
+  },
   "bitcoin-exchange-outflow-custody": {
     "text": "Bitcoin · Investigation · BTCBitcoin’s Exchange Outflow: What the Wallet Trail Can Actually ShowA very large address movement makes a custody explanation worth investigating, but neither the provider’s address mapping nor the destination’s beneficial owner is known.By Bret Tousignant, Lead Quant ResearcherData as of December 12, 2026, 14:00 UTC. The market window runs from December 9, 14:00 UTC, through December 12, 14:00 UTC; the exchange-flow figures cover two separate UTC calendar days. This is a historical snapshot, 70 minutes old at the December 12, 15:10 UTC Coin Metrics refresh and 88 minutes old at 15:28 UTC. Key takeaways Bottom line: Coin Metrics reported roughly 393,339 bitcoin of net outflow from labeled exchanges over December 10 and 11. Binance’s aggressive spot and perpetual flow diverged during the rebound, but those measurements do not establish which market caused it. The most decisive custody test is provider-confirmed historical label membership combined with complete transaction pagination and reliable evidence of who controls the relevant destinations. Bottom line: Coin Metrics reported roughly 393,339 bitcoin of net outflow from labeled exchanges over December 10 and 11. A very large address movement makes a custody explanation worth investigating, but neither the provider’s address mapping nor the destination’s beneficial owner is known. The same evidence leaves open real customer withdrawals. Binance’s aggressive spot and perpetual flow diverged during the rebound, but those measurements do not establish which market caused it. Two days, one provisional number Coin Metrics’ community data reported 232,317.96 BTC leaving and 26,186.96 BTC entering its labeled exchange universe on December 10. On December 11, it reported 216,557.15 BTC out and 29,349.62 BTC in. Subtracting outflow from inflow on each day and adding them gives net flow of approximately −393,339 BTC. Both days were marked flash, the provider’s provisional status. A refresh around 15:10 UTC on December 12 returned the same numbers. Agreement over that short interval says little about later revisions. The aggregate depends on the provider’s exchange address labels; it does not directly record customers’ intentions or purchases. An exchange outflow can reflect coins moving to self-custody. It can also reflect a change in custody arrangements or an incomplete boundary between labeled addresses. The aggregate alone cannot distinguish these cases. A withdrawal may be made by a long-time holder, so even a genuine move to personal custody would not necessarily indicate fresh buying. The address and the missing link An address publicly attributed to Binance, 3M219K…xRP6, had a zero confirmed balance in the saved explorer snapshot. Its latest 25 confirmed transactions show a net address balance change of −19,013.877 BTC on December 10 and −164,069.391 BTC on December 11. Those sums cover only the latest 25 transactions, not its full daily history. The address had 738 historical transactions in the saved response. Several large spends appear in Bitcoin block 979,677, with a block-header time of 11:32 UTC on December 11. One transaction is visible through an explorer. The two saved explorer views agree on the selected transaction data and balances, though both index the same Bitcoin chain and neither independently verifies ownership. One receiving address still held 100,000 BTC at the snapshot; another examined recipient had no confirmed balance remaining. Two of the block’s spends contain outputs of 50,000 and 30,000 BTC to the funded recipient, alongside other inputs. Bitcoin transactions do not assign a particular input to a particular output, so the full recipient balance cannot simply be attributed to the source address. The funded balance does not tell us who controls it. The critical gap is between this address trace and Coin Metrics’ aggregate. The provider’s historical label membership for the source and recipients was unavailable. I cannot say that this address contributed a particular share of the 393,339 BTC, or that its recipients were internal exchange wallets. The timing and scale make custody reorganization a serious hypothesis, not a measured explanation of the total. A blockchain transfer does not by itself establish a sale or identify a beneficial owner. The same distinction is examined in this note on wallet ownership. Spot selling and perpetual buying The market record presents another split. Over the 72 completed hours ending December 12 at 14:00 UTC, Binance BTCUSDT spot cumulative volume delta was approximately −272.9 million USDT, while its BTCUSDT USD-M perpetual was +548.9 million USDT. The calculation sums aggressive buyer-initiated quote volume less aggressive seller-initiated quote volume using the exchange’s hourly data. Binance’s public archive supplies the underlying venue data. The sign difference is informative, but the magnitudes have different denominators: about 4.47 billion USDT of spot turnover versus 41.71 billion in perpetual turnover. A negative spot delta still has buyers: it says more of the measured volume was initiated by sellers. Passive buyers may have absorbed it. Perpetual buyers may have opened positions, closed shorts, or hedged other exposures; the data do not identify their motives. For the final 24 hours of the window, Coinbase BTC-USD rose approximately 2.75%, while the Binance spot delta was −81.5 million USDT and the perpetual delta was +114.7 million. Across the full 72 hours, Coinbase’s price fell approximately 3.54%. A previous Bitcoin rebound analysis examined the limits of spot-demand evidence in a different episode. The shorter rebound and the longer decline are different observations. Their coexistence with the flow split does not prove which market led price or caused the bounce. Coinbase candle documentation A cross-check makes the venue distinction clearer. Over the 58 hours from December 9 at 14:00 UTC to December 12 at 00:00 UTC, Binance perpetual delta was approximately +433.7 million USDT, while Bybit’s BTCUSDT perpetual trade archive yielded +44.8 million USDT. The Bybit record does not cover the final 14 hours of the 72-hour window, and an independent check of 12,010,930 archived trade rows found no duplicate trade IDs; that check cannot prove the archive contains every trade. It supports a positive reading at a second venue over the common span, not an equally strong or market-wide causal impulse. Losses and option prices in context Short-term-holder measures add context without resolving custody. CoinGlass’s December 10 STH-SOPR reading was 0.93221; Black Almanak’s December 12 partial-day reading was 0.9945 as of its 07:30 UTC update. Below one, this cohort measure is consistent with coins being spent at an aggregate loss under the provider’s method. The two readings use different dates, clocks, and providers, so they are not a synchronized series. CoinGlass · Black Almanak For December 11, CoinGlass reported short-term-holder MVRV of 0.7599 and Black Almanak 0.7603. These provider-specific estimates suggest the cohort’s market value was below its modeled realized value, but definitions and vintages differ. They describe a loss context, not a count of investors accumulating. CoinGlass · Black Almanak Deribit option marks also showed downside protection priced above comparable upside: the estimated 25-delta put-minus-call skew was 11.9 volatility points for December 18 and 14.5 for December 25. Interpolated ten-day implied volatility was 61.8% annualized. These are model-derived prices at the snapshot, not a forecast of direction or evidence of dealer positioning. Deribit option market data The other side Real customer withdrawals are a strong alternative. Customers might have moved coins into new self-custody or third-party custody while the exchange reorganized other reserves. Both mechanisms could occur at once. A funded recipient alone cannot distinguish them, and a withdrawal by an existing holder need not be a new purchase. The market alternative is equally material: spot buyers on Binance could have provided passive liquidity while aggressive spot orders sold, and purchases on other venues or outside the observed markets could have supported the move. Perpetual demand could have led, followed, or hedged it. The hourly observations do not separate these mechanisms. What would change my view A revision exceeding 10% in Coin Metrics’ two-day net figure would warrant rebuilding the calculation and checking historical labels on both sides of the transfers. A completed STH-SOPR reading crossing one would change the observed profit-or-loss context for the relevant cohort, with its own clock. Sustained positive spot taker flow across independently checked venues would weaken the negative-spot-flow reading. None of these changes alone proves accumulation or price causation. The most decisive custody test is provider-confirmed historical label membership combined with complete transaction pagination and reliable evidence of who controls the relevant destinations. For price formation, synchronized trades and event-sequenced order books across venues would be needed to test whether one market consistently led the other. Sources and method Coin Metrics exchange flows: daily UTC inflows and outflows, provisional flash values and a December 12 refresh. Net flow is inflow less outflow; the two daily values are summed.Blockstream address record and mempool.space transaction: saved Bitcoin mainnet indexer views, sampled address history and recipient balances. Labels and beneficial ownership remain unverified.Binance and Bybit: venue-specific signed quote notional. The Binance panel contains 72 completed hourly rows; the comparison with Bybit contains 58. The Bybit archive’s trade identifiers were checked for duplicates across that matched span; archive completeness remains unverified.Coinbase, CoinGlass, Black Almanak, and Deribit: price, cohort and options context on the distinct clocks stated above. Independent Market Notes publishes independent research and historical analysis. It is not investment, legal or tax advice, and nothing here is a recommendation to buy, sell or hold any asset. Figures are dated snapshots, not live quotes. Methodology and editorial standards",
     "headings": [
