@@ -383,6 +383,12 @@ def load_notes() -> list[dict]:
             pretty_date(updated)
             if updated < date:
                 die(f"{slug} updated date is earlier than its publication date")
+        # Optional date the note's figures were last re-checked against sources.
+        reverified = str(entry.get("reverified") or "").strip()
+        if reverified:
+            pretty_date(reverified)
+            if reverified < date:
+                die(f"{slug} reverified date is earlier than its publication date")
         title = str(entry.get("title") or "").strip() or document_title(html)
         descriptions = meta_values(html, "description")
         dek = str(entry.get("dek") or "").strip() or (descriptions[0] if descriptions else "")
@@ -397,6 +403,7 @@ def load_notes() -> list[dict]:
                 "source": source,
                 "date": date,
                 "updated": updated,
+                "reverified": reverified,
                 "data_as_of": stated_data_as_of(as_of.get(slug), slug, collapsed),
                 "title": title,
                 "dek": dek,
@@ -482,6 +489,12 @@ def has_schema_type(html: str, schema_type: str, slug: str) -> bool:
 AUTHOR_NAME = "Bret Tousignant"
 AUTHOR_TITLE = "Lead Quant Researcher"
 BYLINE = f"By {AUTHOR_NAME}, {AUTHOR_TITLE}"
+AUTHOR_PATH = "author/"
+REVIEW_NOTE = "Not externally reviewed"
+POSITION_NOTE = "Author position in assets discussed: not disclosed."
+# A market snapshot whose newest date is older than this is labelled stale.
+STALE_SNAPSHOT_DAYS = 30
+STALE_LABEL = "Dated snapshot, may be stale"
 
 
 # Every page links these, in this order, from its header and footer.
@@ -495,6 +508,28 @@ SITE_LINKS = (
     ("feed.xml", "RSS"),
 )
 DISCLOSURE = "This publication is independent research, not investment advice."
+# Trust pages linked from every footer, after SITE_LINKS.
+FOOTER_TRUST_LINKS = (
+    (AUTHOR_PATH, "Author"),
+    ("methodology/#corrections-log", "Corrections"),
+    ("methodology/#independence", "Conflicts policy"),
+)
+
+
+def footer_trust_links(base: str) -> str:
+    return "".join(
+        f'<a href="{escape(base + path, quote=True)}">{label}</a>'
+        for path, label in FOOTER_TRUST_LINKS
+    )
+
+
+def is_stale_snapshot(note: dict, today: date | None = None) -> bool:
+    """True when a market snapshot's newest date is older than STALE_SNAPSHOT_DAYS."""
+    if note["research_type"] != "market-snapshot":
+        return False
+    today = today or datetime.now(timezone.utc).date()
+    newest = max(d for d in (note["date"], note.get("updated"), note.get("reverified")) if d)
+    return (today - date.fromisoformat(newest)).days > STALE_SNAPSHOT_DAYS
 
 
 def site_link(base: str, path: str) -> str:
@@ -513,7 +548,7 @@ def site_footer(site: dict, base: str, extra: str = "") -> str:
     return f"""<footer>
     <div class="wrap colophon">
       <div class="footer-identity"><span class="footer-mark">IMN</span><p>{escape(site["title"])}<br><span>{DISCLOSURE}</span></p></div>
-      <div>{site_links(base)}{extra}</div>
+      <div>{site_links(base)}{footer_trust_links(base)}{extra}</div>
     </div>
   </footer>"""
 
@@ -585,7 +620,7 @@ def article_posting(note: dict, site: dict) -> dict:
         "dateModified": note["updated"] or note["date"],
         "mainEntityOfPage": url,
         "url": url,
-        "author": {"@type": "Person", "name": AUTHOR_NAME, "jobTitle": AUTHOR_TITLE},
+        "author": {"@type": "Person", "name": AUTHOR_NAME, "jobTitle": AUTHOR_TITLE, "url": f"{site['url']}/{AUTHOR_PATH}"},
         "publisher": publisher(site),
     }
     if note["image"]:
@@ -780,10 +815,24 @@ def article_bar(site: dict, note: dict, outline: list[tuple[str, str]]) -> str:
         else ""
     )
     reading_line = f'<span class="cr-reading-time">{reading_minutes(note["html"])} min read</span>'
+    reverified_line = (
+        f'<time class="cr-reverified" datetime="{note["reverified"]}">Last re-verified {pretty_date(note["reverified"])}</time>'
+        if note.get("reverified")
+        else ""
+    )
+    stale_line = (
+        f'<span class="cr-stale">{STALE_LABEL}</span>' if is_stale_snapshot(note) else ""
+    )
     # Essays that already print the byline keep theirs; every page shows exactly one.
+    # Either way the bar links to the author page.
+    author_href = escape("../" + AUTHOR_PATH, quote=True)
     byline = (
-        "" if BYLINE in visible_text(body_inner(note["html"]))
-        else f'<span class="cr-byline">{escape(BYLINE)}</span>'
+        f'<a class="cr-byline" href="{author_href}">About the author</a>'
+        if BYLINE in visible_text(body_inner(note["html"]))
+        else f'<a class="cr-byline" href="{author_href}">{escape(BYLINE)}</a>'
+    )
+    review = (
+        f'<a class="cr-review" href="../methodology/#review">{REVIEW_NOTE}</a>'
     )
     disclosure = (
         f'<span class="cr-disclosure">{DISCLOSURE}</span>'
@@ -800,9 +849,12 @@ def article_bar(site: dict, note: dict, outline: list[tuple[str, str]]) -> str:
         f'<span>{escape(note["research_type_label"])}</span>'
         f'<time datetime="{note["date"]}">{pretty_date(note["date"])}</time>'
         f'{updated_line}'
+        f'{reverified_line}'
         f'{as_of_line}'
+        f'{stale_line}'
         f'{reading_line}'
         f'{byline}'
+        f'{review}'
         f'<span class="cr-identity">{site_links("../", skip=("Home", "Archive"))}</span>'
         f'{disclosure}'
         f'{guide}</div></nav>'
@@ -994,7 +1046,9 @@ def normalize_robots_meta(html: str, slug: str) -> str:
 def add_article_footer(related: str) -> str:
     footer = (
         f'<div class="cr-sitefooter"><p>{DISCLOSURE}</p>'
-        f'<p class="cr-footer-links">{site_links("../")}</p></div></nav>'
+        f'<p class="cr-position">{POSITION_NOTE} '
+        f'<a href="../methodology/#independence">Conflicts policy</a></p>'
+        f'<p class="cr-footer-links">{site_links("../")}{footer_trust_links("../")}</p></div></nav>'
     )
     return related.removesuffix("</nav>") + footer
 
@@ -1373,6 +1427,12 @@ STATIC_PAGES = {
         "lede": "What this publication covers and how it works.",
         "schema_type": "AboutPage",
     },
+    "author": {
+        "title": "About the author",
+        "description": "Who researches and writes Independent Market Notes, what the Lead Quant Researcher title means, how notes are reviewed, and how AI tools are used.",
+        "lede": "Who writes these notes, and how they are checked.",
+        "schema_type": "ProfilePage",
+    },
     "start-here": {
         "title": "Start here",
         "description": "A reading order for new readers of Independent Market Notes: seven explainers on liquidity, token supply, wallets, ETF flows and on-chain tracing.",
@@ -1429,6 +1489,11 @@ def render_static_page(slug: str, site: dict, notes: list[dict] | None = None) -
                 "name": page["title"],
                 "description": page["description"],
                 "publisher": publisher(site),
+                **(
+                    {"mainEntity": {"@type": "Person", "name": AUTHOR_NAME, "jobTitle": AUTHOR_TITLE}}
+                    if slug == "author"
+                    else {}
+                ),
             },
             {
                 "@type": "BreadcrumbList",
@@ -1673,7 +1738,9 @@ def verify(notes: list[dict]) -> None:
         related_parser.close()
         expected_hrefs = [f"../{item['slug']}/" for item in rank_related_notes(note, notes)["notes"]]
         expected_hrefs.append("../")
+        expected_hrefs.append("../methodology/#independence")
         expected_hrefs.extend(site_link("../", path) for path, _ in SITE_LINKS)
+        expected_hrefs.extend("../" + path for path, _ in FOOTER_TRUST_LINKS)
         if related_parser.hrefs != expected_hrefs:
             die(f"{note['slug']} related notes links do not match the catalog ranking")
         for href in related_parser.hrefs:
