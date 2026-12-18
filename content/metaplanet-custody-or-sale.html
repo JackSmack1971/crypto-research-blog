@@ -1,0 +1,195 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A claim audit of Metaplanet’s reported bitcoin transfers and what a custody deposit can reveal."><title>Metaplanet’s Bitcoin Trail: A Deposit Is Not a Sale</title><style>body{font-weight:400}main{max-width:76ch;margin:auto;padding:clamp(1rem,4vw,3rem);min-width:0}h2{margin:2rem 0 .6rem}a{overflow-wrap:any}.table-wrap{max-width:100%;overflow:auto;margin-block:1.5rem}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;vertical-align:top;padding:.55rem;border-bottom:1px solid #c4b9a6}thead{background:#eee7dc}:focus-visible{outline:3px solid #533196;outline-offset:3px}</style></head><body><main id="main-content"><article><h1>Metaplanet’s Bitcoin Trail: A Deposit Is Not a Sale</h1>
+<p><em>Independent Market Notes | Follow-up to “Strategy, Metaplanet and mNAV” of December 11</em></p>
+<aside class="cr-takeaways"><h2>Key finding</h2><p>The public evidence does not establish a December sale or a custody-only move. Beneficial ownership and economic purpose remain unverified.</p></aside>
+<p><strong>Evidence cutoff: December 18, 2026, 02:30 UTC. The address summary was refreshed at 02:30 UTC; source capture times vary. Verdict: UNDETERMINED. Confidence: high that the address-level transactions occurred; low on beneficial ownership and the economic purpose.</strong></p>
+<p>Bitcoin went to an address that trackers label Coinbase Prime. The transactions are visible. Whether Metaplanet controlled the sending wallets, whether Coinbase Prime controls the receiving address, and whether any client sold the bitcoin require evidence the public blockchain does not supply. The statement “more than half its bitcoin went to Coinbase Prime, so it is selling” makes two claims; neither is established at the level the sentence implies.</p>
+<p>A transfer to a custodian can prepare a sale, secure borrowing, relocate assets or support routine operations. A transaction output is not a trade confirmation. A sale could also occur on a custodian’s internal ledger without a matching on-chain sale transaction. A later withdrawal to a non-exchange address would support a custody explanation, but would not by itself establish its owner or rule out a prior off-chain sale. Neither no filing nor a withdrawal alone is conclusive.</p>
+<h2>The claims against the evidence</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Finding</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>REPORTED:</strong> 21,900 BTC net, about 52% of holdings</td>
+<td><a href="https://news.bitcoin.com/crypto-news/metaplanet-sends-over-half-bitcoin-coinbase-prime-21900-btc/">Bitcoin.com</a> attributes this to Kairos. <strong>CALCULATED:</strong> 21,900 / 41,900 = 52.27%, but the denominator is an issuer reference estimate, not a current verified balance; the numerator relies on labels and inferred returns.</td>
+<td>Arithmetic works, identity and economic meaning unverified.</td>
+</tr>
+<tr>
+<td><strong>REPORTED:</strong> 14,815 BTC gross and 13,530 BTC net through December 14</td>
+<td><a href="https://themarketperiodical.com/2026/12/15/metaplanet-moves-13530-btc-to-coinbase-prime-is-a-sale-coming/">Kairos via The Market Periodical</a> reports five deposit episodes and 1,283 BTC returned. <strong>OBSERVED:</strong> destination outputs total 14,814.99124237 BTC through December 14 UTC. <strong>CALCULATED:</strong> subtracting reported returns gives 13,531.99124237 BTC, approximately 13,530. Return attribution remains unverified.</td>
+<td>Gross address arithmetic reproduced; net is conditional on assumed returns.</td>
+</tr>
+<tr>
+<td><strong>REPORTED:</strong> at least 5,000 BTC</td>
+<td><a href="https://news.bacoor.io/market/2026-12-15-1700/">BACOOR</a> cites Arkham and a different time and lower bound.</td>
+<td>Not an independent full-window estimate; cannot assume identical coverage or add to Kairos.</td>
+</tr>
+<tr>
+<td><strong>REPORTED:</strong> 19,041 BTC left in five hours on December 5</td>
+<td><a href="https://onchainbeat.com/news/2026/12/metaplanet-may-sell-about-15-of-its-bitcoin-drops-target/">OnchainBeat</a> cites Lookonchain and Arkham, tracing roughly 8,300 BTC to a labeled address and 6,000 BTC to fresh addresses, four with 800 BTC each.</td>
+<td>This is a reported cluster outflow, not a separately reconstructed population or a sale. Do not add its components to later cumulative deposits.</td>
+</tr>
+<tr>
+<td>Claim: a December sale has occurred</td>
+<td>The <a href="https://metaplanet.jp/disclosure-pdf/140120261204591921.pdf">December 4 policy</a> permits possible staged sales, with approximately 15% as a guideline; it does not announce execution. The <a href="https://metaplanet.jp/en/disclosures">issuer disclosure list</a>, retrieved before the cutoff, showed the December 15 auditor notice as its latest entry and no subsequent sale notice. <strong>OBSERVED:</strong> all available <a href="https://www.release.tdnet.info/inbs/I_main_00.html">TDnet listings</a> for December 16–18, Japan time, had no Metaplanet entry at retrieval.</td>
+<td>No sale notice found in either listing. Absence of a notice is not proof no sale happened.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>What the address history actually shows</h2>
+<p><strong>REPORTED:</strong> Lookonchain identifies <a href="https://arkm.com/explorer/address/3ADQiouk9hBzg6b92K63UU3bWx7vSjz2LW">3ADQiouk9hBzg6b92K63UU3bWx7vSjz2LW</a> as the reported destination. The label is a lead, not independent authentication. A complete paginated <a href="https://mempool.space/address/3ADQiouk9hBzg6b92K63UU3bWx7vSjz2LW">mempool.space history</a> contained 97 distinct confirmed transactions at retrieval. Its outputs to this address, grouped by UTC block time, were 2,099.99099896 BTC on December 3; 9,140.00024341 on December 5; 2,000 on December 7; 1,575 on December 14; and 8,410 on December 15. These sum to <strong>23,224.99124237 BTC gross</strong>. The published episode attributed to December 4 is the 2,000 BTC output confirmed December 5 UTC; the discrepancy is consistent with local-day reporting, but the reporting timezone was not independently established.</p>
+<p><strong>CALCULATED:</strong> If all these inputs belong to the reported cluster and the separately reported 908 BTC and 375 BTC are valid returns to the same beneficial owner, 23,224.99124237 − 1,283 = <strong>21,941.99124237 BTC</strong>, approximately 21,900. This is a conditional flow calculation, not the address’s current balance or Metaplanet’s Coinbase account balance. Kairos says it excluded several 800 BTC payouts to fresh addresses because it could not tie them to Metaplanet; omitting possible returns makes its net measure sensitive to the chosen boundary. <a href="https://www.sotwe.com/kairos_res">Kairos’s transaction list and caveat</a>.</p>
+<p><strong>OBSERVED:</strong> An independent <a href="https://www.bitcoin.com/explorer/btc/tx/536f2198b87980aaaf00c78d48ac8007134c4595f3428f80630b4996e7cfe122/">Bitcoin.com Explorer transaction</a> and mempool.space agree that one December 15 transaction sent exactly 800 BTC to this address, in block 980310. That output was subsequently spent in a batch transaction. A sweep can combine deposits or move custody assets; it does not reveal customer balances, a trade, or consideration received.</p>
+<p><strong>OBSERVED:</strong> In the same destination history, August 21 through September 1 incoming outputs total exactly 10,000 BTC. <strong>REPORTED:</strong> Metaplanet’s <a href="https://metaplanet.jp/disclosure-pdf/140120261005546274.pdf">October 5 filing</a> says the group sold 10,000 BTC and bought 11,000 BTC during Q3, increasing holdings by 1,000 BTC. Matching amounts and timing are consistent with the earlier narrative, but the filing does not identify this address or prove that those deposited coins were the bitcoin sold. History makes a sale plausible, not established for December.</p>
+<h2>The denominator changes the headline</h2>
+<p>The <a href="https://metaplanet.jp/disclosure-pdf/140120261204591916.pdf">December 4 methodology notice</a> builds a reference illustration from holdings reported at different dates. It explicitly says the illustration is not actual completion-date holdings or capital structure. Starting with 44,000 BTC as of September 30 and 55 BTC previously held by Superplanet, it shows 41,900 BTC at the parent and wholly owned subsidiaries after a 2,100 BTC contribution, and 2,155 BTC at Superplanet. Full illustrative consolidated coins are 44,055 BTC. The new shareholder-attributable metric counts 90.91% of Superplanet’s 2,155 BTC, or about 1,959 BTC, yielding <strong>43,859 BTC</strong>. The 90.91% includes substantially prepaid warrants; the approximately 92.2% issued-share ownership figure does not. Effective December 7, the revised mNAV uses this attributable BTC measure and its revised diluted enterprise-value calculation, including the deduction of marketable securities and only economically attributable subsidiary balances. The <a href="https://independent-market-notes.netlify.app/strategy-metaplanet-mnav/">earlier mNAV article</a> explored the ownership adjustment; that valuation metric does not measure exchange flows. This is an economic allocation, not a fresh wallet count or evidence of a sale.</p>
+<p><strong>CALCULATED:</strong> The following are ratios of reported or observed address-flow figures to illustrative BTC denominators, not verified percentages of company holdings. Values are rounded to two decimals. The 5,000 figure is a reported lower bound, and 19,041 is a cluster outflow rather than a custodian deposit.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>BTC figure</th>
+<th style="text-align: right;">41,900</th>
+<th style="text-align: right;">44,000</th>
+<th style="text-align: right;">44,055 full illustrative consolidation</th>
+<th style="text-align: right;">43,859 attributable illustration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21,900 reported net</td>
+<td style="text-align: right;">52.27%</td>
+<td style="text-align: right;">49.77%</td>
+<td style="text-align: right;">49.71%</td>
+<td style="text-align: right;">49.93%</td>
+</tr>
+<tr>
+<td>14,815 reported gross</td>
+<td style="text-align: right;">35.36%</td>
+<td style="text-align: right;">33.67%</td>
+<td style="text-align: right;">33.63%</td>
+<td style="text-align: right;">33.78%</td>
+</tr>
+<tr>
+<td>13,530 reported net</td>
+<td style="text-align: right;">32.29%</td>
+<td style="text-align: right;">30.75%</td>
+<td style="text-align: right;">30.71%</td>
+<td style="text-align: right;">30.85%</td>
+</tr>
+<tr>
+<td>5,000 reported minimum</td>
+<td style="text-align: right;">11.93%</td>
+<td style="text-align: right;">11.36%</td>
+<td style="text-align: right;">11.35%</td>
+<td style="text-align: right;">11.40%</td>
+</tr>
+<tr>
+<td>19,041 reported cluster outflow</td>
+<td style="text-align: right;">45.44%</td>
+<td style="text-align: right;">43.28%</td>
+<td style="text-align: right;">43.22%</td>
+<td style="text-align: right;">43.41%</td>
+</tr>
+<tr>
+<td>8,300 reported destination</td>
+<td style="text-align: right;">19.81%</td>
+<td style="text-align: right;">18.86%</td>
+<td style="text-align: right;">18.84%</td>
+<td style="text-align: right;">18.92%</td>
+</tr>
+<tr>
+<td>6,000 reported fresh addresses</td>
+<td style="text-align: right;">14.32%</td>
+<td style="text-align: right;">13.64%</td>
+<td style="text-align: right;">13.62%</td>
+<td style="text-align: right;">13.68%</td>
+</tr>
+</tbody>
+</table></div>
+<p>On a 44,000 BTC base, 15% is 6,600 BTC; on 41,900 it is 6,285; on the 43,859 illustration it is about 6,579. The policy refers to group holdings on the revision date, which this illustration does not establish. In any case a deposit is not a sale, and the approximate guideline is not evidence that it was exceeded.</p>
+<h2>Attribution is the weak link</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Confidence</th>
+<th>Basis and limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OBSERVED:</strong> outputs and blocks at the named Bitcoin address</td>
+<td>High for the inspected explorer history</td>
+<td>Public transaction data; mempool.space history and one Bitcoin.com transaction cross-check. Upstream operational independence beyond provider names not established.</td>
+</tr>
+<tr>
+<td><strong>REPORTED:</strong> destination is Coinbase Prime</td>
+<td>Low</td>
+<td>Arkham/Lookonchain label; no direct custodian authentication or client records.</td>
+</tr>
+<tr>
+<td><strong>REPORTED:</strong> senders belong to Metaplanet</td>
+<td>Low</td>
+<td>Vendor clustering; Metaplanet stopped publishing individual wallet addresses from December 1. Prior publication does not authenticate subsequent address changes.</td>
+</tr>
+<tr>
+<td><strong>REPORTED:</strong> returns belong to Metaplanet</td>
+<td>Low</td>
+<td>Kairos classification; outward BTC and a matching amount do not identify the recipient or beneficial owner.</td>
+</tr>
+<tr>
+<td><strong>INFERRED:</strong> a sale, collateral transfer, or custody migration</td>
+<td>Low</td>
+<td>No trade, custodian statement, collateral schedule or ownership confirmation for this flow.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>The financial backdrop and the auditor</h2>
+<p><strong>REPORTED:</strong> In its <a href="https://metaplanet.jp/disclosure-pdf/140120261113579010.pdf">Q3 results</a>, Metaplanet said that at September 30 approximately $650 million was drawn under an $800 million bitcoin-backed credit facility, and borrowings were 17.7% of BTC NAV against a general guideline below approximately 10%. These are historical figures; the company described plans for later repayment. The report also shows 23.61 million Class B MERCURY convertible preferred shares. These facts make financing and collateral relevant hypotheses; they do not identify the reason for any December transaction.</p>
+<p><strong>REPORTED:</strong> The full <a href="https://metaplanet.jp/disclosure-pdf/140120261215597270.pdf">December 15 auditor notice</a> says Yamabuki told the company that regulatory administrative dispositions affecting the auditor made continuation difficult. Metaplanet says Yamabuki confirmed the dispositions were not due to its audit of Metaplanet. The audit committee appointed Forvis Mazars Japan as temporary auditor, citing its capabilities including digital-asset audit expertise, and the company said it did not expect a change to its results or annual-report schedule. The notice does not establish misconduct or financial distress at Metaplanet.</p>
+<h2>Competing explanations</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Hypothesis</th>
+<th>Evidence consistent with it</th>
+<th>What would materially challenge or rule it out for the relevant coins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sale</td>
+<td>Policy permits one; prior Q3 sale and reported deposit route.</td>
+<td>Reliable custodian records and company reconciliation establishing continuous beneficial ownership and no execution for the relevant period would rule out a sale of those coins within that period.</td>
+</tr>
+<tr>
+<td>Custody migration</td>
+<td>Wallet and custodian transfers are explicitly contemplated in the <a href="https://fs2.magicalir.net/tdnet/2026/3350/20261204591923.pdf">wallet notice</a>.</td>
+<td>Authenticated trade confirmations establishing the transferred quantity was sold would rule out a pure custody-only account for that quantity.</td>
+</tr>
+<tr>
+<td>Collateral posting</td>
+<td>Historical BTC-backed facility exists.</td>
+<td>Verified lender or custodian records showing the assets were never pledged during the period would rule out this purpose for those coins.</td>
+</tr>
+<tr>
+<td>Sale and repurchase</td>
+<td>Company disclosed such a sequence in Q3.</td>
+<td>Verified complete trade and account records showing no sale or no subsequent purchase in the relevant period would defeat that sequence.</td>
+</tr>
+<tr>
+<td>Misattribution</td>
+<td>No current company wallet list; both sender and destination labels are third-party.</td>
+<td>Company and custodian authentication tied to the specific addresses and time window would materially challenge misattribution.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These explanations can overlap. A sale followed by repurchase, for example, may involve ordinary custody movements at both ends. If the company discloses a sale, the next task is to reconcile disclosed quantity and timing with the chain, not assume the whole flow was sold. If no sale is disclosed and coins move to a non-exchange address, test recipient ownership and off-chain execution before describing the whole flow as a custody move.</p>
+<h2>What remains open</h2>
+<p><strong>UNKNOWN:</strong> Complete and authenticated sender ownership, destination operator, customer credits, the identity of recipients of onward payouts, execution records, and current corporate BTC holdings. The 97 transactions are a complete history of one address, not a complete company wallet universe. The issuer list and all available TDnet daily pages for December 16–18 Japan time were checked; later filings fall outside the cutoff. There is no basis to assign a probability of sale. Coinbase Prime client data are not public.</p>
+<p><strong>Rerun triggers:</strong> a new TDnet or Metaplanet sale or holdings notice; an authenticated company or custodian address statement; relevant trade or collateral records; an independently identified onward destination; or a material revision to Kairos or Arkham labels. The decisive next test is a company-confirmed reconciliation of holdings, transactions and custodian accounts as of a common UTC cutoff.</p><section><h2>Disclosures</h2><p>The author reports no relevant financial interests.</p></section></article></main></body></html>
