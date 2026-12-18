@@ -109,6 +109,8 @@
 #cr-sitebar .cr-context > span:first-child { color: var(--cr-bar-focus); }
 /* Essays style bare time elements with their own muted ink; keep the bar legible on its dark ground. */
 #cr-sitebar .cr-context > time { color: inherit; }
+#cr-sitebar :is(a.cr-byline, a.cr-review) { display: inline-block; padding: 12px 0; color: var(--cr-bar-muted); font-weight: 400; }
+#cr-sitebar .cr-stale { color: var(--cr-bar-focus); font-weight: 600; }
 #cr-sitebar .cr-outline { flex-basis: 100%; padding-top: 4px; }
 #cr-sitebar .cr-identity { display: inline-flex; flex-wrap: wrap; gap: 0 16px; }
 #cr-sitebar .cr-identity a { display: inline-block; padding: 12px 0; font-weight: 400; }
