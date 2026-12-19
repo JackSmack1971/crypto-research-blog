@@ -232,6 +232,7 @@ body.cr-home :is(.kicker,.section-label) { margin: 0; color: #cca0ff; font-weigh
 body.cr-home .dek { margin: 0; color: #d0c5df; font-size: 17px; line-height: 1.55; }
 body.cr-home .entry-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 0; color: #b9accb; }
 body.cr-home .count { color: #c9bbdc; white-space: nowrap; }
+body.cr-home :is(.entry-stale,.entry-reverified) { color: #e0b9ff; font-weight: 600; }
 
 /* Masthead. */
 body.cr-home .mast { padding: 0 0 36px; background: radial-gradient(ellipse at 85% 20%, #43236c 0%, transparent 58%), var(--cr-bar); color: var(--cr-bar-text); border-bottom: 1px solid #564270; }

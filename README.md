@@ -34,6 +34,16 @@ Edit `title` in [`site.json`](site.json). The home page, article bar, feed, and 
 
 `updated` is optional (`YYYY-MM-DD`, not earlier than `date`). Set it only when the article is genuinely revised. It feeds the sitemap `lastmod`, JSON-LD `dateModified` and a visible "Updated" line. When absent, `lastmod` and `dateModified` fall back to the publication date; never use the build date.
 
+`reverified` is optional (`YYYY-MM-DD`). Set it only after the note's figures were re-checked against their sources. It shows "Last re-verified" in the article bar and "Re-verified" on the archive card, and clears the "Dated snapshot, may be stale" label that market snapshots get 30 days after their newest date.
+
+Optional per-note trust fields. The build never invents them; absent fields fall back to the generic site notes.
+
+- `positions` (max 240 characters) replaces "Author position in assets discussed: not disclosed." in the article footer, printed as `Positions: <text>`. Example: `"the author holds BTC and no other asset discussed here. Size not disclosed."` Add `positions_checked` (`YYYY-MM-DD`) to print "Checked <date>."
+- `review` replaces "Not externally reviewed" in the article bar: `{ "name": "…", "credential": "…", "scope": "data method only", "date": "YYYY-MM-DD" }`. All four keys are required.
+- `ai_use` (max 240 characters) fills the footer line "AI use in this note: …". Without it the line says the steps are not itemized.
+
+Corrections live in `content/corrections.json` (`date`, `slug`, `summary`, newest first). The build renders them on `/corrections/`, prints the count on the methodology page, and rejects unknown slugs or dates before the article's publication date.
+
 3. Refresh the committed text and metadata baselines with one command:
 
 ```bash
