@@ -49,7 +49,7 @@ class TrustDisclosureTests(unittest.TestCase):
             with self.subTest(slug=note["slug"]):
                 bar = self.sitebar(note["slug"])
                 self.assertEqual(bar.count('class="cr-byline" href="../author/"'), 1)
-                self.assertEqual(bar.count(f'href="../methodology/#review">{build.REVIEW_NOTE}<'), 1)
+                self.assertEqual(bar.count(f'href="../methodology/#review">{build.review_line(note)}<'), 1)
 
     def test_article_schema_author_points_at_author_page(self) -> None:
         html = read(f'{self.notes[0]["slug"]}/index.html')
@@ -67,7 +67,8 @@ class TrustDisclosureTests(unittest.TestCase):
                 for path, label in build.FOOTER_TRUST_LINKS:
                     self.assertRegex(footer, rf'href="(?:[^"]*/)?{re.escape(path)}">{label}<')
                 if 'id="cr-sitebar"' in html:
-                    self.assertIn(build.POSITION_NOTE, footer)
+                    self.assertIn('<p class="cr-position">', footer)
+                    self.assertIn('<p class="cr-ai-use">AI use in this note: ', footer)
 
     def test_methodology_documents_review_and_tools(self) -> None:
         html = read("methodology/index.html")
@@ -87,6 +88,56 @@ class TrustDisclosureTests(unittest.TestCase):
         for note in self.notes:
             with self.subTest(slug=note["slug"]):
                 self.assertEqual(build.STALE_LABEL in self.sitebar(note["slug"]), build.is_stale_snapshot(note))
+
+
+    def test_articles_print_their_own_position_line(self) -> None:
+        for note in self.notes:
+            with self.subTest(slug=note["slug"]):
+                html = read(f'{note["slug"]}/index.html')
+                self.assertIn(f'<p class="cr-position">{build.escape(build.position_line(note))} ', html)
+
+    def test_per_note_trust_fields_render(self) -> None:
+        note = {
+            "positions": "the author holds BTC and no other asset discussed here.",
+            "positions_checked": "2026-12-19",
+            "review": {"name": "A Reviewer", "credential": "CFA", "scope": "data method only", "date": "2026-12-19"},
+        }
+        self.assertEqual(
+            build.position_line(note),
+            "Positions: the author holds BTC and no other asset discussed here. Checked December 19, 2026.",
+        )
+        self.assertEqual(
+            build.review_line(note),
+            "Reviewed by A Reviewer, CFA, for data method only on December 19, 2026",
+        )
+        self.assertEqual(build.position_line({}), build.POSITION_NOTE)
+        self.assertEqual(build.review_line({}), build.REVIEW_NOTE)
+
+    def test_corrections_and_conflicts_pages(self) -> None:
+        corrections = build.load_corrections(self.notes)
+        html = read("corrections/index.html")
+        self.assertIn(build.corrections_count_sentence(len(corrections)), html)
+        for entry in corrections:
+            self.assertIn(f'href="../{entry["note"]["slug"]}/"', html)
+        self.assertIn("No other corrections have been issued.", build.corrections_count_sentence(1))
+        self.assertIn("Author position in assets discussed: not disclosed.", read("conflicts/index.html"))
+        methodology = read("methodology/index.html")
+        self.assertIn('href="../corrections/"', methodology)
+        self.assertIn(build.corrections_count_sentence(len(corrections)), methodology)
+        sitemap = read("sitemap.xml")
+        for slug in ("corrections", "conflicts"):
+            self.assertIn(f'<loc>{self.site["url"]}/{slug}/</loc>', sitemap)
+
+    def test_archive_cards_carry_freshness_labels(self) -> None:
+        home = read("index.html")
+        featured = build.select_featured(self.notes, self.site)["slug"]
+        for note in self.notes:
+            if note["slug"] == featured:
+                continue
+            card = re.search(rf'<article class="entry" data-slug="{re.escape(note["slug"])}".*?</article>', home, re.S).group(0)
+            with self.subTest(slug=note["slug"]):
+                self.assertEqual(build.STALE_LABEL in card, build.is_stale_snapshot(note) and not note["reverified"])
+                self.assertEqual("Re-verified " in card, bool(note["reverified"]))
 
 
 if __name__ == "__main__":

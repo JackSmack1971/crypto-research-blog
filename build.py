@@ -389,6 +389,30 @@ def load_notes() -> list[dict]:
             pretty_date(reverified)
             if reverified < date:
                 die(f"{slug} reverified date is earlier than its publication date")
+        # Optional per-note trust fields. Each is author-supplied and never defaulted
+        # to an invented value; absent fields fall back to the generic site notes.
+        positions = str(entry.get("positions") or "").strip()
+        positions_checked = str(entry.get("positions_checked") or "").strip()
+        if positions_checked:
+            if not positions:
+                die(f"{slug} positions_checked needs a positions statement")
+            pretty_date(positions_checked)
+            if positions_checked < date:
+                die(f"{slug} positions_checked date is earlier than its publication date")
+        ai_use = str(entry.get("ai_use") or "").strip()
+        review = entry.get("review")
+        if review is not None:
+            if not isinstance(review, dict) or any(
+                not str(review.get(key) or "").strip() for key in REVIEW_FIELDS
+            ):
+                die(f"{slug} review must be an object with {', '.join(REVIEW_FIELDS)}")
+            review = {key: str(review[key]).strip() for key in REVIEW_FIELDS}
+            pretty_date(review["date"])
+            if review["date"] < date:
+                die(f"{slug} review date is earlier than its publication date")
+        for key, value in (("positions", positions), ("ai_use", ai_use)):
+            if len(value) > TRUST_FIELD_MAX:
+                die(f"{slug} {key} must be at most {TRUST_FIELD_MAX} characters")
         title = str(entry.get("title") or "").strip() or document_title(html)
         descriptions = meta_values(html, "description")
         dek = str(entry.get("dek") or "").strip() or (descriptions[0] if descriptions else "")
@@ -404,6 +428,10 @@ def load_notes() -> list[dict]:
                 "date": date,
                 "updated": updated,
                 "reverified": reverified,
+                "positions": positions,
+                "positions_checked": positions_checked,
+                "ai_use": ai_use,
+                "review": review,
                 "data_as_of": stated_data_as_of(as_of.get(slug), slug, collapsed),
                 "title": title,
                 "dek": dek,
@@ -492,6 +520,11 @@ BYLINE = f"By {AUTHOR_NAME}, {AUTHOR_TITLE}"
 AUTHOR_PATH = "author/"
 REVIEW_NOTE = "Not externally reviewed"
 POSITION_NOTE = "Author position in assets discussed: not disclosed."
+AI_USE_DEFAULT = "steps not itemized."
+REVIEW_FIELDS = ("name", "credential", "scope", "date")
+TRUST_FIELD_MAX = 240
+CORRECTIONS_PATH = "corrections/"
+CONFLICTS_PATH = "conflicts/"
 # A market snapshot whose newest date is older than this is labelled stale.
 STALE_SNAPSHOT_DAYS = 30
 STALE_LABEL = "Dated snapshot, may be stale"
@@ -511,9 +544,76 @@ DISCLOSURE = "This publication is independent research, not investment advice."
 # Trust pages linked from every footer, after SITE_LINKS.
 FOOTER_TRUST_LINKS = (
     (AUTHOR_PATH, "Author"),
-    ("methodology/#corrections-log", "Corrections"),
-    ("methodology/#independence", "Conflicts policy"),
+    (CORRECTIONS_PATH, "Corrections"),
+    (CONFLICTS_PATH, "Conflicts policy"),
 )
+
+
+def position_line(note: dict) -> str:
+    """The per-note positions statement, or the generic not-disclosed note."""
+    if not note.get("positions"):
+        return POSITION_NOTE
+    checked = (
+        f" Checked {pretty_date(note['positions_checked'])}."
+        if note.get("positions_checked")
+        else ""
+    )
+    return f"Positions: {note['positions']}{checked}"
+
+
+def review_line(note: dict) -> str:
+    """Named, dated review for a note, or the site-wide not-reviewed note."""
+    review = note.get("review")
+    if not review:
+        return REVIEW_NOTE
+    return (
+        f"Reviewed by {review['name']}, {review['credential']}, "
+        f"for {review['scope']} on {pretty_date(review['date'])}"
+    )
+
+
+def load_corrections(notes: list[dict]) -> list[dict]:
+    """content/corrections.json: newest first, each tied to a published note."""
+    path = CONTENT / "corrections.json"
+    raw = load_json(path) if path.is_file() else []
+    if not isinstance(raw, list):
+        die("content/corrections.json must be a list")
+    by_slug = {note["slug"]: note for note in notes}
+    entries = []
+    for index, item in enumerate(raw, start=1):
+        if not isinstance(item, dict):
+            die(f"corrections.json item {index} must be an object")
+        day = str(item.get("date") or "").strip()
+        slug = str(item.get("slug") or "").strip()
+        summary = str(item.get("summary") or "").strip()
+        pretty_date(day)
+        if slug not in by_slug:
+            die(f"corrections.json item {index} names unknown article {slug!r}")
+        if day < by_slug[slug]["date"]:
+            die(f"corrections.json item {index} is dated before its article")
+        if not summary:
+            die(f"corrections.json item {index} needs a summary")
+        entries.append({"date": day, "note": by_slug[slug], "summary": summary})
+    entries.sort(key=lambda entry: entry["date"], reverse=True)
+    return entries
+
+
+def corrections_count_sentence(count: int) -> str:
+    if not count:
+        return "Corrections issued: 0. No corrections have been issued."
+    return f"Corrections issued: {count}. No other corrections have been issued."
+
+
+def render_corrections_log(entries: list[dict], base: str) -> str:
+    items = "".join(
+        f'<li><strong>{pretty_date(entry["date"])}</strong> · '
+        f'<a href="{escape(base + entry["note"]["slug"], quote=True)}/">{escape(entry["note"]["title"])}</a> · '
+        f'{escape(entry["summary"])}</li>'
+        for entry in entries
+    )
+    return f'<p class="corrections-count">{corrections_count_sentence(len(entries))}</p>' + (
+        f"<ul>{items}</ul>" if items else ""
+    )
 
 
 def footer_trust_links(base: str) -> str:
@@ -582,6 +682,18 @@ def card_image(note: dict, base: str = "") -> str:
 
 def card_reading_time(note: dict) -> str:
     return f'<span class="card-reading">{reading_minutes(note["html"])} min read</span>'
+
+
+def card_freshness(note: dict) -> str:
+    """Archive-card copy of the article bar's re-verified or stale label."""
+    if note.get("reverified"):
+        return (
+            f'<time class="entry-reverified" datetime="{note["reverified"]}">'
+            f'Re-verified {pretty_date(note["reverified"])}</time>'
+        )
+    if is_stale_snapshot(note):
+        return f'<span class="entry-stale">{STALE_LABEL}</span>'
+    return ""
 
 
 def start_here_cards(notes: list[dict], base: str = "") -> str:
@@ -832,7 +944,7 @@ def article_bar(site: dict, note: dict, outline: list[tuple[str, str]]) -> str:
         else f'<a class="cr-byline" href="{author_href}">{escape(BYLINE)}</a>'
     )
     review = (
-        f'<a class="cr-review" href="../methodology/#review">{REVIEW_NOTE}</a>'
+        f'<a class="cr-review" href="../methodology/#review">{escape(review_line(note))}</a>'
     )
     disclosure = (
         f'<span class="cr-disclosure">{DISCLOSURE}</span>'
@@ -1043,11 +1155,14 @@ def normalize_robots_meta(html: str, slug: str) -> str:
     return head + ROBOTS_META + rest
 
 
-def add_article_footer(related: str) -> str:
+def add_article_footer(related: str, note: dict) -> str:
+    ai_use = note.get("ai_use") or AI_USE_DEFAULT
     footer = (
         f'<div class="cr-sitefooter"><p>{DISCLOSURE}</p>'
-        f'<p class="cr-position">{POSITION_NOTE} '
-        f'<a href="../methodology/#independence">Conflicts policy</a></p>'
+        f'<p class="cr-position">{escape(position_line(note))} '
+        f'<a href="../{CONFLICTS_PATH}">Conflicts policy</a></p>'
+        f'<p class="cr-ai-use">AI use in this note: {escape(ai_use)} '
+        f'<a href="../methodology/#tools-process">How AI tools are used</a></p>'
         f'<p class="cr-footer-links">{site_links("../")}{footer_trust_links("../")}</p></div></nav>'
     )
     return related.removesuffix("</nav>") + footer
@@ -1097,7 +1212,7 @@ def render_article(
     html = html[:body_match.start()] + opening + html[body_match.end():]
     body_match = re.search(r"<body\b[^>]*>", html, flags=re.I)
     bar = article_bar(site, note, outline)
-    related = add_article_footer(render_related_notes(note, notes))
+    related = add_article_footer(render_related_notes(note, notes), note)
     body_end = re.search(r"</body>", html, flags=re.I)
     if not body_end:
         die(f"{note['slug']} is missing </body>")
@@ -1175,7 +1290,7 @@ def render_home(notes: list[dict], site: dict) -> str:
       <a class="entry-link" href="{escape(note["slug"], quote=True)}/">
         {card_image(note)}
         <div class="entry-copy">
-          <p class="entry-meta"><span>{escape(note["topic_label"])}</span><time datetime="{escape(note["date"], quote=True)}">{escape(pretty_date(note["date"]))}</time>{card_reading_time(note)}</p>
+          <p class="entry-meta"><span>{escape(note["topic_label"])}</span><time datetime="{escape(note["date"], quote=True)}">{escape(pretty_date(note["date"]))}</time>{card_reading_time(note)}{card_freshness(note)}</p>
         <h3>{escape(note["title"])}</h3>
         <p class="dek">{escape(note["dek"])}</p>
         <p class="asset-tags">{tags}<span class="entry-type">{escape(note["research_type_label"])}</span></p>
@@ -1433,6 +1548,16 @@ STATIC_PAGES = {
         "lede": "Who writes these notes, and how they are checked.",
         "schema_type": "ProfilePage",
     },
+    "corrections": {
+        "title": "Corrections",
+        "description": "Every correction issued on Independent Market Notes, with its date, the article it changed, what was wrong, and whether the conclusion changed.",
+        "lede": "Every correction issued, dated and linked to its note.",
+    },
+    "conflicts": {
+        "title": "Conflicts and positions policy",
+        "description": "What Independent Market Notes accepts and refuses from projects it covers, and how each note states the author's position in the assets it discusses.",
+        "lede": "Compensation, holdings, and how each note states them.",
+    },
     "start-here": {
         "title": "Start here",
         "description": "A reading order for new readers of Independent Market Notes: seven explainers on liquidity, token supply, wallets, ETF flows and on-chain tracing.",
@@ -1463,6 +1588,14 @@ def render_static_page(slug: str, site: dict, notes: list[dict] | None = None) -
         )
         body = body.replace("<!-- cr-start-here -->", start_here_cards(notes, "../"))
         body = body.replace("<!-- cr-also-worth-reading -->", f"<ul>{also}</ul>")
+    if "<!-- cr-corrections-" in body:
+        notes = notes if notes is not None else load_notes()
+        corrections = load_corrections(notes)
+        body = body.replace("<!-- cr-corrections-log -->", render_corrections_log(corrections, "../"))
+        body = body.replace(
+            "<!-- cr-corrections-count -->",
+            f'<p class="corrections-count">{corrections_count_sentence(len(corrections))}</p>',
+        )
     canonical = f"{site['url']}/{slug}/"
     main = f"""<header class="mast">
     <div class="wrap">
@@ -1738,7 +1871,8 @@ def verify(notes: list[dict]) -> None:
         related_parser.close()
         expected_hrefs = [f"../{item['slug']}/" for item in rank_related_notes(note, notes)["notes"]]
         expected_hrefs.append("../")
-        expected_hrefs.append("../methodology/#independence")
+        expected_hrefs.append("../" + CONFLICTS_PATH)
+        expected_hrefs.append("../methodology/#tools-process")
         expected_hrefs.extend(site_link("../", path) for path, _ in SITE_LINKS)
         expected_hrefs.extend("../" + path for path, _ in FOOTER_TRUST_LINKS)
         if related_parser.hrefs != expected_hrefs:
