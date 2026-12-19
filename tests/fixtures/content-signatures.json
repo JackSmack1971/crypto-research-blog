@@ -1,4 +1,678 @@
 {
+  "bitcoin-waystone-quantum-vault": {
+    "text": "Protocol Research · Investigative Analysis · BTCWaystone and the Quantum Vault: What Has Bitcoin Actually Secured?Bitcoin has a revised cryptographic proposal and a reported mainnet vault experiment, but neither establishes network-wide post-quantum protection.By Bret Tousignant, Lead Quant ResearcherData as of December 19, 2026, 13:33 UTC.Key takeawaysWaystone changes the proposed migration path, not the rules currently applied to existing Bitcoin outputs.The Anchorage demonstration could improve the security of a particular spending path without replacing Bitcoin’s native signature system.A public-key exposure estimate is not a census of post-quantum-protected bitcoin. Bitcoin’s quantum debate is getting more concrete. Developers have revised a consensus proposal, while a regulated custodian says it has exercised a hash-assisted vault on the existing network. Neither milestone should be dismissed. But they answer different questions, and confusing them could make us overstate how much monetary ownership has actually changed. In the December 14 scorecard, Bitcoin remained at the specification stage for native replacement signatures. The new evidence advances the design discussion and adds reports of application experiments. It does not demonstrate activation or give us a defensible new adoption score. Waystone removes a difficult migration constraint The December 7 design proposed a script-tree output with a larger elliptic curve and a hash-based alternative. Its original Tripwire would establish a mechanism and expectation for disabling vulnerable P-521 paths after a demonstrable break. A hash-based recovery branch was required so affected funds would retain an alternative spending route. In the December 17 revision, Pieter Wuille drops that mandatory approach after technical and governance objections. The revision makes hash-based backup optional, retaining the possibility of an opt-in mechanism later. This trades easier near-term adoption for a harder future transition if users select only a classical path. Waystone changes the proposed migration path, not the rules currently applied to existing Bitcoin outputs. Waystone builds on BIP-360 v0.13.0, a draft soft fork that removes Taproot's direct key-spend route in favor of a commitment to a script tree. BIP-360 itself does not add new signature algorithms; the revised design adds selectable P-521, SHRINCS or combined signatures, optionally paired with the existing curve. It excludes a standalone secp256k1 option. P-521 offers a different classical security assumption but remains elliptic-curve cryptography, vulnerable in principle to Shor's algorithm. SHRINCS is the proposed hash-based component. A properly enforced hybrid can require both signatures; an alternative classical-only branch can nevertheless dominate the security of the whole output. The December 3 joint statement sets an end-of-January draft target, not a deployment schedule. SHRINCS has been described as draft BIP-363, but its independent versioned specification and test vectors remain unverified. Neither a BIP number nor a new address prefix proves activation. The BIP-360 draft states that old nodes do not enforce its new rules. The available Core 32.1 release record does not establish an activated Waystone implementation. A separately reviewed implementation, activation rules, interoperable wallets and migrated outputs would be needed. The strongest documented milestone differs by layer.Qualitative evidence stages; not a numerical readiness index.ProposalWaystone revisedPrototypePQB and PQSB publishedApplicationAnchorage reports HSM mainnet testActivated consensusNo native activation establishedAdoptionCurrent protected stock unknownSources: Delving Bitcoin, BIP-360, Anchorage Digital, Fireblocks and Espresso; evidence window through December 19, 2026.View underlying evidence tableThe strongest documented milestone differs by layer.StageEvidenceProposalWaystone revisedPrototypePQB and PQSB publishedApplicationAnchorage reports HSM mainnet testActivated consensusNo native activation establishedAdoptionCurrent protected stock unknown An experiment that uses existing consensus Anchorage Digital reports that its December 4 experiment funded and spent a PQB vault in block 978,800, with a development hardware security module (HSM) handling secret material and an ordinary ECDSA co-signature. The company says its implementation also exercised two Espresso PQSB configurations. These are research tests, not client services. The open Fireblocks PQB design uses hash commitments and a transaction-binding search alongside ECDSA. Its security argument is more ambitious than simply putting a classical private key inside a hardened device: the script is intended to require additional transaction-specific evidence. Existing Bitcoin Script checks it without a new consensus opcode. The classical signature remains necessary under that design. The Anchorage demonstration could improve the security of a particular spending path without replacing Bitcoin’s native signature system. I would therefore reject the claim that an unchanged consensus necessarily makes every application-level improvement meaningless. I would also reject the stronger claim that the announcement proves every spending and recovery path in Anchorage's implementation resists a quantum adversary. The reported lock and spend are linked below. Two additional PQSB spends are also identified. These identifiers are public locators, not independent verification of their scripts, output indices, values, confirmations or ownership. Without the transaction bytes and previous outputs, no independent replay or script commitment comparison can be completed. PQB lock — d7984f9a417a59a7dd378de442c1fb027538e2f479310688d0a5b35fce0c9777PQB spend — e80b7d020f69862fdb70a2c05ac8dc8b989d2e8929169bfcb004d3e1541c6640PQSB level 64 spend — ac1f41a0d68f51297abfd70fe8fe619dae9184e8849492245f479435777a4766PQSB level 80 search — fec26320965c25b83b154cb18bc28e718ef7dbe353926cc24fd1e049a8464e59 The company reports a 4,696-byte vault script, a 58-minute search, less than $50 in computing cost and about 137,000 satoshis in mining fees for the PQB demonstration. It reports a return of 38,000 satoshis. Neither the returned amount nor the combined fee establishes the exact funding-output value without the transaction-level reconciliation. The Espresso paper separates the protection of unspent funds from the forgery resistance during spending. This is vital: a faster signing benchmark is not evidence of unchanged security parameters. The two HSM speed results lack an independently checked parameter map, replay and recovery audit. They should not be converted into an equivalent quantum-security score. A hash-assisted vault still has classical and operational dependencies.Dependency matrix for the reported PQB path, not a decoded Anchorage script.Vault fundingReported commitment scriptSpend pathHash-bound evidence AND ECDSA co-signatureNetwork validationExisting Script checks → authorized transaction if validOutside the chainSeed, recovery, approvals and firmware remain dependenciesFunding outputPQB: reported bare script; chain bytes unavailableSpend authorizationHash commitments AND classical ECDSA, per designProof verificationExisting Script; independent replay not performedClassical fallbackNo bypass established; all branches unverifiedRecovery / adminSeed derivation reported; recovery and approval controls unknownExposed keysCo-signing key hash at lock per PQB design; exact witness unknownConsensusExisting rules; PQB nonstandard relay reportedCustodial trustDevelopment HSM and firmware; host approval steps reportedSources: Anchorage Digital; Fireblocks Labs PQB design; Espresso PQSB paper. Specific transaction data and proprietary controls unverified.View underlying evidence tableA hash-assisted vault still has classical and operational dependencies.DependencyEvidence and boundaryFunding outputPQB: reported bare script; chain bytes unavailableSpend authorizationHash commitments AND classical ECDSA, per designProof verificationExisting Script; independent replay not performedClassical fallbackNo bypass established; all branches unverifiedRecovery / adminSeed derivation reported; recovery and approval controls unknownExposed keysCo-signing key hash at lock per PQB design; exact witness unknownConsensusExisting rules; PQB nonstandard relay reportedCustodial trustDevelopment HSM and firmware; host approval steps reported How many BTC are actually protected? Begin with an outpoint, not a press release. An output counted as protected must be independently decoded, linked to the exact spending conditions, checked against every alternative authorization path and shown unspent at a specified canonical block. Summing unique transaction ID and output-index pairs avoids counting an asset once when funded and again when spent. The announced PQB lock and spend are historical events, not additive current balances. No amount of current Anchorage vault BTC could be independently established from the four supplied transaction identifiers. The correct value is unknown, not zero. A claimed transfer should not be placed in the denominator as newly protected monetary stock. For context, Glassnode’s December 18 dashboard reports structural exposure of 1.86 million BTC and reuse exposure of 3.79 million BTC, about 5.65 million combined. Its headline shows 28.1% of supply exposed, giving a 71.9% complement. Its year-of-revelation figures are internally inconsistent with the category totals, so I exclude that breakdown. The cutoff block and a full independent UTXO census are unavailable. For comparison, The Block’s account of CryptoQuant research puts December 13 exposure at 6.35 million BTC, or 31.6%, versus 7.27 million on December 3. IMN previously recorded Glassnode at about 33% on December 10. The differences span dates, classification methods and attribution; they cannot be reconciled to a single measured trend without matched block snapshots. A public-key exposure estimate is not a census of post-quantum-protected bitcoin. Glassnode's methodology classifies P2PK, bare multisig and Taproot as structurally exposed, with reuse and previous key disclosure adding operational exposure. A fresh hash-committed output may conceal a key at rest yet disclose it at spending time. Off-chain descriptors and extended public keys may create further exposure invisible in a public census. Visible key exposure and proven protection are different estimands.Provider-reported BTC and percentage of issued supply; dates vary. Unknown is not zero.Glassnode reported visible key exposure of 28.1 percent of issued supply.Remaining 71.9 percent is not classified as exposed, not verified quantum protected.28.1% exposed71.9% not classified as exposedVerified protected BTC: unknown. No proportional segment assigned.Sources: Glassnode dashboard (December 18), Anchorage Digital (December 4 event); calculated subtotal and complement.View underlying evidence tableVisible key exposure and proven protection are different estimands.MeasureValueScopeStructural exposure1.86M BTCGlassnode Dec 18; roundedAddress reuse3.79M BTCGlassnode Dec 18; roundedExposure subtotal5.65M BTCCalculated from rounded componentsNot classified as exposed71.9% of issued supplyComplement of dashboard 28.1%; NOT protectedIndependently verified PQ vault stockUnknown0 of 4 linked transactions decodedHistorical return from PQB test0.00038 BTC38,000 sat reported; not current stock Glassnode’s separate December 16 count series lists 95,519,842 exposed outputs out of 460,444,618, or about 20.75% by output count. This is not a percentage of BTC; different outputs contain different amounts. It is included as a classification cross-check, not as independent corroboration of the dashboard's balance figure. The cost of stronger authorization Wuille's draft lists 131-byte P-521 signatures and hash-based signatures ranging from 548 to 4,615 bytes for stateful signing, or 5,777 bytes stateless. BIP-340's base Schnorr signature is 64 bytes. Hash-based state management adds a separate operational requirement: a signer must avoid unsafe reuse of signing state. For illustration only, hold every other witness field constant and price the incremental signature bytes at 10 sat/vB. Witness bytes cost one weight unit each, so the marginal virtual size is the extra bytes divided by four, rounded up. This deliberately excludes new public keys, script changes, CompactSize boundaries, overhead, batching and fee-rate response. Hypothetical incremental signature cost versus 64-byte SchnorrSignatureExtra witness bytesApprox. extra sat at 10 sat/vBP-52167170SHRINCS stateful minimum4841210SHRINCS stateful maximum455111380SHRINCS stateless571314290 Multiply by one million independently migrating inputs and the signature-only increase ranges from 67 million weight units for P-521 to 5.713 billion for stateless SHRINCS. That is not a forecast of block demand: input count, wallet behavior and actual transaction structure are unknown. Migration also requires spending existing outputs, whose old signing rules still apply. There is a genuine rival design. The Hashcover discussion argues for a narrower upgrade with fewer contentious features. Greg Maxwell counters that an efficient larger curve could conserve block space during transition, while hash-based stateful signatures create operational hazards. Both arguments deserve weight; neither proves that the chosen curves are safe in perpetuity. NIST FIPS 205 standardizes SLH-DSA, a stateless hash-based signature algorithm. That supports the relevance of hash-based cryptography, but cannot certify the Waystone integration, stateful optimization, PQB or PQSB design, or a custodian's firmware. Standardization, implementation assurance and network activation are distinct milestones. JPMorgan’s deadline is a different kind of milestone Reuters reported on December 18 that Jamie Dimon privately described a July 1, 2027 target for post-quantum encryption readiness. Its sources did not expect every part of the transition to be finished by that date. No publicly authenticated transcript or system-by-system inventory was identified, so the extent of internal, client-facing and vendor infrastructure covered remains uncertain. A bank can coordinate a managed inventory of software, hardware and vendors. Bitcoin requires compatible consensus rules across independent participants, followed by owners moving funds or adopting new authorization mechanisms. These schedules are not estimates of the same engineering task, and neither predicts when a practical quantum attack becomes possible. The bank target and Bitcoin draft target are not activation dates.Milestones in calendar order; historical records and reported future targets.Dec 4, 2026Anchorage reports PQB lock and spend in block 978800Dec 7, 2026Initial upgrade designDec 14, 2026IMN baseline snapshotDec 17, 2026Waystone revision published 22:16 UTCDec 18, 2026Reuters reports JPMorgan target; Glassnode exposure updateEnd Jan 2027Developer draft target, not activationJul 1, 2027Reported bank target, not completionSources: Anchorage, Delving Bitcoin, IMN December 14 baseline, Reuters December 18 and Glassnode December 18.View underlying evidence tableThe bank target and Bitcoin draft target are not activation dates.DateMilestoneDec 4, 2026Anchorage reports PQB lock and spend in block 978800Dec 7, 2026Initial upgrade designDec 14, 2026IMN baseline snapshotDec 17, 2026Waystone revision published 22:16 UTCDec 18, 2026Reuters reports JPMorgan target; Glassnode exposure updateEnd Jan 2027Developer draft target, not activationJul 1, 2027Reported bank target, not completion What would change my conclusion? My verdict is conditional for the narrower application claim and inconclusive for quantified protection. A reproducible mainnet replay would establish whether the announced output enforced the intended hash constraint, and a branch-by-branch security review would establish whether any weaker route bypasses it. A separately authenticated HSM audit would address seed recovery, approvals and firmware dependencies. For network adoption, the decisive evidence would be a specified consensus activation, reviewed signature implementations and a reproducible block-pinned UTXO census with matched exposure definitions. No price forecast or trading edge follows from this investigation. The rival hypothesis that only application and governance progress has occurred remains consistent with the available evidence. My takeaway is that quantum migration has become an engineering problem with visible experiments, not merely a roadmap. That matters. But an experimental lock is not a migration of monetary ownership across Bitcoin. The meaningful measure is still the value controlled by verified stronger spending conditions, rather than the number of headlines announcing them. Sources and measurement notesSources dated before the December 18 intake window are background. The December 4 experiment predates the earlier IMN snapshot; this is additional documentation, not proof of a new post-snapshot transaction. Exact publication times, block hashes, repository revisions and independent script tests remain missing where noted.Anchorage Digital, research proof of concept — 2026-12-04 experiment; exact publication timestamp unavailable.Pieter Wuille (sipa), Waystone revision — 2026-12-17 22:16 UTC.Antoine Poinsot and collaborators, earlier design — 2026-12-07 22:53 UTC.BIP 360, draft v0.13.0 — 2026-12-04 revision.Bitcoin Core 32.1 release notes — version 32.1; exact release time not established.Fireblocks Labs, PQB code and design — December 2026; commit not pinned.Espresso Systems, PQSB paper and code — December 2026; commit not pinned.NIST FIPS 205, SLH-DSA — 2024-08-13.Hashcover technical debate — 2026-12-11 to 12.Glassnode, exposed supply dashboard — 2026-12-18 date only.Glassnode, exposed UTXO counts — 2026-12-16 date only.Glassnode, methodology — 2026-05-20.CryptoQuant figures as reported by The Block — 2026-12-13 observation; 2026-12-16 publication.Reuters, JPMorgan target — 2026-12-18 05:09 UTC.Nine developer joint statement — 2026-12-03 21:22 UTC.IMN, Quantum Upgrade Scorecard — 2026-12-14 19:04 UTC.Methodology: IMN editorial standards. Reported values retain their source definitions; calculated values use the stated inputs. This research is not investment advice.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Waystone and the Quantum Vault: What Has Bitcoin Actually Secured?"
+      },
+      {
+        "tag": "h2",
+        "text": "Key takeaways"
+      },
+      {
+        "tag": "h2",
+        "text": "Waystone removes a difficult migration constraint"
+      },
+      {
+        "tag": "h2",
+        "text": "An experiment that uses existing consensus"
+      },
+      {
+        "tag": "h2",
+        "text": "How many BTC are actually protected?"
+      },
+      {
+        "tag": "h2",
+        "text": "The cost of stronger authorization"
+      },
+      {
+        "tag": "h2",
+        "text": "JPMorgan’s deadline is a different kind of milestone"
+      },
+      {
+        "tag": "h2",
+        "text": "What would change my conclusion?"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources and measurement notes"
+      }
+    ],
+    "links": [
+      {
+        "href": "../quantum-upgrade-scorecard/",
+        "text": "December 14 scorecard"
+      },
+      {
+        "href": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
+        "text": "The December 7 design"
+      },
+      {
+        "href": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
+        "text": "the December 17 revision"
+      },
+      {
+        "href": "https://bips.dev/360/",
+        "text": "BIP-360 v0.13.0"
+      },
+      {
+        "href": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
+        "text": "December 3 joint statement"
+      },
+      {
+        "href": "https://bitcoincore.org/en/releases/32.1/",
+        "text": "Core 32.1 release record"
+      },
+      {
+        "href": "https://www.anchorage.com/press-room/moving-bitcoin-through-a-post-quantum-vault-with-the-keys-in-our-hsm",
+        "text": "Anchorage Digital"
+      },
+      {
+        "href": "https://github.com/fireblocks-labs/pqb",
+        "text": "Fireblocks PQB design"
+      },
+      {
+        "href": "https://mempool.space/tx/d7984f9a417a59a7dd378de442c1fb027538e2f479310688d0a5b35fce0c9777",
+        "text": "PQB lock"
+      },
+      {
+        "href": "https://mempool.space/tx/e80b7d020f69862fdb70a2c05ac8dc8b989d2e8929169bfcb004d3e1541c6640",
+        "text": "PQB spend"
+      },
+      {
+        "href": "https://mempool.space/tx/ac1f41a0d68f51297abfd70fe8fe619dae9184e8849492245f479435777a4766",
+        "text": "PQSB level 64 spend"
+      },
+      {
+        "href": "https://mempool.space/tx/fec26320965c25b83b154cb18bc28e718ef7dbe353926cc24fd1e049a8464e59",
+        "text": "PQSB level 80 search"
+      },
+      {
+        "href": "https://github.com/EspressoSystems/PQSB/blob/main/Paper/introspection-pqsb.tex",
+        "text": "Espresso paper"
+      },
+      {
+        "href": "https://quantum.glassnode.com/",
+        "text": "Glassnode’s December 18 dashboard"
+      },
+      {
+        "href": "https://www.theblock.co/news/macro/2026-12-16-bitcoin-supply-exposed-to-quantum-risk-drops-cryptoquant-455839",
+        "text": "The Block’s account of CryptoQuant research"
+      },
+      {
+        "href": "https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/",
+        "text": "methodology"
+      },
+      {
+        "href": "https://studio.glassnode.com/charts/blockchain.UtxoExposedCount?a=BTC",
+        "text": "December 16 count series"
+      },
+      {
+        "href": "https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/",
+        "text": "Hashcover discussion"
+      },
+      {
+        "href": "https://csrc.nist.gov/pubs/fips/205/final",
+        "text": "NIST FIPS 205"
+      },
+      {
+        "href": "https://www.reuters.com/world/dimon-told-bank-ceos-jpmorgan-is-targeting-july-post-quantum-encryption-2026-12-18/",
+        "text": "Reuters reported on December 18"
+      },
+      {
+        "href": "https://www.anchorage.com/press-room/moving-bitcoin-through-a-post-quantum-vault-with-the-keys-in-our-hsm",
+        "text": "Anchorage Digital, research proof of concept"
+      },
+      {
+        "href": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
+        "text": "Pieter Wuille (sipa), Waystone revision"
+      },
+      {
+        "href": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
+        "text": "Antoine Poinsot and collaborators, earlier design"
+      },
+      {
+        "href": "https://bips.dev/360/",
+        "text": "BIP 360, draft v0.13.0"
+      },
+      {
+        "href": "https://bitcoincore.org/en/releases/32.1/",
+        "text": "Bitcoin Core 32.1 release notes"
+      },
+      {
+        "href": "https://github.com/fireblocks-labs/pqb",
+        "text": "Fireblocks Labs, PQB code and design"
+      },
+      {
+        "href": "https://github.com/EspressoSystems/PQSB/blob/main/Paper/introspection-pqsb.tex",
+        "text": "Espresso Systems, PQSB paper and code"
+      },
+      {
+        "href": "https://csrc.nist.gov/pubs/fips/205/final",
+        "text": "NIST FIPS 205, SLH-DSA"
+      },
+      {
+        "href": "https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/",
+        "text": "Hashcover technical debate"
+      },
+      {
+        "href": "https://quantum.glassnode.com/",
+        "text": "Glassnode, exposed supply dashboard"
+      },
+      {
+        "href": "https://studio.glassnode.com/charts/blockchain.UtxoExposedCount?a=BTC",
+        "text": "Glassnode, exposed UTXO counts"
+      },
+      {
+        "href": "https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/",
+        "text": "Glassnode, methodology"
+      },
+      {
+        "href": "https://www.theblock.co/news/macro/2026-12-16-bitcoin-supply-exposed-to-quantum-risk-drops-cryptoquant-455839",
+        "text": "CryptoQuant figures as reported by The Block"
+      },
+      {
+        "href": "https://www.reuters.com/world/dimon-told-bank-ceos-jpmorgan-is-targeting-july-post-quantum-encryption-2026-12-18/",
+        "text": "Reuters, JPMorgan target"
+      },
+      {
+        "href": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
+        "text": "Nine developer joint statement"
+      },
+      {
+        "href": "https://independent-market-notes.netlify.app/quantum-upgrade-scorecard/",
+        "text": "IMN, Quantum Upgrade Scorecard"
+      },
+      {
+        "href": "../methodology/",
+        "text": "IMN editorial standards"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Protocol Research · Investigative Analysis · BTC"
+      },
+      {
+        "tag": "p",
+        "text": "Bitcoin has a revised cryptographic proposal and a reported mainnet vault experiment, but neither establishes network-wide post-quantum protection."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher"
+      },
+      {
+        "tag": "p",
+        "text": "Data as of December 19, 2026, 13:33 UTC."
+      },
+      {
+        "tag": "li",
+        "text": "Waystone changes the proposed migration path, not the rules currently applied to existing Bitcoin outputs."
+      },
+      {
+        "tag": "li",
+        "text": "The Anchorage demonstration could improve the security of a particular spending path without replacing Bitcoin’s native signature system."
+      },
+      {
+        "tag": "li",
+        "text": "A public-key exposure estimate is not a census of post-quantum-protected bitcoin."
+      },
+      {
+        "tag": "p",
+        "text": "Bitcoin’s quantum debate is getting more concrete. Developers have revised a consensus proposal, while a regulated custodian says it has exercised a hash-assisted vault on the existing network. Neither milestone should be dismissed. But they answer different questions, and confusing them could make us overstate how much monetary ownership has actually changed."
+      },
+      {
+        "tag": "p",
+        "text": "In the December 14 scorecard, Bitcoin remained at the specification stage for native replacement signatures. The new evidence advances the design discussion and adds reports of application experiments. It does not demonstrate activation or give us a defensible new adoption score."
+      },
+      {
+        "tag": "p",
+        "text": "The December 7 design proposed a script-tree output with a larger elliptic curve and a hash-based alternative. Its original Tripwire would establish a mechanism and expectation for disabling vulnerable P-521 paths after a demonstrable break. A hash-based recovery branch was required so affected funds would retain an alternative spending route."
+      },
+      {
+        "tag": "p",
+        "text": "In the December 17 revision, Pieter Wuille drops that mandatory approach after technical and governance objections. The revision makes hash-based backup optional, retaining the possibility of an opt-in mechanism later. This trades easier near-term adoption for a harder future transition if users select only a classical path."
+      },
+      {
+        "tag": "p",
+        "text": "Waystone changes the proposed migration path, not the rules currently applied to existing Bitcoin outputs."
+      },
+      {
+        "tag": "p",
+        "text": "Waystone builds on BIP-360 v0.13.0, a draft soft fork that removes Taproot's direct key-spend route in favor of a commitment to a script tree. BIP-360 itself does not add new signature algorithms; the revised design adds selectable P-521, SHRINCS or combined signatures, optionally paired with the existing curve. It excludes a standalone secp256k1 option."
+      },
+      {
+        "tag": "p",
+        "text": "P-521 offers a different classical security assumption but remains elliptic-curve cryptography, vulnerable in principle to Shor's algorithm. SHRINCS is the proposed hash-based component. A properly enforced hybrid can require both signatures; an alternative classical-only branch can nevertheless dominate the security of the whole output."
+      },
+      {
+        "tag": "p",
+        "text": "The December 3 joint statement sets an end-of-January draft target, not a deployment schedule. SHRINCS has been described as draft BIP-363, but its independent versioned specification and test vectors remain unverified. Neither a BIP number nor a new address prefix proves activation. The BIP-360 draft states that old nodes do not enforce its new rules. The available Core 32.1 release record does not establish an activated Waystone implementation. A separately reviewed implementation, activation rules, interoperable wallets and migrated outputs would be needed."
+      },
+      {
+        "tag": "p",
+        "text": "The strongest documented milestone differs by layer."
+      },
+      {
+        "tag": "p",
+        "text": "Qualitative evidence stages; not a numerical readiness index."
+      },
+      {
+        "tag": "p",
+        "text": "Sources: Delving Bitcoin, BIP-360, Anchorage Digital, Fireblocks and Espresso; evidence window through December 19, 2026."
+      },
+      {
+        "tag": "caption",
+        "text": "The strongest documented milestone differs by layer."
+      },
+      {
+        "tag": "p",
+        "text": "Anchorage Digital reports that its December 4 experiment funded and spent a PQB vault in block 978,800, with a development hardware security module (HSM) handling secret material and an ordinary ECDSA co-signature. The company says its implementation also exercised two Espresso PQSB configurations. These are research tests, not client services."
+      },
+      {
+        "tag": "p",
+        "text": "The open Fireblocks PQB design uses hash commitments and a transaction-binding search alongside ECDSA. Its security argument is more ambitious than simply putting a classical private key inside a hardened device: the script is intended to require additional transaction-specific evidence. Existing Bitcoin Script checks it without a new consensus opcode. The classical signature remains necessary under that design."
+      },
+      {
+        "tag": "p",
+        "text": "The Anchorage demonstration could improve the security of a particular spending path without replacing Bitcoin’s native signature system. I would therefore reject the claim that an unchanged consensus necessarily makes every application-level improvement meaningless. I would also reject the stronger claim that the announcement proves every spending and recovery path in Anchorage's implementation resists a quantum adversary."
+      },
+      {
+        "tag": "p",
+        "text": "The reported lock and spend are linked below. Two additional PQSB spends are also identified. These identifiers are public locators, not independent verification of their scripts, output indices, values, confirmations or ownership. Without the transaction bytes and previous outputs, no independent replay or script commitment comparison can be completed."
+      },
+      {
+        "tag": "li",
+        "text": "PQB lock — d7984f9a417a59a7dd378de442c1fb027538e2f479310688d0a5b35fce0c9777"
+      },
+      {
+        "tag": "li",
+        "text": "PQB spend — e80b7d020f69862fdb70a2c05ac8dc8b989d2e8929169bfcb004d3e1541c6640"
+      },
+      {
+        "tag": "li",
+        "text": "PQSB level 64 spend — ac1f41a0d68f51297abfd70fe8fe619dae9184e8849492245f479435777a4766"
+      },
+      {
+        "tag": "li",
+        "text": "PQSB level 80 search — fec26320965c25b83b154cb18bc28e718ef7dbe353926cc24fd1e049a8464e59"
+      },
+      {
+        "tag": "p",
+        "text": "The company reports a 4,696-byte vault script, a 58-minute search, less than $50 in computing cost and about 137,000 satoshis in mining fees for the PQB demonstration. It reports a return of 38,000 satoshis. Neither the returned amount nor the combined fee establishes the exact funding-output value without the transaction-level reconciliation."
+      },
+      {
+        "tag": "p",
+        "text": "The Espresso paper separates the protection of unspent funds from the forgery resistance during spending. This is vital: a faster signing benchmark is not evidence of unchanged security parameters. The two HSM speed results lack an independently checked parameter map, replay and recovery audit. They should not be converted into an equivalent quantum-security score."
+      },
+      {
+        "tag": "p",
+        "text": "A hash-assisted vault still has classical and operational dependencies."
+      },
+      {
+        "tag": "p",
+        "text": "Dependency matrix for the reported PQB path, not a decoded Anchorage script."
+      },
+      {
+        "tag": "p",
+        "text": "Sources: Anchorage Digital; Fireblocks Labs PQB design; Espresso PQSB paper. Specific transaction data and proprietary controls unverified."
+      },
+      {
+        "tag": "caption",
+        "text": "A hash-assisted vault still has classical and operational dependencies."
+      },
+      {
+        "tag": "p",
+        "text": "Begin with an outpoint, not a press release. An output counted as protected must be independently decoded, linked to the exact spending conditions, checked against every alternative authorization path and shown unspent at a specified canonical block. Summing unique transaction ID and output-index pairs avoids counting an asset once when funded and again when spent."
+      },
+      {
+        "tag": "p",
+        "text": "The announced PQB lock and spend are historical events, not additive current balances. No amount of current Anchorage vault BTC could be independently established from the four supplied transaction identifiers. The correct value is unknown, not zero. A claimed transfer should not be placed in the denominator as newly protected monetary stock."
+      },
+      {
+        "tag": "p",
+        "text": "For context, Glassnode’s December 18 dashboard reports structural exposure of 1.86 million BTC and reuse exposure of 3.79 million BTC, about 5.65 million combined. Its headline shows 28.1% of supply exposed, giving a 71.9% complement. Its year-of-revelation figures are internally inconsistent with the category totals, so I exclude that breakdown. The cutoff block and a full independent UTXO census are unavailable."
+      },
+      {
+        "tag": "p",
+        "text": "For comparison, The Block’s account of CryptoQuant research puts December 13 exposure at 6.35 million BTC, or 31.6%, versus 7.27 million on December 3. IMN previously recorded Glassnode at about 33% on December 10. The differences span dates, classification methods and attribution; they cannot be reconciled to a single measured trend without matched block snapshots."
+      },
+      {
+        "tag": "p",
+        "text": "A public-key exposure estimate is not a census of post-quantum-protected bitcoin. Glassnode's methodology classifies P2PK, bare multisig and Taproot as structurally exposed, with reuse and previous key disclosure adding operational exposure. A fresh hash-committed output may conceal a key at rest yet disclose it at spending time. Off-chain descriptors and extended public keys may create further exposure invisible in a public census."
+      },
+      {
+        "tag": "p",
+        "text": "Visible key exposure and proven protection are different estimands."
+      },
+      {
+        "tag": "p",
+        "text": "Provider-reported BTC and percentage of issued supply; dates vary. Unknown is not zero."
+      },
+      {
+        "tag": "p",
+        "text": "Verified protected BTC: unknown. No proportional segment assigned."
+      },
+      {
+        "tag": "p",
+        "text": "Sources: Glassnode dashboard (December 18), Anchorage Digital (December 4 event); calculated subtotal and complement."
+      },
+      {
+        "tag": "caption",
+        "text": "Visible key exposure and proven protection are different estimands."
+      },
+      {
+        "tag": "p",
+        "text": "Glassnode’s separate December 16 count series lists 95,519,842 exposed outputs out of 460,444,618, or about 20.75% by output count. This is not a percentage of BTC; different outputs contain different amounts. It is included as a classification cross-check, not as independent corroboration of the dashboard's balance figure."
+      },
+      {
+        "tag": "p",
+        "text": "Wuille's draft lists 131-byte P-521 signatures and hash-based signatures ranging from 548 to 4,615 bytes for stateful signing, or 5,777 bytes stateless. BIP-340's base Schnorr signature is 64 bytes. Hash-based state management adds a separate operational requirement: a signer must avoid unsafe reuse of signing state."
+      },
+      {
+        "tag": "p",
+        "text": "For illustration only, hold every other witness field constant and price the incremental signature bytes at 10 sat/vB. Witness bytes cost one weight unit each, so the marginal virtual size is the extra bytes divided by four, rounded up. This deliberately excludes new public keys, script changes, CompactSize boundaries, overhead, batching and fee-rate response."
+      },
+      {
+        "tag": "caption",
+        "text": "Hypothetical incremental signature cost versus 64-byte Schnorr"
+      },
+      {
+        "tag": "p",
+        "text": "Multiply by one million independently migrating inputs and the signature-only increase ranges from 67 million weight units for P-521 to 5.713 billion for stateless SHRINCS. That is not a forecast of block demand: input count, wallet behavior and actual transaction structure are unknown. Migration also requires spending existing outputs, whose old signing rules still apply."
+      },
+      {
+        "tag": "p",
+        "text": "There is a genuine rival design. The Hashcover discussion argues for a narrower upgrade with fewer contentious features. Greg Maxwell counters that an efficient larger curve could conserve block space during transition, while hash-based stateful signatures create operational hazards. Both arguments deserve weight; neither proves that the chosen curves are safe in perpetuity."
+      },
+      {
+        "tag": "p",
+        "text": "NIST FIPS 205 standardizes SLH-DSA, a stateless hash-based signature algorithm. That supports the relevance of hash-based cryptography, but cannot certify the Waystone integration, stateful optimization, PQB or PQSB design, or a custodian's firmware. Standardization, implementation assurance and network activation are distinct milestones."
+      },
+      {
+        "tag": "p",
+        "text": "Reuters reported on December 18 that Jamie Dimon privately described a July 1, 2027 target for post-quantum encryption readiness. Its sources did not expect every part of the transition to be finished by that date. No publicly authenticated transcript or system-by-system inventory was identified, so the extent of internal, client-facing and vendor infrastructure covered remains uncertain."
+      },
+      {
+        "tag": "p",
+        "text": "A bank can coordinate a managed inventory of software, hardware and vendors. Bitcoin requires compatible consensus rules across independent participants, followed by owners moving funds or adopting new authorization mechanisms. These schedules are not estimates of the same engineering task, and neither predicts when a practical quantum attack becomes possible."
+      },
+      {
+        "tag": "p",
+        "text": "The bank target and Bitcoin draft target are not activation dates."
+      },
+      {
+        "tag": "p",
+        "text": "Milestones in calendar order; historical records and reported future targets."
+      },
+      {
+        "tag": "p",
+        "text": "Sources: Anchorage, Delving Bitcoin, IMN December 14 baseline, Reuters December 18 and Glassnode December 18."
+      },
+      {
+        "tag": "caption",
+        "text": "The bank target and Bitcoin draft target are not activation dates."
+      },
+      {
+        "tag": "p",
+        "text": "My verdict is conditional for the narrower application claim and inconclusive for quantified protection. A reproducible mainnet replay would establish whether the announced output enforced the intended hash constraint, and a branch-by-branch security review would establish whether any weaker route bypasses it. A separately authenticated HSM audit would address seed recovery, approvals and firmware dependencies."
+      },
+      {
+        "tag": "p",
+        "text": "For network adoption, the decisive evidence would be a specified consensus activation, reviewed signature implementations and a reproducible block-pinned UTXO census with matched exposure definitions. No price forecast or trading edge follows from this investigation. The rival hypothesis that only application and governance progress has occurred remains consistent with the available evidence."
+      },
+      {
+        "tag": "p",
+        "text": "My takeaway is that quantum migration has become an engineering problem with visible experiments, not merely a roadmap. That matters. But an experimental lock is not a migration of monetary ownership across Bitcoin. The meaningful measure is still the value controlled by verified stronger spending conditions, rather than the number of headlines announcing them."
+      },
+      {
+        "tag": "p",
+        "text": "Sources dated before the December 18 intake window are background. The December 4 experiment predates the earlier IMN snapshot; this is additional documentation, not proof of a new post-snapshot transaction. Exact publication times, block hashes, repository revisions and independent script tests remain missing where noted."
+      },
+      {
+        "tag": "li",
+        "text": "Anchorage Digital, research proof of concept — 2026-12-04 experiment; exact publication timestamp unavailable."
+      },
+      {
+        "tag": "li",
+        "text": "Pieter Wuille (sipa), Waystone revision — 2026-12-17 22:16 UTC."
+      },
+      {
+        "tag": "li",
+        "text": "Antoine Poinsot and collaborators, earlier design — 2026-12-07 22:53 UTC."
+      },
+      {
+        "tag": "li",
+        "text": "BIP 360, draft v0.13.0 — 2026-12-04 revision."
+      },
+      {
+        "tag": "li",
+        "text": "Bitcoin Core 32.1 release notes — version 32.1; exact release time not established."
+      },
+      {
+        "tag": "li",
+        "text": "Fireblocks Labs, PQB code and design — December 2026; commit not pinned."
+      },
+      {
+        "tag": "li",
+        "text": "Espresso Systems, PQSB paper and code — December 2026; commit not pinned."
+      },
+      {
+        "tag": "li",
+        "text": "NIST FIPS 205, SLH-DSA — 2024-08-13."
+      },
+      {
+        "tag": "li",
+        "text": "Hashcover technical debate — 2026-12-11 to 12."
+      },
+      {
+        "tag": "li",
+        "text": "Glassnode, exposed supply dashboard — 2026-12-18 date only."
+      },
+      {
+        "tag": "li",
+        "text": "Glassnode, exposed UTXO counts — 2026-12-16 date only."
+      },
+      {
+        "tag": "li",
+        "text": "Glassnode, methodology — 2026-05-20."
+      },
+      {
+        "tag": "li",
+        "text": "CryptoQuant figures as reported by The Block — 2026-12-13 observation; 2026-12-16 publication."
+      },
+      {
+        "tag": "li",
+        "text": "Reuters, JPMorgan target — 2026-12-18 05:09 UTC."
+      },
+      {
+        "tag": "li",
+        "text": "Nine developer joint statement — 2026-12-03 21:22 UTC."
+      },
+      {
+        "tag": "li",
+        "text": "IMN, Quantum Upgrade Scorecard — 2026-12-14 19:04 UTC."
+      },
+      {
+        "tag": "p",
+        "text": "Methodology: IMN editorial standards. Reported values retain their source definitions; calculated values use the stated inputs. This research is not investment advice."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Stage",
+          "Evidence"
+        ],
+        [
+          "Proposal",
+          "Waystone revised"
+        ],
+        [
+          "Prototype",
+          "PQB and PQSB published"
+        ],
+        [
+          "Application",
+          "Anchorage reports HSM mainnet test"
+        ],
+        [
+          "Activated consensus",
+          "No native activation established"
+        ],
+        [
+          "Adoption",
+          "Current protected stock unknown"
+        ]
+      ],
+      [
+        [
+          "Dependency",
+          "Evidence and boundary"
+        ],
+        [
+          "Funding output",
+          "PQB: reported bare script; chain bytes unavailable"
+        ],
+        [
+          "Spend authorization",
+          "Hash commitments AND classical ECDSA, per design"
+        ],
+        [
+          "Proof verification",
+          "Existing Script; independent replay not performed"
+        ],
+        [
+          "Classical fallback",
+          "No bypass established; all branches unverified"
+        ],
+        [
+          "Recovery / admin",
+          "Seed derivation reported; recovery and approval controls unknown"
+        ],
+        [
+          "Exposed keys",
+          "Co-signing key hash at lock per PQB design; exact witness unknown"
+        ],
+        [
+          "Consensus",
+          "Existing rules; PQB nonstandard relay reported"
+        ],
+        [
+          "Custodial trust",
+          "Development HSM and firmware; host approval steps reported"
+        ]
+      ],
+      [
+        [
+          "Measure",
+          "Value",
+          "Scope"
+        ],
+        [
+          "Structural exposure",
+          "1.86M BTC",
+          "Glassnode Dec 18; rounded"
+        ],
+        [
+          "Address reuse",
+          "3.79M BTC",
+          "Glassnode Dec 18; rounded"
+        ],
+        [
+          "Exposure subtotal",
+          "5.65M BTC",
+          "Calculated from rounded components"
+        ],
+        [
+          "Not classified as exposed",
+          "71.9% of issued supply",
+          "Complement of dashboard 28.1%; NOT protected"
+        ],
+        [
+          "Independently verified PQ vault stock",
+          "Unknown",
+          "0 of 4 linked transactions decoded"
+        ],
+        [
+          "Historical return from PQB test",
+          "0.00038 BTC",
+          "38,000 sat reported; not current stock"
+        ]
+      ],
+      [
+        [
+          "Signature",
+          "Extra witness bytes",
+          "Approx. extra sat at 10 sat/vB"
+        ],
+        [
+          "P-521",
+          "67",
+          "170"
+        ],
+        [
+          "SHRINCS stateful minimum",
+          "484",
+          "1210"
+        ],
+        [
+          "SHRINCS stateful maximum",
+          "4551",
+          "11380"
+        ],
+        [
+          "SHRINCS stateless",
+          "5713",
+          "14290"
+        ]
+      ],
+      [
+        [
+          "Date",
+          "Milestone"
+        ],
+        [
+          "Dec 4, 2026",
+          "Anchorage reports PQB lock and spend in block 978800"
+        ],
+        [
+          "Dec 7, 2026",
+          "Initial upgrade design"
+        ],
+        [
+          "Dec 14, 2026",
+          "IMN baseline snapshot"
+        ],
+        [
+          "Dec 17, 2026",
+          "Waystone revision published 22:16 UTC"
+        ],
+        [
+          "Dec 18, 2026",
+          "Reuters reports JPMorgan target; Glassnode exposure update"
+        ],
+        [
+          "End Jan 2027",
+          "Developer draft target, not activation"
+        ],
+        [
+          "Jul 1, 2027",
+          "Reported bank target, not completion"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 1,
+    "svgSha256": [
+      "3b24938536bc7751b94b01ad603f8e3ec9798136b209a9e27cedcfc8b40fab84"
+    ],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 0,
+    "scriptSha256": []
+  },
   "bitcoin-q4-rebound": {
     "text": "Independent Market Notes / BitcoinBitcoin’s Violent Rebound: Forced Buying or Genuine Demand?Short liquidations and recovering perpetual breadth accompanied Bitcoin’s rebound, but the evidence does not establish sustained spot demand or a record fourth-quarter loss.By Bret Tousignant, Lead Quant ResearcherData as of December 19, 2026, 13:33 UTC. Research cutoff; individual sources end earlier. Data retrieved retrospectively on December 19; source publication vintages are not always established. Dated observations, not live quotes.Key takeawaysThe rebound is real across the available price series, but the precise high depends on the market and time window.The derivative data supports short covering as one contributor, not as the sole explanation.The quarter is unfinished, and the available evidence cannot establish that Bitcoin has suffered its worst fourth quarter.Bitcoin climbed out of a deep intraday selloff, but the price recovery does not answer the question that matters: who bought it, and would they keep buying without forced liquidations?I tested the move against three competing mechanisms: spot demand, derivative short covering and depleted liquidity. The answer is narrower than the price chart suggests.What actually tradedThe rebound is real across the available price series, but the precise high depends on the market and time window.On December 18, Massive’s BTC/USD spot aggregate reached $43,772.80 in the 13:36 UTC minute and $46,236 at 21:56, a 5.63% rise between extrema. Hyperliquid’s BTC perpetual reached its corresponding low and subsequent high in those same minutes, up 5.47%. These two instruments are not interchangeable.OKX BTC/USDT's hourly record, filtered to completed candles through 13:00 UTC on December 19, confirms a further recovery: 43,826.10 USDT in the December 18 13:00 hour to 47,478.10 in the December 19 08:00 hour. The span was 8.33%. Intrahour extrema timestamps remain unknown.The rebound is real across the available price series, but the precise high depends on the market and time window.Native-quote close levels; UTC. USD aggregate and perp: minute closes indexed by bar-open time; OKX spot: hourly closes plotted at hour end.Price recovery across three marketsUSD aggregate and perpetual end after December 18; OKX hourly spot continues to December 19 at 13:00 UTC. USD and USDT are not converted.44,00045,00046,00047,00048,00018 00:0018 08:0018 16:0019 00:0019 08:0019 13:00OKX spot — USDTMassive spot — USDHyperliquid perp — dashedDec 19Data tableDecember 18, 2026 UTC minute-bar opens and closing pricesUTC bar open (HH:MM)Massive BTC/USD closeHyperliquid perp close00:00448714489200:0144878.194493600:02451454513700:0344986.464504700:0445054.624511000:0545026.64508400:0645078.624512500:0745093.894515700:0845063.614512100:0945107.864516000:10452484521700:1145146.874520500:1245256.74531100:1345205.734526600:1445240.864529900:1545240.664530300:1645351.44540900:1745308.584537500:1845312.084537700:1945299.134536500:2045310.44537200:2145314.374537900:2245311.894537400:2345152.084521000:2445147.84520900:2545140.534519800:2645214.364527500:2745216.394528700:2845276.184533800:2945281.034535000:3045365.024544200:3145305.354537000:3245341.464540500:3345356.984542000:3445294.224535000:3545259.024531800:3645185.864525000:3745151.754521400:3845151.164521800:3945187.014525300:4045150.124520800:41452044526500:4245179.24524700:4345175.624523700:4445123.274518800:4545172.814524300:46451794524200:4745189.444525800:4845158.434521500:4945096.354515500:5045097.594515900:5145114.034517900:5245151.494521600:5345137.94520800:5445118.394517800:5545143.924520400:5645141.74520200:5745125.544519100:5845137.274520700:5945196.764525701:0045240.524529501:01453654535301:02454004536001:0345205.964527301:0445214.024527301:0545207.774526501:0645153.974521301:0745170.274523001:0845241.864529701:0945182.064524201:1045131.054518301:1145123.934517501:1245163.24522101:1345182.424523901:1445169.794521901:1545218.614527101:1645269.64531201:1745244.984529601:1845269.674532101:1945253.594532001:2045200.524525801:2145187.514524701:2245211.184526801:2345249.924529701:2445314.864537301:2545356.554541701:2645320.544537301:2745274.694532701:2845266.84532001:2945297.44536101:3045329.394538401:3145356.284541901:3245366.094543101:3345336.224539901:34453814536301:3545291.184534901:3645388.74544201:3745398.84545801:3845380.284543901:3945417.94546901:4045347.154540601:4145354.034542301:4245321.254538001:4345304.694535601:4445295.654534901:4545330.44538101:4645284.894535001:4745302.94535901:4845283.294534301:4945309.454536801:5045296.174535801:5145298.744535701:5245315.264537901:5345299.694535301:5445233.534528801:5545216.94526701:5645189.164524601:5745195.964524701:5845176.484522201:5945171.244521502:0045176.914523902:0145148.524520702:0245078.524514102:0345094.874514902:0445060.164512002:0544984.94504202:0644940.54499902:0744967.844502702:0844906.354496402:0944902.914495802:1044936.454499902:1144940.524499502:1245007.154506702:13450404502402:1444961.254501602:1544970.754502302:1644858.034491202:1744819.664487602:1844800.844485802:1944774.434482802:2044646.264470002:2144668.154472802:2244539.524458902:2344539.674458402:2444545.594459802:2544615.064466202:2644654.294470702:2744691.294474102:2844679.434472602:2944627.834468302:3044520.774456902:3144437.74448902:3244397.24445102:3344425.024448202:34444444450002:35444574443202:3644433.114449002:3744456.414451302:3844502.524455502:3944479.994453602:4044467.744452602:41443814443302:4244336.914438902:4344271.254432302:4444326.514438002:4544417.774447102:4644349.914440902:4744352.524441502:4844402.784446002:4944404.314445902:5044449.134449902:5144413.824446902:5244434.594449902:5344447.924450202:5444461.624451802:5544414.974447102:5644432.94448702:5744461.14451902:5844466.614452002:5944475.144452503:0044525.594456503:0144611.34466003:0244668.144472103:0344604.654466003:0444608.94466003:0544559.854461803:0644496.34454903:07445164449003:0844421.754447503:0944414.914446903:1044469.394451703:1144454.694450603:1244476.094452803:1344449.684450303:1444445.464450803:1544429.344448503:1644381.694444103:1744400.64445803:1844430.284449103:1944448.854450003:2044480.214454203:21445834454903:2244511.434456603:2344548.174460403:24445314449503:25445554450303:2644440.564449003:2744434.954448703:2844444.954449303:2944429.714447603:3044509.414455003:3144578.84462003:3244581.784463003:3344595.264464303:3444601.434465503:3544583.914462403:3644588.774463403:3744583.994463703:3844542.784460103:3944580.14457003:4044575.244462203:4144590.914463403:4244580.014462203:4344574.474461703:4444600.224464403:4544623.294466903:4644712.084475103:4744702.94475203:48447754472703:4944700.014474503:5044667.374471903:5144689.374474003:5244723.144477003:5344679.34473103:5444666.54473203:5544699.584474403:5644680.294472103:5744721.544477003:5844692.894473703:5944678.224472204:0044676.454472104:01447214469004:0244710.674475704:0344692.594473704:0444716.114476104:0544711.234475504:0644752.014479204:0744757.964480404:0844736.14477904:0944730.994476904:1044727.484476904:1144698.834474304:1244731.344477504:1344745.934479004:1444755.044479804:1544722.64476904:1644661.574471004:1744682.814473204:1844693.624473804:1944679.384471904:20447404471204:2144685.744473104:2244689.464473804:2344717.354476204:2444713.854475504:2544708.634475404:2644670.984471604:2744697.284474204:2844712.034475604:29447204476104:3044673.74471904:31446784472304:3244685.274472304:3344680.354472204:3444683.744472004:3544685.924472204:3644667.834470704:3744657.614470104:3844690.564473204:3944697.354473704:4044662.944470004:4144628.544466204:4244626.794467404:4344639.734468304:4444626.944466804:4544621.234466404:4644557.114459604:4744540.54457704:4844542.974458504:49446024456904:5044441.954448804:5144550.674459604:5244624.574467304:5344598.54463404:5444563.714460304:5544593.14462804:5644589.654462404:5744583.274461504:5844579.944461704:5944585.324462205:0044584.174462005:0144599.74463405:0244584.74462605:0344576.464461405:0444565.914460005:0544566.124460105:0644523.474455505:0744542.894458005:0844541.324457905:0944528.914455605:1044492.464452505:1144489.354453505:1244515.964455505:1344522.584455905:1444547.974458005:1544558.044458905:1644590.54462605:1744562.694460205:1844589.24462205:1944564.524460105:2044527.744456105:2144521.54455205:2244547.114459405:2344536.284457705:2444502.034453705:2544506.854454105:2644522.484455805:2744543.964458005:2844533.334456605:2944465.554450005:3044540.094457305:3144655.24469605:3244693.214473105:3344679.944471705:3444645.624468705:35447604479705:3644788.734482405:3744746.344478605:3844803.794483205:3944800.194483605:4044797.124482905:4144801.044483905:4244799.354482805:4344770.454480505:44448244478705:4544738.34477405:4644750.954478305:4744784.354481105:4844788.034482405:4944786.924482105:5044755.864479205:5144694.64473205:5244724.74476805:5344727.494476505:5444731.64476705:5544712.54474105:5644709.494474205:5744727.574476005:5844770.554480205:5944779.574481006:0044795.84483706:0144853.684490506:0244853.824489506:0344916.584495806:0444870.44491306:0544797.74483106:0644806.244484906:0744787.714482706:0844809.624485206:0944780.614481706:1044787.864482906:1144816.764485606:1244821.814485706:1344835.064487506:1444883.614492206:1544916.914495606:1644945.344497406:1744963.14500906:1844943.514498406:19450234500006:2044980.44503206:2144981.484502506:2245012.754505506:2344997.94504106:2444976.754502106:2544933.814497906:2644945.54498606:2744926.864497106:2844909.154495106:2944860.284490006:3044825.974487406:3144845.794488506:3244782.014481806:3344783.64482206:3444785.64481906:3544702.214474306:3644746.344478406:3744741.94478906:3844749.734478606:39448234480906:4044764.764480706:4144750.394478206:4244763.924480506:4344777.254481306:4444803.174484306:4544823.154486406:4644805.874485106:4744802.774484206:4844823.574486606:4944844.614488206:5044883.674493506:5144869.184490806:5244870.234491706:5344854.74489206:5444829.684486806:5544838.144488006:5644851.254488906:5744820.774486406:5844765.844480606:5944790.484483107:0044831.414486807:0144818.654486207:0244809.244485207:0344816.644485707:0444835.424487407:0544811.534486107:0644783.054482507:0744796.854482907:0844839.164488607:0944813.214486107:1044784.014482507:11447994484507:1244780.314482507:1344779.494482007:1444834.224487107:1544812.424485707:1644779.84481907:1744804.064484907:1844823.674486607:1944799.64484607:20448434482607:2144797.084483707:2244799.994484107:2344799.034483807:2444823.764486607:2544797.124483807:2644784.34482207:2744808.294484907:2844798.564484007:2944760.764480307:3044741.184478207:3144756.984480007:3244809.524484807:3344804.044484207:3444818.194485007:3544843.414488007:3644829.584486807:3744795.194483307:3844826.344486807:3944801.244483607:4044844.144488407:4144820.84485407:4244739.014478407:4344743.414478407:4444757.134479507:4544765.654480807:4644839.264487907:4744836.934488007:4844823.684486307:4944848.74489207:5044827.64486807:5144786.344482807:5244770.014481007:5344735.24477207:5444764.84480007:5544760.314480007:5644739.754478307:5744712.784475407:58448354481207:5944768.934481008:0044747.074478408:0144819.494484508:0244769.154480508:0344793.244483608:0444789.34482508:0544815.514485808:0644806.074484408:0744801.534484508:0844822.174486808:0944802.84484908:1044776.64482308:1144748.44478708:1244763.584480008:1344726.884476708:1444733.254477408:1544712.524475008:1644751.754478108:1744756.24478008:1844738.934477508:1944733.24476308:2044761.154479508:2144719.884476208:2244724.134476508:2344690.234473608:2444695.34473508:25447424471708:2644591.64462308:2744606.294464008:2844604.914464908:2944605.874464408:3044662.624470008:31446324460008:3244604.344463308:3344602.374463908:3444597.94463308:3544609.224463708:3644606.694464408:3744565.914459508:3844584.284461308:3944598.44462108:4044583.284461708:4144591.124461608:4244581.564461208:4344582.084461508:44446234458608:4544589.754462008:4644613.144464108:4744616.874464808:4844644.874467508:4944721.624475308:5044710.234474708:5144726.454475708:5244751.764479408:5344716.234474908:5444719.964475508:5544718.634475608:5644723.54475308:5744692.674473108:5844665.354470008:5944655.464468909:0044669.714470909:0144615.014464509:0244626.374465909:0344614.894464409:0444629.974466209:0544626.024465909:0644623.794465609:0744595.64462609:08445634455609:0944522.454455209:1044523.624456509:1144551.014458109:1244528.244456009:1344575.064461109:1444575.814460909:1544594.34462709:16445834461309:1744564.144459709:1844571.384460909:1944518.554455509:2044525.874455709:2144545.884458109:2244566.574459909:2344568.454460009:2444554.284458609:2544589.794461809:2644640.664467709:2744605.84464309:2844595.154462709:2944639.534467009:3044698.984474009:3144670.944470709:3244629.724466609:3344626.294467209:3444649.94468209:3544668.94470009:3644629.744466809:3744627.794465909:38446594463509:3944576.734462009:4044578.664462409:4144553.44459709:4244544.024458209:4344524.844455809:4444498.494454009:4544507.314454009:4644506.634454109:4744485.34452209:4844437.964446209:4944464.454449409:5044457.474448509:5144428.164446209:5244345.454436409:5344420.294444309:5444368.074439709:5544367.064438109:5644408.54443209:5744351.794437709:5844381.734440009:5944363.484439010:0044295.24431510:0144274.334429710:0244312.224433710:0344273.74429510:0444260.134428710:0544238.514426610:06441824420610:0744233.434425010:0844238.414425910:0944214.414423010:1044210.534422810:1144188.214421010:1244232.144425910:1344241.754425010:1444236.324426310:1544236.724425910:1644247.514427510:1744297.974430010:1844267.844428810:19442824425110:2044219.74424310:2144215.874424010:2244201.574422310:2344218.94423910:2444266.414428910:2544246.864427810:2644273.374429610:2744245.364427110:2844251.574427410:2944231.864425710:3044295.254432710:3144259.784428910:3244240.674427010:3344224.784425310:3444233.944426010:3544245.64427210:3644284.534430810:3744296.884432510:3844277.554430310:3944308.954433110:4044371.974440110:4144430.14446410:4244424.864445610:4344415.574444510:4444451.24447910:4544581.14459910:4644599.484462710:4744556.394458810:4844546.194458210:4944609.084464610:5044541.24457910:5144514.454454810:5244521.594455210:5344545.934456810:5444532.374456710:5544577.874460510:5644587.634462310:5744560.34459110:5844590.14462210:5944567.294460411:0044601.494463211:0144561.184459611:0244533.794457111:0344557.894459711:0444608.064463711:0544586.034461311:0644653.64469211:0744646.024467611:0844601.374464011:0944595.84463311:1044567.584459811:1144620.614465111:1244602.944464111:1344549.824458211:1444550.14458711:1544536.874456611:1644542.864457611:1744555.954458011:1844592.154462811:1944607.464463811:2044523.814455411:2144549.64457911:22446154457711:2344511.694454211:2444497.34452811:2544468.124448811:2644469.374449911:2744544.874456611:2844471.684449311:2944454.714447711:3044434.594446011:3144449.554447011:3244475.74451011:3344466.14450411:3444446.354447511:3544440.134447011:3644455.24447411:3744435.994446711:3844429.384446411:3944426.664445411:4044396.314443011:4144425.994445611:4244413.294444311:4344440.74446811:4444436.214446511:4544455.94448111:4644475.224450911:4744448.384448911:4844473.694450411:4944481.94451111:5044444.014448111:5144430.14446911:52444794451511:5344479.314451611:5444472.644450711:5544477.094450811:5644473.264450711:5744471.594450911:5844470.664450811:59444774450912:0044489.24451412:0144493.294453012:0244466.874450212:0344490.734452312:0444501.884453812:0544501.354453612:0644462.954450212:0744439.874447812:0844438.24447312:0944490.964451912:1044489.794452512:1144488.354452412:1244502.124454212:1344514.954455312:1444515.084455912:1544486.444452412:1644481.694452012:1744484.744452412:1844519.34455312:1944499.234454212:20444644449312:2144471.934450412:2244492.574453212:2344493.364453012:2444508.084455412:2544512.294455212:2644504.544454912:2744515.834455512:2844490.454453012:29445004453712:3044453.074449512:3144420.684445712:3244377.354441412:3344398.914443912:3444427.694446512:3544459.114449812:3644453.84449012:3744459.184450112:3844480.224451212:3944460.564449812:4044451.94448112:4144442.244447812:4244444.644448312:4344431.214446412:4444431.74446312:4544420.744445612:4644444.114448712:47444464448412:4844438.534447712:49443574439112:5044388.784442012:5144350.14438112:5244365.994440212:5344408.44438312:5444296.724432912:5544246.24428012:5644333.74431612:5744261.824429712:5844262.314430112:5944271.214430513:0044253.774428613:0144249.384429413:02443314430913:03442834432013:0444253.814429213:0544245.394428113:0644241.724427913:0744213.64424313:0844241.854427313:0944203.234423913:1044208.244424213:1144125.754415313:1244152.644418513:1344015.034404913:1444022.224405013:1543997.294402113:16439714399413:1743873.434389813:1843920.544394913:1943969.884399213:2044030.694405513:2144033.14405913:2244033.24405213:2344017.854403713:2443978.944400213:25439454392513:2643900.424393613:2743910.364393313:2843943.184397513:2943945.684397613:3043944.374397713:3143955.34397513:3243954.934398413:3343920.464394113:3443895.144391013:3543869.314389713:3643853.914387913:3743918.274394413:3843843.894387113:3943875.44390613:4043912.524395113:4143838.374387113:4243871.694390013:4343916.744393513:4443945.594397213:4543966.954399913:4644080.964411913:4744000.814403113:4843979.754401713:4943942.674397613:5043852.764388813:5143895.784392913:5243976.054400513:5343954.014398213:5443935.324396013:5543946.784397513:5644013.254405013:5744050.834408013:5844028.934406213:5944052.914408514:0044039.954408514:0144017.614405614:0244005.374404114:0343968.474400414:0443999.084403614:0544017.964404914:0644024.54406314:0743965.524400314:0843968.754400214:0943980.494401714:10440004403414:1144005.644403614:1244038.054407014:1344023.224405414:1443996.674402514:1543998.994402514:1644039.834406714:1744055.34408514:1844087.774411814:1944154.584417614:2044085.524411814:2144085.414412814:2244133.814416314:2344122.534414414:2444153.834418014:2544187.044421514:2644173.874420914:2744158.854419614:28442084424114:2944165.924419714:3044273.64430214:3144311.544434014:3244262.324430214:3344254.64427614:3444293.534433014:3544285.434430814:3644327.674435714:3744400.674443514:3844327.054435914:3944352.344438514:4044491.614451614:4144460.14449914:4244445.794447414:4344488.094450714:4445009.54499614:4545116.234516214:4645361.074539914:4745272.84530814:4845245.654528714:4945147.34518314:5045067.724509814:5144952.514500014:5244830.634487114:5344838.994487614:5444745.444478614:5544707.774475214:5644648.364467714:5744571.984461214:5844636.34467514:59447824476415:0044777.454481515:0144748.464479015:0244765.584479815:0344756.14479015:0444697.464472815:0544665.114470115:0644856.154488315:0744856.594488315:0844787.834482015:0944861.744489515:1044776.444481515:1144846.074487815:12449724496215:1344908.484494215:1444838.174486315:1544815.844484615:16450414499915:1744927.74496315:1844840.644487615:1944867.944490815:20450604504015:2145053.914508915:2245091.234512915:2345116.314514915:2445171.74521115:25453024529515:2645258.724529115:2745160.44519615:2845086.354512515:2945068.824510315:3045024.464505015:3145007.974504915:3244957.294499815:3344996.94503415:3444961.414499215:3544968.874501215:3645013.34503115:3744968.544499715:3844944.64498115:3944861.94490215:4044780.14481115:4144816.554485315:4244857.894489415:4344856.864488515:4444888.984492315:4544965.64502015:4644959.284499615:4745032.54507115:4845055.94509415:4945079.274512215:50451144509815:5145065.24510515:5244999.714503415:5345012.324504615:5444966.864499915:5545010.674504415:5645044.014508115:5745193.244522215:5845226.94527115:5945317.864535416:0045270.34531116:0145318.94535916:0245200.014526416:0345133.824517216:0445105.484514916:0545079.514511216:0645063.94511116:0745082.684512116:0845023.114506616:0945113.74513316:1045206.994524816:1145135.24517916:1245109.784514816:1345073.64511916:1445124.034516116:15452164520716:1645236.084528216:1745235.944526816:1845221.854526316:1945253.934529816:2045231.354527316:2145215.354524616:2245224.874526316:2345291.154533116:2445364.444540916:2545323.84534416:2645535.74557416:2745618.824565916:2845745.54578216:2945615.444565016:3045722.984576216:3145536.144556516:32455064550016:3345480.774551716:3445465.664552016:3545479.584551516:3645512.134554716:3745538.194558016:3845520.074556216:3945446.14548716:4045431.424547016:4145528.734557216:4245661.424570216:43458414582116:4445716.024576116:45457504573616:46456564569216:4745691.284573216:4845768.54579816:4945643.014568916:5045640.14567416:5145599.714563716:5245579.84561416:5345537.034556916:54456694566016:5545529.134556316:5645515.524555216:5745500.054553316:58455224551116:5945428.814546117:0045442.844546717:0145437.54547217:0245490.564553517:0345480.74552317:0445507.764553917:0545376.254541317:0645390.894543217:0745332.074537217:08452824525817:0945213.94525717:1045321.44535617:1145329.644537617:1245303.934534117:1345241.344527817:1445258.114528617:1545271.744531017:1645290.424532517:1745290.054532417:1845248.964528817:1945350.814537917:20453684535417:2145340.874537217:2245365.094540017:2345359.194539717:2445357.414539317:2545354.134538117:2645328.14535617:2745304.824533717:2845290.954532117:2945298.14532917:3045262.674528617:3145322.614535117:3245407.644542417:3345476.884550317:3445489.554551817:3545578.734562117:3645679.24565117:3745550.734559317:3845653.94568517:3945685.824572317:4045642.824567817:4145641.224568017:4245629.254566317:4345670.174570517:4445675.234571617:4545631.64567017:4645684.784571917:4745648.994568817:48456334568317:4945668.144569617:5045729.774576717:5145669.634570417:5245726.754576317:5345726.224575817:5445668.514569917:5545677.074570617:5645664.624569917:5745629.144566317:58456734566817:5945615.534563818:0045621.524565418:0145676.324571018:0245711.744574318:0345756.664579018:0445733.64576518:0545812.244584318:0645754.664578418:0745672.834569118:0845699.24574018:0945676.374570918:1045683.264570918:1145708.754573618:1245691.574572318:1345727.144575718:1445715.594574218:1545784.24581118:1645813.124584918:1745880.734591118:1845841.994587218:1945833.414587618:2045824.114586718:2145832.714586918:2245880.64591118:2345864.74589618:2445833.184586618:2545877.044591118:2645878.064590818:2745841.34587618:2845844.774587818:2945824.014585218:3045909.794594018:3145918.74595218:3245869.694590918:3345858.14589418:3445881.514591318:3545876.244591418:3645818.074586118:37457864581418:3845763.14579418:3945786.574581818:4045758.514578818:4145750.194578318:4245789.914582018:4345791.214582618:4445877.24591318:4545852.414588518:4645900.424592718:4745842.824587918:4845834.084585918:4945812.454584718:5045780.734580618:5145717.824575018:5245719.94575018:5345677.794570618:5445668.174570018:5545724.454575418:56457204576218:5745710.974574718:5845724.854576018:5945759.924579119:0045807.24584119:0145770.154580219:02457944583119:0345797.914582519:0445804.744583719:0545797.414583119:0645808.144584119:0745818.974585619:0845842.494587819:0945814.984584819:1045806.554584019:1145767.94579819:1245773.924580419:1345754.764578519:1445730.384575819:1545804.684583819:1645785.64582019:1745730.044576719:1845745.64576819:1945736.474576419:2045749.614577919:2145730.164574919:2245707.794573119:2345733.824576319:2445711.614574519:2545707.124573619:2645687.724571419:2745698.134572519:2845705.394573019:2945734.214576019:30458234578119:3145818.584583719:3245770.734579819:3345744.534578419:3445743.534577719:3545708.44574319:3645670.484569219:3745687.944571719:3845679.454570919:3945680.654571719:4045700.174572719:4145696.364573019:4245706.124573219:4345653.834568019:4445661.684568519:4545634.384565919:4645610.474563519:4745544.324557719:4845549.54557719:4945563.984558719:5045589.754561919:5145556.624558619:5245506.044554419:5345484.994550719:5445490.544551419:5545498.994552419:56457244568719:5745681.864570619:5845686.544571519:5945737.54576720:0045694.394572020:0145696.614572820:0245670.774570220:0345628.54565920:0445638.054566920:0545660.484568620:0645671.224570020:0745679.884570920:0845663.14568220:0945667.54569320:1045647.34567120:1145593.354561820:1245585.194560420:1345609.664563320:1445588.614561020:1545600.794563620:1645615.744563620:1745633.574565420:1845636.64565820:19456124564020:2045612.194563720:2145600.994563420:2245600.084561720:2345590.484560920:2445613.974563420:2545633.284565720:2645597.274562020:2745608.444562820:2845622.834565020:2945636.614566820:3045617.814564120:3145628.034565720:3245612.164563920:3345596.614562120:3445595.534562720:3545616.544563720:3645594.034561620:3745583.164560120:3845594.94562320:3945553.084557420:4045560.914558220:4145552.744556920:4245525.34554820:4345485.834551220:4445491.014551620:4545493.184551420:4645466.144549320:4745450.264547320:4845436.464545820:49454504547120:5045490.974551820:5145497.044552020:5245481.644550520:5345517.024554020:5445536.34555220:5545543.394556620:5645552.494557620:5745557.834558520:5845590.24560620:5945637.294564121:0045609.484561921:0145618.234564221:0245565.84559621:03455424556521:0445534.964555421:05455504556721:0645530.374555321:0745495.224552021:0845489.774551021:0945475.154549721:1045501.64552221:1145552.384558121:1245512.134552821:1345490.764551421:1445509.784553521:1545525.944555321:1645495.494551621:1745527.754555321:1845535.374556121:1945512.284553321:2045524.874554521:2145584.084560921:2245569.144559721:2345543.44557621:2445523.94554621:2545497.254552321:2645483.534552221:2745486.44551521:2845502.184552821:2945512.44554121:3045547.24556921:3145573.484559121:3245563.064558821:3345598.654562521:3445592.094561421:3545563.694560021:3645552.654557721:3745576.34561021:3845558.744558821:3945551.184556921:4045577.684559921:4145556.14557521:4245631.54566421:4345715.854573921:4445751.594577921:4545772.574579621:4645680.954571021:4745657.034568421:4845622.934564721:4945614.284564621:5045637.714566421:5145674.664570021:5245722.494575621:5345761.154578521:5446065.24610421:5546112.734614721:5646088.224612021:5745996.294603421:58460554603321:5945982.854601522:00460514600622:0145979.744600622:0246011.774604122:0346072.844611022:0446021.474605722:0546013.774604822:0645996.294602822:0745969.444600522:0845974.044600722:0945910.354593722:1045895.484592722:1145941.644597422:1245872.194590822:1345856.644588922:1445904.374594222:1545912.34595022:1645905.054593822:1745943.74598922:1846010.814604122:19458034583622:2045787.644581422:2145802.94583222:2245771.674581022:2345780.284581022:2445759.74578722:2545695.134571822:2645711.064573422:2745753.74577222:28457904575422:2945752.74577622:3045628.124564622:3145622.064564722:3245569.194559022:3345573.494560022:3445667.244569522:3545677.184569922:3645640.14567022:3745676.314569922:3845684.484570622:3945726.724575622:4045769.64579422:4145776.074581122:4245788.44580022:43458884588322:4445847.794587722:4545828.814585122:4645895.064592022:4745874.654591222:4845880.254590522:49459114588622:5045759.974578822:5145741.534576522:5245680.64570522:5345713.884573422:5445770.424579522:5545724.394574622:5645716.244573622:5745695.284571022:5845683.454570322:5945681.694570923:0045601.724562023:0145582.414559823:0245677.234570123:0345650.214567823:0445659.564568223:0545687.224570523:0645657.224567623:0745660.754568623:0845707.414572823:0945701.314571923:1045714.24574623:1145705.564572223:1245674.474569123:1345686.54571423:1445688.184570623:1545669.934568023:1645645.174566123:1745627.594564223:1845636.854565923:1945654.224566523:2045662.744569123:2145606.84561923:2245602.024562123:2345563.954559023:2445572.564559223:2545607.364563323:2645645.34565823:2745657.844568223:2845666.274569223:2945685.114572523:3045627.44565623:3145655.024568123:3245677.844570523:3345699.094572723:3445745.94577423:3545787.064581423:3645785.974581223:3745792.964582423:3845828.114585623:3945832.834585823:4045831.844585623:4145827.734584923:4245804.584582423:4345783.324580323:4445773.244579123:4545766.224578723:4645777.074581423:4745762.284578523:4845745.994577023:4945754.144577823:5045780.264581123:5145779.654580523:5245801.414583023:5345777.224580323:5445726.94574023:55457914576723:5645739.994576223:5745725.624574923:5845720.184574723:5945696.6545724OKX completed hourly spot candlesUTC bar openOpen USDTHigh USDTLow USDTClose USDT2026-12-18 00:00:00+00:0044844.345462.144817.045277.12026-12-18 01:00:00+00:0045273.545533.345160.045243.62026-12-18 02:00:00+00:0045243.745259.844343.744552.32026-12-18 03:00:00+00:0044552.444827.944446.144743.82026-12-18 04:00:00+00:0044741.644845.544482.544641.72026-12-18 05:00:00+00:0044646.644897.944509.944832.22026-12-18 06:00:00+00:0044831.745109.544740.044849.02026-12-18 07:00:00+00:0044852.444932.344747.544826.62026-12-18 08:00:00+00:0044825.244915.644593.944713.12026-12-18 09:00:00+00:0044714.444765.544376.444413.52026-12-18 10:00:00+00:0044412.544697.044200.044616.82026-12-18 11:00:00+00:0044619.344711.444437.644533.72026-12-18 12:00:00+00:0044534.744597.344289.844323.12026-12-18 13:00:00+00:0044323.244356.943826.144104.42026-12-18 14:00:00+00:0044106.345550.044005.644766.52026-12-18 15:00:00+00:0044764.145397.044681.045373.22026-12-18 16:00:00+00:0045371.545960.945050.145474.62026-12-18 17:00:00+00:0045480.645807.045218.045660.02026-12-18 18:00:00+00:0045662.245998.045654.345808.12026-12-18 19:00:00+00:0045807.245899.945505.345786.52026-12-18 20:00:00+00:0045784.345797.745466.745680.72026-12-18 21:00:00+00:0045683.046233.745500.046026.32026-12-18 22:00:00+00:0046032.246124.245550.945724.82026-12-18 23:00:00+00:0045720.545882.845604.745740.82026-12-19 00:00:00+00:0045740.846404.145714.246256.32026-12-19 01:00:00+00:0046256.547281.646193.547025.52026-12-19 02:00:00+00:0047025.547200.046735.946771.92026-12-19 03:00:00+00:0046772.046984.746663.646933.92026-12-19 04:00:00+00:0046933.847152.946887.246909.82026-12-19 05:00:00+00:0046912.447232.246802.447050.32026-12-19 06:00:00+00:0047050.247214.446887.247061.32026-12-19 07:00:00+00:0047061.447379.747017.847248.92026-12-19 08:00:00+00:0047248.947478.146862.447021.72026-12-19 09:00:00+00:0047022.147092.546952.547072.22026-12-19 10:00:00+00:0047072.247184.646872.847167.12026-12-19 11:00:00+00:0047167.247303.147103.347226.42026-12-19 12:00:00+00:0047226.447240.047031.947203.7Source: Massive BTC/USD aggregate; 0xArchive Hyperliquid BTC; OKX BTC/USDT · IMN analysis · data as of December 19, 2026, 13:00 UTCThe prior-day synchronized records stop before the later recovery; USD and USDT are shown in native units, not a synthesized price index.After the December 19 peak hour, OKX’s hourly closing price rose 0.107% over the following hour and 0.387% over four hours. These are close-to-close comparisons, not gains from the intrahour high. Twenty-four-hour continuation remains censored.What the derivatives revealThe derivative data supports short covering as one contributor, not as the sole explanation.Hyperliquid’s recorded BTC short liquidations totaled approximately $24 million across the three hours beginning at 14:00 UTC on December 18. Perpetual taker buys exceeded sells by about $152 million during those buckets. That does not identify which fraction of the price change was caused by forced purchases.The provider’s open-interest quantity field increased about 3.05% from its 13:00 to 16:00 hourly average. That runs against a simple story of uninterrupted deleveraging. Its one-sided dollar field and quantity-times-mark convention differ by a factor of two, so I do not interpret the resulting notional as a verified market-wide measure.The derivative data supports short covering as one contributor, not as the sole explanation.Hyperliquid BTC perpetual, 24 hourly buckets on December 18 UTC; the flow panel is hourly delta rather than cumulative CVD.Derivative activity and positioningHourly net taker flow, provider OI quantity and recorded long and short liquidations. No returned bucket is marked unknown, not zero.Perpetual net taker flow (USD m)-100050Provider OI quantity (unreconciled convention)47,00048,50050,000Recorded liquidations (USD m)-40020××××××××00:0004:0008:0012:0016:0023:00Short liquidation above zero; long below; × = no returned bucketData tableHyperliquid hourly derivative inputsUTC hourNet taker USDOI quantityLong liq USDShort liq USD2026-12-18 00:00:00+00:0032475560.1802399648254.333628999990.0906761.70430000012026-12-18 01:00:00+00:005548705.43385002848665.561747000020.018595.8809199999962026-12-18 02:00:00+00:00-118937281.8341296348155.8221526666623772437.6273199950.02026-12-18 03:00:00+00:0017856596.7912699847735.14230533333UnknownUnknown2026-12-18 04:00:00+00:00-15962612.66100002847730.34277766663UnknownUnknown2026-12-18 05:00:00+00:005193908.09430000947852.4043876666550.0615.639472026-12-18 06:00:00+00:0014036184.56537000547460.5934420000050.0217735.133622026-12-18 07:00:00+00:009465411.6892800147308.77737600002UnknownUnknown2026-12-18 08:00:00+00:00-17840744.18542000347390.41139966666279.27120.02026-12-18 09:00:00+00:00-9895449.24960003847687.828832000014520524.28213999990.02026-12-18 10:00:00+00:0071994665.9793003247558.8015721644152.572420.02026-12-18 11:00:00+00:00-28653445.20231996547720.660685UnknownUnknown2026-12-18 12:00:00+00:005628140.25905999547949.61957766665UnknownUnknown2026-12-18 13:00:00+00:00-47001941.0385602647490.7079403333420709818.601289980.02026-12-18 14:00:00+00:0051384041.6982707147504.29250466666136765.7432318108414.428149992026-12-18 15:00:00+00:0063458145.1722901247621.4367906666875459.21006000001887561.674662026-12-18 16:00:00+00:0036907687.9514901948937.67384066670.04976483.3224800012026-12-18 17:00:00+00:00-6906661.84114998649079.9602173333549048.7178999999961925.77148999999992026-12-18 18:00:00+00:00523356.853360086749478.792568999990.0923600.81389000022026-12-18 19:00:00+00:00-28871529.0349899349139.97672266666UnknownUnknown2026-12-18 20:00:00+00:00-35483227.6992199648625.488301000005UnknownUnknown2026-12-18 21:00:00+00:0048295892.04549014647984.1503256666610.570112006285.10994999862026-12-18 22:00:00+00:00-32146109.62189983648005.12546066668182752.283080.02026-12-18 23:00:00+00:0016151990.4906699747955.30584333334UnknownUnknownSource: 0xArchive Hyperliquid BTC · IMN analysis · data as of December 18, 2026, 23:59 UTCSeparate panels, native provider conventions. Liquidation rows are incomplete; spot signed flow was not established.Perpetual breadth recovered too: 85% of eligible Hyperliquid instruments were above their session VWAP by 16:59 UTC, compared with 15.45% three hours earlier. That is broader derivative participation, not a measurement of spot buying.The seven-day baseline contains 168 hourly observations. The median absolute hourly open-to-close return was 0.359%, versus 0.401% on December 18. Of seven prior observations at the same UTC hour as the strongest positive December 18 hour, only three were positive. The closest was +0.990% versus +1.540% in the event. This is a poor matched sample, not a statistical attribution test.Is it the worst fourth quarter?The quarter is unfinished, and the available evidence cannot establish that Bitcoin has suffered its worst fourth quarter.The Massive BTC/USD aggregate closed September 30 at $83,556.14 and December 18 at $45,696.65, a provisional quarter-to-date return of −45.31%. That is worse than the lowest completed Q4 in the historical Bitstamp dataset, −44.02% in 2018, but the series have different venue definitions.The historical series ends January 7, 2025. Massive’s separate 2025 Q4 measurement was −23.29%. The comparable Massive 2018 series was not established, so the decisive comparison under one definition remains unavailable.The quarter is unfinished, and the available evidence cannot establish that Bitcoin has suffered its worst fourth quarter.Completed Q4 percentage returns (Bitstamp, 2012–2024); separate Massive USD aggregate comparisons (2025 and incomplete 2026).Fourth-quarter return distributionReturns have a common zero line but different source definitions for 2025 and 2026; 2026 is not a completed quarter.-50%0%100%200%300%400%500%201220172018202420252026Bitstamp: completed quartersMassive**2025 complete; 2026 through December 18 only.Data tableCompleted and incomplete quarter returnsYearSeries and statusSep 30 close USDEnd close USDReturn %2012Bitstamp complete12.2213.248.3469721767594152013Bitstamp complete126.25732.0479.80198019801982014Bitstamp complete391.09321.0-17.9217060011761972015Bitstamp complete236.2430.8982.425910245554622016Bitstamp complete608.23966.358.870821893033882017Bitstamp complete4326.0913880.0220.84399538613392018Bitstamp complete6597.813693.3-44.022334683781442019Bitstamp complete8298.457168.36-13.6180853050871032020Bitstamp complete10778.2228992.79168.994230958358662021Bitstamp complete43834.4346214.375.429385074700412022Bitstamp complete19425.016528.0-14.9137709137709182023Bitstamp complete26966.042258.056.7084476748498152024Bitstamp complete63302.093381.047.516666140090362025Massive complete114067.7187497.94-23.292980984715132026Massive QTD through Dec 1883556.1445696.65-45.3102429097371Source: historical Bitstamp BTC/USD minute dataset; Massive BTC/USD aggregate · IMN analysis · data as of December 18, 2026 UTCThe cross-source 2018 versus 2026 comparison is descriptive, not a verified same-series record ranking.A further complication: the reported $47,178.59 aggregate high would imply about −43.54% against the Massive September anchor, an illustrative sensitivity rather than a same-source return. The ranking can change before the quarter closes.What is missingObservation coverage and open evidence gapsEvidenceStatusUSD aggregate and perpetual minutesDec18 onlyOKX USDT spot hourly37 complete hoursSpot aggressor CVDUnknownHistorical 25/50/100 bps depth and quoted spreadUnknownHyperliquid breadth24 hourly observations; variable eligibilityETF flowsConflicting vintagesExchange flows, options skewUnknownThe ETF row changed from a partial −$8.3 million to +$12.6 million in Farside's display. The finalization timestamp was not visible. That prevents using the number as proof of spot buying during the rebound.The reported $1.2 trillion capitalization loss also remains unreconciled: the claim did not establish which assets, which starting date or which circulating-supply methodology it used.Price records corroborate the bounce, not an allocation of causal percentages. Historical displayed liquidity, quote spreads and spot aggressor flow are unavailable at comparable timestamps; a liquidity vacuum, fresh spot demand and macro repricing remain competing explanations.What would change my conclusion?A synchronized record of spot taker aggression, depth replenishment, contract-unit open interest and liquidation events across major venues could distinguish sustained demand from a derivative-led squeeze in fragile liquidity. The 24-hour continuation after the final observed OKX peak is still censored. One rebound does not establish a bottom.The evidence confirms the move and supports a partial derivative contribution; it does not prove dominant causation or durable buying. I would not assign causal percentages.Sources and methodologyMassive crypto aggregate documentation; BTC/USD bars.OKX API documentation; BTC-USDT completed hourly candles.0xArchive; Hyperliquid BTC perpetual, funding, CVD, OI, liquidation and breadth records, December 18.Historical Bitstamp minute dataset; boundary-close method, 13 completed quarters from 2012 to 2024.Farside ETF table, two retrieved vintages.IMN methodology and editorial standards.Historical observations and analysis only; not investment advice. No recommendation to buy, sell or hold any asset.",
     "headings": [
