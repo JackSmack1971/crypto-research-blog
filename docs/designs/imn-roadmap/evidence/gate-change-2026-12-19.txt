@@ -1,0 +1,7 @@
+Gate change 2026-12-19 (owner-authorised): the gate admits articles published after the WP-0 baseline.
+Post-baseline = catalog slugs absent from content/articles.json at baseline.json "head" (derived, no list to maintain).
+G5: fixture records for post-baseline slugs (and their rss entries) may be added or refreshed; baseline articles still need allowed-slugs.txt.
+G14: post-baseline articles are skipped (no baseline text to compare); the 97 baseline articles are compared as before.
+G11: the long-paragraph ratchet (max_long_paragraphs=0) and migrated.json paragraph list apply to baseline articles; post-baseline long paragraphs are listed as advisory in the summary (published text is preserved as supplied).
+Unchanged: baseline.json, sitemap-baseline.txt, svg-data-fingerprint.json locks; migrated.json; thresholds; all tests and fixtures.
+Before: report mode at 7d3c4e6 PASS=11 FAIL=3 (G5, G11, G14). After: enforce mode, G2/G4 with --base-url http://127.0.0.1:8765/ against dist: PASS=16 FAIL=0 SKIP=0 (without --base-url G2/G4 SKIP).

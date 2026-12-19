@@ -306,6 +306,7 @@ class Gate:
         self.built = {s: (self.dist / s / "index.html").read_text(encoding="utf-8")
                       for s in self.sources if (self.dist / s / "index.html").is_file()}
         self._metrics: dict | None = None
+        self._baseline_slugs: set[str] | None = None
         self.thresholds = self.load_json(ROADMAP + "/gate-thresholds.json", {})
         self.migrated = self.load_json(ROADMAP + "/migrated.json", {})
         self.baseline = self.load_json(EVIDENCE + "/baseline.json", None)
@@ -333,6 +334,19 @@ class Gate:
             if proc.returncode == 0:
                 return [proc.stdout.strip(), "HEAD"]
         raise RuntimeError("no main branch to compare against")
+
+    @property
+    def baseline_slugs(self) -> set[str]:
+        """Articles in the WP-0 catalog. These are locked; anything else is a later publication."""
+        if self._baseline_slugs is None:
+            old = self.git_show(self.baseline["head"], "content/articles.json") if self.baseline else None
+            self._baseline_slugs = {e["slug"] for e in json.loads(old)} if old else set()
+        return self._baseline_slugs
+
+    @property
+    def post_baseline(self) -> set[str]:
+        """Catalog articles published after the baseline, so not covered by the migration locks."""
+        return {e["slug"] for e in self.catalog} - self.baseline_slugs
 
     def git_show(self, ref: str, relative: str) -> str | None:
         proc = self.run("git", "show", f"{ref}:{relative}")
@@ -489,7 +503,12 @@ def g5(gate):
         for key in sorted(set(before) | set(after)):
             if before.get(key) != after.get(key):
                 changed_keys.add(key)
-                if key not in allowed and key.removeprefix("rss:") not in allowed:
+                slug = key.removeprefix("rss:")
+                # Post-baseline articles are not locked: their own records may be added or
+                # refreshed. A baseline article's record still needs an allowed-slugs entry.
+                if slug in gate.post_baseline:
+                    continue
+                if key not in allowed and slug not in allowed:
                     problems.append(f"{name}: unlisted change in '{key}'")
 
     anchors = gate.anchors()
@@ -693,7 +712,12 @@ def g10(gate):
 
 
 def g11(gate):
-    counts = {s: m["paragraphs_90_plus"] for s, m in gate.metrics.items()}
+    # The ratchet locks the baseline articles. Articles published later are reported, not
+    # failed: their text is preserved as supplied, so the gate cannot ask for it to change.
+    counts = {s: m["paragraphs_90_plus"] for s, m in gate.metrics.items()
+              if s not in gate.post_baseline}
+    later = {s: m["paragraphs_90_plus"] for s, m in gate.metrics.items()
+             if s in gate.post_baseline and m["paragraphs_90_plus"]}
     total = sum(counts.values())
     maximum = gate.thresholds.get("max_long_paragraphs")
     problems = []
@@ -701,8 +725,9 @@ def g11(gate):
         problems.append(f"{total} long paragraphs, ratchet is {maximum}")
     wanted = gate.migrated.get("paragraphs", [])
     problems += [f"{s}: {counts[s]} paragraphs >=90 words" for s in wanted if counts[s]]
+    note = f"; advisory, post-baseline: {dict(sorted(later.items()))}" if later else ""
     return result(problems, f"{total} paragraphs >=90 words in {sum(1 for c in counts.values() if c)} "
-                  f"articles; {len(wanted)} migrated", checked=bool(wanted))
+                  f"articles; {len(wanted)} migrated{note}", checked=bool(wanted))
 
 
 def g12(gate):
@@ -763,9 +788,12 @@ def g14(gate):
     base = gate.baseline["head"]
     allow = gate.load_json(EVIDENCE + "/text-allowlist.json", {})
     inserted = ("cr-takeaways", "cr-jumpnav")
-    problems, edited = [], 0
+    problems, edited, later = [], 0, 0
     for entry in gate.catalog:
         slug = entry["slug"]
+        if slug in gate.post_baseline:
+            later += 1  # published after the baseline: nothing to compare against
+            continue
         old = gate.git_show(base, "content/" + entry["source"])
         if old is None:
             problems.append(f"{slug}: not in baseline")
@@ -785,7 +813,8 @@ def g14(gate):
                       min(len(left), len(right)))
             problems.append(f"{slug}: differs at word {at}: {' '.join(left[at:at + 8])!r} != "
                             f"{' '.join(right[at:at + 8])!r}")
-    return result(problems, f"{len(gate.catalog)} compared, {edited} edited")
+    return result(problems, f"{len(gate.catalog) - later} compared, {edited} edited, "
+                  f"{later} post-baseline skipped")
 
 
 def g15(gate):
