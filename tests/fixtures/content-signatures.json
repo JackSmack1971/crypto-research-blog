@@ -1,4 +1,416 @@
 {
+  "who-controls-the-order": {
+    "text": "Market structure · Investigative analysis · COIN, HOODWho Controls the Order When an AI Agent Trades?An AI agent’s power to trade depends on the connection: some require a person to approve every order, others permit standing authority, and adoption figures do not show what any of it earns.By Bret Tousignant, Lead Quant ResearcherPublication date: 2026-12-20. Data as of 2026-12-20 23:22 UTC: evidence collection cutoff. Source pages were retrieved shortly before the cutoff and may have changed since.Key takeawaysWhether an AI agent can trade without asking first depends on the specific connection, not on the broker alone.Robinhood’s ChatGPT connection requires a human to approve every trade, while its own external-agent guide describes setups that can trade without per-order confirmation.Robinhood’s adoption figures count accounts and tool calls, not orders, volume or revenue. It depends on the connection. Robinhood says every trade through its ChatGPT connection currently needs a person’s approval, while its guide for external agents describes setups that can trade without asking each time. The public record does not show how often either path is used, how well the controls work, or what agent trading earns. Approval is a property of the connection, not of the agent Whether an AI agent can trade without asking first depends on the specific connection, not on the broker alone. Robinhood announced connectors for ChatGPT, Muse and Grok Bot on December 17, 2026. In its announcement, the company says ChatGPT and Muse trades currently require human approval, while Grok Bot lets the user switch approvals on or off. Its guide to onboarding an external agent goes further: an agent configured without approval may place trades without confirmation. Robinhood’s ChatGPT connection requires a human to approve every trade, while its own external-agent guide describes setups that can trade without per-order confirmation. That is three approval arrangements documented by one broker (mandatory, optional and configurable off), which means a statement such as “Robinhood requires approval for AI trades” is true of one connection and false of another. The useful unit of analysis is the connection: a particular model interface, a particular permission grant and a particular account, taken together. OpenAI draws a second line. Its help page on connected apps says each supported financial transaction requires a separate, explicit confirmation and that the financial provider executes it. Approval and execution therefore sit with different parties: the user authorizes a specific action, and the provider carries it out. An approval click is evidence of intent, not evidence that an order filled, at what price, or where. One broker, three approval arrangements; Coinbase still unresolvedCompany-reported information. Each row restates what a company's own documentation says. No row was tested with a live account. Sources: S1, S2, S3, S4, S5, S6, S9, observed 2026-12-20.All (8)Documented rule (5)Company-reported figure (1)Unresolved (1)Not retained (1)Showing 8 of 8 rowsDocumented order authority by connection, as retained on December 20, 2026 (UTC)ConnectionWhat the documentation saysEvidence statusSourceRobinhood · ChatGPTA human must currently approve each tradeDocumented ruleS1, observed 2026-12-20Robinhood · MuseA human must currently approve each tradeDocumented ruleS1, observed 2026-12-20Robinhood · Grok BotThe user can switch approvals on or offDocumented ruleS1, observed 2026-12-20Robinhood · external agentAn agent configured without approval may place trades without confirmationDocumented ruleS5, observed 2026-12-20OpenAI · financial transactions in ChatGPTEach supported transaction needs a separate, explicit confirmation; the provider executes itDocumented ruleS4, observed 2026-12-20Coinbase · ChatGPT endpoint (repository README)A confirmation card for each order; the directory submission is not a published or approved listing; separately, users can set per-trade and 24-hour limits for agentsUnresolvedS9, observed 2026-12-20Coinbase · help-center pages on AI connectionsApproval rules could not be read from an archived copyNot retainedS2, S3, S6, observed 2026-12-20 (HTTP 403)Robinhood · agentic platform overallMore than 250,000 agentic accounts opened since May; more than 100 million tool calls a dayCompany-reported figureS1, observed 2026-12-20Documented rule: the provider's own page states the rule; behaviour was not testedCompany-reported figure: a self-reported number that was not independently reconciledUnresolved: retained, but provenance is unverified or it may conflict with other documentationNot retained: retrieval was refused (HTTP 403), so the page could not be archived or relied on Consent controls and limit controls do different jobs The documents describe two kinds of safeguard that are easy to run together. A consent control asks a person to authorize each order. Robinhood’s description of its ChatGPT connection, OpenAI’s confirmation requirement and the confirmation card in a Coinbase repository README are all consent controls. A limit control instead caps what standing authority can do without asking; the same README describes per-trade and 24-hour limits that users can set for their agents. The distinction matters most when consent is switched off. Robinhood says approvals can be disabled for Grok Bot, and its external-agent guide describes trading without confirmation. In those configurations, whatever protection exists has to come from limits, account scope and monitoring rather than from a person reading each order before it goes. The retained documents do not describe Robinhood’s limits for those paths in enough detail to evaluate them, so the question a cautious user should ask is not whether approval exists in general, but which control applies to the connection in front of them. Where an order can stop: four stages that the retained documents distinguish. Stages are conceptual; actual sequencing varies by product.StageWho actsWhat the documents establishProposalThe agent drafts the orderNot addressed as a separate authority; no retained document shows a proposal alone sending an orderConsentThe user approves a specific orderRequired for Robinhood’s ChatGPT and Muse connectors and for OpenAI-supported transactionsStanding authorityThe agent acts within an earlier grantDescribed for Grok Bot with approvals off and for configured external agentsExecution and settlementThe financial providerOpenAI assigns execution to the provider; settlement and custody mechanics were not examined Coinbase’s documents point in different directions For Coinbase, the retained evidence is thinner and harder to read. A README in a GitHub repository under the coinbase organization describes a ChatGPT endpoint that requires a Coinbase confirmation card for each order and says its ChatGPT directory submission is not a published or approved listing. Separately, it says users can set per-trade and 24-hour limits for their agents. It also asserts policy restrictions on that listing that sit uneasily with OpenAI’s description of supported financial transactions. The repository’s maintainership and revision history were not independently established, and the file can change without notice. Coinbase’s help-center pages on AI connections returned HTTP 403 when retrieval was attempted, so their rules could not be archived and are not relied on here. Two readings fit the record. The README and OpenAI’s documentation may describe different products or release stages, or the README may reflect an older or narrower state than other documentation. The evidence does not decide between them, so this article treats Coinbase’s live permissions as unknown rather than choosing the more convenient story. Accounts and tool calls are not orders Robinhood reports that more than 250,000 customers have opened agentic accounts since its May launch and that agents make more than 100 million tool calls a day across its agentic platform. Robinhood’s adoption figures count accounts and tool calls, not orders, volume or revenue. They cover the whole agentic platform rather than the connectors announced on December 17, and they are company-reported rather than independently reconciled. The gap is not pedantic. A tool call can be a quote lookup, a portfolio read or a failed request, and an account opening says nothing about whether the account ever traded. A large count of calls is compatible with heavy research use and very little trading, so the figures cannot by themselves support a claim that agents are changing order flow. It is the same mistake as treating headline daily volume as usable liquidity: activity is measured, economic substance is assumed. A growth statement attributed to Armstrong of Coinbase could not be retrieved from its original transcript and is not used. Why no revenue estimate is defensible yet The quantity an investor would want is incremental revenue: the fees a provider earns on orders that happened because an agent was available, net of the orders those customers would have placed anyway. Estimating it needs four things the public record does not contain: agent-attributed order volume, the effective take rate after rebates, transaction-specific costs, and a credible counterfactual for what the same customers would otherwise have traded. The calculator below makes the dependence visible. It uses invented inputs and is not an estimate for any company. Any revenue estimate moves one-for-one with the attribution nobody disclosesHypothetical model. Invented inputs; not an estimate for Robinhood, Coinbase or any other company. The investigation found no agent-attributed volume or rates.Agent-attributable volumeUS dollars traded; $1,000,000 to $1,000,000,000Gross take ratepercent of volume; 0.00% to 1.00%Transaction-specific cost ratepercent of volume; 0.000% to 1.000%Gross revenue$10,000Variable costs$2,500Contribution before fixed costs$7,500Gross revenue = volume × gross take rate. Variable costs = volume × cost rate. Contribution = volume × (gross take rate − cost rate). Rates are entered in percent, so each is divided by 100.Precomputed hypothetical scenarios (same formula; readable without JavaScript)ScenarioAgent-attributable volumeGross take rateTransaction-specific cost rateGross revenueVariable costsContribution before fixed costsMemo case A: $10M at a 0.10% net rate$10,000,0000.10%0.000%$10,000$0$10,000Memo case B: $100M at a 0.05% net rate$100,000,0000.05%0.000%$50,000$0$50,000Default: $10M, 0.10% gross, 0.025% cost$10,000,0000.10%0.025%$10,000$2,500$7,500Costs exceed take: $50M, 0.02% gross, 0.03% cost$50,000,0000.02%0.030%$10,000$15,000−$5,000Assumptions and limitsAll volume entered is assumed to exist only because an agent interface was available; that causal attribution is not established by any retained source.The gross take rate is revenue per dollar traded after rebates; the cost rate covers transaction-specific costs such as execution and payment processing.Fixed infrastructure, overhead and taxes are excluded, so contribution is not profit.With the cost rate set to zero, the take rate behaves as a net rate, which reproduces the two illustrative cases in the research record. Every output scales in direct proportion to attributable volume, the one input no disclosure provides, so an estimate can be no more precise than the attribution behind it. Changing the rates moves the result too, but a reader who doubles the assumed attribution doubles the answer, whatever rates are chosen. In the two illustrative cases from the research record, cutting the net rate in half while multiplying volume by ten raises contribution fivefold, from $10,000 to $50,000. Neither case describes any company. What would settle it Three kinds of evidence would change this assessment. Account-level observation by eligible users could record which permissions each connection actually grants, how revocation works and whether outstanding orders survive a disconnected agent. Order-level data that separates agent-originated orders from conventional ones, with fills, costs and failures, would allow execution quality and economics to be compared like for like. Archived, versioned Coinbase documentation would show whether the README’s limits and confirmation card describe the live product. No transactions, simulations or account connections were performed for this investigation, and vendor descriptions are not operational tests; the same caution applied in our review of Venice AI’s privacy claims applies here. Until better evidence exists, the defensible finding is narrow: documented authority differs by connection, while enforcement, performance and incremental economics remain unmeasured. The methodology page explains how dated evidence and limitations are handled.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Who Controls the Order When an AI Agent Trades?"
+      },
+      {
+        "tag": "h2",
+        "text": "Key takeaways"
+      },
+      {
+        "tag": "h2",
+        "text": "Approval is a property of the connection, not of the agent"
+      },
+      {
+        "tag": "h3",
+        "text": "One broker, three approval arrangements; Coinbase still unresolved"
+      },
+      {
+        "tag": "h2",
+        "text": "Consent controls and limit controls do different jobs"
+      },
+      {
+        "tag": "h2",
+        "text": "Coinbase’s documents point in different directions"
+      },
+      {
+        "tag": "h2",
+        "text": "Accounts and tool calls are not orders"
+      },
+      {
+        "tag": "h2",
+        "text": "Why no revenue estimate is defensible yet"
+      },
+      {
+        "tag": "h3",
+        "text": "Any revenue estimate moves one-for-one with the attribution nobody discloses"
+      },
+      {
+        "tag": "h2",
+        "text": "What would settle it"
+      }
+    ],
+    "links": [
+      {
+        "href": "https://robinhood.com/newsroom/robinhood-muse-chatgpt-grokbot/",
+        "text": "announcement"
+      },
+      {
+        "href": "https://robinhood.com/us/en/support/articles/agentic-trading-overview/",
+        "text": "guide to onboarding an external agent"
+      },
+      {
+        "href": "https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt",
+        "text": "help page on connected apps"
+      },
+      {
+        "href": "https://robinhood.com/newsroom/robinhood-muse-chatgpt-grokbot/",
+        "text": "S1"
+      },
+      {
+        "href": "https://robinhood.com/newsroom/robinhood-muse-chatgpt-grokbot/",
+        "text": "S1"
+      },
+      {
+        "href": "https://robinhood.com/newsroom/robinhood-muse-chatgpt-grokbot/",
+        "text": "S1"
+      },
+      {
+        "href": "https://robinhood.com/us/en/support/articles/agentic-trading-overview/",
+        "text": "S5"
+      },
+      {
+        "href": "https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt",
+        "text": "S4"
+      },
+      {
+        "href": "https://raw.githubusercontent.com/coinbase/agents/main/README.md",
+        "text": "S9"
+      },
+      {
+        "href": "https://help.coinbase.com/en/coinbase/trading-and-funding/connect-ai-agent",
+        "text": "S2, S3, S6"
+      },
+      {
+        "href": "https://robinhood.com/newsroom/robinhood-muse-chatgpt-grokbot/",
+        "text": "S1"
+      },
+      {
+        "href": "https://raw.githubusercontent.com/coinbase/agents/main/README.md",
+        "text": "README in a GitHub repository under the coinbase organization"
+      },
+      {
+        "href": "../crypto-liquidity-basics-liquidity-versus-daily-volume/",
+        "text": "daily volume as usable liquidity"
+      },
+      {
+        "href": "../venice-ai-privacy/",
+        "text": "Venice AI’s privacy claims"
+      },
+      {
+        "href": "../methodology/",
+        "text": "methodology page"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Market structure · Investigative analysis · COIN, HOOD"
+      },
+      {
+        "tag": "p",
+        "text": "An AI agent’s power to trade depends on the connection: some require a person to approve every order, others permit standing authority, and adoption figures do not show what any of it earns."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher"
+      },
+      {
+        "tag": "p",
+        "text": "Publication date: 2026-12-20. Data as of 2026-12-20 23:22 UTC: evidence collection cutoff. Source pages were retrieved shortly before the cutoff and may have changed since."
+      },
+      {
+        "tag": "li",
+        "text": "Whether an AI agent can trade without asking first depends on the specific connection, not on the broker alone."
+      },
+      {
+        "tag": "li",
+        "text": "Robinhood’s ChatGPT connection requires a human to approve every trade, while its own external-agent guide describes setups that can trade without per-order confirmation."
+      },
+      {
+        "tag": "li",
+        "text": "Robinhood’s adoption figures count accounts and tool calls, not orders, volume or revenue."
+      },
+      {
+        "tag": "p",
+        "text": "It depends on the connection. Robinhood says every trade through its ChatGPT connection currently needs a person’s approval, while its guide for external agents describes setups that can trade without asking each time. The public record does not show how often either path is used, how well the controls work, or what agent trading earns."
+      },
+      {
+        "tag": "p",
+        "text": "Whether an AI agent can trade without asking first depends on the specific connection, not on the broker alone. Robinhood announced connectors for ChatGPT, Muse and Grok Bot on December 17, 2026. In its announcement, the company says ChatGPT and Muse trades currently require human approval, while Grok Bot lets the user switch approvals on or off. Its guide to onboarding an external agent goes further: an agent configured without approval may place trades without confirmation."
+      },
+      {
+        "tag": "p",
+        "text": "Robinhood’s ChatGPT connection requires a human to approve every trade, while its own external-agent guide describes setups that can trade without per-order confirmation. That is three approval arrangements documented by one broker (mandatory, optional and configurable off), which means a statement such as “Robinhood requires approval for AI trades” is true of one connection and false of another. The useful unit of analysis is the connection: a particular model interface, a particular permission grant and a particular account, taken together."
+      },
+      {
+        "tag": "p",
+        "text": "OpenAI draws a second line. Its help page on connected apps says each supported financial transaction requires a separate, explicit confirmation and that the financial provider executes it. Approval and execution therefore sit with different parties: the user authorizes a specific action, and the provider carries it out. An approval click is evidence of intent, not evidence that an order filled, at what price, or where."
+      },
+      {
+        "tag": "p",
+        "text": "Company-reported information. Each row restates what a company's own documentation says. No row was tested with a live account. Sources: S1, S2, S3, S4, S5, S6, S9, observed 2026-12-20."
+      },
+      {
+        "tag": "caption",
+        "text": "Documented order authority by connection, as retained on December 20, 2026 (UTC)"
+      },
+      {
+        "tag": "li",
+        "text": "Documented rule: the provider's own page states the rule; behaviour was not tested"
+      },
+      {
+        "tag": "li",
+        "text": "Company-reported figure: a self-reported number that was not independently reconciled"
+      },
+      {
+        "tag": "li",
+        "text": "Unresolved: retained, but provenance is unverified or it may conflict with other documentation"
+      },
+      {
+        "tag": "li",
+        "text": "Not retained: retrieval was refused (HTTP 403), so the page could not be archived or relied on"
+      },
+      {
+        "tag": "p",
+        "text": "The documents describe two kinds of safeguard that are easy to run together. A consent control asks a person to authorize each order. Robinhood’s description of its ChatGPT connection, OpenAI’s confirmation requirement and the confirmation card in a Coinbase repository README are all consent controls. A limit control instead caps what standing authority can do without asking; the same README describes per-trade and 24-hour limits that users can set for their agents."
+      },
+      {
+        "tag": "p",
+        "text": "The distinction matters most when consent is switched off. Robinhood says approvals can be disabled for Grok Bot, and its external-agent guide describes trading without confirmation. In those configurations, whatever protection exists has to come from limits, account scope and monitoring rather than from a person reading each order before it goes. The retained documents do not describe Robinhood’s limits for those paths in enough detail to evaluate them, so the question a cautious user should ask is not whether approval exists in general, but which control applies to the connection in front of them."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Where an order can stop: four stages that the retained documents distinguish. Stages are conceptual; actual sequencing varies by product."
+      },
+      {
+        "tag": "p",
+        "text": "For Coinbase, the retained evidence is thinner and harder to read. A README in a GitHub repository under the coinbase organization describes a ChatGPT endpoint that requires a Coinbase confirmation card for each order and says its ChatGPT directory submission is not a published or approved listing. Separately, it says users can set per-trade and 24-hour limits for their agents. It also asserts policy restrictions on that listing that sit uneasily with OpenAI’s description of supported financial transactions. The repository’s maintainership and revision history were not independently established, and the file can change without notice. Coinbase’s help-center pages on AI connections returned HTTP 403 when retrieval was attempted, so their rules could not be archived and are not relied on here."
+      },
+      {
+        "tag": "p",
+        "text": "Two readings fit the record. The README and OpenAI’s documentation may describe different products or release stages, or the README may reflect an older or narrower state than other documentation. The evidence does not decide between them, so this article treats Coinbase’s live permissions as unknown rather than choosing the more convenient story."
+      },
+      {
+        "tag": "p",
+        "text": "Robinhood reports that more than 250,000 customers have opened agentic accounts since its May launch and that agents make more than 100 million tool calls a day across its agentic platform. Robinhood’s adoption figures count accounts and tool calls, not orders, volume or revenue. They cover the whole agentic platform rather than the connectors announced on December 17, and they are company-reported rather than independently reconciled."
+      },
+      {
+        "tag": "p",
+        "text": "The gap is not pedantic. A tool call can be a quote lookup, a portfolio read or a failed request, and an account opening says nothing about whether the account ever traded. A large count of calls is compatible with heavy research use and very little trading, so the figures cannot by themselves support a claim that agents are changing order flow. It is the same mistake as treating headline daily volume as usable liquidity: activity is measured, economic substance is assumed. A growth statement attributed to Armstrong of Coinbase could not be retrieved from its original transcript and is not used."
+      },
+      {
+        "tag": "p",
+        "text": "The quantity an investor would want is incremental revenue: the fees a provider earns on orders that happened because an agent was available, net of the orders those customers would have placed anyway. Estimating it needs four things the public record does not contain: agent-attributed order volume, the effective take rate after rebates, transaction-specific costs, and a credible counterfactual for what the same customers would otherwise have traded."
+      },
+      {
+        "tag": "p",
+        "text": "The calculator below makes the dependence visible. It uses invented inputs and is not an estimate for any company."
+      },
+      {
+        "tag": "p",
+        "text": "Hypothetical model. Invented inputs; not an estimate for Robinhood, Coinbase or any other company. The investigation found no agent-attributed volume or rates."
+      },
+      {
+        "tag": "li",
+        "text": "Gross revenue$10,000"
+      },
+      {
+        "tag": "li",
+        "text": "Variable costs$2,500"
+      },
+      {
+        "tag": "li",
+        "text": "Contribution before fixed costs$7,500"
+      },
+      {
+        "tag": "p",
+        "text": "Gross revenue = volume × gross take rate. Variable costs = volume × cost rate. Contribution = volume × (gross take rate − cost rate). Rates are entered in percent, so each is divided by 100."
+      },
+      {
+        "tag": "caption",
+        "text": "Precomputed hypothetical scenarios (same formula; readable without JavaScript)"
+      },
+      {
+        "tag": "li",
+        "text": "All volume entered is assumed to exist only because an agent interface was available; that causal attribution is not established by any retained source."
+      },
+      {
+        "tag": "li",
+        "text": "The gross take rate is revenue per dollar traded after rebates; the cost rate covers transaction-specific costs such as execution and payment processing."
+      },
+      {
+        "tag": "li",
+        "text": "Fixed infrastructure, overhead and taxes are excluded, so contribution is not profit."
+      },
+      {
+        "tag": "li",
+        "text": "With the cost rate set to zero, the take rate behaves as a net rate, which reproduces the two illustrative cases in the research record."
+      },
+      {
+        "tag": "p",
+        "text": "Every output scales in direct proportion to attributable volume, the one input no disclosure provides, so an estimate can be no more precise than the attribution behind it. Changing the rates moves the result too, but a reader who doubles the assumed attribution doubles the answer, whatever rates are chosen."
+      },
+      {
+        "tag": "p",
+        "text": "In the two illustrative cases from the research record, cutting the net rate in half while multiplying volume by ten raises contribution fivefold, from $10,000 to $50,000. Neither case describes any company."
+      },
+      {
+        "tag": "p",
+        "text": "Three kinds of evidence would change this assessment. Account-level observation by eligible users could record which permissions each connection actually grants, how revocation works and whether outstanding orders survive a disconnected agent. Order-level data that separates agent-originated orders from conventional ones, with fills, costs and failures, would allow execution quality and economics to be compared like for like. Archived, versioned Coinbase documentation would show whether the README’s limits and confirmation card describe the live product."
+      },
+      {
+        "tag": "p",
+        "text": "No transactions, simulations or account connections were performed for this investigation, and vendor descriptions are not operational tests; the same caution applied in our review of Venice AI’s privacy claims applies here. Until better evidence exists, the defensible finding is narrow: documented authority differs by connection, while enforcement, performance and incremental economics remain unmeasured. The methodology page explains how dated evidence and limitations are handled."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Connection",
+          "What the documentation says",
+          "Evidence status",
+          "Source"
+        ],
+        [
+          "Robinhood · ChatGPT",
+          "A human must currently approve each trade",
+          "Documented rule",
+          "S1, observed 2026-12-20"
+        ],
+        [
+          "Robinhood · Muse",
+          "A human must currently approve each trade",
+          "Documented rule",
+          "S1, observed 2026-12-20"
+        ],
+        [
+          "Robinhood · Grok Bot",
+          "The user can switch approvals on or off",
+          "Documented rule",
+          "S1, observed 2026-12-20"
+        ],
+        [
+          "Robinhood · external agent",
+          "An agent configured without approval may place trades without confirmation",
+          "Documented rule",
+          "S5, observed 2026-12-20"
+        ],
+        [
+          "OpenAI · financial transactions in ChatGPT",
+          "Each supported transaction needs a separate, explicit confirmation; the provider executes it",
+          "Documented rule",
+          "S4, observed 2026-12-20"
+        ],
+        [
+          "Coinbase · ChatGPT endpoint (repository README)",
+          "A confirmation card for each order; the directory submission is not a published or approved listing; separately, users can set per-trade and 24-hour limits for agents",
+          "Unresolved",
+          "S9, observed 2026-12-20"
+        ],
+        [
+          "Coinbase · help-center pages on AI connections",
+          "Approval rules could not be read from an archived copy",
+          "Not retained",
+          "S2, S3, S6, observed 2026-12-20 (HTTP 403)"
+        ],
+        [
+          "Robinhood · agentic platform overall",
+          "More than 250,000 agentic accounts opened since May; more than 100 million tool calls a day",
+          "Company-reported figure",
+          "S1, observed 2026-12-20"
+        ]
+      ],
+      [
+        [
+          "Stage",
+          "Who acts",
+          "What the documents establish"
+        ],
+        [
+          "Proposal",
+          "The agent drafts the order",
+          "Not addressed as a separate authority; no retained document shows a proposal alone sending an order"
+        ],
+        [
+          "Consent",
+          "The user approves a specific order",
+          "Required for Robinhood’s ChatGPT and Muse connectors and for OpenAI-supported transactions"
+        ],
+        [
+          "Standing authority",
+          "The agent acts within an earlier grant",
+          "Described for Grok Bot with approvals off and for configured external agents"
+        ],
+        [
+          "Execution and settlement",
+          "The financial provider",
+          "OpenAI assigns execution to the provider; settlement and custody mechanics were not examined"
+        ]
+      ],
+      [
+        [
+          "Scenario",
+          "Agent-attributable volume",
+          "Gross take rate",
+          "Transaction-specific cost rate",
+          "Gross revenue",
+          "Variable costs",
+          "Contribution before fixed costs"
+        ],
+        [
+          "Memo case A: $10M at a 0.10% net rate",
+          "$10,000,000",
+          "0.10%",
+          "0.000%",
+          "$10,000",
+          "$0",
+          "$10,000"
+        ],
+        [
+          "Memo case B: $100M at a 0.05% net rate",
+          "$100,000,000",
+          "0.05%",
+          "0.000%",
+          "$50,000",
+          "$0",
+          "$50,000"
+        ],
+        [
+          "Default: $10M, 0.10% gross, 0.025% cost",
+          "$10,000,000",
+          "0.10%",
+          "0.025%",
+          "$10,000",
+          "$2,500",
+          "$7,500"
+        ],
+        [
+          "Costs exceed take: $50M, 0.02% gross, 0.03% cost",
+          "$50,000,000",
+          "0.02%",
+          "0.030%",
+          "$10,000",
+          "$15,000",
+          "−$5,000"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 0,
+    "svgSha256": [],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 3,
+    "scriptSha256": [
+      "24aadb89612ae3bf4357a96b59dcc6eda916730bc0461c2160a8c359a7889e38",
+      "fd8d214dc682d574178932fa029ad1267b5d516da3ed8c8014d1c35deeb93086",
+      "5b761dfd8104028b18c175ddde91ffb4bff9ca37112a19c91367fc7fa598d872"
+    ]
+  },
   "jake-paul-bitcoin-bottom-signal": {
     "text": "Market Structure · BTC · Investigative AnalysisJake Paul Sold His Bitcoin. Is That Really a Bottom Signal?Jake Paul says he sold all his Bitcoin.By Bret Tousignant, Lead Quant ResearcherData as of December 19, 2026, 13:33 UTC. This is the event intake cutoff, not the retrieval time; sources were retrieved retrospectively on December 19 and contemporaneous source snapshots were unavailable.Research verdict: NOT_TESTABLE · Completeness: PARTIAL · Confidence: LOWReview: Not externally reviewed.Key takeawaysThe accessible evidence does not establish a representative, time-stamped cohort of comparable capitulation announcements or a valid out-of-sample comparison.My conclusion is that the bottom-signal hypothesis is untested, not disproved.Neither Paul’s self-report nor the reactions around it establish a buy signal. Jake Paul says he sold all his Bitcoin. That is a claim about his own trading, not evidence that the market has reached a bottom. The more interesting question is whether public celebrity exits predict returns after accounting for the ugly market conditions that make those exits newsworthy in the first place. My conclusion is that the bottom-signal hypothesis is untested, not disproved. The accessible evidence does not establish a representative, time-stamped cohort of comparable capitulation announcements or a valid out-of-sample comparison. A single episode cannot supply one. The statement and the clock The indexed description of Paul’s “Why I Sold My Bitcoin” video says he sold all his Bitcoin at approximately $82,000, and the indexed listing dates the video December 17, 2026. Those are reported statements in the publisher’s video description, not independently verified holdings or settlement. The full video could not be opened in this research session, so its wording, full context, exact upload time and first-public-announcement status remain unverified. A December 18 news report describes concerns about hacking and attributes the exit to Paul. It is a secondary account of the same story, not independent proof of the sale. The Charizard anecdote circulated in later reports; I cannot confirm it from the complete original recording. The brief’s X post counts and times were supplied as leads. Neither original post nor point-in-time engagement counts were independently authenticated. Commentary can amplify an announcement without being the first moment the information became public. This distinction matters because a return measured from a guessed earlier timestamp quietly gives the signal an impossible head start. Hindsight can turn a story into a signal Hindsight bias makes a subsequent rebound feel as if it was predictable from the announcement. Selective sampling compounds the problem: people may remember a celebrity who exited near a low and forget similar exits followed by further losses. Without a systematically gathered record of both, the apparent pattern can be an artifact of which stories survived attention. The rival explanation: ordinary distress A celebrity may announce an exit during a drawdown precisely because fear, losses and media attention are already high. If Bitcoin later rises, that could reflect an ordinary distressed-market rebound rather than additional information in the celebrity’s statement. It could also keep falling. Neither possibility is established by the announcement alone. A valid test would compare forward returns following qualifying announcements against returns from similar moments with no such announcement: comparable preceding drawdown, volatility, momentum and regime, measured using information available at the time. The quantity of interest is the additional return relative to those matched controls, not whether a carefully chosen celebrity anecdote happened before an eventual rally. Why the sample fails the gate This search found leads, not a defensible population. One indexed 2021 video has an apparent all-Bitcoin-sale title, but its full content, first-publication timestamp and speaker eligibility were not verified. Another 2022 video has a similar title, also without verified context or eligibility. They cannot be counted as confirmed capitulation events. A May 2024 archived thread attributed to Michaël van de Poppe says he sold Bitcoin while remaining bullish and describes rotating into altcoins. That is a useful false-positive example: “sold all” alone does not establish fear-driven capitulation. The copy is an archive, not an authenticated original X record. It is excluded from the proposed distress cohort on its stated rationale, not because of any subsequent price move. Documented convenience-search items; not a population estimateSearch-stage itemCountInterpretationPaul case1Publisher description located; original video and precise event clock not verifiedAdditional indexed video leads2Eligibility, context and precise timestamps unresolvedArchived 2024 rotation example1Excluded as non-capitulation based on its stated rationale; authenticity unconfirmedConfirmed, time-qualified analytic cohort0No defensible event study can be calculated These four items are a documented convenience-search inventory, not an estimate of all celebrity exits. The fraction of all eligible events captured is unknown. There is no matched-return plot, confidence interval, false-positive rate or out-of-sample statistic because their necessary inputs are not available. Blank evidence is not a zero return. What a fair test would require Before examining event returns, freeze an independently discoverable universe of public figures and platforms, minimum point-in-time audience eligibility, search terms, dates, inclusion and exclusion rules, and an archive that includes forgotten as well as famous cases. Require an explicit personal BTC exit linked to distress; bearish commentary, altcoin rotations without distress and repeated coverage of the same exit are not new events. Record publication precision and rejected leads. A future protocol could use 1-, 7- and 30-day forward returns, with seven-day excess log return over matched non-event controls as the primary outcome. Enter no earlier than a documented announcement plus an explicitly specified delay, using an executable ask and later bid when historical quotes and fees permit; candles alone do not prove fills. Match on prior drawdown, volatility and momentum without future data, then report the distribution, sample size, costs and uncertainty using dependence-aware blocks where the sample supports them. Freeze that protocol and its trial family before extracting outcomes. Reserve a genuinely untouched later period for confirmation, correct or clearly label multiple exploratory comparisons, and report sensitivity to matching, timing and costs. This is a proposed study design, not a completed preregistration or a result. If publication time or price data cannot support an executable entry, the affected event remains untestable. What would change my mind An auditable, broad archive of qualifying announcements, verified timestamps, a consistent point-in-time BTC market series, matched controls and a genuinely untouched later sample could test incremental predictive value. Similar results in the control windows would favor the ordinary-rebound explanation; a repeatable excess after costs would support further investigation, not guarantee future gains. For the December episode, seven- and 30-day forward windows have not elapsed by the intake cutoff. Whether the one-day window had elapsed cannot be determined reliably without a verified announcement time; its return also requires corresponding market observations. Neither Paul’s self-report nor the reactions around it establish a buy signal. AI use in this note: AI assisted source discovery, evidence organization and drafting. The full primary video, original social posts and trade records were not verified in this session. No outside reviewer checked this draft.",
     "headings": [

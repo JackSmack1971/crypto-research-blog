@@ -1,0 +1,215 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Bret Tousignant"><meta name="description" content="Robinhood's ChatGPT link needs approval for every trade; other agent setups need none. What the records show about AI trading authority, and what they do not."><title>Who Controls the Order When an AI Agent Trades?</title><style>
+article{max-width:var(--cr-measure,46rem);margin:2rem auto;padding:0 clamp(1rem,4vw,2rem)}h1,h2,h3{overflow-wrap:break-word}h2{margin:2.2em 0 .6em}p{margin:0 0 1.15em}.eyebrow,.byline,figcaption,small{font-size:var(--cr-small,.875rem);color:var(--cr-muted,#4d5966)}.eyebrow{font-weight:700}a{overflow-wrap:anywhere;text-underline-offset:.15em}figure{margin:2rem 0}.stage-table{overflow-x:auto;max-width:100%}.stage-table table{border-collapse:collapse;width:100%}.stage-table th,.stage-table td{padding:.55rem .6rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--cr-line,#c9d2d8)}.stage-table th{background:var(--cr-bg,#f3f5f7)}.stage-table:focus-visible,a:focus-visible{outline:3px solid var(--cr-focus,#b45309);outline-offset:2px}.cr-data-line{font-size:var(--cr-small,.875rem);color:var(--cr-muted,#4d5966)}
+</style><style>/* IMN exhibit styles v1. Uses the site's design-system tokens with fallbacks so
+   the component still reads correctly in an article that predates the tokens. */
+.imn-exhibit,.imn-exhibit *{box-sizing:border-box}
+.imn-exhibit{border-block:1px solid var(--cr-line,#c9d2d8);margin:var(--cr-s4,2rem) 0;padding:var(--cr-s3,1rem) 0;max-width:100%}
+.imn-exhibit h3{margin:0 0 .4rem}
+.imn-exhibit .imn-basis{font-size:var(--cr-small,.875rem);color:var(--cr-muted,#4d5966);margin:0 0 .8rem}
+.imn-exhibit .imn-basis strong{color:var(--cr-ink,#172333)}
+.imn-calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem 1.2rem;margin:.6rem 0 1rem}
+.imn-exhibit label{display:block;font-weight:600;font-size:.95rem;margin-bottom:.25rem}
+.imn-exhibit input[type=number]{font:inherit;width:100%;min-height:44px;padding:.4rem .5rem;border:1px solid var(--cr-muted,#4d5966);border-radius:3px;background:var(--cr-surface,#fff);color:var(--cr-ink,#172333)}
+.imn-exhibit input[aria-invalid=true]{border-color:#9b1c1c;border-width:2px}
+.imn-exhibit .imn-unit{display:block;font-size:var(--cr-small,.85rem);color:var(--cr-muted,#4d5966)}
+.imn-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.6rem;margin:0 0 .8rem;padding:0;list-style:none}
+.imn-results li{border-left:3px solid var(--cr-accent,#14547a);padding:.2rem 0 .2rem .7rem}
+.imn-results .imn-label{display:block;font-size:var(--cr-small,.875rem);color:var(--cr-muted,#4d5966)}
+.imn-results output{display:block;font-weight:700;font-size:1.25rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.imn-exhibit [data-imn-status]{min-height:1.2em;color:#9b1c1c;font-weight:600;margin:.2rem 0}
+.imn-exhibit .imn-formula{font-size:var(--cr-small,.875rem);color:var(--cr-muted,#4d5966)}
+.imn-table-scroll{overflow-x:auto;max-width:100%}
+.imn-exhibit table{border-collapse:collapse;width:100%;min-width:36rem;font-variant-numeric:tabular-nums;font-size:var(--cr-table-size,.95rem)}
+.imn-exhibit caption{text-align:left;font-weight:600;margin-bottom:.4rem}
+.imn-exhibit th,.imn-exhibit td{overflow-wrap:normal;word-break:normal;padding:.5rem .6rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--cr-line,#c9d2d8)}
+.imn-exhibit th{background:var(--cr-bg,#f3f5f7)}
+.imn-filter{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 .6rem}
+.imn-filter button{font:inherit;font-size:.9rem;min-height:44px;padding:.35rem .8rem;border:1px solid var(--cr-accent,#14547a);border-radius:999px;background:var(--cr-surface,#fff);color:var(--cr-accent,#14547a);cursor:pointer}
+.imn-filter button[aria-pressed=true]{background:var(--cr-accent,#14547a);color:#fff}
+.imn-exhibit button:focus-visible,.imn-exhibit input:focus-visible,.imn-table-scroll:focus-visible{outline:3px solid var(--cr-focus,#b45309);outline-offset:2px}
+.imn-status-tag{display:inline-block;font-size:.8rem;font-weight:600;padding:.05rem .45rem;border:1px solid currentColor;border-radius:3px;white-space:normal;max-width:100%}
+.imn-exhibit [data-imn-output=count]{display:block;font-size:var(--cr-small,.875rem);color:var(--cr-muted,#4d5966);margin-bottom:.3rem}</style></head><body><main id="main"><article><header><p class="eyebrow">Market structure · Investigative analysis · COIN, HOOD</p><h1>Who Controls the Order When an AI Agent Trades?</h1><p class="dek">An AI agent’s power to trade depends on the connection: some require a person to approve every order, others permit standing authority, and adoption figures do not show what any of it earns.</p><p class="byline">By Bret Tousignant, Lead Quant Researcher</p></header><p class="cr-data-line">Publication date: 2026-12-20. Data as of 2026-12-20 23:22 UTC: evidence collection cutoff. Source pages were retrieved shortly before the cutoff and may have changed since.</p><aside class="cr-takeaways" data-cr-extractive aria-labelledby="cr-takeaways-title"><h2 id="cr-takeaways-title">Key takeaways</h2><ul><li>Whether an AI agent can trade without asking first depends on the specific connection, not on the broker alone.</li><li>Robinhood’s ChatGPT connection requires a human to approve every trade, while its own external-agent guide describes setups that can trade without per-order confirmation.</li><li>Robinhood’s adoption figures count accounts and tool calls, not orders, volume or revenue.</li></ul></aside>
+
+<p>It depends on the connection. Robinhood says every trade through its ChatGPT connection currently needs a person’s approval, while its guide for external agents describes setups that can trade without asking each time. The public record does not show how often either path is used, how well the controls work, or what agent trading earns.</p>
+
+<h2>Approval is a property of the connection, not of the agent</h2>
+<p>Whether an AI agent can trade without asking first depends on the specific connection, not on the broker alone. Robinhood announced connectors for ChatGPT, Muse and Grok Bot on December 17, 2026. In its <a href="https://robinhood.com/newsroom/robinhood-muse-chatgpt-grokbot/">announcement</a>, the company says ChatGPT and Muse trades currently require human approval, while Grok Bot lets the user switch approvals on or off. Its <a href="https://robinhood.com/us/en/support/articles/agentic-trading-overview/">guide to onboarding an external agent</a> goes further: an agent configured without approval may place trades without confirmation.</p>
+<p>Robinhood’s ChatGPT connection requires a human to approve every trade, while its own external-agent guide describes setups that can trade without per-order confirmation. That is three approval arrangements documented by one broker (mandatory, optional and configurable off), which means a statement such as “Robinhood requires approval for AI trades” is true of one connection and false of another. The useful unit of analysis is the connection: a particular model interface, a particular permission grant and a particular account, taken together.</p>
+<p>OpenAI draws a second line. Its <a href="https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt">help page on connected apps</a> says each supported financial transaction requires a separate, explicit confirmation and that the financial provider executes it. Approval and execution therefore sit with different parties: the user authorizes a specific action, and the provider carries it out. An approval click is evidence of intent, not evidence that an order filled, at what price, or where.</p>
+<section class="imn-exhibit" id="X1" data-imn-component="evidence-matrix" aria-labelledby="X1-title"><script type="application/json">{"kind":"evidence-matrix","expected_counts":{"all":8,"documented":5,"reported":1,"unresolved":1,"unretained":1}}</script><h3 id="X1-title">One broker, three approval arrangements; Coinbase still unresolved</h3><p class="imn-basis"><strong>Company-reported information.</strong> Each row restates what a company&#x27;s own documentation says. No row was tested with a live account. Sources: S1, S2, S3, S4, S5, S6, S9, observed 2026-12-20.</p><div class="imn-filter" role="group" aria-label="Filter rows by evidence status" data-imn-controls hidden><button type="button" data-imn-filter="all" aria-pressed="true">All (8)</button><button type="button" data-imn-filter="documented" aria-pressed="false">Documented rule (5)</button><button type="button" data-imn-filter="reported" aria-pressed="false">Company-reported figure (1)</button><button type="button" data-imn-filter="unresolved" aria-pressed="false">Unresolved (1)</button><button type="button" data-imn-filter="unretained" aria-pressed="false">Not retained (1)</button></div><output data-imn-output="count" aria-live="polite">Showing 8 of 8 rows</output><div data-imn-fallback><div class="imn-table-scroll" tabindex="0" role="region" aria-label="One broker, three approval arrangements; Coinbase still unresolved"><table><caption>Documented order authority by connection, as retained on December 20, 2026 (UTC)</caption><thead><tr><th scope="col">Connection</th><th scope="col">What the documentation says</th><th scope="col">Evidence status</th><th scope="col">Source</th></tr></thead><tbody><tr data-imn-status="documented"><th scope="row">Robinhood · ChatGPT</th><td>A human must currently approve each trade</td><td><span class="imn-status-tag">Documented rule</span></td><td><a href="https://robinhood.com/newsroom/robinhood-muse-chatgpt-grokbot/">S1</a>, observed 2026-12-20</td></tr><tr data-imn-status="documented"><th scope="row">Robinhood · Muse</th><td>A human must currently approve each trade</td><td><span class="imn-status-tag">Documented rule</span></td><td><a href="https://robinhood.com/newsroom/robinhood-muse-chatgpt-grokbot/">S1</a>, observed 2026-12-20</td></tr><tr data-imn-status="documented"><th scope="row">Robinhood · Grok Bot</th><td>The user can switch approvals on or off</td><td><span class="imn-status-tag">Documented rule</span></td><td><a href="https://robinhood.com/newsroom/robinhood-muse-chatgpt-grokbot/">S1</a>, observed 2026-12-20</td></tr><tr data-imn-status="documented"><th scope="row">Robinhood · external agent</th><td>An agent configured without approval may place trades without confirmation</td><td><span class="imn-status-tag">Documented rule</span></td><td><a href="https://robinhood.com/us/en/support/articles/agentic-trading-overview/">S5</a>, observed 2026-12-20</td></tr><tr data-imn-status="documented"><th scope="row">OpenAI · financial transactions in ChatGPT</th><td>Each supported transaction needs a separate, explicit confirmation; the provider executes it</td><td><span class="imn-status-tag">Documented rule</span></td><td><a href="https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt">S4</a>, observed 2026-12-20</td></tr><tr data-imn-status="unresolved"><th scope="row">Coinbase · ChatGPT endpoint (repository README)</th><td>A confirmation card for each order; the directory submission is not a published or approved listing; separately, users can set per-trade and 24-hour limits for agents</td><td><span class="imn-status-tag">Unresolved</span></td><td><a href="https://raw.githubusercontent.com/coinbase/agents/main/README.md">S9</a>, observed 2026-12-20</td></tr><tr data-imn-status="unretained"><th scope="row">Coinbase · help-center pages on AI connections</th><td>Approval rules could not be read from an archived copy</td><td><span class="imn-status-tag">Not retained</span></td><td><a href="https://help.coinbase.com/en/coinbase/trading-and-funding/connect-ai-agent">S2, S3, S6</a>, observed 2026-12-20 (HTTP 403)</td></tr><tr data-imn-status="reported"><th scope="row">Robinhood · agentic platform overall</th><td>More than 250,000 agentic accounts opened since May; more than 100 million tool calls a day</td><td><span class="imn-status-tag">Company-reported figure</span></td><td><a href="https://robinhood.com/newsroom/robinhood-muse-chatgpt-grokbot/">S1</a>, observed 2026-12-20</td></tr></tbody></table></div></div><ul class="imn-formula"><li><strong>Documented rule:</strong> the provider&#x27;s own page states the rule; behaviour was not tested</li><li><strong>Company-reported figure:</strong> a self-reported number that was not independently reconciled</li><li><strong>Unresolved:</strong> retained, but provenance is unverified or it may conflict with other documentation</li><li><strong>Not retained:</strong> retrieval was refused (HTTP 403), so the page could not be archived or relied on</li></ul></section>
+
+<h2>Consent controls and limit controls do different jobs</h2>
+<p>The documents describe two kinds of safeguard that are easy to run together. A consent control asks a person to authorize each order. Robinhood’s description of its ChatGPT connection, OpenAI’s confirmation requirement and the confirmation card in a Coinbase repository README are all consent controls. A limit control instead caps what standing authority can do without asking; the same README describes per-trade and 24-hour limits that users can set for their agents.</p>
+<p>The distinction matters most when consent is switched off. Robinhood says approvals can be disabled for Grok Bot, and its external-agent guide describes trading without confirmation. In those configurations, whatever protection exists has to come from limits, account scope and monitoring rather than from a person reading each order before it goes. The retained documents do not describe Robinhood’s limits for those paths in enough detail to evaluate them, so the question a cautious user should ask is not whether approval exists in general, but which control applies to the connection in front of them.</p>
+<figure id="X3"><figcaption>Where an order can stop: four stages that the retained documents distinguish. Stages are conceptual; actual sequencing varies by product.</figcaption><div class="stage-table" tabindex="0" role="region" aria-label="Order stages and who acts"><table><thead><tr><th scope="col">Stage</th><th scope="col">Who acts</th><th scope="col">What the documents establish</th></tr></thead><tbody><tr><th scope="row">Proposal</th><td>The agent drafts the order</td><td>Not addressed as a separate authority; no retained document shows a proposal alone sending an order</td></tr><tr><th scope="row">Consent</th><td>The user approves a specific order</td><td>Required for Robinhood’s ChatGPT and Muse connectors and for OpenAI-supported transactions</td></tr><tr><th scope="row">Standing authority</th><td>The agent acts within an earlier grant</td><td>Described for Grok Bot with approvals off and for configured external agents</td></tr><tr><th scope="row">Execution and settlement</th><td>The financial provider</td><td>OpenAI assigns execution to the provider; settlement and custody mechanics were not examined</td></tr></tbody></table></div></figure>
+
+<h2>Coinbase’s documents point in different directions</h2>
+<p>For Coinbase, the retained evidence is thinner and harder to read. A <a href="https://raw.githubusercontent.com/coinbase/agents/main/README.md">README in a GitHub repository under the coinbase organization</a> describes a ChatGPT endpoint that requires a Coinbase confirmation card for each order and says its ChatGPT directory submission is not a published or approved listing. Separately, it says users can set per-trade and 24-hour limits for their agents. It also asserts policy restrictions on that listing that sit uneasily with OpenAI’s description of supported financial transactions. The repository’s maintainership and revision history were not independently established, and the file can change without notice. Coinbase’s help-center pages on AI connections returned HTTP 403 when retrieval was attempted, so their rules could not be archived and are not relied on here.</p>
+<p>Two readings fit the record. The README and OpenAI’s documentation may describe different products or release stages, or the README may reflect an older or narrower state than other documentation. The evidence does not decide between them, so this article treats Coinbase’s live permissions as unknown rather than choosing the more convenient story.</p>
+
+<h2>Accounts and tool calls are not orders</h2>
+<p>Robinhood reports that more than 250,000 customers have opened agentic accounts since its May launch and that agents make more than 100 million tool calls a day across its agentic platform. Robinhood’s adoption figures count accounts and tool calls, not orders, volume or revenue. They cover the whole agentic platform rather than the connectors announced on December 17, and they are company-reported rather than independently reconciled.</p>
+<p>The gap is not pedantic. A tool call can be a quote lookup, a portfolio read or a failed request, and an account opening says nothing about whether the account ever traded. A large count of calls is compatible with heavy research use and very little trading, so the figures cannot by themselves support a claim that agents are changing order flow. It is the same mistake as treating headline <a href="../crypto-liquidity-basics-liquidity-versus-daily-volume/">daily volume as usable liquidity</a>: activity is measured, economic substance is assumed. A growth statement attributed to Armstrong of Coinbase could not be retrieved from its original transcript and is not used.</p>
+
+<h2>Why no revenue estimate is defensible yet</h2>
+<p>The quantity an investor would want is incremental revenue: the fees a provider earns on orders that happened because an agent was available, net of the orders those customers would have placed anyway. Estimating it needs four things the public record does not contain: agent-attributed order volume, the effective take rate after rebates, transaction-specific costs, and a credible counterfactual for what the same customers would otherwise have traded.</p>
+<p>The calculator below makes the dependence visible. It uses invented inputs and is not an estimate for any company.</p>
+<section class="imn-exhibit" id="X2" data-imn-component="sensitivity-calculator" aria-labelledby="X2-title"><script type="application/json">{"kind":"sensitivity-calculator","inputs":[{"name":"volume","label":"Agent-attributable volume","min":1000000,"max":1000000000,"format":{"style":"currency","decimals":0}},{"name":"take","label":"Gross take rate","min":0,"max":1,"format":{"style":"percent","decimals":2}},{"name":"cost","label":"Transaction-specific cost rate","min":0,"max":1,"format":{"style":"percent","decimals":3}}],"outputs":[{"name":"gross","label":"Gross revenue","expr":"volume * take / 100","format":{"style":"currency","decimals":0}},{"name":"costs","label":"Variable costs","expr":"volume * cost / 100","format":{"style":"currency","decimals":0}},{"name":"contribution","label":"Contribution before fixed costs","expr":"volume * (take - cost) / 100","format":{"style":"currency","decimals":0}}],"reference_cases":[{"name":"Memo case A: $10M at a 0.10% net rate","inputs":{"volume":10000000,"take":0.1,"cost":0},"expected_text":{"gross":"$10,000","costs":"$0","contribution":"$10,000"}},{"name":"Memo case B: $100M at a 0.05% net rate","inputs":{"volume":100000000,"take":0.05,"cost":0},"expected_text":{"gross":"$50,000","costs":"$0","contribution":"$50,000"}},{"name":"Default: $10M, 0.10% gross, 0.025% cost","inputs":{"volume":10000000,"take":0.1,"cost":0.025},"expected_text":{"gross":"$10,000","costs":"$2,500","contribution":"$7,500"}},{"name":"Costs exceed take: $50M, 0.02% gross, 0.03% cost","inputs":{"volume":50000000,"take":0.02,"cost":0.03},"expected_text":{"gross":"$10,000","costs":"$15,000","contribution":"−$5,000"}}]}</script><h3 id="X2-title">Any revenue estimate moves one-for-one with the attribution nobody discloses</h3><p class="imn-basis"><strong>Hypothetical model.</strong> Invented inputs; not an estimate for Robinhood, Coinbase or any other company. The investigation found no agent-attributed volume or rates.</p><div class="imn-calc-grid"><div><label for="X2-volume">Agent-attributable volume</label><input id="X2-volume" type="number" inputmode="decimal" data-imn-input="volume" min="1000000" max="1000000000" step="1000000" value="10000000" aria-describedby="X2-volume-unit"><span class="imn-unit" id="X2-volume-unit">US dollars traded; $1,000,000 to $1,000,000,000</span></div><div><label for="X2-take">Gross take rate</label><input id="X2-take" type="number" inputmode="decimal" data-imn-input="take" min="0" max="1" step="0.01" value="0.1" aria-describedby="X2-take-unit"><span class="imn-unit" id="X2-take-unit">percent of volume; 0.00% to 1.00%</span></div><div><label for="X2-cost">Transaction-specific cost rate</label><input id="X2-cost" type="number" inputmode="decimal" data-imn-input="cost" min="0" max="1" step="0.005" value="0.025" aria-describedby="X2-cost-unit"><span class="imn-unit" id="X2-cost-unit">percent of volume; 0.000% to 1.000%</span></div></div><p data-imn-status role="status"></p><ul class="imn-results"><li><span class="imn-label" id="X2-gross-l">Gross revenue</span><output data-imn-output="gross" aria-live="polite" aria-labelledby="X2-gross-l">$10,000</output></li><li><span class="imn-label" id="X2-costs-l">Variable costs</span><output data-imn-output="costs" aria-live="polite" aria-labelledby="X2-costs-l">$2,500</output></li><li><span class="imn-label" id="X2-contribution-l">Contribution before fixed costs</span><output data-imn-output="contribution" aria-live="polite" aria-labelledby="X2-contribution-l">$7,500</output></li></ul><p class="imn-formula">Gross revenue = volume × gross take rate. Variable costs = volume × cost rate. Contribution = volume × (gross take rate − cost rate). Rates are entered in percent, so each is divided by 100.</p><div data-imn-fallback><div class="imn-table-scroll" tabindex="0" role="region" aria-label="Any revenue estimate moves one-for-one with the attribution nobody discloses scenarios"><table><caption>Precomputed hypothetical scenarios (same formula; readable without JavaScript)</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Agent-attributable volume</th><th scope="col">Gross take rate</th><th scope="col">Transaction-specific cost rate</th><th scope="col">Gross revenue</th><th scope="col">Variable costs</th><th scope="col">Contribution before fixed costs</th></tr></thead><tbody><tr><th scope="row">Memo case A: $10M at a 0.10% net rate</th><td>$10,000,000</td><td>0.10%</td><td>0.000%</td><td>$10,000</td><td>$0</td><td>$10,000</td></tr><tr><th scope="row">Memo case B: $100M at a 0.05% net rate</th><td>$100,000,000</td><td>0.05%</td><td>0.000%</td><td>$50,000</td><td>$0</td><td>$50,000</td></tr><tr><th scope="row">Default: $10M, 0.10% gross, 0.025% cost</th><td>$10,000,000</td><td>0.10%</td><td>0.025%</td><td>$10,000</td><td>$2,500</td><td>$7,500</td></tr><tr><th scope="row">Costs exceed take: $50M, 0.02% gross, 0.03% cost</th><td>$50,000,000</td><td>0.02%</td><td>0.030%</td><td>$10,000</td><td>$15,000</td><td>−$5,000</td></tr></tbody></table></div></div><details><summary>Assumptions and limits</summary><ul><li>All volume entered is assumed to exist only because an agent interface was available; that causal attribution is not established by any retained source.</li><li>The gross take rate is revenue per dollar traded after rebates; the cost rate covers transaction-specific costs such as execution and payment processing.</li><li>Fixed infrastructure, overhead and taxes are excluded, so contribution is not profit.</li><li>With the cost rate set to zero, the take rate behaves as a net rate, which reproduces the two illustrative cases in the research record.</li></ul></details></section>
+<p>Every output scales in direct proportion to attributable volume, the one input no disclosure provides, so an estimate can be no more precise than the attribution behind it. Changing the rates moves the result too, but a reader who doubles the assumed attribution doubles the answer, whatever rates are chosen.</p>
+<p data-imn-hypothetical>In the two illustrative cases from the research record, cutting the net rate in half while multiplying volume by ten raises contribution fivefold, from $10,000 to $50,000. Neither case describes any company.</p>
+
+<h2>What would settle it</h2>
+<p>Three kinds of evidence would change this assessment. Account-level observation by eligible users could record which permissions each connection actually grants, how revocation works and whether outstanding orders survive a disconnected agent. Order-level data that separates agent-originated orders from conventional ones, with fills, costs and failures, would allow execution quality and economics to be compared like for like. Archived, versioned Coinbase documentation would show whether the README’s limits and confirmation card describe the live product.</p>
+<p>No transactions, simulations or account connections were performed for this investigation, and vendor descriptions are not operational tests; the same caution applied in our review of <a href="../venice-ai-privacy/">Venice AI’s privacy claims</a> applies here. Until better evidence exists, the defensible finding is narrow: documented authority differs by connection, while enforcement, performance and incremental economics remain unmeasured. The <a href="../methodology/">methodology page</a> explains how dated evidence and limitations are handled.</p>
+</article></main><script>/* IMN exhibit runtime v1 (control-plane component library).
+ * Vanilla JS, no dependencies, no network. Enhances server-rendered exhibits:
+ *   [data-imn-component="sensitivity-calculator"]  live recalculation
+ *   [data-imn-component="evidence-matrix"]         status filtering
+ * The static HTML already contains default outputs and a visible fallback
+ * table, so nothing is lost when JavaScript is unavailable.
+ * The expression grammar and number formatting mirror tools/imn_exhibits.py
+ * exactly; parity is enforced by tests/test_imn_v20_phase3.py.
+ */
+(function () {
+  'use strict';
+
+  function tokenize(src) {
+    var out = [], i = 0, m, re = /\s*(?:(\d+(?:\.\d+)?)|([A-Za-z_][A-Za-z0-9_]*)|(.))/y;
+    while (i < src.length) {
+      re.lastIndex = i; m = re.exec(src);
+      if (!m) break;
+      i = re.lastIndex;
+      if (m[1] !== undefined) out.push({t: 'num', v: parseFloat(m[1])});
+      else if (m[2] !== undefined) out.push({t: 'id', v: m[2]});
+      else if (m[3] !== undefined && m[3].trim()) {
+        if ('+-*/(),'.indexOf(m[3]) < 0) throw new Error('bad character ' + m[3]);
+        out.push({t: 'op', v: m[3]});
+      }
+    }
+    return out;
+  }
+
+  function evaluate(expr, vars) {
+    var toks = tokenize(expr), p = 0;
+    function peek() { return toks[p]; }
+    function take(v) { var t = toks[p]; if (!t || (v && t.v !== v)) throw new Error('expected ' + v); p++; return t; }
+    function primary() {
+      var t = peek();
+      if (!t) throw new Error('unexpected end');
+      if (t.t === 'num') { p++; return t.v; }
+      if (t.t === 'op' && t.v === '(') { p++; var v = sum(); take(')'); return v; }
+      if (t.t === 'op' && t.v === '-') { p++; return -primary(); }
+      if (t.t === 'id') {
+        p++;
+        if (t.v === 'min' || t.v === 'max') {
+          take('('); var a = sum(); take(','); var b = sum(); take(')');
+          return t.v === 'min' ? Math.min(a, b) : Math.max(a, b);
+        }
+        if (!Object.prototype.hasOwnProperty.call(vars, t.v)) throw new Error('unknown variable ' + t.v);
+        return vars[t.v];
+      }
+      throw new Error('unexpected ' + t.v);
+    }
+    function product() {
+      var v = primary();
+      while (peek() && (peek().v === '*' || peek().v === '/')) {
+        var op = take().v, r = primary();
+        v = op === '*' ? v * r : v / r;
+      }
+      return v;
+    }
+    function sum() {
+      var v = product();
+      while (peek() && (peek().v === '+' || peek().v === '-')) {
+        var op = take().v, r = product();
+        v = op === '+' ? v + r : v - r;
+      }
+      return v;
+    }
+    var result = sum();
+    if (p !== toks.length) throw new Error('trailing tokens');
+    return result;
+  }
+
+  function group(intStr) {
+    var out = '';
+    while (intStr.length > 3) { out = ',' + intStr.slice(-3) + out; intStr = intStr.slice(0, -3); }
+    return intStr + out;
+  }
+
+  function fmt(value, f) {
+    if (!isFinite(value)) return '\u2014';
+    var d = f.decimals || 0, scale = Math.pow(10, d);
+    if (Math.abs(value) * scale >= 9007199254740992) return '\u2014';
+    var n = Math.floor(Math.abs(value) * scale + 0.5);
+    var ip = Math.floor(n / scale), fp = n - ip * scale;
+    var s = group(String(ip));
+    if (d > 0) { var fs = String(fp); while (fs.length < d) fs = '0' + fs; s += '.' + fs; }
+    var neg = value < 0 && n !== 0 ? '\u2212' : '';
+    if (f.style === 'currency') return neg + '$' + s;
+    if (f.style === 'percent') return neg + s + '%';
+    return neg + s;
+  }
+
+  function calculator(root, spec) {
+    var inputs = {}, outputs = {};
+    spec.inputs.forEach(function (i) { inputs[i.name] = root.querySelector('[data-imn-input="' + i.name + '"]'); });
+    spec.outputs.forEach(function (o) { outputs[o.name] = root.querySelector('[data-imn-output="' + o.name + '"]'); });
+    var status = root.querySelector('[data-imn-status]');
+    function update() {
+      var vars = {}, bad = [];
+      spec.inputs.forEach(function (i) {
+        var el = inputs[i.name], v = el.valueAsNumber;
+        if (!isFinite(v) || v < i.min || v > i.max) { bad.push(i); el.setAttribute('aria-invalid', 'true'); }
+        else { el.removeAttribute('aria-invalid'); vars[i.name] = v; }
+      });
+      if (bad.length) {
+        status.textContent = 'Enter ' + bad.map(function (i) { return i.label.toLowerCase() + ' between ' + fmt(i.min, i.format) + ' and ' + fmt(i.max, i.format); }).join('; ') + '.';
+        spec.outputs.forEach(function (o) { outputs[o.name].textContent = '\u2014'; });
+        return;
+      }
+      status.textContent = '';
+      spec.outputs.forEach(function (o) { outputs[o.name].textContent = fmt(evaluate(o.expr, vars), o.format); });
+    }
+    Object.keys(inputs).forEach(function (k) { inputs[k].addEventListener('input', update); });
+    update();
+  }
+
+  function matrix(root, spec) {
+    var controls = root.querySelector('[data-imn-controls]');
+    var rows = Array.prototype.slice.call(root.querySelectorAll('tbody tr'));
+    var count = root.querySelector('[data-imn-output="count"]');
+    var buttons = Array.prototype.slice.call(root.querySelectorAll('button[data-imn-filter]'));
+    function apply(key) {
+      var shown = 0;
+      rows.forEach(function (r) {
+        var on = key === 'all' || r.getAttribute('data-imn-status') === key;
+        r.hidden = !on; if (on) shown++;
+      });
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-imn-filter') === key)); });
+      count.textContent = 'Showing ' + shown + ' of ' + rows.length + ' rows';
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-imn-filter')); }); });
+    controls.hidden = false;
+    apply('all');
+  }
+
+  function init() {
+    var nodes = document.querySelectorAll('[data-imn-component]');
+    Array.prototype.forEach.call(nodes, function (root) {
+      try {
+        var spec = JSON.parse(root.querySelector('script[type="application/json"]').textContent);
+        if (spec.kind === 'sensitivity-calculator') calculator(root, spec);
+        else if (spec.kind === 'evidence-matrix') matrix(root, spec);
+        else return;
+        root.setAttribute('data-imn-ready', 'true');
+      } catch (e) {
+        root.setAttribute('data-imn-ready', 'error');
+        if (window.console) console.error('IMN exhibit ' + root.id + ': ' + e.message);
+      }
+    });
+  }
+
+  window.IMNExhibits = {evaluate: evaluate, fmt: fmt};
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+}());</script></body></html>
