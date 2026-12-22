@@ -1,4 +1,656 @@
 {
+  "bitcoin-oil-shock-spot-demand": {
+    "text": "Market structure · Investigative analysis · BTCBitcoin Rose Through Net Spot Selling as Oil JumpedBitcoin gained modestly amid net aggressive spot selling on December 22. Near-balanced OKX perpetual flow and conflicting aggregate futures evidence leave the source of that resilience unresolved.By Bret Tousignant, Lead Quant ResearcherData as of December 22, 2026, 17:00 UTC.Key takeawaysA rising price is not proof that aggressive spot buyers are in control.The broader futures series and the native OKX perpetual series tell materially different stories.Negative aggressive spot flow leaves open the possibility of passive accumulation, but does not prove it. Bitcoin’s relative resilience on December 22 invites an appealing interpretation: investors may be treating it as a store of value while energy markets contend with another supply shock. I think the evidence points to a more interesting question. How did Bitcoin finish higher while aggressive spot sellers outnumbered aggressive buyers in notional terms? A rising price is not proof that aggressive spot buyers are in control. The distinction matters particularly when oil prices are rising and higher inflation could limit the room for easier monetary policy. Two shocks, not one clean experiment Reports of maritime disruption and regional escalation arrived alongside concerns over chip-export restrictions. CoinDesk’s report at 05:21 UTC described a 3% fall in a benchmark of Asian semiconductor shares after tougher restrictions passed. That is the report time, not the time of passage. Brent was already elevated: a secondary report put the preceding February-contract close at $90.61 per barrel; Engine quoted front-month Brent at $91.31 at 09:00 UTC. A later report put February Brent near $92.20 at approximately 12:40 UTC; Reuters quoted $93.22 at 14:29 UTC. These are separate reported quotes, not a harmonized series. A Reuters premarket report also identified semiconductor restrictions as a source of equity weakness. Bitcoin’s morning recovery preceded much of the reported oil move, so the evidence cannot isolate either shock as its cause. Hormuz oil flows recovered only partially in the third quarter.Quarterly average million barrels per day; crude, condensate and petroleum products.Hormuz oil flows recovered only partially in the third quarter.Flows fell from 21.6 million barrels per day in Q4 2025 to 5.1 in Q2 2026, then rose to 9.1 in Q3. Not December shipments.Q2 202521.1Q3 202521.4Q4 202521.6Q1 202615.0Q2 20265.1Q3 20269.1View underlying dataQuarterly average million barrels per day; crude, condensate and petroleum products.QuarterMillion bbl/dayQ2 202521.1Q3 202521.4Q4 202521.6Q1 202615Q2 20265.1Q3 20269.1Source: EIA, November 2026 energy security analysis (Vortexa tanker tracking). The physical energy channel is real, but its transmission is conditional. A sustained supply shock could increase inflation while slowing growth, making policy easing harder. The IMF’s research on the crypto cycle and monetary policy provides a useful framework—not a forecast of this episode. A persistent energy shock could pressure crypto through financial conditions.Conceptual sequence; conditional mechanism, not a measured forecast.A persistent energy shock could pressure crypto through financial conditions.Adverse supply shifts can raise inflation while slowing output; a restrictive response may reduce risk-taking.Energy supply disruptionInflation pressure / weaker growthPotentially restrictive monetary policyReduced risk appetiteCrypto deleveraging riskView underlying dataConceptual sequence; conditional mechanism, not a measured forecast.StageMechanism1Energy supply disruption2Inflation pressure / weaker growth3Potentially restrictive monetary policy4Reduced risk appetite5Crypto deleveraging riskSources: Federal Reserve, Governor Kugler (2024); IMF working paper (2023). Follow the flow, not just the price Between 00:00 and 17:00 UTC, Binance BTC/USDT spot rose +0.72%. Its signed aggressive spot notional was -60.98 million USDT, or -8.06% of traded quote turnover. These measures describe executed trades in the same completed hourly window. Bitcoin ended above its opening boundary despite an intraday setback.Binance BTC/USDT spot closes; December 22, UTC; quote unit USDT.Bitcoin ended above its opening boundary despite an intraday setback.Hourly boundary closes, with the lowest point during the morning and a modestly higher final close.44.5k45k45.5k46k00:0004:0008:0012:0017:00View underlying dataNative Binance spot boundary closesUTC boundaryUSDT per BTC00:0045,047.5201:0045,025.5202:0045,085.8803:0045,475.1204:0045,854.7705:0045,623.1606:0044,809.4307:0044,858.6608:0044,956.4309:0045,533.8910:0045,377.2211:0045,612.0112:0045,277.5313:0045,224.9814:0045,156.0015:0045,486.1916:0045,562.2217:0045,370.63Source: Binance BTC/USDT spot klines; completed hourly bars and preceding close. In the Airrates reported aggregate, spot net flow was approximately -119.9 million USD and futures -148.4 million USD. But this provider’s underlying venue coverage and price market type remain unverified. Its early 00–05 UTC bars survive only as rounded extracts: their closure is inferred from subsequent bars, rather than independently timestamped. The later hours use provider JSON. A discrepant earlier 09:00 UTC observation is excluded in favor of the later stable value; the 17:00–18:00 open bar is excluded entirely. The revised totals therefore combine rounded early observations and later closed bars; I would not treat their decimal places as measurement precision. The early futures buying burst did not persist across the full window.Airrates reported hourly taker buy minus sell notional, USD millions; hours 00–05 rounded.The early futures buying burst did not persist across the full window.Positive and negative hourly futures and spot signed flows share a linear scale. The early positive futures burst reverses during later morning trading.FuturesSpot+500+0-50000:0004:0008:0012:0016:00Bar start UTC · signed USD millionsView underlying dataReported hourly net flowUTC startFutures $mSpot $mPrecision00:00-25.50-18.10rounded01:00+71.60+5.40rounded02:00+311.00+14.10rounded03:00+159.00-7.90rounded04:00-181.00-6.60rounded05:00-508.00-46.80rounded06:00+6.48-0.66provider_json07:00-23.10-1.03provider_json08:00+248.31+10.07provider_json09:00-229.57-20.70provider_json10:00+180.73+5.30provider_json11:00-193.19-13.63provider_json12:00-31.11-9.05provider_json13:00-141.39-17.71provider_json14:00+209.69+0.22provider_json15:00+73.78-4.70provider_json16:00-76.15-8.16provider_jsonSource: Airrates BTC hourly data; early rounded extracts and later provider JSON; coverage not independently reconstructed. The unfinished 17:00 bar is excluded. The useful counterexample is the 01:00–04:00 leg: reported aggregate futures net buying reached +541.6 million USD, before a -689 million USD reversal over the next two hours. That earlier leg is consistent with derivatives-side buying participation, not proof that futures caused the rise. The apparent afternoon futures bid also depends on the endpoint. Extending 10:00–16:00 to 17:00 reduces reported net futures buying and erases the corresponding modest Binance price gain. Matched December 22 windows; Airrates early inputs rounded; native Binance and OKX completed barsWindow UTCBinance spot return %Airrates spot $mAirrates futures $mOKX perp net % turnover00–10+0.73-72.2-170.8-0.4501–04+1.84+11.6+541.6+6.5404–06-2.28-53.4-689.0-8.9907–10+1.16-11.7-4.4-0.5810–16+0.41-39.6+98.5+1.2410–17-0.01-47.7+22.4+0.8600–17+0.72-119.9-148.4+0.01 Native venue checks narrow the argument The broader futures series and the native OKX perpetual series tell materially different stories. Across the full window, native OKX BTC perpetual taker flow was +0.01% of its reported turnover, effectively balanced. On OKX spot the corresponding signed share was -2.28% in reported volume units. Those spot units and hourly timestamp conventions are not sufficiently documented to combine with Binance; shifting OKX spot labels by one hour still leaves the full-window sign negative. Binance spot and Coinbase BTC/USD spot price returns were +0.72% and +0.73%, respectively; OKX BTC/USDT spot returned +0.73%. That is cross-venue price corroboration, not cross-venue proof of who accumulated. OKX BTC perpetual open interest, converted from contracts to base BTC, increased by approximately +377 BTC through 10:00 and +296 BTC through 17:00. This indicates an increase in outstanding exposure on that instrument, not whether net new longs drove the price, nor aggregate market positioning. For each native flow share, signed taker buy minus sell volume is divided by gross taker turnover; Binance uses quote notional and OKX uses the relevant reported units. Returns use boundary close divided by preceding opening-boundary close minus one. No venue totals are pooled across incompatible units. Who stood on the other side? Negative aggressive spot flow leaves open the possibility of passive accumulation, but does not prove it. Cumulative volume delta (CVD) distinguishes which side initiated trades; every execution still has a buyer and a seller. A market sell can execute against a patient bid. Prices can rise on negative delta when marginal liquidity and the location of executions change, even if sellers initiate more notional. There are several rival explanations: resting bid replenishment, thin offers, short covering, cross-venue arbitrage or changes in traded liquidity. None is established by an hourly flow total. The historical bid queue and executed replenishment evidence needed to distinguish these mechanisms are not available for the matched window. ETF withdrawals weaken one simple story Farside Investors reports $216.6 million in net US spot Bitcoin ETF withdrawals on December 21, and $825.8 million across the five completed sessions through that date. The data precede the December 22 intraday flow window; they are not a synchronized measure of today's orders. Four of the five latest reported ETF sessions were net withdrawals.US spot Bitcoin ETF net flows, USD millions.Four of the five latest reported ETF sessions were net withdrawals.Five sessions sum to negative 825.8 million dollars; only December 18 was positive.Dec 15-250.8Dec 16-281.6Dec 17-89.4Dec 18+12.6Dec 21-216.6View underlying dataUS spot Bitcoin ETF net flows, USD millions.SessionNet flow ($m)Dec 15-250.8Dec 16-281.6Dec 17-89.4Dec 1812.6Dec 21-216.6Source: Farside Investors, December 21 completed session. December 22 not reported in the retrieved table; Faro reports a conflicting December 18 value. Faro reports a different December 18 figure, −$64.4 million versus Farside’s +$12.6 million. I retain Farside’s series intact rather than blending incompatible values. The discrepancy remains unexplained. The 21Shares Bitcoin ETF (TBIT), formerly ARKB, was renamed according to its December 14 SEC filing. Fund flows do not establish the timing of the corresponding spot executions or the identity of marginal buyers. What would settle it? To distinguish genuine spot accumulation from positioning-driven resilience, I would require synchronized native trades, sequenced order-book updates and evidence of repeated executions against replenishing bids across several venues. Contract-based open interest, funding and actual liquidations would help test the short-covering explanation. ETF creations and redemptions should be aligned by their actual reporting and execution windows. I would also test all rolling windows rather than elevate a retrospectively selected recovery leg. A repeated positive price response to sell aggression, with demonstrably replenished executed bids, would strengthen an absorption hypothesis. Persistent positive futures flow accompanied by declining contract exposure would instead strengthen a short-covering hypothesis, subject to other evidence. My conclusion is narrower than the price action might suggest: Bitcoin rose modestly through net aggressive spot selling in the covered interval. Its resilience is observable; the mechanism is not. Until the executed liquidity and positioning evidence can distinguish those competing explanations, I would not mistake a higher price for proof of durable accumulation. Sources and scope Airrates hourly BTC data · Binance spot klines · OKX instrument and market data · Coinbase Exchange candles · EIA energy security · SEC EDGAR. Historical observations, not live prices. This is an evidence-bounded market-structure investigation, not investment advice.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Bitcoin Rose Through Net Spot Selling as Oil Jumped"
+      },
+      {
+        "tag": "h2",
+        "text": "Key takeaways"
+      },
+      {
+        "tag": "h2",
+        "text": "Two shocks, not one clean experiment"
+      },
+      {
+        "tag": "h2",
+        "text": "Follow the flow, not just the price"
+      },
+      {
+        "tag": "h2",
+        "text": "Native venue checks narrow the argument"
+      },
+      {
+        "tag": "h2",
+        "text": "Who stood on the other side?"
+      },
+      {
+        "tag": "h2",
+        "text": "ETF withdrawals weaken one simple story"
+      },
+      {
+        "tag": "h2",
+        "text": "What would settle it?"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources and scope"
+      }
+    ],
+    "links": [
+      {
+        "href": "https://www.coindesk.com/markets/2026/12/22/bitcoin-stalls-near-usd45-500-as-asian-chip-stocks-slide-on-new-china-curbs",
+        "text": "CoinDesk’s report at 05:21 UTC"
+      },
+      {
+        "href": "https://www.engine.online/news/brent-gains-as-attacks-on-tankers-and-saudi-ports-persist-85e5",
+        "text": "Engine"
+      },
+      {
+        "href": "https://thecompanychronicle.com/story/oil-prices-rise-hormuz-tanker-risk-diesel-december-22-2026",
+        "text": "later report"
+      },
+      {
+        "href": "https://www.koreatimes.co.kr/amp/world/20261223/oil-prices-jump-3-on-escalating-middle-east-attacks",
+        "text": "Reuters"
+      },
+      {
+        "href": "https://www.investing.com/news/stock-market-news/sp-500-nasdaq-futures-slip-chip-exportcontrol-bill-rekindles-ai-jitters-5099842",
+        "text": "Reuters premarket report"
+      },
+      {
+        "href": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
+        "text": "EIA, November 2026 energy security analysis"
+      },
+      {
+        "href": "https://www.imf.org/en/Publications/WP/Issues/2023/08/04/The-Crypto-Cycle-and-US-Monetary-Policy-534834",
+        "text": "IMF’s research on the crypto cycle and monetary policy"
+      },
+      {
+        "href": "https://www.federalreserve.gov/newsevents/speech/kugler20240301a.htm",
+        "text": "Federal Reserve, Governor Kugler (2024)"
+      },
+      {
+        "href": "https://www.imf.org/en/Publications/WP/Issues/2023/08/04/The-Crypto-Cycle-and-US-Monetary-Policy-534834",
+        "text": "IMF working paper (2023)"
+      },
+      {
+        "href": "../glossary/#open-interest",
+        "text": "open interest"
+      },
+      {
+        "href": "../glossary/#cvd",
+        "text": "Cumulative volume delta (CVD)"
+      },
+      {
+        "href": "https://farside.co.uk/btc/",
+        "text": "Farside Investors"
+      },
+      {
+        "href": "https://farside.co.uk/btc/",
+        "text": "Farside Investors"
+      },
+      {
+        "href": "https://faro.io/data/btc",
+        "text": "Faro"
+      },
+      {
+        "href": "https://airrates.net/v1/cvd?asset=BTC&interval=1h",
+        "text": "Airrates hourly BTC data"
+      },
+      {
+        "href": "https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints",
+        "text": "Binance spot klines"
+      },
+      {
+        "href": "https://www.okx.com/docs-v5/en/",
+        "text": "OKX instrument and market data"
+      },
+      {
+        "href": "https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductcandles",
+        "text": "Coinbase Exchange candles"
+      },
+      {
+        "href": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
+        "text": "EIA energy security"
+      },
+      {
+        "href": "https://www.sec.gov/Archives/edgar/data/1869699/000121390026129288/ea0315308-8k_21shares.htm",
+        "text": "SEC EDGAR"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Market structure · Investigative analysis · BTC"
+      },
+      {
+        "tag": "p",
+        "text": "Bitcoin gained modestly amid net aggressive spot selling on December 22. Near-balanced OKX perpetual flow and conflicting aggregate futures evidence leave the source of that resilience unresolved."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher"
+      },
+      {
+        "tag": "p",
+        "text": "Data as of December 22, 2026, 17:00 UTC."
+      },
+      {
+        "tag": "li",
+        "text": "A rising price is not proof that aggressive spot buyers are in control."
+      },
+      {
+        "tag": "li",
+        "text": "The broader futures series and the native OKX perpetual series tell materially different stories."
+      },
+      {
+        "tag": "li",
+        "text": "Negative aggressive spot flow leaves open the possibility of passive accumulation, but does not prove it."
+      },
+      {
+        "tag": "p",
+        "text": "Bitcoin’s relative resilience on December 22 invites an appealing interpretation: investors may be treating it as a store of value while energy markets contend with another supply shock. I think the evidence points to a more interesting question. How did Bitcoin finish higher while aggressive spot sellers outnumbered aggressive buyers in notional terms?"
+      },
+      {
+        "tag": "p",
+        "text": "A rising price is not proof that aggressive spot buyers are in control. The distinction matters particularly when oil prices are rising and higher inflation could limit the room for easier monetary policy."
+      },
+      {
+        "tag": "p",
+        "text": "Reports of maritime disruption and regional escalation arrived alongside concerns over chip-export restrictions. CoinDesk’s report at 05:21 UTC described a 3% fall in a benchmark of Asian semiconductor shares after tougher restrictions passed. That is the report time, not the time of passage."
+      },
+      {
+        "tag": "p",
+        "text": "Brent was already elevated: a secondary report put the preceding February-contract close at $90.61 per barrel; Engine quoted front-month Brent at $91.31 at 09:00 UTC. A later report put February Brent near $92.20 at approximately 12:40 UTC; Reuters quoted $93.22 at 14:29 UTC."
+      },
+      {
+        "tag": "p",
+        "text": "These are separate reported quotes, not a harmonized series. A Reuters premarket report also identified semiconductor restrictions as a source of equity weakness. Bitcoin’s morning recovery preceded much of the reported oil move, so the evidence cannot isolate either shock as its cause."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Hormuz oil flows recovered only partially in the third quarter.Quarterly average million barrels per day; crude, condensate and petroleum products."
+      },
+      {
+        "tag": "caption",
+        "text": "Quarterly average million barrels per day; crude, condensate and petroleum products."
+      },
+      {
+        "tag": "p",
+        "text": "Source: EIA, November 2026 energy security analysis (Vortexa tanker tracking)."
+      },
+      {
+        "tag": "p",
+        "text": "The physical energy channel is real, but its transmission is conditional. A sustained supply shock could increase inflation while slowing growth, making policy easing harder. The IMF’s research on the crypto cycle and monetary policy provides a useful framework—not a forecast of this episode."
+      },
+      {
+        "tag": "figcaption",
+        "text": "A persistent energy shock could pressure crypto through financial conditions.Conceptual sequence; conditional mechanism, not a measured forecast."
+      },
+      {
+        "tag": "caption",
+        "text": "Conceptual sequence; conditional mechanism, not a measured forecast."
+      },
+      {
+        "tag": "p",
+        "text": "Sources: Federal Reserve, Governor Kugler (2024); IMF working paper (2023)."
+      },
+      {
+        "tag": "p",
+        "text": "Between 00:00 and 17:00 UTC, Binance BTC/USDT spot rose +0.72%. Its signed aggressive spot notional was -60.98 million USDT, or -8.06% of traded quote turnover. These measures describe executed trades in the same completed hourly window."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Bitcoin ended above its opening boundary despite an intraday setback.Binance BTC/USDT spot closes; December 22, UTC; quote unit USDT."
+      },
+      {
+        "tag": "caption",
+        "text": "Native Binance spot boundary closes"
+      },
+      {
+        "tag": "p",
+        "text": "Source: Binance BTC/USDT spot klines; completed hourly bars and preceding close."
+      },
+      {
+        "tag": "p",
+        "text": "In the Airrates reported aggregate, spot net flow was approximately -119.9 million USD and futures -148.4 million USD. But this provider’s underlying venue coverage and price market type remain unverified. Its early 00–05 UTC bars survive only as rounded extracts: their closure is inferred from subsequent bars, rather than independently timestamped."
+      },
+      {
+        "tag": "p",
+        "text": "The later hours use provider JSON. A discrepant earlier 09:00 UTC observation is excluded in favor of the later stable value; the 17:00–18:00 open bar is excluded entirely. The revised totals therefore combine rounded early observations and later closed bars; I would not treat their decimal places as measurement precision."
+      },
+      {
+        "tag": "figcaption",
+        "text": "The early futures buying burst did not persist across the full window.Airrates reported hourly taker buy minus sell notional, USD millions; hours 00–05 rounded."
+      },
+      {
+        "tag": "caption",
+        "text": "Reported hourly net flow"
+      },
+      {
+        "tag": "p",
+        "text": "Source: Airrates BTC hourly data; early rounded extracts and later provider JSON; coverage not independently reconstructed. The unfinished 17:00 bar is excluded."
+      },
+      {
+        "tag": "p",
+        "text": "The useful counterexample is the 01:00–04:00 leg: reported aggregate futures net buying reached +541.6 million USD, before a -689 million USD reversal over the next two hours. That earlier leg is consistent with derivatives-side buying participation, not proof that futures caused the rise."
+      },
+      {
+        "tag": "p",
+        "text": "The apparent afternoon futures bid also depends on the endpoint. Extending 10:00–16:00 to 17:00 reduces reported net futures buying and erases the corresponding modest Binance price gain."
+      },
+      {
+        "tag": "caption",
+        "text": "Matched December 22 windows; Airrates early inputs rounded; native Binance and OKX completed bars"
+      },
+      {
+        "tag": "p",
+        "text": "The broader futures series and the native OKX perpetual series tell materially different stories. Across the full window, native OKX BTC perpetual taker flow was +0.01% of its reported turnover, effectively balanced. On OKX spot the corresponding signed share was -2.28% in reported volume units. Those spot units and hourly timestamp conventions are not sufficiently documented to combine with Binance; shifting OKX spot labels by one hour still leaves the full-window sign negative."
+      },
+      {
+        "tag": "p",
+        "text": "Binance spot and Coinbase BTC/USD spot price returns were +0.72% and +0.73%, respectively; OKX BTC/USDT spot returned +0.73%. That is cross-venue price corroboration, not cross-venue proof of who accumulated."
+      },
+      {
+        "tag": "p",
+        "text": "OKX BTC perpetual open interest, converted from contracts to base BTC, increased by approximately +377 BTC through 10:00 and +296 BTC through 17:00. This indicates an increase in outstanding exposure on that instrument, not whether net new longs drove the price, nor aggregate market positioning."
+      },
+      {
+        "tag": "p",
+        "text": "For each native flow share, signed taker buy minus sell volume is divided by gross taker turnover; Binance uses quote notional and OKX uses the relevant reported units. Returns use boundary close divided by preceding opening-boundary close minus one. No venue totals are pooled across incompatible units."
+      },
+      {
+        "tag": "p",
+        "text": "Negative aggressive spot flow leaves open the possibility of passive accumulation, but does not prove it. Cumulative volume delta (CVD) distinguishes which side initiated trades; every execution still has a buyer and a seller. A market sell can execute against a patient bid. Prices can rise on negative delta when marginal liquidity and the location of executions change, even if sellers initiate more notional."
+      },
+      {
+        "tag": "p",
+        "text": "There are several rival explanations: resting bid replenishment, thin offers, short covering, cross-venue arbitrage or changes in traded liquidity. None is established by an hourly flow total. The historical bid queue and executed replenishment evidence needed to distinguish these mechanisms are not available for the matched window."
+      },
+      {
+        "tag": "p",
+        "text": "Farside Investors reports $216.6 million in net US spot Bitcoin ETF withdrawals on December 21, and $825.8 million across the five completed sessions through that date. The data precede the December 22 intraday flow window; they are not a synchronized measure of today's orders."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Four of the five latest reported ETF sessions were net withdrawals.US spot Bitcoin ETF net flows, USD millions."
+      },
+      {
+        "tag": "caption",
+        "text": "US spot Bitcoin ETF net flows, USD millions."
+      },
+      {
+        "tag": "p",
+        "text": "Source: Farside Investors, December 21 completed session. December 22 not reported in the retrieved table; Faro reports a conflicting December 18 value."
+      },
+      {
+        "tag": "p",
+        "text": "Faro reports a different December 18 figure, −$64.4 million versus Farside’s +$12.6 million. I retain Farside’s series intact rather than blending incompatible values. The discrepancy remains unexplained. The 21Shares Bitcoin ETF (TBIT), formerly ARKB, was renamed according to its December 14 SEC filing. Fund flows do not establish the timing of the corresponding spot executions or the identity of marginal buyers."
+      },
+      {
+        "tag": "p",
+        "text": "To distinguish genuine spot accumulation from positioning-driven resilience, I would require synchronized native trades, sequenced order-book updates and evidence of repeated executions against replenishing bids across several venues. Contract-based open interest, funding and actual liquidations would help test the short-covering explanation. ETF creations and redemptions should be aligned by their actual reporting and execution windows."
+      },
+      {
+        "tag": "p",
+        "text": "I would also test all rolling windows rather than elevate a retrospectively selected recovery leg. A repeated positive price response to sell aggression, with demonstrably replenished executed bids, would strengthen an absorption hypothesis. Persistent positive futures flow accompanied by declining contract exposure would instead strengthen a short-covering hypothesis, subject to other evidence."
+      },
+      {
+        "tag": "p",
+        "text": "My conclusion is narrower than the price action might suggest: Bitcoin rose modestly through net aggressive spot selling in the covered interval. Its resilience is observable; the mechanism is not. Until the executed liquidity and positioning evidence can distinguish those competing explanations, I would not mistake a higher price for proof of durable accumulation."
+      },
+      {
+        "tag": "p",
+        "text": "Airrates hourly BTC data · Binance spot klines · OKX instrument and market data · Coinbase Exchange candles · EIA energy security · SEC EDGAR. Historical observations, not live prices. This is an evidence-bounded market-structure investigation, not investment advice."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Quarter",
+          "Million bbl/day"
+        ],
+        [
+          "Q2 2025",
+          "21.1"
+        ],
+        [
+          "Q3 2025",
+          "21.4"
+        ],
+        [
+          "Q4 2025",
+          "21.6"
+        ],
+        [
+          "Q1 2026",
+          "15"
+        ],
+        [
+          "Q2 2026",
+          "5.1"
+        ],
+        [
+          "Q3 2026",
+          "9.1"
+        ]
+      ],
+      [
+        [
+          "Stage",
+          "Mechanism"
+        ],
+        [
+          "1",
+          "Energy supply disruption"
+        ],
+        [
+          "2",
+          "Inflation pressure / weaker growth"
+        ],
+        [
+          "3",
+          "Potentially restrictive monetary policy"
+        ],
+        [
+          "4",
+          "Reduced risk appetite"
+        ],
+        [
+          "5",
+          "Crypto deleveraging risk"
+        ]
+      ],
+      [
+        [
+          "UTC boundary",
+          "USDT per BTC"
+        ],
+        [
+          "00:00",
+          "45,047.52"
+        ],
+        [
+          "01:00",
+          "45,025.52"
+        ],
+        [
+          "02:00",
+          "45,085.88"
+        ],
+        [
+          "03:00",
+          "45,475.12"
+        ],
+        [
+          "04:00",
+          "45,854.77"
+        ],
+        [
+          "05:00",
+          "45,623.16"
+        ],
+        [
+          "06:00",
+          "44,809.43"
+        ],
+        [
+          "07:00",
+          "44,858.66"
+        ],
+        [
+          "08:00",
+          "44,956.43"
+        ],
+        [
+          "09:00",
+          "45,533.89"
+        ],
+        [
+          "10:00",
+          "45,377.22"
+        ],
+        [
+          "11:00",
+          "45,612.01"
+        ],
+        [
+          "12:00",
+          "45,277.53"
+        ],
+        [
+          "13:00",
+          "45,224.98"
+        ],
+        [
+          "14:00",
+          "45,156.00"
+        ],
+        [
+          "15:00",
+          "45,486.19"
+        ],
+        [
+          "16:00",
+          "45,562.22"
+        ],
+        [
+          "17:00",
+          "45,370.63"
+        ]
+      ],
+      [
+        [
+          "UTC start",
+          "Futures $m",
+          "Spot $m",
+          "Precision"
+        ],
+        [
+          "00:00",
+          "-25.50",
+          "-18.10",
+          "rounded"
+        ],
+        [
+          "01:00",
+          "+71.60",
+          "+5.40",
+          "rounded"
+        ],
+        [
+          "02:00",
+          "+311.00",
+          "+14.10",
+          "rounded"
+        ],
+        [
+          "03:00",
+          "+159.00",
+          "-7.90",
+          "rounded"
+        ],
+        [
+          "04:00",
+          "-181.00",
+          "-6.60",
+          "rounded"
+        ],
+        [
+          "05:00",
+          "-508.00",
+          "-46.80",
+          "rounded"
+        ],
+        [
+          "06:00",
+          "+6.48",
+          "-0.66",
+          "provider_json"
+        ],
+        [
+          "07:00",
+          "-23.10",
+          "-1.03",
+          "provider_json"
+        ],
+        [
+          "08:00",
+          "+248.31",
+          "+10.07",
+          "provider_json"
+        ],
+        [
+          "09:00",
+          "-229.57",
+          "-20.70",
+          "provider_json"
+        ],
+        [
+          "10:00",
+          "+180.73",
+          "+5.30",
+          "provider_json"
+        ],
+        [
+          "11:00",
+          "-193.19",
+          "-13.63",
+          "provider_json"
+        ],
+        [
+          "12:00",
+          "-31.11",
+          "-9.05",
+          "provider_json"
+        ],
+        [
+          "13:00",
+          "-141.39",
+          "-17.71",
+          "provider_json"
+        ],
+        [
+          "14:00",
+          "+209.69",
+          "+0.22",
+          "provider_json"
+        ],
+        [
+          "15:00",
+          "+73.78",
+          "-4.70",
+          "provider_json"
+        ],
+        [
+          "16:00",
+          "-76.15",
+          "-8.16",
+          "provider_json"
+        ]
+      ],
+      [
+        [
+          "Window UTC",
+          "Binance spot return %",
+          "Airrates spot $m",
+          "Airrates futures $m",
+          "OKX perp net % turnover"
+        ],
+        [
+          "00–10",
+          "+0.73",
+          "-72.2",
+          "-170.8",
+          "-0.45"
+        ],
+        [
+          "01–04",
+          "+1.84",
+          "+11.6",
+          "+541.6",
+          "+6.54"
+        ],
+        [
+          "04–06",
+          "-2.28",
+          "-53.4",
+          "-689.0",
+          "-8.99"
+        ],
+        [
+          "07–10",
+          "+1.16",
+          "-11.7",
+          "-4.4",
+          "-0.58"
+        ],
+        [
+          "10–16",
+          "+0.41",
+          "-39.6",
+          "+98.5",
+          "+1.24"
+        ],
+        [
+          "10–17",
+          "-0.01",
+          "-47.7",
+          "+22.4",
+          "+0.86"
+        ],
+        [
+          "00–17",
+          "+0.72",
+          "-119.9",
+          "-148.4",
+          "+0.01"
+        ]
+      ],
+      [
+        [
+          "Session",
+          "Net flow ($m)"
+        ],
+        [
+          "Dec 15",
+          "-250.8"
+        ],
+        [
+          "Dec 16",
+          "-281.6"
+        ],
+        [
+          "Dec 17",
+          "-89.4"
+        ],
+        [
+          "Dec 18",
+          "12.6"
+        ],
+        [
+          "Dec 21",
+          "-216.6"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 5,
+    "svgSha256": [
+      "9cbc0334e82138e00db1f080db6b198c729f413ec62a94080c0ac5fcd21b8709",
+      "e6ebd38b627ee1ff87f654cb969a57b1f7ad2899af8272032a6a4c9ff4ee62af",
+      "8ac7d4719ce6e36149a7f199f3d8ba5fbb73f4da3dd7344f624e4e46ecce71b4",
+      "1be0dd444b89bc5d38317cf683b89cc3e0840ef0a99a91322d0ba836992ebea1",
+      "2b2b5e2695e1e0ec9180ca8e7c1206535c896d5ff59febfb133fa2bffd2c9077"
+    ],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 0,
+    "scriptSha256": []
+  },
   "ondo-probate-liquidity-overshoot": {
     "text": "Market structure · Investigative analysis · ONDOONDO’s Probate Shock: Did Perpetual Selling Overshoot the Estate’s Supply?A Delaware governance fight coincided with a steep ONDO selloff and deeply negative funding, but the estate’s immediately saleable tokens remain unverified.By Bret Tousignant, Lead Quant Researcher Key takeawaysA rising token count cannot be translated into a growing net short book: each outstanding long is matched by a short.The estate’s total interest, its unlocked tokens and its legally disposable float are different quantities.The data support exceptional market stress, but they do not establish an estate-driven forced sale or a measurable price overshoot. ONDO fell steeply after reporting on a Delaware court fight over control of Ondo Finance. Was the market reacting to tokens that the late founder Nathan Allman’s estate could actually sell, or to the possibility of future supply that traders could not yet quantify? The evidence favors a real governance and liquidity shock, but not a proven forced-liquidation story. The missing piece is a legally authenticated, wallet-reconciled inventory of what the estate can dispose of now. On OKX, ONDO/USDT fell 26.66% from the hourly close at 16:00 UTC on December 20 to the hourly close at 23:00 UTC on December 21. BTC/USDT and ETH/USDT declined about 3.66% and 3.64% over the same endpoints. That relative drawdown demands explanation; it is not, by itself, an estimate of how far the token traded below fair value. A corporate-control ruling is not a token liquidation order Public reporting describes a December 18 Delaware Court of Chancery ruling in the dispute involving Kathleen Allman, Nathan Allman’s mother. The December 20 reporting made the governance conflict more visible, but coverage of the corporate-control question should not be recast as a judicial instruction to sell ONDO. The case is identified as Kathleen C. Allman v. Ondo Finance Inc., No. 2026-0978-KSJM. September reporting of court-related allegations described the estate as including corporate equity and ONDO allocations, with some tokens already unlocked and others subject to later releases. The distinction cuts both ways: a theory assuming every token is immovable for months is too strong, while an inference that every unlocked token is free for immediate sale also exceeds the evidence. The estate’s total interest, its unlocked tokens and its legally disposable float are different quantities. Estate administration, corporate ownership, beneficiary rights, grant agreements, custody controls and any court restrictions could all affect that bridge. The signed operative order, estate schedules and founder-specific token agreements were not available for full reconciliation in this study. Funding turned negative enough to invite a crowded-short hypothesis On OKX, historical ONDO-USDT-SWAP settlements included negative eight-hour rates of 0.10658% at 00:00 UTC and 0.09046% at 08:00 UTC on December 21, both negative in sign. Their simple annualized equivalents are roughly −116.7% and −99.1%, assuming identical rates persist for every settlement; no such persistence is presumed. A separate 00:00 UTC settlement on December 22 was approximately −0.03813%, or −41.75% annualized by the same method. Negative perpetual funding captures the price of leverage imbalance, not a count of speculative short sellers. It means shorts pay longs under the venue’s standard settlement convention; it can accompany bearish speculation, dealer hedging or basis trades. The funding series shows exceptional pressure, but not the ultimate reason traders carried those positions. Hyperliquid’s hourly ONDO open interest grew from about 59.87 million tokens at 16:00 UTC on December 20 to 77.89 million at 23:00 UTC on December 21. That is a 30.09% increase in token units even as its hourly mark price moved from about $0.20115 to $0.15008. One-sided USD notional, however, edged from about $6.02 million to $5.84 million. A rising token count cannot be translated into a growing net short book: each outstanding long is matched by a short. ONDO declined far more than Bitcoin and Ether over the same window.Close-to-close percentage change; OKX USDT spot pairs; December 20, 16:00 UTC to December 21, 23:00 UTC. ONDO fell 26.66 percent while BTC and ETH each fell around 3.65 percentThree horizontal bars show ONDO declining 26.66 percent, BTC 3.66 percent and ETH 3.64 percent. The scale extends from zero to negative thirty percent. 0%−10%−20%−30% ONDO−26.66% BTC−3.66% ETH−3.64% Data tableSame-clock pair prices and calculated returnsPairFirst closeLast closeReturnONDO/USDT0.20140.1477−26.66%BTC/USDT46,756.9045,047.60−3.66%ETH/USDT1,543.691,487.49−3.64%Source: OKX hourly spot candles for ONDO/USDT, BTC/USDT and ETH/USDT, retrieved December 22, 2026; IMN arithmetic. Last candle completed December 22, 00:00 UTC. A thin book can amplify selling without proving its cause A December 22 OKX spot snapshot contained roughly $150,096 of displayed bids within one percent below its midpoint. That is a modest cushion against a hypothetical large immediate sell order, but it is a snapshot after the main decline. It cannot reproduce December 20–21 execution conditions, and it does not include other venues, hidden orders or replenishment. Historical Hyperliquid ONDO perpetual trades and L2 book snapshots were also retrieved for a short December 20 window. The trade response reached its first 100 records in roughly 18 seconds and exposed a continuation cursor. Consequently, that sample cannot be called complete net selling, and derivative-book snapshots cannot substitute for executed spot liquidity. The data support exceptional market stress, but they do not establish an estate-driven forced sale or a measurable price overshoot. That conclusion would require attributed estate wallets and a synchronized view of actual spot transactions, order-book capacity and derivatives flows around the initial information release. The other supply clock matters There is also a broader ONDO unlock schedule outside the estate. Public tokenomics providers differed over the amount scheduled around January 18, 2027: reports of approximately 1.71 billion and 1.94 billion tokens were not reconciled to a common definition. Neither figure represents a confirmed sale, and neither can be attributed to the estate without allocation records. The Ondo Foundation Group wallet disclosure identifies an address holding billions of locked tokens. Its stated organizational association does not establish that those tokens are beneficially owned by the Allman estate. Governance authority, key control and economic ownership are separate claims. Estate-tax timing creates another potential financing motive, not a sale record. The ordinary federal estate-tax return deadline is nine months after death, subject to filing and payment rules that must be evaluated for the actual estate. A prospective funding need cannot be equated with a presently authorized exchange deposit. Three explanations compete The overshoot case is that speculative short pressure and shallow books capitalized a distant, restricted supply event into an immediate selloff. The fundamental repricing case is that governance uncertainty, estate financing risk and a large later unlock deserved a substantial risk premium. A third explanation is mechanical deleveraging: distressed longs sold or were liquidated while funding adjusted in the same direction as price. Each has a falsifiable prediction. An overshoot becomes more persuasive if attributed estate deposits remain absent, the relevant token entitlements prove restricted, and spot demand recovers as OI compresses. The repricing case strengthens with documented unrestricted estate disposal rights, actual exchange-side sales, or continued weak spot absorption. Deleveraging requires time-aligned liquidation and aggressor-trade evidence, not merely a funding rate. The most important number is still missing The result is an inconclusive but consequential investigation. ONDO fell far more than two broad-market comparators while futures funding became highly negative and ONDO-denominated open interest expanded on one derivatives venue. Those observations are consistent with a market that suddenly demanded compensation for uncertainty. They do not identify an irrational component of the decline. The next defensible calculation is the estate’s 14-day disposition-capable ONDO balance: authenticated entitlements, contractual vesting, custody, governing legal instructions and actual transfers, all measured at the same cutoff. Without that numerator, the claim that short pressure exceeded near-term estate supply is attractive but unquantified. The difference between market fear and market error remains the story. Sources and measurement notes Court: Delaware Court of Chancery, Kathleen C. Allman v. Ondo Finance Inc., No. 2026-0978-KSJM; December 18 ruling described in December 20 reporting by The Wall Street Journal and The Block. Estate token characterization: September 17 CoinDesk coverage of court allegations, not an audited estate schedule. Token allocation: Ondo Foundation documentation and its official wallet disclosure. Federal filing timing: IRS Instructions for Form 706. Market measurements: OKX ONDO/USDT, BTC/USDT and ETH/USDT completed hourly spot bars, ONDO-USDT-SWAP settled funding and order-book snapshot; Hyperliquid ONDO perpetual hourly open interest, mark and funding history. Quoted rates are period-specific, not promises of persistent carry. Results are descriptive, do not establish investment alpha, and do not authorize execution.",
     "headings": [
