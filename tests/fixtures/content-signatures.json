@@ -1,4 +1,230 @@
 {
+  "ondo-probate-liquidity-overshoot": {
+    "text": "Market structure · Investigative analysis · ONDOONDO’s Probate Shock: Did Perpetual Selling Overshoot the Estate’s Supply?A Delaware governance fight coincided with a steep ONDO selloff and deeply negative funding, but the estate’s immediately saleable tokens remain unverified.By Bret Tousignant, Lead Quant Researcher Key takeawaysA rising token count cannot be translated into a growing net short book: each outstanding long is matched by a short.The estate’s total interest, its unlocked tokens and its legally disposable float are different quantities.The data support exceptional market stress, but they do not establish an estate-driven forced sale or a measurable price overshoot. ONDO fell steeply after reporting on a Delaware court fight over control of Ondo Finance. Was the market reacting to tokens that the late founder Nathan Allman’s estate could actually sell, or to the possibility of future supply that traders could not yet quantify? The evidence favors a real governance and liquidity shock, but not a proven forced-liquidation story. The missing piece is a legally authenticated, wallet-reconciled inventory of what the estate can dispose of now. On OKX, ONDO/USDT fell 26.66% from the hourly close at 16:00 UTC on December 20 to the hourly close at 23:00 UTC on December 21. BTC/USDT and ETH/USDT declined about 3.66% and 3.64% over the same endpoints. That relative drawdown demands explanation; it is not, by itself, an estimate of how far the token traded below fair value. A corporate-control ruling is not a token liquidation order Public reporting describes a December 18 Delaware Court of Chancery ruling in the dispute involving Kathleen Allman, Nathan Allman’s mother. The December 20 reporting made the governance conflict more visible, but coverage of the corporate-control question should not be recast as a judicial instruction to sell ONDO. The case is identified as Kathleen C. Allman v. Ondo Finance Inc., No. 2026-0978-KSJM. September reporting of court-related allegations described the estate as including corporate equity and ONDO allocations, with some tokens already unlocked and others subject to later releases. The distinction cuts both ways: a theory assuming every token is immovable for months is too strong, while an inference that every unlocked token is free for immediate sale also exceeds the evidence. The estate’s total interest, its unlocked tokens and its legally disposable float are different quantities. Estate administration, corporate ownership, beneficiary rights, grant agreements, custody controls and any court restrictions could all affect that bridge. The signed operative order, estate schedules and founder-specific token agreements were not available for full reconciliation in this study. Funding turned negative enough to invite a crowded-short hypothesis On OKX, historical ONDO-USDT-SWAP settlements included negative eight-hour rates of 0.10658% at 00:00 UTC and 0.09046% at 08:00 UTC on December 21, both negative in sign. Their simple annualized equivalents are roughly −116.7% and −99.1%, assuming identical rates persist for every settlement; no such persistence is presumed. A separate 00:00 UTC settlement on December 22 was approximately −0.03813%, or −41.75% annualized by the same method. Negative perpetual funding captures the price of leverage imbalance, not a count of speculative short sellers. It means shorts pay longs under the venue’s standard settlement convention; it can accompany bearish speculation, dealer hedging or basis trades. The funding series shows exceptional pressure, but not the ultimate reason traders carried those positions. Hyperliquid’s hourly ONDO open interest grew from about 59.87 million tokens at 16:00 UTC on December 20 to 77.89 million at 23:00 UTC on December 21. That is a 30.09% increase in token units even as its hourly mark price moved from about $0.20115 to $0.15008. One-sided USD notional, however, edged from about $6.02 million to $5.84 million. A rising token count cannot be translated into a growing net short book: each outstanding long is matched by a short. ONDO declined far more than Bitcoin and Ether over the same window.Close-to-close percentage change; OKX USDT spot pairs; December 20, 16:00 UTC to December 21, 23:00 UTC. ONDO fell 26.66 percent while BTC and ETH each fell around 3.65 percentThree horizontal bars show ONDO declining 26.66 percent, BTC 3.66 percent and ETH 3.64 percent. The scale extends from zero to negative thirty percent. 0%−10%−20%−30% ONDO−26.66% BTC−3.66% ETH−3.64% Data tableSame-clock pair prices and calculated returnsPairFirst closeLast closeReturnONDO/USDT0.20140.1477−26.66%BTC/USDT46,756.9045,047.60−3.66%ETH/USDT1,543.691,487.49−3.64%Source: OKX hourly spot candles for ONDO/USDT, BTC/USDT and ETH/USDT, retrieved December 22, 2026; IMN arithmetic. Last candle completed December 22, 00:00 UTC. A thin book can amplify selling without proving its cause A December 22 OKX spot snapshot contained roughly $150,096 of displayed bids within one percent below its midpoint. That is a modest cushion against a hypothetical large immediate sell order, but it is a snapshot after the main decline. It cannot reproduce December 20–21 execution conditions, and it does not include other venues, hidden orders or replenishment. Historical Hyperliquid ONDO perpetual trades and L2 book snapshots were also retrieved for a short December 20 window. The trade response reached its first 100 records in roughly 18 seconds and exposed a continuation cursor. Consequently, that sample cannot be called complete net selling, and derivative-book snapshots cannot substitute for executed spot liquidity. The data support exceptional market stress, but they do not establish an estate-driven forced sale or a measurable price overshoot. That conclusion would require attributed estate wallets and a synchronized view of actual spot transactions, order-book capacity and derivatives flows around the initial information release. The other supply clock matters There is also a broader ONDO unlock schedule outside the estate. Public tokenomics providers differed over the amount scheduled around January 18, 2027: reports of approximately 1.71 billion and 1.94 billion tokens were not reconciled to a common definition. Neither figure represents a confirmed sale, and neither can be attributed to the estate without allocation records. The Ondo Foundation Group wallet disclosure identifies an address holding billions of locked tokens. Its stated organizational association does not establish that those tokens are beneficially owned by the Allman estate. Governance authority, key control and economic ownership are separate claims. Estate-tax timing creates another potential financing motive, not a sale record. The ordinary federal estate-tax return deadline is nine months after death, subject to filing and payment rules that must be evaluated for the actual estate. A prospective funding need cannot be equated with a presently authorized exchange deposit. Three explanations compete The overshoot case is that speculative short pressure and shallow books capitalized a distant, restricted supply event into an immediate selloff. The fundamental repricing case is that governance uncertainty, estate financing risk and a large later unlock deserved a substantial risk premium. A third explanation is mechanical deleveraging: distressed longs sold or were liquidated while funding adjusted in the same direction as price. Each has a falsifiable prediction. An overshoot becomes more persuasive if attributed estate deposits remain absent, the relevant token entitlements prove restricted, and spot demand recovers as OI compresses. The repricing case strengthens with documented unrestricted estate disposal rights, actual exchange-side sales, or continued weak spot absorption. Deleveraging requires time-aligned liquidation and aggressor-trade evidence, not merely a funding rate. The most important number is still missing The result is an inconclusive but consequential investigation. ONDO fell far more than two broad-market comparators while futures funding became highly negative and ONDO-denominated open interest expanded on one derivatives venue. Those observations are consistent with a market that suddenly demanded compensation for uncertainty. They do not identify an irrational component of the decline. The next defensible calculation is the estate’s 14-day disposition-capable ONDO balance: authenticated entitlements, contractual vesting, custody, governing legal instructions and actual transfers, all measured at the same cutoff. Without that numerator, the claim that short pressure exceeded near-term estate supply is attractive but unquantified. The difference between market fear and market error remains the story. Sources and measurement notes Court: Delaware Court of Chancery, Kathleen C. Allman v. Ondo Finance Inc., No. 2026-0978-KSJM; December 18 ruling described in December 20 reporting by The Wall Street Journal and The Block. Estate token characterization: September 17 CoinDesk coverage of court allegations, not an audited estate schedule. Token allocation: Ondo Foundation documentation and its official wallet disclosure. Federal filing timing: IRS Instructions for Form 706. Market measurements: OKX ONDO/USDT, BTC/USDT and ETH/USDT completed hourly spot bars, ONDO-USDT-SWAP settled funding and order-book snapshot; Hyperliquid ONDO perpetual hourly open interest, mark and funding history. Quoted rates are period-specific, not promises of persistent carry. Results are descriptive, do not establish investment alpha, and do not authorize execution.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "ONDO’s Probate Shock: Did Perpetual Selling Overshoot the Estate’s Supply?"
+      },
+      {
+        "tag": "h2",
+        "text": "Key takeaways"
+      },
+      {
+        "tag": "h2",
+        "text": "A corporate-control ruling is not a token liquidation order"
+      },
+      {
+        "tag": "h2",
+        "text": "Funding turned negative enough to invite a crowded-short hypothesis"
+      },
+      {
+        "tag": "h2",
+        "text": "A thin book can amplify selling without proving its cause"
+      },
+      {
+        "tag": "h2",
+        "text": "The other supply clock matters"
+      },
+      {
+        "tag": "h2",
+        "text": "Three explanations compete"
+      },
+      {
+        "tag": "h2",
+        "text": "The most important number is still missing"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources and measurement notes"
+      }
+    ],
+    "links": [
+      {
+        "href": "../glossary/#funding",
+        "text": "perpetual funding"
+      },
+      {
+        "href": "../glossary/#open-interest",
+        "text": "open interest"
+      },
+      {
+        "href": "https://blog.ondo.foundation/ondo-foundation-group-wallet-address-disclosure/",
+        "text": "Ondo Foundation Group wallet disclosure"
+      },
+      {
+        "href": "../glossary/#liquidation",
+        "text": "liquidated"
+      },
+      {
+        "href": "https://blog.ondo.foundation/ondo-foundation-group-wallet-address-disclosure/",
+        "text": "official wallet disclosure"
+      },
+      {
+        "href": "https://www.irs.gov/instructions/i706",
+        "text": "IRS Instructions for Form 706"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Market structure · Investigative analysis · ONDO"
+      },
+      {
+        "tag": "p",
+        "text": "A Delaware governance fight coincided with a steep ONDO selloff and deeply negative funding, but the estate’s immediately saleable tokens remain unverified."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher"
+      },
+      {
+        "tag": "li",
+        "text": "A rising token count cannot be translated into a growing net short book: each outstanding long is matched by a short."
+      },
+      {
+        "tag": "li",
+        "text": "The estate’s total interest, its unlocked tokens and its legally disposable float are different quantities."
+      },
+      {
+        "tag": "li",
+        "text": "The data support exceptional market stress, but they do not establish an estate-driven forced sale or a measurable price overshoot."
+      },
+      {
+        "tag": "p",
+        "text": "ONDO fell steeply after reporting on a Delaware court fight over control of Ondo Finance. Was the market reacting to tokens that the late founder Nathan Allman’s estate could actually sell, or to the possibility of future supply that traders could not yet quantify? The evidence favors a real governance and liquidity shock, but not a proven forced-liquidation story. The missing piece is a legally authenticated, wallet-reconciled inventory of what the estate can dispose of now."
+      },
+      {
+        "tag": "p",
+        "text": "On OKX, ONDO/USDT fell 26.66% from the hourly close at 16:00 UTC on December 20 to the hourly close at 23:00 UTC on December 21. BTC/USDT and ETH/USDT declined about 3.66% and 3.64% over the same endpoints. That relative drawdown demands explanation; it is not, by itself, an estimate of how far the token traded below fair value."
+      },
+      {
+        "tag": "p",
+        "text": "Public reporting describes a December 18 Delaware Court of Chancery ruling in the dispute involving Kathleen Allman, Nathan Allman’s mother. The December 20 reporting made the governance conflict more visible, but coverage of the corporate-control question should not be recast as a judicial instruction to sell ONDO. The case is identified as Kathleen C. Allman v. Ondo Finance Inc., No. 2026-0978-KSJM."
+      },
+      {
+        "tag": "p",
+        "text": "September reporting of court-related allegations described the estate as including corporate equity and ONDO allocations, with some tokens already unlocked and others subject to later releases. The distinction cuts both ways: a theory assuming every token is immovable for months is too strong, while an inference that every unlocked token is free for immediate sale also exceeds the evidence."
+      },
+      {
+        "tag": "p",
+        "text": "The estate’s total interest, its unlocked tokens and its legally disposable float are different quantities. Estate administration, corporate ownership, beneficiary rights, grant agreements, custody controls and any court restrictions could all affect that bridge. The signed operative order, estate schedules and founder-specific token agreements were not available for full reconciliation in this study."
+      },
+      {
+        "tag": "p",
+        "text": "On OKX, historical ONDO-USDT-SWAP settlements included negative eight-hour rates of 0.10658% at 00:00 UTC and 0.09046% at 08:00 UTC on December 21, both negative in sign. Their simple annualized equivalents are roughly −116.7% and −99.1%, assuming identical rates persist for every settlement; no such persistence is presumed. A separate 00:00 UTC settlement on December 22 was approximately −0.03813%, or −41.75% annualized by the same method."
+      },
+      {
+        "tag": "p",
+        "text": "Negative perpetual funding captures the price of leverage imbalance, not a count of speculative short sellers. It means shorts pay longs under the venue’s standard settlement convention; it can accompany bearish speculation, dealer hedging or basis trades. The funding series shows exceptional pressure, but not the ultimate reason traders carried those positions."
+      },
+      {
+        "tag": "p",
+        "text": "Hyperliquid’s hourly ONDO open interest grew from about 59.87 million tokens at 16:00 UTC on December 20 to 77.89 million at 23:00 UTC on December 21. That is a 30.09% increase in token units even as its hourly mark price moved from about $0.20115 to $0.15008. One-sided USD notional, however, edged from about $6.02 million to $5.84 million. A rising token count cannot be translated into a growing net short book: each outstanding long is matched by a short."
+      },
+      {
+        "tag": "p",
+        "text": "ONDO declined far more than Bitcoin and Ether over the same window."
+      },
+      {
+        "tag": "p",
+        "text": "Close-to-close percentage change; OKX USDT spot pairs; December 20, 16:00 UTC to December 21, 23:00 UTC."
+      },
+      {
+        "tag": "caption",
+        "text": "Same-clock pair prices and calculated returns"
+      },
+      {
+        "tag": "p",
+        "text": "Source: OKX hourly spot candles for ONDO/USDT, BTC/USDT and ETH/USDT, retrieved December 22, 2026; IMN arithmetic. Last candle completed December 22, 00:00 UTC."
+      },
+      {
+        "tag": "p",
+        "text": "A December 22 OKX spot snapshot contained roughly $150,096 of displayed bids within one percent below its midpoint. That is a modest cushion against a hypothetical large immediate sell order, but it is a snapshot after the main decline. It cannot reproduce December 20–21 execution conditions, and it does not include other venues, hidden orders or replenishment."
+      },
+      {
+        "tag": "p",
+        "text": "Historical Hyperliquid ONDO perpetual trades and L2 book snapshots were also retrieved for a short December 20 window. The trade response reached its first 100 records in roughly 18 seconds and exposed a continuation cursor. Consequently, that sample cannot be called complete net selling, and derivative-book snapshots cannot substitute for executed spot liquidity."
+      },
+      {
+        "tag": "p",
+        "text": "The data support exceptional market stress, but they do not establish an estate-driven forced sale or a measurable price overshoot. That conclusion would require attributed estate wallets and a synchronized view of actual spot transactions, order-book capacity and derivatives flows around the initial information release."
+      },
+      {
+        "tag": "p",
+        "text": "There is also a broader ONDO unlock schedule outside the estate. Public tokenomics providers differed over the amount scheduled around January 18, 2027: reports of approximately 1.71 billion and 1.94 billion tokens were not reconciled to a common definition. Neither figure represents a confirmed sale, and neither can be attributed to the estate without allocation records."
+      },
+      {
+        "tag": "p",
+        "text": "The Ondo Foundation Group wallet disclosure identifies an address holding billions of locked tokens. Its stated organizational association does not establish that those tokens are beneficially owned by the Allman estate. Governance authority, key control and economic ownership are separate claims."
+      },
+      {
+        "tag": "p",
+        "text": "Estate-tax timing creates another potential financing motive, not a sale record. The ordinary federal estate-tax return deadline is nine months after death, subject to filing and payment rules that must be evaluated for the actual estate. A prospective funding need cannot be equated with a presently authorized exchange deposit."
+      },
+      {
+        "tag": "p",
+        "text": "The overshoot case is that speculative short pressure and shallow books capitalized a distant, restricted supply event into an immediate selloff. The fundamental repricing case is that governance uncertainty, estate financing risk and a large later unlock deserved a substantial risk premium. A third explanation is mechanical deleveraging: distressed longs sold or were liquidated while funding adjusted in the same direction as price."
+      },
+      {
+        "tag": "p",
+        "text": "Each has a falsifiable prediction. An overshoot becomes more persuasive if attributed estate deposits remain absent, the relevant token entitlements prove restricted, and spot demand recovers as OI compresses. The repricing case strengthens with documented unrestricted estate disposal rights, actual exchange-side sales, or continued weak spot absorption. Deleveraging requires time-aligned liquidation and aggressor-trade evidence, not merely a funding rate."
+      },
+      {
+        "tag": "p",
+        "text": "The result is an inconclusive but consequential investigation. ONDO fell far more than two broad-market comparators while futures funding became highly negative and ONDO-denominated open interest expanded on one derivatives venue. Those observations are consistent with a market that suddenly demanded compensation for uncertainty. They do not identify an irrational component of the decline."
+      },
+      {
+        "tag": "p",
+        "text": "The next defensible calculation is the estate’s 14-day disposition-capable ONDO balance: authenticated entitlements, contractual vesting, custody, governing legal instructions and actual transfers, all measured at the same cutoff. Without that numerator, the claim that short pressure exceeded near-term estate supply is attractive but unquantified. The difference between market fear and market error remains the story."
+      },
+      {
+        "tag": "p",
+        "text": "Court: Delaware Court of Chancery, Kathleen C. Allman v. Ondo Finance Inc., No. 2026-0978-KSJM; December 18 ruling described in December 20 reporting by The Wall Street Journal and The Block. Estate token characterization: September 17 CoinDesk coverage of court allegations, not an audited estate schedule. Token allocation: Ondo Foundation documentation and its official wallet disclosure. Federal filing timing: IRS Instructions for Form 706."
+      },
+      {
+        "tag": "p",
+        "text": "Market measurements: OKX ONDO/USDT, BTC/USDT and ETH/USDT completed hourly spot bars, ONDO-USDT-SWAP settled funding and order-book snapshot; Hyperliquid ONDO perpetual hourly open interest, mark and funding history. Quoted rates are period-specific, not promises of persistent carry. Results are descriptive, do not establish investment alpha, and do not authorize execution."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Pair",
+          "First close",
+          "Last close",
+          "Return"
+        ],
+        [
+          "ONDO/USDT",
+          "0.2014",
+          "0.1477",
+          "−26.66%"
+        ],
+        [
+          "BTC/USDT",
+          "46,756.90",
+          "45,047.60",
+          "−3.66%"
+        ],
+        [
+          "ETH/USDT",
+          "1,543.69",
+          "1,487.49",
+          "−3.64%"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 1,
+    "svgSha256": [
+      "ca032c80680ab53ff5118adb7580254c08ad2b5edc25cf171ef5b7245302d2b8"
+    ],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 0,
+    "scriptSha256": []
+  },
   "bitmine-ethereum-concentration-equity-reflexivity": {
     "text": "Market structure · Investigative analysis · ETH / BMNRBitMine Owns 5% of Ethereum. Where Does the Real Risk Sit?Its stake is large, but the strongest documented vulnerability lies in the financing loop—not a proven forced sale of Ethereum.By Bret Tousignant, Lead Quant Researcher Key takeaways Owning five percent of Ethereum is not the same as being forced to sell it. The strongest documented feedback mechanism connects equity financing, treasury purchases and the market value of the ETH holdings. There is no verified multi-venue order-book evidence sufficient to price a BitMine treasury liquidation. BitMine's reported treasury now covers roughly five percent of Ethereum's supply. Does that make the company a danger to ETH liquidity as prices weaken? The figures establish an extraordinary concentration, but they do not establish an imminent fire sale. The more important question is how a company financed by equity markets behaves when the equity market no longer rewards buying more ETH. Owning five percent of Ethereum is not the same as being forced to sell it. If the market prices BitMine shares at a discount to the value of its assets, selling new shares to acquire more ETH becomes a less attractive proposition. That can reduce a source of marginal demand even without a single coin leaving the treasury. A large position, split between staking and liquid treasury BitMine's December 21, 2026 announcement reports 6,115,953 ETH held as of December 20, equivalent to approximately five percent of its stated Ethereum supply denominator. Of that balance, 5,227,037 ETH was reported staked—about 85.5 percent of the company's holdings. The unstaked arithmetic residual is 888,916 ETH, but that should not be described as immediately executable, unencumbered liquidity. The reported $211 million cash-and-marketable-securities category sits beside the ETH treasury, 216 BTC and several other investments. Its presence matters because ordinary corporate expenses and preferred cash distributions cannot be assumed to be paid directly with validator rewards. Most of BitMine's reported ETH is staked.Percentage of 6,115,953 ETH held, December 20, 2026. BitMine Ethereum staking allocationOf reported holdings, 85.5 percent is staked and 14.5 percent is not reported staked.85.5% staked14.5% not reported staked Data tableCompany-reported ETH allocation, December 20, 2026CategoryETHShareReported staked5,227,03785.5%Not reported staked, arithmetic residual888,91614.5%Source: BitMine December 21, 2026 treasury disclosure; IMN arithmetic. Stake amounts are issuer-reported, not independently matched to withdrawal credentials. On the denominator of approximately 44.3 million to 44.7 million network-staked ETH reported by public staking trackers in the December 21 window, the company's stated stake corresponds to approximately 11.7–11.8 percent of network stake. That measures economic concentration, not control of a single validator operator, signing system or withdrawal key. Ethereum validator exits are rate-limited. A fixed-capacity scenario using 256 ETH per 6.4-minute epoch implies 57,600 ETH of gross exit capacity per day. Processing 5.227 million ETH at that rate alone would take roughly 90.7 days, before competing exits and processing constraints. It is a theoretical throughput calculation, not a verified BitMine withdrawal schedule. Why equity financing matters more than a guessed margin call The strongest documented feedback mechanism connects equity financing, treasury purchases and the market value of the ETH holdings. BitMine's fiscal-year 2026 filing reports about $13.6 billion of net equity financing and roughly $12.6 billion of digital-asset purchases. That scale makes equity access central to understanding its historical accumulation. As the company's share price weakens relative to asset value, additional common issuance may become dilutive. Yet a declining share price does not automatically produce a margin call on a treasury asset. No current, company-specific debt covenant or collateral-triggered sale was verified in the underlying investigation. There is an opposing mechanism too: BitMine disclosed significant common-share repurchases in December. Buying back stock is inconsistent with treating every dollar of cash consumption as emergency creditor enforcement. Repurchases can themselves consume liquidity, however, so their significance depends on the company's full cash obligations and subsequent capital choices. The December NAV discount is plausible but not fully reconciled A preliminary common-equity valuation starts with the issuer's rounded $9.8 billion gross asset estimate, less approximately $350 million in preferred liquidation preference and $33.7 million in August 31 reported liabilities. At the December 21 BMNR close of $12.73, a November 4 common-share denominator of 626.45 million implies an indicative discount of about 15.3 percent. That number is not an audited December common NAV. Shares were repurchased after November 4, potential dilutive instruments exist, and liabilities and investment values need a contemporaneous roll-forward. Marking the disclosed ETH balance from the company's $1,518 reference to a $1,485.79 December 21 ETH daily close, holding other values fixed, produces a different illustrative discount of about 13.5 percent on the older share count. Indicative common NAV sensitivities, not synchronized December statementsShare denominatorAssumptionNAV per shareDiscount at $12.73 626.451MOlder reported share count$15.0315.3%616.185MLess disclosed 10.266M repurchases; no subsequent issuance$15.2816.7%636.185MAs above plus 20M assumed new shares$14.8014.0% The reported warrants complicate naive dilution arithmetic: roughly 10.44 million September 2025 warrants had an exercise price far above the quoted December stock price. Counting them as if exercised without accounting for strike economics would misstate the valuation. A firm conclusion requires current basic shares, treasury shares, preferred claims, contingent securities, and current asset and liability marks on the same clock. A slowing balance increase is not proof that buying has ended Company snapshots show 6,101,827 ETH on December 6, 6,109,405 on December 13 and 6,115,953 on December 20. The issuer characterized the last two weekly increases—7,578 and 6,548 ETH—as acquisitions. It does not follow that all treasury balance changes in every period are spot purchases, or that one weekly acquisition was financed by a particular stock issuance. BitMine reported reaching its five percent target, but that milestone does not prove future buying has permanently stopped. Its disclosures contemplate further acquisitions. An honest assessment therefore tests subsequent net purchases instead of assuming the incremental buyer has vanished. What the market linkage does—and does not—show A matched September 1 to December 21 daily sample produced a positive 0.760 Pearson correlation between BMNR and ETH log returns across 77 pairs, and a 0.438 residual correlation after removing each series' linear BTC-return exposure. These are descriptive statistics with different equity and cryptocurrency closing clocks. A narrower December 17–21 hourly comparison found a same-hour association near 0.848 across 65 matched return observations. BMNR's correlation with ETH one hour later was about 0.057, and two hours later about 0.003. The small lead-lag measurements provide no defensible evidence that BMNR leads ETH price moves in this sample. Same-hour co-movement exceeds short-lag relationships.BMNR hourly log returns versus ETH hourly log returns, Pearson correlation, December 17–21, 2026. Hourly BMNR and ETH lead-lag correlationsCorrelations by ETH offset relative to BMNR: minus two hours negative 0.1435; minus one hour 0.0284; same hour 0.8475; plus one hour 0.0573; plus two hours 0.0029. Small sample, noncausal. 0.80 −2h−1hSame+1h+2h0.848−0.143 Data tableHourly descriptive correlation, offset of ETH returns relative to BMNRETH offsetCorrelationPaired observations−2 hours−0.143559−1 hour0.028462Same hour0.847565+1 hour0.057362+2 hours0.002959 Source: BMNR, ETH/USD and BTC/USD hourly aggregate bars retrieved in December 2026; IMN calculations on the December 17–21 subset. Bars, equity hours and controls are not sufficient for a confirmatory causal test. The size of a hypothetical sale is knowable; its impact is notThere is no verified multi-venue order-book evidence sufficient to price a BitMine treasury liquidation. A sale of ten percent of its holdings would amount to roughly 611,595 ETH, but translating that into slippage requires synchronized executable bids, trade size, route, fees, withdrawals and replenishment. Trading volume and a static market price cannot substitute for those data. Use the calculator below to change a hypothetical sale fraction and ETH reference mark. It converts holdings into reference notional; it does not claim an actual sale, execution capacity, or obtainable proceeds. Treasury-sale size calculatorPortion of treasury: 10%ETH reference price in USDETH quantity611,595Reference notional$917.4MShare of total supply0.500%Hypothetical: based on 6,115,953 reported ETH and a 122.3 million ETH supply reference. Price × quantity is not executable bid depth, realized proceeds or a slippage estimate.JavaScript is off. The displayed amounts are a fixed 10% example at $1,500 per ETH. The missing mechanism matters as much as the concentration A skeptical alternative fits the evidence: BitMine may simply reprice with the broader cryptocurrency market while continuing to hold a largely unlevered long-term ETH treasury. Recent share repurchases and the absence of a verified margin trigger weaken the simplest forced-sale narrative. Conversely, annual cash expenditure and preferred obligations keep a non-margin liquidity scenario relevant. For a confirmed financing feedback loop, the necessary proof is a synchronized series of net share issuance, buybacks, diluted common NAV, actual ETH purchases, staking receipts and market returns. For a confirmed liquidity overhang, the necessary proof is unencumbered assets, validator withdrawals and venue-specific sale capacity. Neither has been established at the standard needed for causal inference. The risk is a feedback loop, not a countdown I see one clear structural exposure and two unresolved market claims. The structural exposure is a large ETH treasury whose growth has historically depended on the equity market. The unresolved claims are whether financing constraints will turn BitMine into a net seller and whether any such sale would materially move ETH. Without evidence of those steps, presenting the five percent concentration as an approaching liquidation event confuses capacity with intent. Evidence and methods Primary documentary basis: BitMine FY2026 Form 10-K (filed November 10, 2026); BitMine December 13 and December 21, 2026 treasury releases and associated SEC disclosures. Public market observations: BMNR daily and hourly stock aggregates; ETH/USD and BTC/USD crypto aggregates, September 1–December 21, 2026. Staking reference: publicly reported Ethereum validator entry/exit and staked-network figures around December 21. These references identify underlying source families and dates; individual filing and data-product hyperlinks still require editorial source verification before publication. Method note: Equity and crypto bars use different session clocks. Correlations describe the inspected sample and are not out-of-sample predictions. NAV scenarios reuse some older balance-sheet quantities; exit calculations hold protocol capacity fixed; market-impact estimates are deliberately withheld without executable depth.",
     "headings": [
