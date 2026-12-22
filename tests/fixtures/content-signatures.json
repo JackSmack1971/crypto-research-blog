@@ -1,4 +1,314 @@
 {
+  "bitmine-ethereum-concentration-equity-reflexivity": {
+    "text": "Market structure · Investigative analysis · ETH / BMNRBitMine Owns 5% of Ethereum. Where Does the Real Risk Sit?Its stake is large, but the strongest documented vulnerability lies in the financing loop—not a proven forced sale of Ethereum.By Bret Tousignant, Lead Quant Researcher Key takeaways Owning five percent of Ethereum is not the same as being forced to sell it. The strongest documented feedback mechanism connects equity financing, treasury purchases and the market value of the ETH holdings. There is no verified multi-venue order-book evidence sufficient to price a BitMine treasury liquidation. BitMine's reported treasury now covers roughly five percent of Ethereum's supply. Does that make the company a danger to ETH liquidity as prices weaken? The figures establish an extraordinary concentration, but they do not establish an imminent fire sale. The more important question is how a company financed by equity markets behaves when the equity market no longer rewards buying more ETH. Owning five percent of Ethereum is not the same as being forced to sell it. If the market prices BitMine shares at a discount to the value of its assets, selling new shares to acquire more ETH becomes a less attractive proposition. That can reduce a source of marginal demand even without a single coin leaving the treasury. A large position, split between staking and liquid treasury BitMine's December 21, 2026 announcement reports 6,115,953 ETH held as of December 20, equivalent to approximately five percent of its stated Ethereum supply denominator. Of that balance, 5,227,037 ETH was reported staked—about 85.5 percent of the company's holdings. The unstaked arithmetic residual is 888,916 ETH, but that should not be described as immediately executable, unencumbered liquidity. The reported $211 million cash-and-marketable-securities category sits beside the ETH treasury, 216 BTC and several other investments. Its presence matters because ordinary corporate expenses and preferred cash distributions cannot be assumed to be paid directly with validator rewards. Most of BitMine's reported ETH is staked.Percentage of 6,115,953 ETH held, December 20, 2026. BitMine Ethereum staking allocationOf reported holdings, 85.5 percent is staked and 14.5 percent is not reported staked.85.5% staked14.5% not reported staked Data tableCompany-reported ETH allocation, December 20, 2026CategoryETHShareReported staked5,227,03785.5%Not reported staked, arithmetic residual888,91614.5%Source: BitMine December 21, 2026 treasury disclosure; IMN arithmetic. Stake amounts are issuer-reported, not independently matched to withdrawal credentials. On the denominator of approximately 44.3 million to 44.7 million network-staked ETH reported by public staking trackers in the December 21 window, the company's stated stake corresponds to approximately 11.7–11.8 percent of network stake. That measures economic concentration, not control of a single validator operator, signing system or withdrawal key. Ethereum validator exits are rate-limited. A fixed-capacity scenario using 256 ETH per 6.4-minute epoch implies 57,600 ETH of gross exit capacity per day. Processing 5.227 million ETH at that rate alone would take roughly 90.7 days, before competing exits and processing constraints. It is a theoretical throughput calculation, not a verified BitMine withdrawal schedule. Why equity financing matters more than a guessed margin call The strongest documented feedback mechanism connects equity financing, treasury purchases and the market value of the ETH holdings. BitMine's fiscal-year 2026 filing reports about $13.6 billion of net equity financing and roughly $12.6 billion of digital-asset purchases. That scale makes equity access central to understanding its historical accumulation. As the company's share price weakens relative to asset value, additional common issuance may become dilutive. Yet a declining share price does not automatically produce a margin call on a treasury asset. No current, company-specific debt covenant or collateral-triggered sale was verified in the underlying investigation. There is an opposing mechanism too: BitMine disclosed significant common-share repurchases in December. Buying back stock is inconsistent with treating every dollar of cash consumption as emergency creditor enforcement. Repurchases can themselves consume liquidity, however, so their significance depends on the company's full cash obligations and subsequent capital choices. The December NAV discount is plausible but not fully reconciled A preliminary common-equity valuation starts with the issuer's rounded $9.8 billion gross asset estimate, less approximately $350 million in preferred liquidation preference and $33.7 million in August 31 reported liabilities. At the December 21 BMNR close of $12.73, a November 4 common-share denominator of 626.45 million implies an indicative discount of about 15.3 percent. That number is not an audited December common NAV. Shares were repurchased after November 4, potential dilutive instruments exist, and liabilities and investment values need a contemporaneous roll-forward. Marking the disclosed ETH balance from the company's $1,518 reference to a $1,485.79 December 21 ETH daily close, holding other values fixed, produces a different illustrative discount of about 13.5 percent on the older share count. Indicative common NAV sensitivities, not synchronized December statementsShare denominatorAssumptionNAV per shareDiscount at $12.73 626.451MOlder reported share count$15.0315.3%616.185MLess disclosed 10.266M repurchases; no subsequent issuance$15.2816.7%636.185MAs above plus 20M assumed new shares$14.8014.0% The reported warrants complicate naive dilution arithmetic: roughly 10.44 million September 2025 warrants had an exercise price far above the quoted December stock price. Counting them as if exercised without accounting for strike economics would misstate the valuation. A firm conclusion requires current basic shares, treasury shares, preferred claims, contingent securities, and current asset and liability marks on the same clock. A slowing balance increase is not proof that buying has ended Company snapshots show 6,101,827 ETH on December 6, 6,109,405 on December 13 and 6,115,953 on December 20. The issuer characterized the last two weekly increases—7,578 and 6,548 ETH—as acquisitions. It does not follow that all treasury balance changes in every period are spot purchases, or that one weekly acquisition was financed by a particular stock issuance. BitMine reported reaching its five percent target, but that milestone does not prove future buying has permanently stopped. Its disclosures contemplate further acquisitions. An honest assessment therefore tests subsequent net purchases instead of assuming the incremental buyer has vanished. What the market linkage does—and does not—show A matched September 1 to December 21 daily sample produced a positive 0.760 Pearson correlation between BMNR and ETH log returns across 77 pairs, and a 0.438 residual correlation after removing each series' linear BTC-return exposure. These are descriptive statistics with different equity and cryptocurrency closing clocks. A narrower December 17–21 hourly comparison found a same-hour association near 0.848 across 65 matched return observations. BMNR's correlation with ETH one hour later was about 0.057, and two hours later about 0.003. The small lead-lag measurements provide no defensible evidence that BMNR leads ETH price moves in this sample. Same-hour co-movement exceeds short-lag relationships.BMNR hourly log returns versus ETH hourly log returns, Pearson correlation, December 17–21, 2026. Hourly BMNR and ETH lead-lag correlationsCorrelations by ETH offset relative to BMNR: minus two hours negative 0.1435; minus one hour 0.0284; same hour 0.8475; plus one hour 0.0573; plus two hours 0.0029. Small sample, noncausal. 0.80 −2h−1hSame+1h+2h0.848−0.143 Data tableHourly descriptive correlation, offset of ETH returns relative to BMNRETH offsetCorrelationPaired observations−2 hours−0.143559−1 hour0.028462Same hour0.847565+1 hour0.057362+2 hours0.002959 Source: BMNR, ETH/USD and BTC/USD hourly aggregate bars retrieved in December 2026; IMN calculations on the December 17–21 subset. Bars, equity hours and controls are not sufficient for a confirmatory causal test. The size of a hypothetical sale is knowable; its impact is notThere is no verified multi-venue order-book evidence sufficient to price a BitMine treasury liquidation. A sale of ten percent of its holdings would amount to roughly 611,595 ETH, but translating that into slippage requires synchronized executable bids, trade size, route, fees, withdrawals and replenishment. Trading volume and a static market price cannot substitute for those data. Use the calculator below to change a hypothetical sale fraction and ETH reference mark. It converts holdings into reference notional; it does not claim an actual sale, execution capacity, or obtainable proceeds. Treasury-sale size calculatorPortion of treasury: 10%ETH reference price in USDETH quantity611,595Reference notional$917.4MShare of total supply0.500%Hypothetical: based on 6,115,953 reported ETH and a 122.3 million ETH supply reference. Price × quantity is not executable bid depth, realized proceeds or a slippage estimate.JavaScript is off. The displayed amounts are a fixed 10% example at $1,500 per ETH. The missing mechanism matters as much as the concentration A skeptical alternative fits the evidence: BitMine may simply reprice with the broader cryptocurrency market while continuing to hold a largely unlevered long-term ETH treasury. Recent share repurchases and the absence of a verified margin trigger weaken the simplest forced-sale narrative. Conversely, annual cash expenditure and preferred obligations keep a non-margin liquidity scenario relevant. For a confirmed financing feedback loop, the necessary proof is a synchronized series of net share issuance, buybacks, diluted common NAV, actual ETH purchases, staking receipts and market returns. For a confirmed liquidity overhang, the necessary proof is unencumbered assets, validator withdrawals and venue-specific sale capacity. Neither has been established at the standard needed for causal inference. The risk is a feedback loop, not a countdown I see one clear structural exposure and two unresolved market claims. The structural exposure is a large ETH treasury whose growth has historically depended on the equity market. The unresolved claims are whether financing constraints will turn BitMine into a net seller and whether any such sale would materially move ETH. Without evidence of those steps, presenting the five percent concentration as an approaching liquidation event confuses capacity with intent. Evidence and methods Primary documentary basis: BitMine FY2026 Form 10-K (filed November 10, 2026); BitMine December 13 and December 21, 2026 treasury releases and associated SEC disclosures. Public market observations: BMNR daily and hourly stock aggregates; ETH/USD and BTC/USD crypto aggregates, September 1–December 21, 2026. Staking reference: publicly reported Ethereum validator entry/exit and staked-network figures around December 21. These references identify underlying source families and dates; individual filing and data-product hyperlinks still require editorial source verification before publication. Method note: Equity and crypto bars use different session clocks. Correlations describe the inspected sample and are not out-of-sample predictions. NAV scenarios reuse some older balance-sheet quantities; exit calculations hold protocol capacity fixed; market-impact estimates are deliberately withheld without executable depth.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "BitMine Owns 5% of Ethereum. Where Does the Real Risk Sit?"
+      },
+      {
+        "tag": "h2",
+        "text": "Key takeaways"
+      },
+      {
+        "tag": "h2",
+        "text": "A large position, split between staking and liquid treasury"
+      },
+      {
+        "tag": "h2",
+        "text": "Why equity financing matters more than a guessed margin call"
+      },
+      {
+        "tag": "h2",
+        "text": "The December NAV discount is plausible but not fully reconciled"
+      },
+      {
+        "tag": "h2",
+        "text": "A slowing balance increase is not proof that buying has ended"
+      },
+      {
+        "tag": "h2",
+        "text": "What the market linkage does—and does not—show"
+      },
+      {
+        "tag": "h2",
+        "text": "The size of a hypothetical sale is knowable; its impact is not"
+      },
+      {
+        "tag": "h3",
+        "text": "Treasury-sale size calculator"
+      },
+      {
+        "tag": "h2",
+        "text": "The missing mechanism matters as much as the concentration"
+      },
+      {
+        "tag": "h2",
+        "text": "The risk is a feedback loop, not a countdown"
+      },
+      {
+        "tag": "h2",
+        "text": "Evidence and methods"
+      }
+    ],
+    "links": [
+      {
+        "href": "../glossary/#liquidation",
+        "text": "liquidation"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Market structure · Investigative analysis · ETH / BMNR"
+      },
+      {
+        "tag": "p",
+        "text": "Its stake is large, but the strongest documented vulnerability lies in the financing loop—not a proven forced sale of Ethereum."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher"
+      },
+      {
+        "tag": "li",
+        "text": "Owning five percent of Ethereum is not the same as being forced to sell it."
+      },
+      {
+        "tag": "li",
+        "text": "The strongest documented feedback mechanism connects equity financing, treasury purchases and the market value of the ETH holdings."
+      },
+      {
+        "tag": "li",
+        "text": "There is no verified multi-venue order-book evidence sufficient to price a BitMine treasury liquidation."
+      },
+      {
+        "tag": "p",
+        "text": "BitMine's reported treasury now covers roughly five percent of Ethereum's supply. Does that make the company a danger to ETH liquidity as prices weaken? The figures establish an extraordinary concentration, but they do not establish an imminent fire sale. The more important question is how a company financed by equity markets behaves when the equity market no longer rewards buying more ETH."
+      },
+      {
+        "tag": "p",
+        "text": "Owning five percent of Ethereum is not the same as being forced to sell it. If the market prices BitMine shares at a discount to the value of its assets, selling new shares to acquire more ETH becomes a less attractive proposition. That can reduce a source of marginal demand even without a single coin leaving the treasury."
+      },
+      {
+        "tag": "p",
+        "text": "BitMine's December 21, 2026 announcement reports 6,115,953 ETH held as of December 20, equivalent to approximately five percent of its stated Ethereum supply denominator. Of that balance, 5,227,037 ETH was reported staked—about 85.5 percent of the company's holdings. The unstaked arithmetic residual is 888,916 ETH, but that should not be described as immediately executable, unencumbered liquidity."
+      },
+      {
+        "tag": "p",
+        "text": "The reported $211 million cash-and-marketable-securities category sits beside the ETH treasury, 216 BTC and several other investments. Its presence matters because ordinary corporate expenses and preferred cash distributions cannot be assumed to be paid directly with validator rewards."
+      },
+      {
+        "tag": "p",
+        "text": "Most of BitMine's reported ETH is staked."
+      },
+      {
+        "tag": "p",
+        "text": "Percentage of 6,115,953 ETH held, December 20, 2026."
+      },
+      {
+        "tag": "caption",
+        "text": "Company-reported ETH allocation, December 20, 2026"
+      },
+      {
+        "tag": "p",
+        "text": "Source: BitMine December 21, 2026 treasury disclosure; IMN arithmetic. Stake amounts are issuer-reported, not independently matched to withdrawal credentials."
+      },
+      {
+        "tag": "p",
+        "text": "On the denominator of approximately 44.3 million to 44.7 million network-staked ETH reported by public staking trackers in the December 21 window, the company's stated stake corresponds to approximately 11.7–11.8 percent of network stake. That measures economic concentration, not control of a single validator operator, signing system or withdrawal key."
+      },
+      {
+        "tag": "p",
+        "text": "Ethereum validator exits are rate-limited. A fixed-capacity scenario using 256 ETH per 6.4-minute epoch implies 57,600 ETH of gross exit capacity per day. Processing 5.227 million ETH at that rate alone would take roughly 90.7 days, before competing exits and processing constraints. It is a theoretical throughput calculation, not a verified BitMine withdrawal schedule."
+      },
+      {
+        "tag": "p",
+        "text": "The strongest documented feedback mechanism connects equity financing, treasury purchases and the market value of the ETH holdings. BitMine's fiscal-year 2026 filing reports about $13.6 billion of net equity financing and roughly $12.6 billion of digital-asset purchases. That scale makes equity access central to understanding its historical accumulation."
+      },
+      {
+        "tag": "p",
+        "text": "As the company's share price weakens relative to asset value, additional common issuance may become dilutive. Yet a declining share price does not automatically produce a margin call on a treasury asset. No current, company-specific debt covenant or collateral-triggered sale was verified in the underlying investigation."
+      },
+      {
+        "tag": "p",
+        "text": "There is an opposing mechanism too: BitMine disclosed significant common-share repurchases in December. Buying back stock is inconsistent with treating every dollar of cash consumption as emergency creditor enforcement. Repurchases can themselves consume liquidity, however, so their significance depends on the company's full cash obligations and subsequent capital choices."
+      },
+      {
+        "tag": "p",
+        "text": "A preliminary common-equity valuation starts with the issuer's rounded $9.8 billion gross asset estimate, less approximately $350 million in preferred liquidation preference and $33.7 million in August 31 reported liabilities. At the December 21 BMNR close of $12.73, a November 4 common-share denominator of 626.45 million implies an indicative discount of about 15.3 percent."
+      },
+      {
+        "tag": "p",
+        "text": "That number is not an audited December common NAV. Shares were repurchased after November 4, potential dilutive instruments exist, and liabilities and investment values need a contemporaneous roll-forward. Marking the disclosed ETH balance from the company's $1,518 reference to a $1,485.79 December 21 ETH daily close, holding other values fixed, produces a different illustrative discount of about 13.5 percent on the older share count."
+      },
+      {
+        "tag": "caption",
+        "text": "Indicative common NAV sensitivities, not synchronized December statements"
+      },
+      {
+        "tag": "p",
+        "text": "The reported warrants complicate naive dilution arithmetic: roughly 10.44 million September 2025 warrants had an exercise price far above the quoted December stock price. Counting them as if exercised without accounting for strike economics would misstate the valuation. A firm conclusion requires current basic shares, treasury shares, preferred claims, contingent securities, and current asset and liability marks on the same clock."
+      },
+      {
+        "tag": "p",
+        "text": "Company snapshots show 6,101,827 ETH on December 6, 6,109,405 on December 13 and 6,115,953 on December 20. The issuer characterized the last two weekly increases—7,578 and 6,548 ETH—as acquisitions. It does not follow that all treasury balance changes in every period are spot purchases, or that one weekly acquisition was financed by a particular stock issuance."
+      },
+      {
+        "tag": "p",
+        "text": "BitMine reported reaching its five percent target, but that milestone does not prove future buying has permanently stopped. Its disclosures contemplate further acquisitions. An honest assessment therefore tests subsequent net purchases instead of assuming the incremental buyer has vanished."
+      },
+      {
+        "tag": "p",
+        "text": "A matched September 1 to December 21 daily sample produced a positive 0.760 Pearson correlation between BMNR and ETH log returns across 77 pairs, and a 0.438 residual correlation after removing each series' linear BTC-return exposure. These are descriptive statistics with different equity and cryptocurrency closing clocks."
+      },
+      {
+        "tag": "p",
+        "text": "A narrower December 17–21 hourly comparison found a same-hour association near 0.848 across 65 matched return observations. BMNR's correlation with ETH one hour later was about 0.057, and two hours later about 0.003. The small lead-lag measurements provide no defensible evidence that BMNR leads ETH price moves in this sample."
+      },
+      {
+        "tag": "p",
+        "text": "Same-hour co-movement exceeds short-lag relationships."
+      },
+      {
+        "tag": "p",
+        "text": "BMNR hourly log returns versus ETH hourly log returns, Pearson correlation, December 17–21, 2026."
+      },
+      {
+        "tag": "caption",
+        "text": "Hourly descriptive correlation, offset of ETH returns relative to BMNR"
+      },
+      {
+        "tag": "p",
+        "text": "Source: BMNR, ETH/USD and BTC/USD hourly aggregate bars retrieved in December 2026; IMN calculations on the December 17–21 subset. Bars, equity hours and controls are not sufficient for a confirmatory causal test."
+      },
+      {
+        "tag": "p",
+        "text": "There is no verified multi-venue order-book evidence sufficient to price a BitMine treasury liquidation. A sale of ten percent of its holdings would amount to roughly 611,595 ETH, but translating that into slippage requires synchronized executable bids, trade size, route, fees, withdrawals and replenishment. Trading volume and a static market price cannot substitute for those data."
+      },
+      {
+        "tag": "p",
+        "text": "Use the calculator below to change a hypothetical sale fraction and ETH reference mark. It converts holdings into reference notional; it does not claim an actual sale, execution capacity, or obtainable proceeds."
+      },
+      {
+        "tag": "p",
+        "text": "Hypothetical: based on 6,115,953 reported ETH and a 122.3 million ETH supply reference. Price × quantity is not executable bid depth, realized proceeds or a slippage estimate."
+      },
+      {
+        "tag": "p",
+        "text": "JavaScript is off. The displayed amounts are a fixed 10% example at $1,500 per ETH."
+      },
+      {
+        "tag": "p",
+        "text": "A skeptical alternative fits the evidence: BitMine may simply reprice with the broader cryptocurrency market while continuing to hold a largely unlevered long-term ETH treasury. Recent share repurchases and the absence of a verified margin trigger weaken the simplest forced-sale narrative. Conversely, annual cash expenditure and preferred obligations keep a non-margin liquidity scenario relevant."
+      },
+      {
+        "tag": "p",
+        "text": "For a confirmed financing feedback loop, the necessary proof is a synchronized series of net share issuance, buybacks, diluted common NAV, actual ETH purchases, staking receipts and market returns. For a confirmed liquidity overhang, the necessary proof is unencumbered assets, validator withdrawals and venue-specific sale capacity. Neither has been established at the standard needed for causal inference."
+      },
+      {
+        "tag": "p",
+        "text": "I see one clear structural exposure and two unresolved market claims. The structural exposure is a large ETH treasury whose growth has historically depended on the equity market. The unresolved claims are whether financing constraints will turn BitMine into a net seller and whether any such sale would materially move ETH. Without evidence of those steps, presenting the five percent concentration as an approaching liquidation event confuses capacity with intent."
+      },
+      {
+        "tag": "p",
+        "text": "Primary documentary basis: BitMine FY2026 Form 10-K (filed November 10, 2026); BitMine December 13 and December 21, 2026 treasury releases and associated SEC disclosures. Public market observations: BMNR daily and hourly stock aggregates; ETH/USD and BTC/USD crypto aggregates, September 1–December 21, 2026. Staking reference: publicly reported Ethereum validator entry/exit and staked-network figures around December 21. These references identify underlying source families and dates; individual filing and data-product hyperlinks still require editorial source verification before publication."
+      },
+      {
+        "tag": "p",
+        "text": "Method note: Equity and crypto bars use different session clocks. Correlations describe the inspected sample and are not out-of-sample predictions. NAV scenarios reuse some older balance-sheet quantities; exit calculations hold protocol capacity fixed; market-impact estimates are deliberately withheld without executable depth."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Category",
+          "ETH",
+          "Share"
+        ],
+        [
+          "Reported staked",
+          "5,227,037",
+          "85.5%"
+        ],
+        [
+          "Not reported staked, arithmetic residual",
+          "888,916",
+          "14.5%"
+        ]
+      ],
+      [
+        [
+          "Share denominator",
+          "Assumption",
+          "NAV per share",
+          "Discount at $12.73"
+        ],
+        [
+          "626.451M",
+          "Older reported share count",
+          "$15.03",
+          "15.3%"
+        ],
+        [
+          "616.185M",
+          "Less disclosed 10.266M repurchases; no subsequent issuance",
+          "$15.28",
+          "16.7%"
+        ],
+        [
+          "636.185M",
+          "As above plus 20M assumed new shares",
+          "$14.80",
+          "14.0%"
+        ]
+      ],
+      [
+        [
+          "ETH offset",
+          "Correlation",
+          "Paired observations"
+        ],
+        [
+          "−2 hours",
+          "−0.1435",
+          "59"
+        ],
+        [
+          "−1 hour",
+          "0.0284",
+          "62"
+        ],
+        [
+          "Same hour",
+          "0.8475",
+          "65"
+        ],
+        [
+          "+1 hour",
+          "0.0573",
+          "62"
+        ],
+        [
+          "+2 hours",
+          "0.0029",
+          "59"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 2,
+    "svgSha256": [
+      "1047e6670eb0bd8183c1f7088fd8c02407ebf5f33707e7fc50308e0546048068",
+      "6aee9eefe90ce5b8f933f44a97c2e666863accbcdb8790074af89e98c9a16b08"
+    ],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 1,
+    "scriptSha256": [
+      "a3f5f22844e3d32df74daa5989973f6ce4f6f400c3559ee5f03f61483e4dbec2"
+    ]
+  },
   "strategy-strc-capital-allocation": {
     "text": "Market structure · Investigative analysis · MSTR · STRC · BTCStrategy’s STRC buybacks are rising. Is this a capital-allocation regime shift?Twenty-five reporting periods reveal a sustained preference for retiring preferred stock, but the evidence falls short of proving a permanent break with Bitcoin accumulation.By Bret Tousignant, Lead Quant ResearcherData as of December 21, 2026.Key takeawaysThe three-week spending ratio declined, but that does not mean Strategy reverted to prioritizing Bitcoin.Strategy repurchased $993.3 million of STRC in five periods when every available daily close was at least $99.The available mNAV sample does not justify declaring a permanent structural break. Strategy spent almost five dollars buying back its own preferred shares for every dollar it spent acquiring Bitcoin in the week ending December 20. That sounds like a striking retreat from its original playbook, until you notice it was the least defensive ratio of the previous three weeks. Is the company permanently changing the destination of shareholder capital, or exploiting an unusually cheap liability? My answer is narrower than either claim: the buyback program is expanding, but a permanent regime shift remains unproven. The distinction matters because issuing common equity to retire expensive preferred stock has different economics from issuing it to accumulate Bitcoin. The former reduces senior claims and potential recurring distributions; the latter increases exposure to an asset whose value can fluctuate dramatically. Strategy can do both, and the same weekly purchase ratio can hide very different financing choices. Follow the money, not just the ratio The June 29 capital framework provides a natural starting point. Across 25 consecutive reporting periods through December 20, the disclosures record $7.672 billion in net common-stock ATM proceeds, $4.035 billion of STRC repurchases and $1.059 billion of gross Bitcoin acquisitions. The company also sold $429.33 million of Bitcoin, with no subsequent sale reported after August 9 in this series. STRC repurchases increasingly outweigh Bitcoin purchases.Reporting-period gross spending, USD millions; June 29–December 20, 2026.Weekly STRC repurchases and gross Bitcoin purchasesSTRC rose from zero to 328.3 million dollars, compared with 68.3 million dollars of BTC purchases in the last period. Full values in the data table.010020030040007-0508-0909-1310-1811-2212-20STRC 328.3BTC 68.3Data tableWeekly deployment and explanatory inputs (USD millions except prices and mNAV)Period endCommon ATMSTRCBTC buysBTC salesPrior STRC ($)Lag mNAV2026-07-050.00.00.0216.074.570—2026-07-12466.70.00.00.087.870—2026-07-19263.50.00.00.087.480—2026-07-26544.525.00.00.085.290—2026-08-02290.681.20.0104.786.885—2026-08-09653.1108.60.0108.689.460—2026-08-16333.7132.20.00.095.010—2026-08-232,006.5136.40.00.094.780—2026-08-30602.8151.8369.70.096.1801.012026-09-070.0176.30.00.097.330—2026-09-130.0139.30.00.097.750—2026-09-200.0174.075.70.098.640—2026-09-27246.2151.7142.70.098.510—2026-10-0415.7176.328.70.098.540—2026-10-1121.0192.421.50.099.410—2026-10-1822.0193.122.10.099.655—2026-10-250.0204.90.00.097.720—2026-11-01164.0208.265.50.099.3601.152026-11-08283.8188.381.90.099.1301.112026-11-15244.7228.133.40.099.8401.112026-11-22176.7211.829.60.099.9101.092026-11-2922.8227.171.50.093.6000.952026-12-06319.7292.724.10.098.9000.972026-12-13364.9307.223.80.087.0601.032026-12-20629.5328.368.30.091.9601.03Source: Strategy weekly SEC filings and historical STRC closing prices · IMN analysis · data as of December 21, 2026 Gross preferred repurchases were 3.81 times gross Bitcoin acquisitions across the entire period. That is an economically meaningful comparison, not an allocation fraction: it omits cash retained, obligations, and other sources of money. Subtracting the reported Bitcoin sales leaves $629.17 million of net acquisition expenditure, which is neither trading profit nor the change in Bitcoin quantity. The three-week spending ratio declined, but that does not mean Strategy reverted to prioritizing Bitcoin. The ratios were 12.15, 12.91 and 4.81 to one. In the latest week, the December 21 filing reports $328.3 million of STRC repurchases and $68.3 million of Bitcoin buys; a much larger $232.9 million was directed to cash, from $629.5 million of common ATM proceeds. Six latest periods, USD millions; ratio uses gross spendingPeriod endATMATM to STRCATM to BTCATM to cashGross STRCGross BTCRatio2026-11-15244.7206.333.45.0228.133.46.83:12026-11-22176.7147.029.60.0211.829.67.16:12026-11-2922.80.022.80.0227.171.53.18:12026-12-06319.7292.724.12.9292.724.112.15:12026-12-13364.9307.223.833.9307.223.812.91:12026-12-20629.5328.368.3232.9328.368.34.81:1 Across those six periods, common ATM proceeds totaled $1,758.3 million, with $1,281.5 million directed to STRC (72.9%), $202 million to Bitcoin (11.5%) and $274.7 million to cash (15.6%). The $0.1 million difference reflects rounding. Cash placement reached 37.0% in the latest week, versus 0.9% and 9.3% in the preceding two. The latest ratio therefore understates the continued movement toward liquid resources. Why gross repurchases are not common-stock allocation November 29 is the clearest trap. Strategy directed all $22.8 million of that period’s common ATM proceeds to Bitcoin while spending $227.1 million of accumulated cash retiring STRC. Its total Bitcoin purchases were $71.5 million. A gross spending ratio would suggest the company diverted new equity proceeds overwhelmingly toward preferreds; the reported attribution says the opposite. Sources of reported STRC repurchases, USD millionsSourceAmountCommon ATM2,022.6Existing USD cash1,589.9BTC sale proceeds160.9Interest income44.0Unresolved / rounding217.5Total4,034.9 Directly disclosed common ATM funding for Bitcoin across the entire sample was $920.5 million, or 12.0% of common proceeds. Other repurchases drew on existing cash, Bitcoin sale proceeds and interest. Some early reserve increases have uncertain funding attribution; $217.5 million of repurchase funding remains unresolved or reflects rounding. Reserve-to-cash reallocations are not newly raised capital, and cash placement is not proof that money remains there indefinitely. There is a useful reconciliation: the $5 billion repurchase authorization less the $965.1 million remaining at December 20 equals the reconstructed $4,034.9 million. The third-quarter filing implies $1,342.4 million settled plus $36.8 million unsettled, or $1,379.2 million, compared with $1,379.1 million summed from the weekly disclosures. The $0.1 million difference is consistent with rounding; neither reconciliation independently verifies individual executions. Near par is the test that matters If STRC buybacks are merely a way to exploit discounts to its $100 stated amount, they should taper sharply as that discount disappears. Strategy’s July 27 buyback policy describes tapering rather than a hard stop. That makes the strict no-buyback-near-par hypothesis a useful test of behavior, not a literal claim that management promised to stop. Strategy repurchased $993.3 million of STRC in five periods when every available daily close was at least $99. All available daily closes at $99 or abovePeriod endClose range ($)STRC spend ($m)2026-10-0499.100–99.560176.32026-10-1199.430–99.655192.42026-11-0199.130–99.990208.22026-11-0899.280–99.980188.32026-11-1599.890–99.990228.1 Six periods beginning after a prior close of at least $99 recorded $1,221.9 million of repurchases. Reported average repurchase prices for the three periods ending November 1, 8 and 15 were $99.52, $99.76 and $99.93, with $624.6 million spent in total. These observations weaken the simple deep-discount-only theory. Daily closes cannot establish continuous intraday prices, however, and the test does not prove buying persisted at or above exactly $100. There is another economic motive: even a near-par retirement may avoid future preferred dividends. At the latest reported average price of about $93, the $328.3 million outlay retired roughly $353 million of stated claims. That is around $24.7 million of face-value difference and about $42.4 million in potential annual dividend burden at an unchanged 12% rate. Neither figure is net shareholder profit: financing, dividend changes, foregone Bitcoin exposure and transaction economics matter. Does a structural-break model beat discount sensitivity? I would distinguish three explanations: a price-sensitive retirement program; a discrete change linked to the August 24 cash policy or the first full week of November daily dividends; and gradual expansion of purchases without a single lasting break. The predictor is $100 minus the prior completed STRC exchange close, expressed in dollars or percentage points of par. This avoids using the same week’s price to explain its purchases. 25-period STRC dollar-spending models; lower is betterModelAICcLOO RMSE ($m)Final 4 RMSE ($m)Discount only220.5376.96179.09Discount + Aug 24 break209.5166.06157.45Discount + Nov 2 break205.7459.05156.82Discount + linear trend175.8131.9286.97 On 25 periods, the discount-only model estimates $8.22 million less repurchasing per percentage-point increase in the discount. That counterintuitive sign largely disappears after controlling for time: the slope falls to −$1.10 million, with an estimated $11.02 million weekly time trend. For the 22 active-buyback periods, the trend-controlled discount slope becomes slightly positive, at $0.23 million. The apparent discount relationship is not robust. The linear trend achieves the lowest corrected Akaike information criterion (AICc) and diagnostic prediction errors. Leave-one-out (LOO) error reuses adjacent observations; the last-four-period chronological test is very small. The break dates were selected as policy landmarks during exploratory analysis, not preregistered. Dollar spending can increase with financing capacity, so a trend in spending does not itself prove a change in allocation preferences. Indeed, modeling the gross share of STRC in STRC-plus-Bitcoin purchase expenditure does not improve with the break. The stronger test is the share of common proceeds attributable to preferred retirement, Bitcoin and liquidity, conditional on financing incentives. The missing mNAV evidence prevents a verdict Strategy's reported mNAV is the common share price divided by its Net BTC per fully diluted share, using the post-July 23 convention. I do not splice the older definition into the series. Only nine of the 25 periods have matched lagged observations under the consistent convention; 16 are missing. Issuer snapshots may be published after the next period begins, so this is a retrospective economic-lag comparison, not a tradable signal. Matched mNAV sample (9 periods), AICcATM outcomeDiscount + mNAV+ Nov 2 breakSTRC share−1.035.38BTC share−5.544.20Cash/reserve share−14.19−5.19 Adding the November 2 break worsens AICc for each of the three matched common-proceeds shares. The sample is too sparse to establish either a persistent shift or the absence of one. Ordinary least squares on allocation proportions can predict outside the feasible range; serial dependence, endogenous STRC prices, issuance decisions and changing liquidity constraints are unresolved. None of these fits establishes causal effects or statistical significance. The available mNAV sample does not justify declaring a permanent structural break. A fuller point-in-time series, explicit cash-flow attribution and prospective tests during near-par STRC pricing would be far more persuasive than another weekly ratio. At present, the data weaken the simplest discount-only explanation in its strong near-par form, without identifying the replacement as a permanent capital regime. What would change my mind A sustained stop or material reduction in buybacks near $100, after controlling for mNAV and financing capacity, would favor discount-sensitive liability management. Continued high shares of common proceeds going to retiring preferreds or preserving liquidity after discounts normalize would favor the structural interpretation, especially if a pre-specified break model improves future-period prediction over a gradual trend. Until then, I would rather watch the destination of the marginal dollar than the headline number of Bitcoin acquired. Strategy’s balance sheet has more than one objective, and its behavior since June makes that abundantly clear. The permanent hierarchy of those objectives is the part we still cannot establish. Source notes Weekly figures are derived from the issuer's 25 linked SEC reports in the first figure’s data table. September's Labor Day reporting periods differ in length; October 4 combines split quarter-end intervals. STRC prices are unadjusted regular-session daily closes from Massive historical market data, checked against three issuer briefings; upstream independence is not established. Missing observations are left blank rather than estimated. Issuer mNAV snapshots used in the matched analysis: Aug21 market / Aug23 balance, Oct23 market / Oct25 balance, Nov1 brief, Nov8 brief, Nov15 brief, Nov22 brief, Nov29 brief, Dec6 brief, Dec13 brief.",
     "headings": [
