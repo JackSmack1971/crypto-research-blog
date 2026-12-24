@@ -1,4 +1,987 @@
 {
+  "wlfi-settlement-ledger": {
+    "text": "Risk verification · Investigative analysis · WLFI, USD1, USDCThe World Liberty Financial Money Trail: What the $366 Million Wallet Reconstruction Cannot ExplainThe presidential disclosures and ALT5’s institutional purchases point to hundreds of millions of dollars in economic activity, but the records still do not establish a complete settlement trail.By Bret Tousignant, Lead Quant ResearcherKey takeawaysThe eight digital-asset entries are the strongest numerical bridge between the disclosure and the earlier wallet reconstruction.The same custodian can receive funds on behalf of unrelated clients, so a wallet label does not identify the payer.The $278.5 million reporting subtotal is unresolved, not evidence of $278.5 million in hidden or missing cash. In my earlier examination of World Liberty Financial’s collateral problem, I focused on the separation between money already received and risk still held by token buyers and creditors. ProPublica’s December 22, 2026 investigation makes that distinction more consequential. It reports tracing $366 million in crypto payouts to wallets associated with the Trump family, including more than $256 million associated with the president. [1] Can those reported transfers be reconciled with Donald Trump’s financial disclosure and World Liberty’s institutional purchases in 2025? Only in part. Several transfer quantities resemble reported income entries, and a substantial custody route is visible. But the available records do not establish a complete settlement account or verify who ultimately owned every destination wallet. Evidence boundary. This comparison uses dated disclosures, company filings, reported investigations and a bounded Ethereum sample. Wallet labels are not verified ownership; transfers do not establish sales or bank receipts. Amounts are historical, not current balances. Charts scroll horizontally on narrow screens, and each has a data table. The figures describe different populations The 2025 annual financial disclosure, filed in 2026, lists $236.25 million in net token-sale proceeds, $42.25 million in virtual USD wallet proceeds and eight other digital-asset entries totaling $248,310,321. Together those printed figures add to $526,810,321. A separate $65.625 million equity-sale entry belongs outside the token-sale subtotal. [2]The disclosure shows three different proceeds categories.2025 income entries, USD millions. The sum is not verified incremental cash.The disclosure shows three different proceeds categories.Net token-sale proceeds: $236.250M (Reported); Eight digital-asset entries: $248.310321M (Reported); Virtual USD wallet proceeds: $42.250M (Reported)Net token-sale proceeds$236.250MEight digital-asset entries$248.310321MVirtual USD wallet proceeds$42.250MData tableThe disclosure shows three different proceeds categories.MeasureAmountStatusNet token-sale proceeds$236.250MReportedEight digital-asset entries$248.310321MReportedVirtual USD wallet proceeds$42.250MReportedSource: 2025 OGE financial disclosure · IMN analysis · data as of December 23, 2026 ProPublica’s $366 million figure is a family-level reconstruction, not the same population as one president’s disclosed distributive income. It values crypto transfers; the reporting periods, wallet assignments and valuation methods must align before a difference between the totals can carry accounting meaning. The publication reports that dates and amounts closely correspond to public disclosures, while acknowledging that wallet ownership could not be confirmed. That caveat matters. A pattern can be compelling evidence of distributions without establishing the legal owner of each destination. The wallet matches are precise, but incompleteThe eight digital-asset entries are the strongest numerical bridge between the disclosure and the earlier wallet reconstruction. The February 3 and June 14 USDC batches contain six-recipient distributions of $26,736,085.03 and $80 million. Their largest candidate amounts are $14,036,444.63 and $42 million, each approximately 52.5% of its respective batch. [3]The payout pattern shows repeated 52.5% candidate shares.Selected January–June 2025 USDC batches and downstream transfers, millions; values overlap.The payout pattern shows repeated 52.5% candidate shares.February batch gross: 26.736085M USDC (Indexed); February largest candidate: 14.036445M USDC (Inferred role); June batch gross: 80.000000M USDC (Indexed); June largest candidate: 42.000000M USDC (Inferred role); Coinbase-labeled deposits: 56.036445M USDC (Same principal)February batch gross26.736085M USDCFebruary largest candidate14.036445M USDCJune batch gross80.000000M USDCJune largest candidate42.000000M USDCCoinbase-labeled deposits56.036445M USDCData tableThe payout pattern shows repeated 52.5% candidate shares.MeasureAmountStatusFebruary batch gross26.736085M USDCIndexedFebruary largest candidate14.036445M USDCInferred roleJune batch gross80.000000M USDCIndexedJune largest candidate42.000000M USDCInferred roleCoinbase-labeled deposits56.036445M USDCSame principalSource: indexed Ethereum transfers · IMN analysis · data as of December 23, 2026 Two downstream deposits to Coinbase-labeled destinations total 56,036,444.63 USDC. At assumed dollar parity, that rounds to the reported $56,036,445 USDC entry. Including a 0.47 USDC test-like transfer also rounds to the same figure. Neither calculation establishes the filer’s accounting convention. An exchange deposit alone does not establish a sale or a bank receipt. The bounded record covers 17 known batches: 84 indexed ERC20 logs and 18 native-transfer observations. Sixty token logs match earlier explorer observations, while 24 further logs appear in four equal-sized batches. Their purpose is unknown. The native observations await equivalent independent verification, and selected windows cannot establish the complete annual population. A historical minute-close valuation of eight candidate asset amounts produces $247,836,387.33, compared with $248,310,321 in the disclosure: a $473,933.67 difference, roughly 0.191%. ETH and WBTC fall outside their respective modeled minute-price envelopes; five other token entries fall within them. USDC is assumed at par. These are market-price estimates, not actual fills or proof of wallet ownership. [4]Historical estimates show a small aggregate difference.Difference between minute-close estimate and reported amount, percent; USDC assumed par.Historical estimates show a small aggregate difference.Eight asset differences, ranging from minus 0.539 percent to plus 0.093 percent; the combined difference is minus 0.191 percent.USDC-0.000%ETH-0.329%WBTC+0.093%LINK+0.012%AAVE+0.025%ENA-0.539%MOVE-0.008%ONDO-0.178%Data tableReported amounts and historical close estimatesAssetReported USDEstimated USDDifferenceUSDC$56,036,445$56,036,444.63-0.000001%ETH$150,606,931$150,111,652.51-0.328855%WBTC$33,462,160$33,493,146.56+0.092602%LINK$2,754,611$2,754,946.17+0.012168%AAVE$2,608,773$2,609,433.51+0.025319%ENA$1,930,440$1,920,044.22-0.538518%MOVE$810,716$810,653.24-0.007741%ONDO$100,245$100,066.48-0.178080%Source: OGE; historical minute prices · IMN analysis · data as of December 23, 2026 Public sales and private purchases do not form a clean sum World Liberty reports $550 million in gross proceeds from two public rounds spanning October 2024 through March 2025: 20 billion WLFI at $0.015 and five billion at $0.05. The 2024 disclosure separately lists $57,355,532 of company-level token-sale income. Subtracting that from $550 million gives a hypothetical $492,644,468, not a verified 2025 cash receipt; the accounting measures may differ. [5] DWF Labs announced a $25 million investment. Aqua1 announced $100 million, while Reuters reported $80 million in wallet transfers. Litigation reporting describes $45 million in Justin Sun’s direct purchases; a broader reported $75 million may cover a different population. These amounts cannot safely be added to public-round proceeds without a purchaser register. Hut 8 reported $25 million in cash consideration for 100 million WLFI. [6] The reported $500 million Aryam equity deal, with a reported $250 million first installment, belongs in a different accounting category. Reporting attributed $187 million of the first installment to two family entities, but the underlying documents remain unavailable here. The $2 billion MGX–Binance deal used USD1 for a third-party equity purchase; that payment principal is not itself World Liberty revenue. [7] Update, December 23, 2026: the Associated Press, as carried by CBS News, reported that a UAE government spokesman said UAE-affiliated investors had exited their World Liberty investment by donating their interests to The U.S. Health and Education Trust. The same report says a UAE-government-linked company bought a $500 million stake before the January 2025 inauguration. That amount matches the Aryam deal above, but the report I read does not name Aryam, and the donation account comes from the UAE government statement, not an independent record. It does not alter the 2025 transfer analysis or supply the missing settlement records. [11] ALT5’s purchase is the largest institutional bridge to test ALT5’s filings offer buyer-side accounting. It reported $750 million in gross financing, $716.717 million in cryptocurrency purchases through September 27, 2025, and $718.717 million by its fiscal year-end on December 27. Subtracting $12 million in fiscal-year redemptions gives $706.717 million in net buyer outflow. [8]ALT5 shows gross purchases and a smaller net outflow.Buyer-side figures, USD millions; fiscal year ended December 27, 2025.ALT5 shows gross purchases and a smaller net outflow.Equity financing: $750.000M (Financing); Q3 cryptocurrency purchases: $716.717M (Reported); Fiscal-year purchases: $718.717M (Reported); Less fiscal-year redemptions: $706.717M net (Calculated); Separate securities-for-token deal: $750.000M (Noncash)Equity financing$750.000MQ3 cryptocurrency purchases$716.717MFiscal-year purchases$718.717MLess fiscal-year redemptions$706.717M netSeparate securities-for-token deal$750.000MData tableALT5 shows gross purchases and a smaller net outflow.MeasureAmountStatusEquity financing$750.000MFinancingQ3 cryptocurrency purchases$716.717MReportedFiscal-year purchases$718.717MReportedLess fiscal-year redemptions$706.717M netCalculatedSeparate securities-for-token deal$750.000MNoncashSource: ALT5 SEC filings · IMN analysis · data as of December 23, 2026 A separate $750 million transaction exchanged securities and warrants for 3.75 billion WLFI. That is noncash consideration. ALT5 reported annual cryptocurrency additions of $1,468,717,130, less $11,995,371 in redemptions and $4,629 in fees, leaving $1,456,717,130 in cost basis. At $0.20 per token, that equals 7,283,585,650 WLFI. The nominal cash-funded tranche was approximately $716.8 million, but the Q3 report also includes USDC holdings. The reported cryptocurrency-purchase figure is not proven to be entirely cash delivered to the seller. Likewise, ALT5’s $32.476 million placement fee cannot automatically be assigned as a World Liberty expense. The buyer’s accounting establishes a substantial transaction. To connect it to family income, the seller receipt, payment medium, purchaser identity and subsequent distribution must be matched to compatible records. What the August custody route shows In August 2025, 14 indexed direct transfers from a BitGo-labeled Ethereum wallet to the World Liberty strategic treasury totaled 223,498,301 USD1, 32,099,250 USDC and 8,000,875 USDT. Assuming parity, the combined nominal value is $263,598,426. This broader direct-transfer sample supersedes an earlier $250,598,950 estimate based on a higher threshold. [3]The largest direct treasury receipt was on August 20.Selected direct BitGo-labeled wallet to World Liberty treasury transfers, USD millions at assumed par.The largest direct treasury receipt was on August 20.2025-08-13: $52.599876M (Indexed); 2025-08-16: $3.998551M (Indexed); 2025-08-18: $1.000000M (Indexed); 2025-08-19: $0.999999M (Indexed); 2025-08-20: $205.000000M (Indexed)2025-08-13$52.599876M2025-08-16$3.998551M2025-08-18$1.000000M2025-08-19$0.999999M2025-08-20$205.000000MData tableThe largest direct treasury receipt was on August 20.MeasureAmountStatus2025-08-13$52.599876MIndexed2025-08-16$3.998551MIndexed2025-08-18$1.000000MIndexed2025-08-19$0.999999MIndexed2025-08-20$205.000000MIndexedSource: indexed Ethereum transfers · IMN analysis · data as of December 23, 2026 On August 20, an unidentified upstream address sent 205 million USD1 to a forwarding wallet at 17:55:35 UTC. The forwarder sent 205 million to the BitGo-labeled wallet at 17:56:59. Later that day, two transfers totaling 205 million USD1 reached the World Liberty treasury.A $205 million route was followed by a $100 million return.USD1 units; August 20 and August 29, 2025 UTC. Repeated legs are not separate proceeds.A $205 million route was followed by a $100 million return.Unknown upstream → forwarder 205M USD1 Aug 20, 17:55 UTC; Forwarder → BitGo-labeled wallet 205M USD1 Aug 20, 17:56 UTC; BitGo → World Liberty treasury 205M USD1 two receipts, Aug 20; Treasury → forwarder → BitGo 100M USD1 two lots, Aug 29; BitGo → downstream wallet 100M USD1 role of recipient unknownUnknown upstream → forwarder205M USD1 · Aug 20, 17:55 UTCForwarder → BitGo-labeled wallet205M USD1 · Aug 20, 17:56 UTCBitGo → World Liberty treasury205M USD1 · two receipts, Aug 20Treasury → forwarder → BitGo100M USD1 · two lots, Aug 29BitGo → downstream wallet100M USD1 · role of recipient unknownData tableA $205 million route was followed by a $100 million return.StageAmountQualificationUnknown upstream → forwarder205M USD1Aug 20, 17:55 UTCForwarder → BitGo-labeled wallet205M USD1Aug 20, 17:56 UTCBitGo → World Liberty treasury205M USD1two receipts, Aug 20Treasury → forwarder → BitGo100M USD1two lots, Aug 29BitGo → downstream wallet100M USD1role of recipient unknownSource: indexed Ethereum transfers · IMN analysis · data as of December 23, 2026 On August 29, two transfers totaling 100 million USD1 moved back through the same forwarder to BitGo. BitGo subsequently sent 100 million USD1 to another address whose economic role is unknown. This is a strong routing pattern, but neither a mint, burn, bank redemption nor a named customer is established.A partial net leaves $163.6 million before other movements.Selected August direct inflows and identified return, USD millions at par.A partial net leaves $163.6 million before other movements.USD1 direct receipts: $223.498301M (Indexed); USDC direct receipts: $32.099250M (Indexed); USDT direct receipts: $8.000875M (Indexed); All direct receipts: $263.598426M (Calculated); Receipts less identified return: $163.598426M (Partial net)USD1 direct receipts$223.498301MUSDC direct receipts$32.099250MUSDT direct receipts$8.000875MAll direct receipts$263.598426MReceipts less identified return$163.598426MData tableA partial net leaves $163.6 million before other movements.MeasureAmountStatusUSD1 direct receipts$223.498301MIndexedUSDC direct receipts$32.099250MIndexedUSDT direct receipts$8.000875MIndexedAll direct receipts$263.598426MCalculatedReceipts less identified return$163.598426MPartial netSource: indexed Ethereum transfers · IMN analysis · data as of December 23, 2026 The identified inbound and return route leaves 105 million USD1. Subtracting the same $100 million return from the broader direct inflows gives $163,598,426 at par. Neither amount is a complete treasury balance change. Aave movements in the broader scan include $12 million in receipts and $22.8 million in USDC outflows; those movements should not automatically be treated as new token-sale revenue. The same custodian can receive funds on behalf of unrelated clients, so a wallet label does not identify the payer. One independent block observation confirms inclusion of an August 20 transaction; it does not independently authenticate every indexed amount. None of 36 prior ERC20 recipient addresses matched a receiving address in the thresholded August treasury scan. Other routes, currencies and later movements remain possible. The $263.598 million direct-inflow figure is about 36.78% of ALT5’s $716.717 million Q3 purchases. The partial net is about 22.83%. These comparisons establish scale only: they do not identify any fraction as ALT5 settlement. Tokens moved; the purchase tranche remains uncertain On August 24, the treasury sent 4.25 billion WLFI to an intermediary. On August 31 the intermediary sent 50 million to a second treasury; on September 2 it sent 4.2 billion to a suspected predecessor wallet. On September 5, 500 million returned, leaving 3.7 billion net in that route.The token trail shows a 3.7 billion net predecessor movement.WLFI token units, billions; August–September 2025; movements overlap.The token trail shows a 3.7 billion net predecessor movement.Treasury to intermediary: 4.25B WLFI (Indexed); Intermediary to second treasury: 0.05B WLFI (Indexed); Intermediary to predecessor: 4.20B WLFI (Indexed); Predecessor return: 0.50B WLFI (Indexed); Predecessor net: 3.70B WLFI (Calculated)Treasury to intermediary4.25B WLFIIntermediary to second treasury0.05B WLFIIntermediary to predecessor4.20B WLFIPredecessor return0.50B WLFIPredecessor net3.70B WLFIData tableThe token trail shows a 3.7 billion net predecessor movement.MeasureAmountStatusTreasury to intermediary4.25B WLFIIndexedIntermediary to second treasury0.05B WLFIIndexedIntermediary to predecessor4.20B WLFIIndexedPredecessor return0.50B WLFIIndexedPredecessor net3.70B WLFICalculatedSource: indexed Ethereum transfers · IMN analysis · data as of December 23, 2026 At the $0.20 contractual reference price, 3.7 billion WLFI implies $740 million. This is a scenario, not a receipt. The 3.7 billion differs by 50 million tokens from the 3.75 billion noncash tranche and has not been assigned to either the cash or noncash purchase. Later movements support an association between the predecessor and an ALT5-labeled wallet. On November 28, 2026, the BitGo-labeled wallet sent 2,773,948,334 WLFI to the current ALT5-labeled address. That post-period observation does not identify the 2025 payer. Reserve activity offers an alternative explanation for some custody flows. BitGo’s reserve reports show redeemable Ethereum USD1 rising from 60.510352 million on July 31 to 77.739314 million on August 13 and 302.503010 million on August 31. The Crowe opinion covers snapshots, not customer payment instructions. [9]Ethereum USD1 supply grew between the reserve snapshots.Redeemable Ethereum USD1, million units, 2025. Snapshots do not identify customers.Ethereum USD1 supply grew between the reserve snapshots.July 31: 60.510352M (Attested); August 13: 77.739314M (Attested); August 31: 302.503010M (Attested)July 3160.510352MAugust 1377.739314MAugust 31302.503010MData tableEthereum USD1 supply grew between the reserve snapshots.MeasureAmountStatusJuly 3160.510352MAttestedAugust 1377.739314MAttestedAugust 31302.503010MAttestedSource: BitGo reserve attestations · IMN analysis · data as of December 23, 2026 At August month-end, reported all-chain redeemable supply was about $2.635 billion and reserves were about $2.655 billion. About $20.003 million had been purchased but not minted; the adjusted surplus was $10,194. Stablecoin reserve principal and unrestricted issuer revenue are different economic claims. The $236.25 million entry and the rights behind it World Liberty’s Gold Paper describes a 75% entitlement to eligible proceeds after agreed deductions for DT Marks DEFI LLC. The earlier disclosure describes a 69% interest through DTTM Operations and 1% through a member corporation, with 30% attributed to other family interests. Multiplying 75% by 70% gives a modeled 52.5% share attributable to Trump-linked interests, not a verified individual distribution schedule. [5]The same filing entry shows different hypothetical pools.USD millions. Implied pools are arithmetic scenarios, not verified seller receipts.The same filing entry shows different hypothetical pools.Reported proceeds entry: $236.250M (Reported); Implied pool at 75%: $315.000M (Scenario); Implied pool at 52.5%: $450.000M (Scenario)Reported proceeds entry$236.250MImplied pool at 75%$315.000MImplied pool at 52.5%$450.000MData tableThe same filing entry shows different hypothetical pools.MeasureAmountStatusReported proceeds entry$236.250MReportedImplied pool at 75%$315.000MScenarioImplied pool at 52.5%$450.000MScenarioSource: 2025 OGE financial disclosure; World Liberty Gold Paper · IMN analysis · data as of December 23, 2026 Dividing $236.25 million by 75% yields a hypothetical eligible pool of $315 million; dividing by 52.5% yields $450 million. Neither pool is independently documented. Taking the unverified $492,644,468 public-sale proxy and subtracting the issuer’s $15 million initial reserve yields $477,644,468, $27,644,468 above the $450 million scenario. The difference is not an identified expense. Reserve timing, prior-period income and other costs remain unresolved. The separate $42.25 million virtual USD wallet entry is not established as USD1 or as the same event as June’s $42 million USDC transfer. Federal disclosure guidance permits an LLC distributive share to be reportable without an actual cash distribution. [10] The $278.5 million reporting subtotal is unresolved, not evidence of $278.5 million in hidden or missing cash. A separate off-chain payment, recognition without contemporaneous distribution, and a conversion or aggregation of already-reported principal are competing possibilities. None can be selected from the public amounts alone. The $65.625 million DEFI equity-sale entry and $196.875 million DT Marks SC capital contribution/Class C sale total $262.5 million, exactly 52.5% of the reported $500 million Aryam transaction. That resemblance does not establish a payment match. Token-sale fee rights do not automatically govern equity sales. The disclosed Holdco interest changed from 75% in 2024 to 38.25% in 2025. DT Marks SC’s separate stablecoin interest was reported at 38.25%; a 22.5 billion founder-token allocation is not cash. The $6,995 USDC interest and $1,821,628 validator rewards are separate entries. Contractual fees, equity, token allocations and yield require distinct accounting treatment. Which records would close the ledger? A complete reconciliation needs opening balances, outside receipts, noncash consideration, expenses, refunds, distributions and closing balances. Internal custody movements and conversions must be eliminated to avoid counting the same principal twice. Payables, receivables and valuation changes require separate treatment. The decisive records are ALT5 invoices and custody instructions; BitGo customer-level statements and wire or OTC confirmations; World Liberty’s seller ledger and expense schedule; DT Marks DEFI’s beneficiary allocation and disclosure workpapers; and an independently authenticated, complete annual transfer population. ProPublica also raises a public-interest question about the timing of investments and later regulatory actions. It reports a $45 million investment by a crypto entrepreneur facing SEC litigation, followed by a request to pause the case. It separately describes an $80 million UAE-linked investment followed by founder distributions. Timing alone does not establish causation. [1] World Liberty’s lawyers told ProPublica that token purchases do not buy government access or influence, and a spokesperson said buyers undergo anti-money-laundering checks. The president, his sons and the White House did not respond to the publication; the SEC declined comment. Trump has publicly denied that his crypto dealings are improper. The transparency gap is the central finding I do not need to infer a crime to see a conflict-of-interest concern. A sitting president’s family participating in a business that can receive substantial consideration from people affected by federal policy creates a need for transparency, conflict management and independent records. The existence of a transaction and the timing of official action are distinct from proof of influence. The earlier collateral analysis asked who carried the downside. This follow-up asks who had rights to the upside, when those rights became reportable income, and how much became independently verifiable cash. Public transfer records illuminate part of that story while leaving the settlement account incomplete. My assessment is conditional for the bounded distribution pattern and inconclusive for the complete 2025 reconciliation. The strongest evidence connects amounts and transfer patterns; beneficial ownership, the ultimate institutional payer and off-chain settlement remain unresolved. Seller books and authenticated beneficiary records could change that assessment. Sources and evidence scope ProPublica investigation, December 22, 2026: reported wallet reconstruction, timing and responses. 2025 annual OGE financial disclosure, Schedule 1, Part 2, lines 124.2–124.12; prior annual disclosure. Ethereum mainnet indexed transfers: BitGo-labeled wallet and World Liberty treasury address. Bounded January–June and August–September 2025 samples, plus post-period November 2026; labels do not prove ownership. Historical USD minute bars from Massive for ETH, MOVE, LINK, AAVE and ONDO; Binance historical spot archives for WBTCUSDT, ENAUSDT and USDCUSDT, February 3, 2025. USDC assumed $1; cross-pair extrema are not simultaneous executions. World Liberty Gold Paper; MiCA white paper, section A.17; tokenomics. Issuer statements are not settlement records. DWF Labs announcement; Reuters on Aqua1; Reuters on Sun litigation; Hut 8 2025 Form 10-K. Wall Street Journal on Aryam; Reuters on MGX–Binance. ALT5 closing 8-K, Q3 10-Q and 2025 10-K, cash-flow statement and Note 8. BitGo USD1 reserve reports for July and August 2025; Crowe opinion dated October 2, 2025. OGE Form 278e disclosure guide, definitions, including distributive shares. CBS News carrying Associated Press, December 23, 2026: UAE government spokesman’s statement on donation of interests.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "The World Liberty Financial Money Trail: What the $366 Million Wallet Reconstruction Cannot Explain"
+      },
+      {
+        "tag": "h2",
+        "text": "Key takeaways"
+      },
+      {
+        "tag": "h2",
+        "text": "The figures describe different populations"
+      },
+      {
+        "tag": "h2",
+        "text": "The wallet matches are precise, but incomplete"
+      },
+      {
+        "tag": "h2",
+        "text": "Public sales and private purchases do not form a clean sum"
+      },
+      {
+        "tag": "h2",
+        "text": "ALT5’s purchase is the largest institutional bridge to test"
+      },
+      {
+        "tag": "h2",
+        "text": "What the August custody route shows"
+      },
+      {
+        "tag": "h2",
+        "text": "Tokens moved; the purchase tranche remains uncertain"
+      },
+      {
+        "tag": "h2",
+        "text": "The $236.25 million entry and the rights behind it"
+      },
+      {
+        "tag": "h2",
+        "text": "Which records would close the ledger?"
+      },
+      {
+        "tag": "h2",
+        "text": "The transparency gap is the central finding"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources and evidence scope"
+      }
+    ],
+    "links": [
+      {
+        "href": "../wlfi-collateral-problem/",
+        "text": "earlier examination of World Liberty Financial’s collateral problem"
+      },
+      {
+        "href": "#pro",
+        "text": "[1]"
+      },
+      {
+        "href": "#oge",
+        "text": "[2]"
+      },
+      {
+        "href": "#oge",
+        "text": "2025 OGE financial disclosure"
+      },
+      {
+        "href": "#chain",
+        "text": "[3]"
+      },
+      {
+        "href": "#chain",
+        "text": "indexed Ethereum transfers"
+      },
+      {
+        "href": "#prices",
+        "text": "[4]"
+      },
+      {
+        "href": "#oge",
+        "text": "OGE"
+      },
+      {
+        "href": "#prices",
+        "text": "historical minute prices"
+      },
+      {
+        "href": "#terms",
+        "text": "[5]"
+      },
+      {
+        "href": "#private",
+        "text": "[6]"
+      },
+      {
+        "href": "#equity",
+        "text": "[7]"
+      },
+      {
+        "href": "#uae",
+        "text": "[11]"
+      },
+      {
+        "href": "#alt",
+        "text": "[8]"
+      },
+      {
+        "href": "#alt",
+        "text": "ALT5 SEC filings"
+      },
+      {
+        "href": "#chain",
+        "text": "[3]"
+      },
+      {
+        "href": "#chain",
+        "text": "indexed Ethereum transfers"
+      },
+      {
+        "href": "#chain",
+        "text": "indexed Ethereum transfers"
+      },
+      {
+        "href": "#chain",
+        "text": "indexed Ethereum transfers"
+      },
+      {
+        "href": "#chain",
+        "text": "indexed Ethereum transfers"
+      },
+      {
+        "href": "#bitgo",
+        "text": "[9]"
+      },
+      {
+        "href": "#bitgo",
+        "text": "BitGo reserve attestations"
+      },
+      {
+        "href": "#terms",
+        "text": "[5]"
+      },
+      {
+        "href": "#oge",
+        "text": "2025 OGE financial disclosure"
+      },
+      {
+        "href": "#terms",
+        "text": "World Liberty Gold Paper"
+      },
+      {
+        "href": "#guide",
+        "text": "[10]"
+      },
+      {
+        "href": "#pro",
+        "text": "[1]"
+      },
+      {
+        "href": "https://www.propublica.org/article/trump-crypto-transactions-world-liberty-financial",
+        "text": "ProPublica investigation, December 22, 2026"
+      },
+      {
+        "href": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/69AEAA9D7455ACD585258E27002DDEE1/$FILE/Donald-J-Trump-2026-278ANNUAL.pdf",
+        "text": "2025 annual OGE financial disclosure"
+      },
+      {
+        "href": "https://www.whitehouse.gov/wp-content/uploads/2025/06/President-Donald-J.-Trump.pdf",
+        "text": "prior annual disclosure"
+      },
+      {
+        "href": "https://eth.blockscout.com/address/0xbd02c51150a4Ab6Ce97B9de2025644594F3E75B8",
+        "text": "BitGo-labeled wallet"
+      },
+      {
+        "href": "https://eth.blockscout.com/address/0x5be9a4959308a0d0c7bc0870e319314d8d957dbb",
+        "text": "World Liberty treasury address"
+      },
+      {
+        "href": "https://data.binance.vision/",
+        "text": "Binance historical spot archives"
+      },
+      {
+        "href": "https://static.worldlibertyfinancial.com/docs/gold-paper.pdf#page=13",
+        "text": "World Liberty Gold Paper"
+      },
+      {
+        "href": "https://static.worldlibertyfinancial.com/docs/mica-whitepaper.pdf#page=11",
+        "text": "MiCA white paper, section A.17"
+      },
+      {
+        "href": "https://docs.worldlibertyfinancial.com/wlfi-token/tokenomics",
+        "text": "tokenomics"
+      },
+      {
+        "href": "https://www.dwf-labs.com/news/541-us-expansion-wlfi-crypto-investment-announcement",
+        "text": "DWF Labs announcement"
+      },
+      {
+        "href": "https://www.reuters.com/business/finance/trumps-100-million-crypto-mystery-man-2025-07-11/",
+        "text": "Reuters on Aqua1"
+      },
+      {
+        "href": "https://www.reuters.com/legal/government/justin-sun-sues-trump-backed-world-liberty-financial-over-wlfi-token-rights-2026-04-22/",
+        "text": "Reuters on Sun litigation"
+      },
+      {
+        "href": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926019392/hut-20251231x10k.htm",
+        "text": "Hut 8 2025 Form 10-K"
+      },
+      {
+        "href": "https://www.wsj.com/politics/policy/spy-sheikh-secret-stake-trump-crypto-tahnoon-ea4d97e8",
+        "text": "Wall Street Journal on Aryam"
+      },
+      {
+        "href": "https://www.reuters.com/world/middle-east/wlfs-zach-witkoff-usd1-selected-official-stablecoin-mgx-investment-binance-2025-05-01/",
+        "text": "Reuters on MGX–Binance"
+      },
+      {
+        "href": "https://www.sec.gov/Archives/edgar/data/862861/000164117225024661/form8-k.htm",
+        "text": "closing 8-K"
+      },
+      {
+        "href": "https://www.sec.gov/Archives/edgar/data/862861/000162828026001793/jan-20250927.htm",
+        "text": "Q3 10-Q"
+      },
+      {
+        "href": "https://www.sec.gov/Archives/edgar/data/862861/000149315226016259/form10-k.htm",
+        "text": "2025 10-K"
+      },
+      {
+        "href": "https://landing.bitgo.com/rs/552-OGK-141/images/USD1_Reserve_Attestation_Report_July_2025.pdf",
+        "text": "July"
+      },
+      {
+        "href": "https://landing.bitgo.com/rs/552-OGK-141/images/USD1_Reserve_Attestation_Report_August_2025.pdf",
+        "text": "August 2025"
+      },
+      {
+        "href": "https://www2.oge.gov/web/278eGuide.nsf/Definitions",
+        "text": "OGE Form 278e disclosure guide, definitions"
+      },
+      {
+        "href": "https://www.cbsnews.com/news/uae-investors-exit-world-liberty-financial-stake/",
+        "text": "CBS News carrying Associated Press, December 23, 2026"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Risk verification · Investigative analysis · WLFI, USD1, USDC"
+      },
+      {
+        "tag": "p",
+        "text": "The presidential disclosures and ALT5’s institutional purchases point to hundreds of millions of dollars in economic activity, but the records still do not establish a complete settlement trail."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher"
+      },
+      {
+        "tag": "li",
+        "text": "The eight digital-asset entries are the strongest numerical bridge between the disclosure and the earlier wallet reconstruction."
+      },
+      {
+        "tag": "li",
+        "text": "The same custodian can receive funds on behalf of unrelated clients, so a wallet label does not identify the payer."
+      },
+      {
+        "tag": "li",
+        "text": "The $278.5 million reporting subtotal is unresolved, not evidence of $278.5 million in hidden or missing cash."
+      },
+      {
+        "tag": "p",
+        "text": "In my earlier examination of World Liberty Financial’s collateral problem, I focused on the separation between money already received and risk still held by token buyers and creditors. ProPublica’s December 22, 2026 investigation makes that distinction more consequential. It reports tracing $366 million in crypto payouts to wallets associated with the Trump family, including more than $256 million associated with the president. [1]"
+      },
+      {
+        "tag": "p",
+        "text": "Can those reported transfers be reconciled with Donald Trump’s financial disclosure and World Liberty’s institutional purchases in 2025? Only in part. Several transfer quantities resemble reported income entries, and a substantial custody route is visible. But the available records do not establish a complete settlement account or verify who ultimately owned every destination wallet."
+      },
+      {
+        "tag": "p",
+        "text": "Evidence boundary. This comparison uses dated disclosures, company filings, reported investigations and a bounded Ethereum sample. Wallet labels are not verified ownership; transfers do not establish sales or bank receipts. Amounts are historical, not current balances. Charts scroll horizontally on narrow screens, and each has a data table."
+      },
+      {
+        "tag": "p",
+        "text": "The 2025 annual financial disclosure, filed in 2026, lists $236.25 million in net token-sale proceeds, $42.25 million in virtual USD wallet proceeds and eight other digital-asset entries totaling $248,310,321. Together those printed figures add to $526,810,321. A separate $65.625 million equity-sale entry belongs outside the token-sale subtotal. [2]"
+      },
+      {
+        "tag": "p",
+        "text": "The disclosure shows three different proceeds categories."
+      },
+      {
+        "tag": "p",
+        "text": "2025 income entries, USD millions. The sum is not verified incremental cash."
+      },
+      {
+        "tag": "caption",
+        "text": "The disclosure shows three different proceeds categories."
+      },
+      {
+        "tag": "p",
+        "text": "Source: 2025 OGE financial disclosure · IMN analysis · data as of December 23, 2026"
+      },
+      {
+        "tag": "p",
+        "text": "ProPublica’s $366 million figure is a family-level reconstruction, not the same population as one president’s disclosed distributive income. It values crypto transfers; the reporting periods, wallet assignments and valuation methods must align before a difference between the totals can carry accounting meaning."
+      },
+      {
+        "tag": "p",
+        "text": "The publication reports that dates and amounts closely correspond to public disclosures, while acknowledging that wallet ownership could not be confirmed. That caveat matters. A pattern can be compelling evidence of distributions without establishing the legal owner of each destination."
+      },
+      {
+        "tag": "p",
+        "text": "The eight digital-asset entries are the strongest numerical bridge between the disclosure and the earlier wallet reconstruction. The February 3 and June 14 USDC batches contain six-recipient distributions of $26,736,085.03 and $80 million. Their largest candidate amounts are $14,036,444.63 and $42 million, each approximately 52.5% of its respective batch. [3]"
+      },
+      {
+        "tag": "p",
+        "text": "The payout pattern shows repeated 52.5% candidate shares."
+      },
+      {
+        "tag": "p",
+        "text": "Selected January–June 2025 USDC batches and downstream transfers, millions; values overlap."
+      },
+      {
+        "tag": "caption",
+        "text": "The payout pattern shows repeated 52.5% candidate shares."
+      },
+      {
+        "tag": "p",
+        "text": "Source: indexed Ethereum transfers · IMN analysis · data as of December 23, 2026"
+      },
+      {
+        "tag": "p",
+        "text": "Two downstream deposits to Coinbase-labeled destinations total 56,036,444.63 USDC. At assumed dollar parity, that rounds to the reported $56,036,445 USDC entry. Including a 0.47 USDC test-like transfer also rounds to the same figure. Neither calculation establishes the filer’s accounting convention. An exchange deposit alone does not establish a sale or a bank receipt."
+      },
+      {
+        "tag": "p",
+        "text": "The bounded record covers 17 known batches: 84 indexed ERC20 logs and 18 native-transfer observations. Sixty token logs match earlier explorer observations, while 24 further logs appear in four equal-sized batches. Their purpose is unknown. The native observations await equivalent independent verification, and selected windows cannot establish the complete annual population."
+      },
+      {
+        "tag": "p",
+        "text": "A historical minute-close valuation of eight candidate asset amounts produces $247,836,387.33, compared with $248,310,321 in the disclosure: a $473,933.67 difference, roughly 0.191%. ETH and WBTC fall outside their respective modeled minute-price envelopes; five other token entries fall within them. USDC is assumed at par. These are market-price estimates, not actual fills or proof of wallet ownership. [4]"
+      },
+      {
+        "tag": "p",
+        "text": "Historical estimates show a small aggregate difference."
+      },
+      {
+        "tag": "p",
+        "text": "Difference between minute-close estimate and reported amount, percent; USDC assumed par."
+      },
+      {
+        "tag": "caption",
+        "text": "Reported amounts and historical close estimates"
+      },
+      {
+        "tag": "p",
+        "text": "Source: OGE; historical minute prices · IMN analysis · data as of December 23, 2026"
+      },
+      {
+        "tag": "p",
+        "text": "World Liberty reports $550 million in gross proceeds from two public rounds spanning October 2024 through March 2025: 20 billion WLFI at $0.015 and five billion at $0.05. The 2024 disclosure separately lists $57,355,532 of company-level token-sale income. Subtracting that from $550 million gives a hypothetical $492,644,468, not a verified 2025 cash receipt; the accounting measures may differ. [5]"
+      },
+      {
+        "tag": "p",
+        "text": "DWF Labs announced a $25 million investment. Aqua1 announced $100 million, while Reuters reported $80 million in wallet transfers. Litigation reporting describes $45 million in Justin Sun’s direct purchases; a broader reported $75 million may cover a different population. These amounts cannot safely be added to public-round proceeds without a purchaser register. Hut 8 reported $25 million in cash consideration for 100 million WLFI. [6]"
+      },
+      {
+        "tag": "p",
+        "text": "The reported $500 million Aryam equity deal, with a reported $250 million first installment, belongs in a different accounting category. Reporting attributed $187 million of the first installment to two family entities, but the underlying documents remain unavailable here. The $2 billion MGX–Binance deal used USD1 for a third-party equity purchase; that payment principal is not itself World Liberty revenue. [7]"
+      },
+      {
+        "tag": "p",
+        "text": "Update, December 23, 2026: the Associated Press, as carried by CBS News, reported that a UAE government spokesman said UAE-affiliated investors had exited their World Liberty investment by donating their interests to The U.S. Health and Education Trust. The same report says a UAE-government-linked company bought a $500 million stake before the January 2025 inauguration. That amount matches the Aryam deal above, but the report I read does not name Aryam, and the donation account comes from the UAE government statement, not an independent record. It does not alter the 2025 transfer analysis or supply the missing settlement records. [11]"
+      },
+      {
+        "tag": "p",
+        "text": "ALT5’s filings offer buyer-side accounting. It reported $750 million in gross financing, $716.717 million in cryptocurrency purchases through September 27, 2025, and $718.717 million by its fiscal year-end on December 27. Subtracting $12 million in fiscal-year redemptions gives $706.717 million in net buyer outflow. [8]"
+      },
+      {
+        "tag": "p",
+        "text": "ALT5 shows gross purchases and a smaller net outflow."
+      },
+      {
+        "tag": "p",
+        "text": "Buyer-side figures, USD millions; fiscal year ended December 27, 2025."
+      },
+      {
+        "tag": "caption",
+        "text": "ALT5 shows gross purchases and a smaller net outflow."
+      },
+      {
+        "tag": "p",
+        "text": "Source: ALT5 SEC filings · IMN analysis · data as of December 23, 2026"
+      },
+      {
+        "tag": "p",
+        "text": "A separate $750 million transaction exchanged securities and warrants for 3.75 billion WLFI. That is noncash consideration. ALT5 reported annual cryptocurrency additions of $1,468,717,130, less $11,995,371 in redemptions and $4,629 in fees, leaving $1,456,717,130 in cost basis. At $0.20 per token, that equals 7,283,585,650 WLFI."
+      },
+      {
+        "tag": "p",
+        "text": "The nominal cash-funded tranche was approximately $716.8 million, but the Q3 report also includes USDC holdings. The reported cryptocurrency-purchase figure is not proven to be entirely cash delivered to the seller. Likewise, ALT5’s $32.476 million placement fee cannot automatically be assigned as a World Liberty expense."
+      },
+      {
+        "tag": "p",
+        "text": "The buyer’s accounting establishes a substantial transaction. To connect it to family income, the seller receipt, payment medium, purchaser identity and subsequent distribution must be matched to compatible records."
+      },
+      {
+        "tag": "p",
+        "text": "In August 2025, 14 indexed direct transfers from a BitGo-labeled Ethereum wallet to the World Liberty strategic treasury totaled 223,498,301 USD1, 32,099,250 USDC and 8,000,875 USDT. Assuming parity, the combined nominal value is $263,598,426. This broader direct-transfer sample supersedes an earlier $250,598,950 estimate based on a higher threshold. [3]"
+      },
+      {
+        "tag": "p",
+        "text": "The largest direct treasury receipt was on August 20."
+      },
+      {
+        "tag": "p",
+        "text": "Selected direct BitGo-labeled wallet to World Liberty treasury transfers, USD millions at assumed par."
+      },
+      {
+        "tag": "caption",
+        "text": "The largest direct treasury receipt was on August 20."
+      },
+      {
+        "tag": "p",
+        "text": "Source: indexed Ethereum transfers · IMN analysis · data as of December 23, 2026"
+      },
+      {
+        "tag": "p",
+        "text": "On August 20, an unidentified upstream address sent 205 million USD1 to a forwarding wallet at 17:55:35 UTC. The forwarder sent 205 million to the BitGo-labeled wallet at 17:56:59. Later that day, two transfers totaling 205 million USD1 reached the World Liberty treasury."
+      },
+      {
+        "tag": "p",
+        "text": "A $205 million route was followed by a $100 million return."
+      },
+      {
+        "tag": "p",
+        "text": "USD1 units; August 20 and August 29, 2025 UTC. Repeated legs are not separate proceeds."
+      },
+      {
+        "tag": "caption",
+        "text": "A $205 million route was followed by a $100 million return."
+      },
+      {
+        "tag": "p",
+        "text": "Source: indexed Ethereum transfers · IMN analysis · data as of December 23, 2026"
+      },
+      {
+        "tag": "p",
+        "text": "On August 29, two transfers totaling 100 million USD1 moved back through the same forwarder to BitGo. BitGo subsequently sent 100 million USD1 to another address whose economic role is unknown. This is a strong routing pattern, but neither a mint, burn, bank redemption nor a named customer is established."
+      },
+      {
+        "tag": "p",
+        "text": "A partial net leaves $163.6 million before other movements."
+      },
+      {
+        "tag": "p",
+        "text": "Selected August direct inflows and identified return, USD millions at par."
+      },
+      {
+        "tag": "caption",
+        "text": "A partial net leaves $163.6 million before other movements."
+      },
+      {
+        "tag": "p",
+        "text": "Source: indexed Ethereum transfers · IMN analysis · data as of December 23, 2026"
+      },
+      {
+        "tag": "p",
+        "text": "The identified inbound and return route leaves 105 million USD1. Subtracting the same $100 million return from the broader direct inflows gives $163,598,426 at par. Neither amount is a complete treasury balance change. Aave movements in the broader scan include $12 million in receipts and $22.8 million in USDC outflows; those movements should not automatically be treated as new token-sale revenue."
+      },
+      {
+        "tag": "p",
+        "text": "The same custodian can receive funds on behalf of unrelated clients, so a wallet label does not identify the payer. One independent block observation confirms inclusion of an August 20 transaction; it does not independently authenticate every indexed amount. None of 36 prior ERC20 recipient addresses matched a receiving address in the thresholded August treasury scan. Other routes, currencies and later movements remain possible."
+      },
+      {
+        "tag": "p",
+        "text": "The $263.598 million direct-inflow figure is about 36.78% of ALT5’s $716.717 million Q3 purchases. The partial net is about 22.83%. These comparisons establish scale only: they do not identify any fraction as ALT5 settlement."
+      },
+      {
+        "tag": "p",
+        "text": "On August 24, the treasury sent 4.25 billion WLFI to an intermediary. On August 31 the intermediary sent 50 million to a second treasury; on September 2 it sent 4.2 billion to a suspected predecessor wallet. On September 5, 500 million returned, leaving 3.7 billion net in that route."
+      },
+      {
+        "tag": "p",
+        "text": "The token trail shows a 3.7 billion net predecessor movement."
+      },
+      {
+        "tag": "p",
+        "text": "WLFI token units, billions; August–September 2025; movements overlap."
+      },
+      {
+        "tag": "caption",
+        "text": "The token trail shows a 3.7 billion net predecessor movement."
+      },
+      {
+        "tag": "p",
+        "text": "Source: indexed Ethereum transfers · IMN analysis · data as of December 23, 2026"
+      },
+      {
+        "tag": "p",
+        "text": "At the $0.20 contractual reference price, 3.7 billion WLFI implies $740 million. This is a scenario, not a receipt. The 3.7 billion differs by 50 million tokens from the 3.75 billion noncash tranche and has not been assigned to either the cash or noncash purchase."
+      },
+      {
+        "tag": "p",
+        "text": "Later movements support an association between the predecessor and an ALT5-labeled wallet. On November 28, 2026, the BitGo-labeled wallet sent 2,773,948,334 WLFI to the current ALT5-labeled address. That post-period observation does not identify the 2025 payer."
+      },
+      {
+        "tag": "p",
+        "text": "Reserve activity offers an alternative explanation for some custody flows. BitGo’s reserve reports show redeemable Ethereum USD1 rising from 60.510352 million on July 31 to 77.739314 million on August 13 and 302.503010 million on August 31. The Crowe opinion covers snapshots, not customer payment instructions. [9]"
+      },
+      {
+        "tag": "p",
+        "text": "Ethereum USD1 supply grew between the reserve snapshots."
+      },
+      {
+        "tag": "p",
+        "text": "Redeemable Ethereum USD1, million units, 2025. Snapshots do not identify customers."
+      },
+      {
+        "tag": "caption",
+        "text": "Ethereum USD1 supply grew between the reserve snapshots."
+      },
+      {
+        "tag": "p",
+        "text": "Source: BitGo reserve attestations · IMN analysis · data as of December 23, 2026"
+      },
+      {
+        "tag": "p",
+        "text": "At August month-end, reported all-chain redeemable supply was about $2.635 billion and reserves were about $2.655 billion. About $20.003 million had been purchased but not minted; the adjusted surplus was $10,194. Stablecoin reserve principal and unrestricted issuer revenue are different economic claims."
+      },
+      {
+        "tag": "p",
+        "text": "World Liberty’s Gold Paper describes a 75% entitlement to eligible proceeds after agreed deductions for DT Marks DEFI LLC. The earlier disclosure describes a 69% interest through DTTM Operations and 1% through a member corporation, with 30% attributed to other family interests. Multiplying 75% by 70% gives a modeled 52.5% share attributable to Trump-linked interests, not a verified individual distribution schedule. [5]"
+      },
+      {
+        "tag": "p",
+        "text": "The same filing entry shows different hypothetical pools."
+      },
+      {
+        "tag": "p",
+        "text": "USD millions. Implied pools are arithmetic scenarios, not verified seller receipts."
+      },
+      {
+        "tag": "caption",
+        "text": "The same filing entry shows different hypothetical pools."
+      },
+      {
+        "tag": "p",
+        "text": "Source: 2025 OGE financial disclosure; World Liberty Gold Paper · IMN analysis · data as of December 23, 2026"
+      },
+      {
+        "tag": "p",
+        "text": "Dividing $236.25 million by 75% yields a hypothetical eligible pool of $315 million; dividing by 52.5% yields $450 million. Neither pool is independently documented. Taking the unverified $492,644,468 public-sale proxy and subtracting the issuer’s $15 million initial reserve yields $477,644,468, $27,644,468 above the $450 million scenario. The difference is not an identified expense."
+      },
+      {
+        "tag": "p",
+        "text": "Reserve timing, prior-period income and other costs remain unresolved. The separate $42.25 million virtual USD wallet entry is not established as USD1 or as the same event as June’s $42 million USDC transfer. Federal disclosure guidance permits an LLC distributive share to be reportable without an actual cash distribution. [10]"
+      },
+      {
+        "tag": "p",
+        "text": "The $278.5 million reporting subtotal is unresolved, not evidence of $278.5 million in hidden or missing cash. A separate off-chain payment, recognition without contemporaneous distribution, and a conversion or aggregation of already-reported principal are competing possibilities. None can be selected from the public amounts alone."
+      },
+      {
+        "tag": "p",
+        "text": "The $65.625 million DEFI equity-sale entry and $196.875 million DT Marks SC capital contribution/Class C sale total $262.5 million, exactly 52.5% of the reported $500 million Aryam transaction. That resemblance does not establish a payment match. Token-sale fee rights do not automatically govern equity sales."
+      },
+      {
+        "tag": "p",
+        "text": "The disclosed Holdco interest changed from 75% in 2024 to 38.25% in 2025. DT Marks SC’s separate stablecoin interest was reported at 38.25%; a 22.5 billion founder-token allocation is not cash. The $6,995 USDC interest and $1,821,628 validator rewards are separate entries. Contractual fees, equity, token allocations and yield require distinct accounting treatment."
+      },
+      {
+        "tag": "p",
+        "text": "A complete reconciliation needs opening balances, outside receipts, noncash consideration, expenses, refunds, distributions and closing balances. Internal custody movements and conversions must be eliminated to avoid counting the same principal twice. Payables, receivables and valuation changes require separate treatment."
+      },
+      {
+        "tag": "p",
+        "text": "The decisive records are ALT5 invoices and custody instructions; BitGo customer-level statements and wire or OTC confirmations; World Liberty’s seller ledger and expense schedule; DT Marks DEFI’s beneficiary allocation and disclosure workpapers; and an independently authenticated, complete annual transfer population."
+      },
+      {
+        "tag": "p",
+        "text": "ProPublica also raises a public-interest question about the timing of investments and later regulatory actions. It reports a $45 million investment by a crypto entrepreneur facing SEC litigation, followed by a request to pause the case. It separately describes an $80 million UAE-linked investment followed by founder distributions. Timing alone does not establish causation. [1]"
+      },
+      {
+        "tag": "p",
+        "text": "World Liberty’s lawyers told ProPublica that token purchases do not buy government access or influence, and a spokesperson said buyers undergo anti-money-laundering checks. The president, his sons and the White House did not respond to the publication; the SEC declined comment. Trump has publicly denied that his crypto dealings are improper."
+      },
+      {
+        "tag": "p",
+        "text": "I do not need to infer a crime to see a conflict-of-interest concern. A sitting president’s family participating in a business that can receive substantial consideration from people affected by federal policy creates a need for transparency, conflict management and independent records. The existence of a transaction and the timing of official action are distinct from proof of influence."
+      },
+      {
+        "tag": "p",
+        "text": "The earlier collateral analysis asked who carried the downside. This follow-up asks who had rights to the upside, when those rights became reportable income, and how much became independently verifiable cash. Public transfer records illuminate part of that story while leaving the settlement account incomplete."
+      },
+      {
+        "tag": "p",
+        "text": "My assessment is conditional for the bounded distribution pattern and inconclusive for the complete 2025 reconciliation. The strongest evidence connects amounts and transfer patterns; beneficial ownership, the ultimate institutional payer and off-chain settlement remain unresolved. Seller books and authenticated beneficiary records could change that assessment."
+      },
+      {
+        "tag": "li",
+        "text": "ProPublica investigation, December 22, 2026: reported wallet reconstruction, timing and responses."
+      },
+      {
+        "tag": "li",
+        "text": "2025 annual OGE financial disclosure, Schedule 1, Part 2, lines 124.2–124.12; prior annual disclosure."
+      },
+      {
+        "tag": "li",
+        "text": "Ethereum mainnet indexed transfers: BitGo-labeled wallet and World Liberty treasury address. Bounded January–June and August–September 2025 samples, plus post-period November 2026; labels do not prove ownership."
+      },
+      {
+        "tag": "li",
+        "text": "Historical USD minute bars from Massive for ETH, MOVE, LINK, AAVE and ONDO; Binance historical spot archives for WBTCUSDT, ENAUSDT and USDCUSDT, February 3, 2025. USDC assumed $1; cross-pair extrema are not simultaneous executions."
+      },
+      {
+        "tag": "li",
+        "text": "World Liberty Gold Paper; MiCA white paper, section A.17; tokenomics. Issuer statements are not settlement records."
+      },
+      {
+        "tag": "li",
+        "text": "DWF Labs announcement; Reuters on Aqua1; Reuters on Sun litigation; Hut 8 2025 Form 10-K."
+      },
+      {
+        "tag": "li",
+        "text": "Wall Street Journal on Aryam; Reuters on MGX–Binance."
+      },
+      {
+        "tag": "li",
+        "text": "ALT5 closing 8-K, Q3 10-Q and 2025 10-K, cash-flow statement and Note 8."
+      },
+      {
+        "tag": "li",
+        "text": "BitGo USD1 reserve reports for July and August 2025; Crowe opinion dated October 2, 2025."
+      },
+      {
+        "tag": "li",
+        "text": "OGE Form 278e disclosure guide, definitions, including distributive shares."
+      },
+      {
+        "tag": "li",
+        "text": "CBS News carrying Associated Press, December 23, 2026: UAE government spokesman’s statement on donation of interests."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Measure",
+          "Amount",
+          "Status"
+        ],
+        [
+          "Net token-sale proceeds",
+          "$236.250M",
+          "Reported"
+        ],
+        [
+          "Eight digital-asset entries",
+          "$248.310321M",
+          "Reported"
+        ],
+        [
+          "Virtual USD wallet proceeds",
+          "$42.250M",
+          "Reported"
+        ]
+      ],
+      [
+        [
+          "Measure",
+          "Amount",
+          "Status"
+        ],
+        [
+          "February batch gross",
+          "26.736085M USDC",
+          "Indexed"
+        ],
+        [
+          "February largest candidate",
+          "14.036445M USDC",
+          "Inferred role"
+        ],
+        [
+          "June batch gross",
+          "80.000000M USDC",
+          "Indexed"
+        ],
+        [
+          "June largest candidate",
+          "42.000000M USDC",
+          "Inferred role"
+        ],
+        [
+          "Coinbase-labeled deposits",
+          "56.036445M USDC",
+          "Same principal"
+        ]
+      ],
+      [
+        [
+          "Asset",
+          "Reported USD",
+          "Estimated USD",
+          "Difference"
+        ],
+        [
+          "USDC",
+          "$56,036,445",
+          "$56,036,444.63",
+          "-0.000001%"
+        ],
+        [
+          "ETH",
+          "$150,606,931",
+          "$150,111,652.51",
+          "-0.328855%"
+        ],
+        [
+          "WBTC",
+          "$33,462,160",
+          "$33,493,146.56",
+          "+0.092602%"
+        ],
+        [
+          "LINK",
+          "$2,754,611",
+          "$2,754,946.17",
+          "+0.012168%"
+        ],
+        [
+          "AAVE",
+          "$2,608,773",
+          "$2,609,433.51",
+          "+0.025319%"
+        ],
+        [
+          "ENA",
+          "$1,930,440",
+          "$1,920,044.22",
+          "-0.538518%"
+        ],
+        [
+          "MOVE",
+          "$810,716",
+          "$810,653.24",
+          "-0.007741%"
+        ],
+        [
+          "ONDO",
+          "$100,245",
+          "$100,066.48",
+          "-0.178080%"
+        ]
+      ],
+      [
+        [
+          "Measure",
+          "Amount",
+          "Status"
+        ],
+        [
+          "Equity financing",
+          "$750.000M",
+          "Financing"
+        ],
+        [
+          "Q3 cryptocurrency purchases",
+          "$716.717M",
+          "Reported"
+        ],
+        [
+          "Fiscal-year purchases",
+          "$718.717M",
+          "Reported"
+        ],
+        [
+          "Less fiscal-year redemptions",
+          "$706.717M net",
+          "Calculated"
+        ],
+        [
+          "Separate securities-for-token deal",
+          "$750.000M",
+          "Noncash"
+        ]
+      ],
+      [
+        [
+          "Measure",
+          "Amount",
+          "Status"
+        ],
+        [
+          "2025-08-13",
+          "$52.599876M",
+          "Indexed"
+        ],
+        [
+          "2025-08-16",
+          "$3.998551M",
+          "Indexed"
+        ],
+        [
+          "2025-08-18",
+          "$1.000000M",
+          "Indexed"
+        ],
+        [
+          "2025-08-19",
+          "$0.999999M",
+          "Indexed"
+        ],
+        [
+          "2025-08-20",
+          "$205.000000M",
+          "Indexed"
+        ]
+      ],
+      [
+        [
+          "Stage",
+          "Amount",
+          "Qualification"
+        ],
+        [
+          "Unknown upstream → forwarder",
+          "205M USD1",
+          "Aug 20, 17:55 UTC"
+        ],
+        [
+          "Forwarder → BitGo-labeled wallet",
+          "205M USD1",
+          "Aug 20, 17:56 UTC"
+        ],
+        [
+          "BitGo → World Liberty treasury",
+          "205M USD1",
+          "two receipts, Aug 20"
+        ],
+        [
+          "Treasury → forwarder → BitGo",
+          "100M USD1",
+          "two lots, Aug 29"
+        ],
+        [
+          "BitGo → downstream wallet",
+          "100M USD1",
+          "role of recipient unknown"
+        ]
+      ],
+      [
+        [
+          "Measure",
+          "Amount",
+          "Status"
+        ],
+        [
+          "USD1 direct receipts",
+          "$223.498301M",
+          "Indexed"
+        ],
+        [
+          "USDC direct receipts",
+          "$32.099250M",
+          "Indexed"
+        ],
+        [
+          "USDT direct receipts",
+          "$8.000875M",
+          "Indexed"
+        ],
+        [
+          "All direct receipts",
+          "$263.598426M",
+          "Calculated"
+        ],
+        [
+          "Receipts less identified return",
+          "$163.598426M",
+          "Partial net"
+        ]
+      ],
+      [
+        [
+          "Measure",
+          "Amount",
+          "Status"
+        ],
+        [
+          "Treasury to intermediary",
+          "4.25B WLFI",
+          "Indexed"
+        ],
+        [
+          "Intermediary to second treasury",
+          "0.05B WLFI",
+          "Indexed"
+        ],
+        [
+          "Intermediary to predecessor",
+          "4.20B WLFI",
+          "Indexed"
+        ],
+        [
+          "Predecessor return",
+          "0.50B WLFI",
+          "Indexed"
+        ],
+        [
+          "Predecessor net",
+          "3.70B WLFI",
+          "Calculated"
+        ]
+      ],
+      [
+        [
+          "Measure",
+          "Amount",
+          "Status"
+        ],
+        [
+          "July 31",
+          "60.510352M",
+          "Attested"
+        ],
+        [
+          "August 13",
+          "77.739314M",
+          "Attested"
+        ],
+        [
+          "August 31",
+          "302.503010M",
+          "Attested"
+        ]
+      ],
+      [
+        [
+          "Measure",
+          "Amount",
+          "Status"
+        ],
+        [
+          "Reported proceeds entry",
+          "$236.250M",
+          "Reported"
+        ],
+        [
+          "Implied pool at 75%",
+          "$315.000M",
+          "Scenario"
+        ],
+        [
+          "Implied pool at 52.5%",
+          "$450.000M",
+          "Scenario"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 10,
+    "svgSha256": [
+      "561e76162712ceb4dae051c89d77ba3c9e5566a038ac719feb0839211e7fd9ac",
+      "17f391af8bbd02749cf40141792c87981125c1851e63b48e14783dd6e25c70de",
+      "7100b5ea949583344a20cbf141d3469e895facf06eacaa1a5afe0417d714b80c",
+      "5677e4b85f13b055416f389e16f7021f7fa4f7d8007950797c9d080976b8acad",
+      "a08752e569e384f3b05c6bbac2075d5f466a8ece34e6da6710a87ed322d3d0f7",
+      "4bb7e6470876411bca3d16520081304079334a8237e6170724e818aa7d6e1028",
+      "330bdd560a949101a2e863b78eb09b5b63307a8d3e0c61721b85c14d97495610",
+      "61c12cd363591a59436fe2499cc1e7f389de91ccc242bd86369fb76cac2fbe3f",
+      "a610e67e8e06fa4e5a673a63c50eb3a45768e024dafc64870aae0b70e310dbde",
+      "0dbc0efa9208e925612a099b73d39b4f8f137968feb75c4a77c5ae7b1ec47be6"
+    ],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 0,
+    "scriptSha256": []
+  },
   "bitcoin-oil-shock-spot-demand": {
     "text": "Market structure · Investigative analysis · BTCBitcoin Rose Through Net Spot Selling as Oil JumpedBitcoin gained modestly amid net aggressive spot selling on December 22. Near-balanced OKX perpetual flow and conflicting aggregate futures evidence leave the source of that resilience unresolved.By Bret Tousignant, Lead Quant ResearcherData as of December 22, 2026, 17:00 UTC.Key takeawaysA rising price is not proof that aggressive spot buyers are in control.The broader futures series and the native OKX perpetual series tell materially different stories.Negative aggressive spot flow leaves open the possibility of passive accumulation, but does not prove it. Bitcoin’s relative resilience on December 22 invites an appealing interpretation: investors may be treating it as a store of value while energy markets contend with another supply shock. I think the evidence points to a more interesting question. How did Bitcoin finish higher while aggressive spot sellers outnumbered aggressive buyers in notional terms? A rising price is not proof that aggressive spot buyers are in control. The distinction matters particularly when oil prices are rising and higher inflation could limit the room for easier monetary policy. Two shocks, not one clean experiment Reports of maritime disruption and regional escalation arrived alongside concerns over chip-export restrictions. CoinDesk’s report at 05:21 UTC described a 3% fall in a benchmark of Asian semiconductor shares after tougher restrictions passed. That is the report time, not the time of passage. Brent was already elevated: a secondary report put the preceding February-contract close at $90.61 per barrel; Engine quoted front-month Brent at $91.31 at 09:00 UTC. A later report put February Brent near $92.20 at approximately 12:40 UTC; Reuters quoted $93.22 at 14:29 UTC. These are separate reported quotes, not a harmonized series. A Reuters premarket report also identified semiconductor restrictions as a source of equity weakness. Bitcoin’s morning recovery preceded much of the reported oil move, so the evidence cannot isolate either shock as its cause. Hormuz oil flows recovered only partially in the third quarter.Quarterly average million barrels per day; crude, condensate and petroleum products.Hormuz oil flows recovered only partially in the third quarter.Flows fell from 21.6 million barrels per day in Q4 2025 to 5.1 in Q2 2026, then rose to 9.1 in Q3. Not December shipments.Q2 202521.1Q3 202521.4Q4 202521.6Q1 202615.0Q2 20265.1Q3 20269.1View underlying dataQuarterly average million barrels per day; crude, condensate and petroleum products.QuarterMillion bbl/dayQ2 202521.1Q3 202521.4Q4 202521.6Q1 202615Q2 20265.1Q3 20269.1Source: EIA, November 2026 energy security analysis (Vortexa tanker tracking). The physical energy channel is real, but its transmission is conditional. A sustained supply shock could increase inflation while slowing growth, making policy easing harder. The IMF’s research on the crypto cycle and monetary policy provides a useful framework—not a forecast of this episode. A persistent energy shock could pressure crypto through financial conditions.Conceptual sequence; conditional mechanism, not a measured forecast.A persistent energy shock could pressure crypto through financial conditions.Adverse supply shifts can raise inflation while slowing output; a restrictive response may reduce risk-taking.Energy supply disruptionInflation pressure / weaker growthPotentially restrictive monetary policyReduced risk appetiteCrypto deleveraging riskView underlying dataConceptual sequence; conditional mechanism, not a measured forecast.StageMechanism1Energy supply disruption2Inflation pressure / weaker growth3Potentially restrictive monetary policy4Reduced risk appetite5Crypto deleveraging riskSources: Federal Reserve, Governor Kugler (2024); IMF working paper (2023). Follow the flow, not just the price Between 00:00 and 17:00 UTC, Binance BTC/USDT spot rose +0.72%. Its signed aggressive spot notional was -60.98 million USDT, or -8.06% of traded quote turnover. These measures describe executed trades in the same completed hourly window. Bitcoin ended above its opening boundary despite an intraday setback.Binance BTC/USDT spot closes; December 22, UTC; quote unit USDT.Bitcoin ended above its opening boundary despite an intraday setback.Hourly boundary closes, with the lowest point during the morning and a modestly higher final close.44.5k45k45.5k46k00:0004:0008:0012:0017:00View underlying dataNative Binance spot boundary closesUTC boundaryUSDT per BTC00:0045,047.5201:0045,025.5202:0045,085.8803:0045,475.1204:0045,854.7705:0045,623.1606:0044,809.4307:0044,858.6608:0044,956.4309:0045,533.8910:0045,377.2211:0045,612.0112:0045,277.5313:0045,224.9814:0045,156.0015:0045,486.1916:0045,562.2217:0045,370.63Source: Binance BTC/USDT spot klines; completed hourly bars and preceding close. In the Airrates reported aggregate, spot net flow was approximately -119.9 million USD and futures -148.4 million USD. But this provider’s underlying venue coverage and price market type remain unverified. Its early 00–05 UTC bars survive only as rounded extracts: their closure is inferred from subsequent bars, rather than independently timestamped. The later hours use provider JSON. A discrepant earlier 09:00 UTC observation is excluded in favor of the later stable value; the 17:00–18:00 open bar is excluded entirely. The revised totals therefore combine rounded early observations and later closed bars; I would not treat their decimal places as measurement precision. The early futures buying burst did not persist across the full window.Airrates reported hourly taker buy minus sell notional, USD millions; hours 00–05 rounded.The early futures buying burst did not persist across the full window.Positive and negative hourly futures and spot signed flows share a linear scale. The early positive futures burst reverses during later morning trading.FuturesSpot+500+0-50000:0004:0008:0012:0016:00Bar start UTC · signed USD millionsView underlying dataReported hourly net flowUTC startFutures $mSpot $mPrecision00:00-25.50-18.10rounded01:00+71.60+5.40rounded02:00+311.00+14.10rounded03:00+159.00-7.90rounded04:00-181.00-6.60rounded05:00-508.00-46.80rounded06:00+6.48-0.66provider_json07:00-23.10-1.03provider_json08:00+248.31+10.07provider_json09:00-229.57-20.70provider_json10:00+180.73+5.30provider_json11:00-193.19-13.63provider_json12:00-31.11-9.05provider_json13:00-141.39-17.71provider_json14:00+209.69+0.22provider_json15:00+73.78-4.70provider_json16:00-76.15-8.16provider_jsonSource: Airrates BTC hourly data; early rounded extracts and later provider JSON; coverage not independently reconstructed. The unfinished 17:00 bar is excluded. The useful counterexample is the 01:00–04:00 leg: reported aggregate futures net buying reached +541.6 million USD, before a -689 million USD reversal over the next two hours. That earlier leg is consistent with derivatives-side buying participation, not proof that futures caused the rise. The apparent afternoon futures bid also depends on the endpoint. Extending 10:00–16:00 to 17:00 reduces reported net futures buying and erases the corresponding modest Binance price gain. Matched December 22 windows; Airrates early inputs rounded; native Binance and OKX completed barsWindow UTCBinance spot return %Airrates spot $mAirrates futures $mOKX perp net % turnover00–10+0.73-72.2-170.8-0.4501–04+1.84+11.6+541.6+6.5404–06-2.28-53.4-689.0-8.9907–10+1.16-11.7-4.4-0.5810–16+0.41-39.6+98.5+1.2410–17-0.01-47.7+22.4+0.8600–17+0.72-119.9-148.4+0.01 Native venue checks narrow the argument The broader futures series and the native OKX perpetual series tell materially different stories. Across the full window, native OKX BTC perpetual taker flow was +0.01% of its reported turnover, effectively balanced. On OKX spot the corresponding signed share was -2.28% in reported volume units. Those spot units and hourly timestamp conventions are not sufficiently documented to combine with Binance; shifting OKX spot labels by one hour still leaves the full-window sign negative. Binance spot and Coinbase BTC/USD spot price returns were +0.72% and +0.73%, respectively; OKX BTC/USDT spot returned +0.73%. That is cross-venue price corroboration, not cross-venue proof of who accumulated. OKX BTC perpetual open interest, converted from contracts to base BTC, increased by approximately +377 BTC through 10:00 and +296 BTC through 17:00. This indicates an increase in outstanding exposure on that instrument, not whether net new longs drove the price, nor aggregate market positioning. For each native flow share, signed taker buy minus sell volume is divided by gross taker turnover; Binance uses quote notional and OKX uses the relevant reported units. Returns use boundary close divided by preceding opening-boundary close minus one. No venue totals are pooled across incompatible units. Who stood on the other side? Negative aggressive spot flow leaves open the possibility of passive accumulation, but does not prove it. Cumulative volume delta (CVD) distinguishes which side initiated trades; every execution still has a buyer and a seller. A market sell can execute against a patient bid. Prices can rise on negative delta when marginal liquidity and the location of executions change, even if sellers initiate more notional. There are several rival explanations: resting bid replenishment, thin offers, short covering, cross-venue arbitrage or changes in traded liquidity. None is established by an hourly flow total. The historical bid queue and executed replenishment evidence needed to distinguish these mechanisms are not available for the matched window. ETF withdrawals weaken one simple story Farside Investors reports $216.6 million in net US spot Bitcoin ETF withdrawals on December 21, and $825.8 million across the five completed sessions through that date. The data precede the December 22 intraday flow window; they are not a synchronized measure of today's orders. Four of the five latest reported ETF sessions were net withdrawals.US spot Bitcoin ETF net flows, USD millions.Four of the five latest reported ETF sessions were net withdrawals.Five sessions sum to negative 825.8 million dollars; only December 18 was positive.Dec 15-250.8Dec 16-281.6Dec 17-89.4Dec 18+12.6Dec 21-216.6View underlying dataUS spot Bitcoin ETF net flows, USD millions.SessionNet flow ($m)Dec 15-250.8Dec 16-281.6Dec 17-89.4Dec 1812.6Dec 21-216.6Source: Farside Investors, December 21 completed session. December 22 not reported in the retrieved table; Faro reports a conflicting December 18 value. Faro reports a different December 18 figure, −$64.4 million versus Farside’s +$12.6 million. I retain Farside’s series intact rather than blending incompatible values. The discrepancy remains unexplained. The 21Shares Bitcoin ETF (TBIT), formerly ARKB, was renamed according to its December 14 SEC filing. Fund flows do not establish the timing of the corresponding spot executions or the identity of marginal buyers. What would settle it? To distinguish genuine spot accumulation from positioning-driven resilience, I would require synchronized native trades, sequenced order-book updates and evidence of repeated executions against replenishing bids across several venues. Contract-based open interest, funding and actual liquidations would help test the short-covering explanation. ETF creations and redemptions should be aligned by their actual reporting and execution windows. I would also test all rolling windows rather than elevate a retrospectively selected recovery leg. A repeated positive price response to sell aggression, with demonstrably replenished executed bids, would strengthen an absorption hypothesis. Persistent positive futures flow accompanied by declining contract exposure would instead strengthen a short-covering hypothesis, subject to other evidence. My conclusion is narrower than the price action might suggest: Bitcoin rose modestly through net aggressive spot selling in the covered interval. Its resilience is observable; the mechanism is not. Until the executed liquidity and positioning evidence can distinguish those competing explanations, I would not mistake a higher price for proof of durable accumulation. Sources and scope Airrates hourly BTC data · Binance spot klines · OKX instrument and market data · Coinbase Exchange candles · EIA energy security · SEC EDGAR. Historical observations, not live prices. This is an evidence-bounded market-structure investigation, not investment advice.",
     "headings": [
