@@ -853,6 +853,35 @@ def article_extra_head(note: dict, site: dict) -> str:
     return "\n".join(parts) + "\n"
 
 
+def normalize_article_h2_font_size(html: str) -> str:
+    """Let the shared type scale control H2 size without altering article sources."""
+    offsets = [0]
+    for line in html.splitlines(keepends=True):
+        offsets.append(offsets[-1] + len(line))
+    replacements = []
+
+    class Headings(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            if tag != "h2":
+                return
+            raw = self.get_starttag_text()
+            style = re.search(r'(\sstyle\s*=\s*)(["\'])(.*?)\2', raw, re.I | re.S)
+            if not style:
+                return
+            value = re.sub(r'(^|;)\s*font-size\s*:[^;]*(?=;|$)', r'\1', style.group(3), flags=re.I)
+            if value == style.group(3):
+                return
+            start = offsets[self.getpos()[0] - 1] + self.getpos()[1]
+            replacements.append((start, start + len(raw), raw[:style.start(3)] + value + raw[style.end(3):]))
+
+    parser = Headings()
+    parser.feed(html)
+    parser.close()
+    for start, end, replacement in reversed(replacements):
+        html = html[:start] + replacement + html[end:]
+    return html
+
+
 def article_outline(html: str) -> tuple[str, list[tuple[str, str]]]:
     """Add collision-free heading anchors; leave scripts and existing IDs verbatim."""
     offsets = [0]
@@ -1242,6 +1271,7 @@ def render_article(
         flags=re.I,
     )
     html = normalize_robots_meta(html, note["slug"])
+    html = normalize_article_h2_font_size(html)
     html = augment_article_schema(html, note, site)
     html = add_scroll_region_accessibility(note["slug"], html)
     html = add_swipe_cues(html)
