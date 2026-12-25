@@ -31,7 +31,9 @@ class TrustDisclosureTests(unittest.TestCase):
         cls.notes = build.load_notes()
 
     def sitebar(self, slug: str) -> str:
-        return re.search(r'<nav id="cr-sitebar".*?</nav>', read(f"{slug}/index.html"), re.S).group(0)
+        html = read(f"{slug}/index.html")
+        start, end = build.site_bar_bounds(html)
+        return html[start:end]
 
     def test_author_page_is_built_with_profile_schema(self) -> None:
         html = read("author/index.html")
@@ -66,7 +68,7 @@ class TrustDisclosureTests(unittest.TestCase):
                 footer = match.group(0)
                 for path, label in build.FOOTER_TRUST_LINKS:
                     self.assertRegex(footer, rf'href="(?:[^"]*/)?{re.escape(path)}">{label}<')
-                if 'id="cr-sitebar"' in html:
+                if 'class="cr-sitefooter"' in html:
                     self.assertIn('<p class="cr-position">', footer)
                     self.assertIn('<p class="cr-ai-use">AI use in this note: ', footer)
 

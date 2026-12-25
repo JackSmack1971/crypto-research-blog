@@ -636,11 +636,38 @@ def site_link(base: str, path: str) -> str:
     return (base + path) or "./"
 
 
-def site_links(base: str, skip: tuple[str, ...] = ()) -> str:
+def site_links(base: str, skip: tuple[str, ...] = (), current_path: str | None = None) -> str:
+    def link(path: str, label: str) -> str:
+        current = ' aria-current="page"' if current_path == path else ""
+        return f'<a href="{escape(site_link(base, path), quote=True)}"{current}>{label}</a>'
+
     return "".join(
-        f'<a href="{escape(site_link(base, path), quote=True)}">{label}</a>'
+        link(path, label)
         for path, label in SITE_LINKS
         if label not in skip
+    )
+
+
+def site_header(site: dict, base: str, current_path: str, context_html: str = "", *, skip_href: str = "") -> str:
+    """Render shared navigation and optional article metadata at both sizes."""
+    title = escape(site["title"])
+    navigation_base = base or "./"
+    navigation = f'<a href="{escape(navigation_base + "#latest", quote=True)}">Latest</a>' + site_links(navigation_base, current_path=current_path)
+    skip = f'<a class="skip" href="{escape(skip_href, quote=True)}">Skip to main content</a>' if skip_href else ""
+    context = (
+        f'<details class="cr-note-meta"><summary>Note details</summary><div class="cr-context">{context_html}</div></details>'
+        '<script>(function(){const d=document.currentScript.previousElementSibling;'
+        'const m=window.matchMedia("(min-width: 640px)");'
+        'function sync(){d.open=m.matches}sync();m.addEventListener("change",sync)})();</script>'
+        if context_html else ""
+    )
+    return (
+        '<nav id="cr-sitebar" aria-label="Site">' + skip
+        + '<div class="cr-sitebar-inner">'
+        + f'<a class="cr-home" href="{escape(site_link(base, ""), quote=True)}"><span class="cr-monogram" aria-hidden="true">IMN</span><span class="cr-site-name">{title}</span></a>'
+        + f'<nav class="tools cr-desktop-tools" aria-label="Publication links">{navigation}</nav>'
+        + f'<details class="cr-menu"><summary>Menu</summary><nav class="tools" aria-label="Publication links">{navigation}</nav></details>'
+        + '</div>' + context + '</nav>'
     )
 
 
@@ -937,7 +964,6 @@ def article_outline(html: str) -> tuple[str, list[tuple[str, str]]]:
 
 
 def article_bar(site: dict, note: dict, outline: list[tuple[str, str]]) -> str:
-    title = escape(site["title"])
     links = "".join(
         f'<li><a href="#{escape(target, quote=True)}">{escape(label)}</a></li>'
         for target, label in outline
@@ -981,12 +1007,7 @@ def article_bar(site: dict, note: dict, outline: list[tuple[str, str]]) -> str:
         if note["research_type"] == "market-snapshot"
         else ""
     )
-    return (
-        '<nav id="cr-sitebar" aria-label="Site">'
-        '<div class="cr-sitebar-inner">'
-        f'<a class="cr-home" href="../"><span class="cr-monogram" aria-hidden="true">IMN</span>{title}</a>'
-        '<a class="cr-all" href="../#notes">Research archive <span class="cr-arrow" aria-hidden="true"></span></a>'
-        '</div><div class="cr-context">'
+    context = (
         f'<span>{escape(note["topic_label"])}</span>'
         f'<span>{escape(note["research_type_label"])}</span>'
         f'<time datetime="{note["date"]}">{pretty_date(note["date"])}</time>'
@@ -997,10 +1018,10 @@ def article_bar(site: dict, note: dict, outline: list[tuple[str, str]]) -> str:
         f'{reading_line}'
         f'{byline}'
         f'{review}'
-        f'<span class="cr-identity">{site_links("../", skip=("Home", "Archive"))}</span>'
         f'{disclosure}'
-        f'{guide}</div></nav>'
+        f'{guide}'
     )
+    return site_header(site, "../", f'{note["slug"]}/', context)
 
 
 RELATED_LINKS = 3
@@ -1357,7 +1378,7 @@ def page_shell(
   {json_ld(structured_data)}
 </head>
 <body class="cr-home">
-  <a class="skip" href="#main-content">Skip to main content</a>
+  {site_header(site, asset_base, canonical.removeprefix(site["url"] + "/"), skip_href="#main-content")}
   {main}
 </body>
 </html>
@@ -1445,10 +1466,6 @@ def render_home(notes: list[dict], site: dict) -> str:
         </article>""")
     main = f"""<header class="mast">
     <div class="wrap">
-      <div class="topline">
-        <a class="publication-mark" href="./">IMN <span>Independent research journal</span></a>
-        <nav class="tools" aria-label="Publication links"><a href="./#latest">Latest</a>{site_links("")}</nav>
-      </div>
       <p class="kicker">{escape(site["tagline"] or "Independent digital-asset intelligence")}</p>
       <h1>{escape(site["title"])}</h1>
       <p class="lede">{escape(site["description"])}</p>
@@ -1556,10 +1573,6 @@ def render_topic_hub(topic: str, notes: list[dict], site: dict) -> str:
     )
     main = f"""<header class="mast">
     <div class="wrap">
-      <div class="topline">
-        <a class="publication-mark" href="../../">IMN <span>Independent research journal</span></a>
-        <nav class="tools" aria-label="Publication links">{site_links("../../")}</nav>
-      </div>
       <nav aria-label="Breadcrumb"><a href="../../">Home</a> / {escape(label)}</nav>
       <h1>{escape(label)}</h1>
       <p class="lede">{escape(TOPIC_INTROS[topic])}</p>
@@ -1687,10 +1700,6 @@ def render_static_page(slug: str, site: dict, notes: list[dict] | None = None) -
     canonical = f"{site['url']}/{slug}/"
     main = f"""<header class="mast">
     <div class="wrap">
-      <div class="topline">
-        <a class="publication-mark" href="../">IMN <span>Independent research journal</span></a>
-        <nav class="tools" aria-label="Publication links">{site_links("../")}</nav>
-      </div>
       <nav aria-label="Breadcrumb"><a href="../">Home</a> / {escape(page["title"])}</nav>
       <h1>{escape(page["title"])}</h1>
       <p class="lede">{escape(page["lede"])}</p>
@@ -1738,11 +1747,7 @@ def render_static_page(slug: str, site: dict, notes: list[dict] | None = None) -
 
 def render_404(site: dict) -> str:
     base = site["url"] + "/"
-    main = f"""<header class="mast"><div class="wrap"><div class="topline">
-      <a class="publication-mark" href="{escape(base, quote=True)}">IMN <span>Independent research journal</span></a>
-      <nav class="tools" aria-label="Publication links">{site_links(base)}</nav>
-    </div></div></header>
-  <main id="main-content" class="wrap missing" tabindex="-1">
+    main = f"""<main id="main-content" class="wrap missing" tabindex="-1">
     <p class="kicker">Missing page</p>
     <h1>That page is not on this site.</h1>
     <p class="lede">The research notes are collected on the home page.</p>
@@ -1843,13 +1848,47 @@ def body_inner(html: str) -> str:
     return html[start.end() : end.start()]
 
 
-def strip_site_bar(html: str) -> str:
-    stripped, count = re.subn(
-        r'<nav id="cr-sitebar"[^>]*>.*?</nav>', "", html, count=1, flags=re.S
-    )
-    if count != 1:
+def site_bar_bounds(html: str) -> tuple[int, int]:
+    """Find the complete generated site bar, including nested navigation."""
+    offsets = [0]
+    for line in html.splitlines(keepends=True):
+        offsets.append(offsets[-1] + len(line))
+
+    class SiteBarParser(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.depth = 0
+            self.start = None
+            self.end = None
+
+        def position(self):
+            line, column = self.getpos()
+            return offsets[line - 1] + column
+
+        def handle_starttag(self, tag, attrs):
+            if tag == "nav":
+                if self.depth:
+                    self.depth += 1
+                elif self.start is None and dict(attrs).get("id") == "cr-sitebar":
+                    self.start = self.position()
+                    self.depth = 1
+
+        def handle_endtag(self, tag):
+            if tag == "nav" and self.depth:
+                self.depth -= 1
+                if self.depth == 0:
+                    self.end = html.find(">", self.position()) + 1
+
+    parser = SiteBarParser()
+    parser.feed(html)
+    if parser.start is None or parser.end is None:
         die("built article is missing the site header")
-    return stripped
+    return parser.start, parser.end
+
+
+def strip_site_bar(html: str) -> str:
+    start, end = site_bar_bounds(html)
+    return html[:start] + html[end:]
 
 
 def strip_related_nav(html: str) -> str:
