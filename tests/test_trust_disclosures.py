@@ -60,15 +60,13 @@ class TrustDisclosureTests(unittest.TestCase):
     def test_every_footer_states_position_and_links_trust_pages(self) -> None:
         for page in sorted(build.DIST.rglob("*.html")):
             html = page.read_text(encoding="utf-8")
-            match = re.search(r'<div class="cr-sitefooter">.*?</div>', html, re.S) or re.search(
-                r"<footer>.*?</footer>", html, re.S
-            )
+            match = re.search(r'<footer id="cr-footer">.*?</footer>', html, re.S)
             relative = page.relative_to(build.DIST).as_posix()
             with self.subTest(page=relative):
                 footer = match.group(0)
                 for path, label in build.FOOTER_TRUST_LINKS:
                     self.assertRegex(footer, rf'href="(?:[^"]*/)?{re.escape(path)}">{label}<')
-                if 'class="cr-sitefooter"' in html:
+                if 'id="cr-related"' in html:
                     self.assertIn('<p class="cr-position">', footer)
                     self.assertIn('<p class="cr-ai-use">AI use in this note: ', footer)
 

@@ -74,10 +74,7 @@ class NavigationTest(unittest.TestCase):
             self.assertIn('class="cr-monogram"', header, relative)
             header_links = {link.removesuffix("index.html") for link in self.links(relative, header)}
             self.assertLessEqual(targets | {self.base + "#latest"}, header_links, relative)
-            if 'class="cr-sitefooter"' in html:
-                footer = re.search(r'<div class="cr-sitefooter">.*?</div>', html, re.S).group(0)
-            else:
-                footer = re.search(r"<footer>.*?</footer>", html, re.S).group(0)
+            footer = re.search(r'<footer id="cr-footer">.*?</footer>', html, re.S).group(0)
             found = self.links(relative, footer)
             found |= {self.base + "#notes"} if urljoin(self.base + relative, "#notes") in found else set()
             self.assertLessEqual(targets - found, set(), relative)

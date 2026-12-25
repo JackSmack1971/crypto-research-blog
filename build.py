@@ -671,13 +671,16 @@ def site_header(site: dict, base: str, current_path: str, context_html: str = ""
     )
 
 
-def site_footer(site: dict, base: str, extra: str = "") -> str:
-    return f"""<footer>
-    <div class="wrap colophon">
-      <div class="footer-identity"><span class="footer-mark">IMN</span><p>{escape(site["title"])}<br><span>{DISCLOSURE}</span></p></div>
-      <div>{site_links(base)}{footer_trust_links(base)}{extra}</div>
-    </div>
-  </footer>"""
+def site_footer(site: dict, base: str, extra: str = "", notes_html: str = "") -> str:
+    """The one footer every page uses; articles add their disclosure notes."""
+    return (
+        '<footer id="cr-footer"><div class="cr-footer-inner">'
+        f'<div class="footer-identity"><span class="footer-mark" aria-hidden="true">IMN</span>'
+        f'<p>{escape(site["title"])}<br><span>{DISCLOSURE}</span></p></div>'
+        f'{notes_html}'
+        f'<div class="cr-footer-links">{site_links(base)}{footer_trust_links(base)}{extra}</div>'
+        '</div></footer>'
+    )
 
 
 # Start-here reading order: (slug, who the note is best for).
@@ -1262,17 +1265,16 @@ def normalize_robots_meta(html: str, slug: str) -> str:
     return head + ROBOTS_META + rest
 
 
-def add_article_footer(related: str, note: dict) -> str:
+def add_article_footer(related: str, note: dict, site: dict) -> str:
     ai_use = note.get("ai_use") or AI_USE_DEFAULT
-    footer = (
-        f'<div class="cr-sitefooter"><p>{DISCLOSURE}</p>'
+    notes_html = (
+        '<div class="cr-footer-notes">'
         f'<p class="cr-position">{escape(position_line(note))} '
         f'<a href="../{CONFLICTS_PATH}">Conflicts policy</a></p>'
         f'<p class="cr-ai-use">AI use in this note: {escape(ai_use)} '
-        f'<a href="../methodology/#tools-process">How AI tools are used</a></p>'
-        f'<p class="cr-footer-links">{site_links("../")}{footer_trust_links("../")}</p></div></nav>'
+        f'<a href="../methodology/#tools-process">How AI tools are used</a></p></div>'
     )
-    return related.removesuffix("</nav>") + footer
+    return related.removesuffix("</nav>") + site_footer(site, "../", notes_html=notes_html) + "</nav>"
 
 
 def render_article(
@@ -1320,7 +1322,7 @@ def render_article(
     html = html[:body_match.start()] + opening + html[body_match.end():]
     body_match = re.search(r"<body\b[^>]*>", html, flags=re.I)
     bar = article_bar(site, note, outline)
-    related = add_article_footer(render_related_notes(note, notes), note)
+    related = add_article_footer(render_related_notes(note, notes), note, site)
     body_end = re.search(r"</body>", html, flags=re.I)
     if not body_end:
         die(f"{note['slug']} is missing </body>")
