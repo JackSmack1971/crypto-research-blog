@@ -80,10 +80,10 @@
   --cr-small: 14px;
   --cr-caption: 13px;
   --cr-table-size: 14px;
-  --cr-h1: clamp(2.25rem, 4.5vw, 4.25rem);
-  --cr-h2: clamp(1.75rem, 3vw, 2.25rem);
-  --cr-h3: 1.4rem;
-  --cr-dek: clamp(1.15rem, 2vw, 1.4rem);
+  --cr-h1: 64px;
+  --cr-h2: 36px;
+  --cr-h3: 22.4px;
+  --cr-dek: 20px;
   --cr-s1: .5rem;
   --cr-s2: 1rem;
   --cr-s3: 1.25rem;
@@ -531,3 +531,46 @@ body.cr-article .cr-swipe-cue { display: none; }
 }
 
 iframe#nl-badge-frame, #nl-badge-frame { display: none; visibility: hidden; }
+
+/* Spec 3.2: fixed editorial type scale, without changing chart typography. */
+@media screen {
+  body.cr-article { font: 400 18px/30.6px var(--cr-serif); }
+  body.cr-article.cr-article h1:not(svg *):not(#cr-related *) { font: 500 64px/69.1px var(--cr-serif); letter-spacing: -.045em; }
+  body.cr-article.cr-article h2:not(svg *):not(#cr-related *) { font: 500 36px/43.2px var(--cr-serif); letter-spacing: -.025em; }
+  body.cr-article.cr-article h3:not(svg *):not(#cr-related *) { font: 500 22.4px/26.9px var(--cr-serif); letter-spacing: -.02em; }
+  body.cr-article.cr-article :is(main, article, .prose, .story, .essay, .article) :is(p, li):not(:is(figure, table, figcaption, svg, blockquote, .calc, .pull, .sources, .references, .source-list, #cr-related, #cr-sitebar) *):not(.dek, .deck, .lead, .lede) { font: 400 18px/30.6px var(--cr-serif); }
+  body.cr-article.cr-article :is(.dek, .deck, .lead, .lede):not(svg *) { font-size: 20px; line-height: 30px; font-weight: 400; }
+  body.cr-article.cr-article :is(main, article, div, section) > p:first-of-type:not(:is(header, figure, table, figcaption, svg, blockquote, .calc, .pull, .sources, .references, .source-list) *) { font: 400 18px/30.6px var(--cr-serif); }
+  body.cr-article.cr-article blockquote:not(svg *) { font: 400 24px/34.8px var(--cr-serif); letter-spacing: -.01em; }
+  body.cr-article.cr-article :is(blockquote, .pull) p { font-size: 24px; line-height: 34.8px; font-weight: 400; }
+  body.cr-article.cr-article :is(th, td):not(svg *) { font-size: 14px; line-height: 21px; font-variant-numeric: tabular-nums; }
+  body.cr-article.cr-article :is(.sources, .references, .source-list) :is(li, p):not(svg *) { font: 400 14px/21px var(--cr-sans); }
+  body.cr-article.cr-article :is(figcaption, caption, .cr-figure__source):not(svg *) { font-size: 13px; line-height: 20.8px; }
+  body.cr-article.cr-article .cr-figure__title:not(#cr-related *) { font: 600 16.8px/22.7px var(--cr-sans); letter-spacing: -.01em; }
+  body.cr-article.cr-article :is(.eyebrow, .kicker):not(svg *):not(#cr-related *) { font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: .1em; }
+  body.cr-home .mast h1 { font: 500 80px/81.6px var(--cr-serif); letter-spacing: -.045em; }
+  body.cr-home .feature h2 { font: 500 48px/53.8px var(--cr-serif); letter-spacing: -.04em; }
+  body.cr-home :is(.section-heading, .archive-heading, .method) h2 { font: 500 40px/44.8px var(--cr-serif); letter-spacing: -.04em; }
+  body.cr-home :is(.latest-entry, .shelf-card, .hub-grid, .method, .start-here .shelf-card) h3 { font: 500 22.4px/26.9px var(--cr-serif); letter-spacing: -.02em; }
+  body.cr-home .entry h3 { font: 500 24px/29.3px var(--cr-serif); letter-spacing: -.025em; }
+  body.cr-home :is(.lede, .dek) { font-size: 20px; line-height: 30px; font-weight: 400; }
+  body.cr-home :is(.kicker, .section-label, .mast .kicker) { font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: .12em; }
+  body.cr-home .prose-page h2 { font: 500 32px/1.2 var(--cr-serif); margin-top: 40px; }
+}
+@media screen and (max-width: 639px) {
+  .cr-article { --cr-h1: 36px; --cr-h2: 28px; --cr-h3: 20px; --cr-dek: 18px; }
+  body.cr-article.cr-article h1:not(svg *):not(#cr-related *) { font-size: 36px; line-height: 39.6px; }
+  body.cr-article.cr-article h2:not(svg *):not(#cr-related *) { font-size: 28px; line-height: 33.6px; }
+  body.cr-article.cr-article h3:not(svg *):not(#cr-related *) { font-size: 20px; line-height: 24.4px; }
+  body.cr-article.cr-article :is(.dek, .deck, .lead, .lede):not(svg *) { font-size: 18px; line-height: 27px; }
+  body.cr-article.cr-article :is(main, article, div, section) > p:first-of-type:not(:is(header, figure, table, figcaption, svg, blockquote, .calc, .pull, .sources, .references, .source-list) *) { font: 400 18px/30.6px var(--cr-serif); }
+  body.cr-article.cr-article blockquote:not(svg *) { font-size: 20px; line-height: 29px; }
+  body.cr-article.cr-article :is(blockquote, .pull) p { font-size: 20px; line-height: 29px; }
+  body.cr-article.cr-article .cr-figure__title:not(#cr-related *) { font-size: 16px; line-height: 21.6px; }
+  body.cr-home .mast h1 { font-size: 44px; line-height: 45.8px; }
+  body.cr-home .feature h2 { font-size: 32px; line-height: 35.8px; }
+  body.cr-home :is(.section-heading, .archive-heading, .method) h2 { font-size: 30px; line-height: 33.6px; }
+  body.cr-home :is(.latest-entry, .shelf-card, .hub-grid, .method, .start-here .shelf-card) h3, body.cr-home .entry h3 { font-size: 20px; line-height: 24.4px; }
+  body.cr-home :is(.lede, .dek) { font-size: 18px; line-height: 27px; }
+  body.cr-home .prose-page h2 { font-size: 26px; }
+}

@@ -154,6 +154,11 @@ class SiteStructureTest(unittest.TestCase):
                     'as="font" type="font/woff2" crossorigin>', html,
                 )
 
+    def test_article_h2_inline_size_is_removed_without_other_changes(self) -> None:
+        source = '<h2 id="x" style="font-size:29px;margin:0 0 18px">Title</h2><script>"<h2 style=\\"font-size:1px\\">"</script><p style="font-size:12px">Text</p>'
+        result = build.normalize_article_h2_font_size(source)
+        self.assertEqual(result, source.replace('font-size:29px;', ';', 1))
+
     def test_homepage_lists_catalog_copy(self) -> None:
         index = (build.DIST / "index.html").read_text(encoding="utf-8")
         self.assertEqual(page_metadata(index), self.metadata["home"])
