@@ -158,9 +158,9 @@ def editorial_body(html: str, *, strip_bar: bool) -> str:
     if strip_bar:
         body = build.strip_site_bar(body)
         body = build.strip_related_nav(body)
-    # The fixed skip link is page navigation, not editorial article copy.
-    # Match its exact markup so unrelated link or text edits remain protected.
-    body = body.replace('<a class="skip-link" href="#article-content">Skip to article</a>', "")
+    # Skip links are page navigation, not editorial article copy. Only in-page
+    # anchors with a skip class are ignored, so other link edits stay protected.
+    body = build.SKIP_LINK_RE.sub("", body)
     # Remove generated presentation elements without serializing editorial markup.
     line_starts = [0] + [match.end() for match in re.finditer("\n", body)]
 

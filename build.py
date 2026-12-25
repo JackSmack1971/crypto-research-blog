@@ -653,7 +653,7 @@ def site_header(site: dict, base: str, current_path: str, context_html: str = ""
     title = escape(site["title"])
     navigation_base = base or "./"
     navigation = f'<a href="{escape(navigation_base + "#latest", quote=True)}">Latest</a>' + site_links(navigation_base, current_path=current_path)
-    skip = f'<a class="skip" href="{escape(skip_href, quote=True)}">Skip to main content</a>' if skip_href else ""
+    skip = f'<a class="skip" href="{escape(skip_href, quote=True)}" data-cr-presentation>Skip to main content</a>' if skip_href else ""
     context = (
         f'<details class="cr-note-meta"><summary>Note details</summary><div class="cr-context">{context_html}</div></details>'
         '<script>(function(){const d=document.currentScript.previousElementSibling;'
@@ -966,7 +966,39 @@ def article_outline(html: str) -> tuple[str, list[tuple[str, str]]]:
     return html, outline
 
 
-def article_bar(site: dict, note: dict, outline: list[tuple[str, str]]) -> str:
+SKIP_LINK_RE = re.compile(
+    r"""<a\b(?=[^>]*\bclass\s*=\s*["'][^"']*\bskip(?:-link)?\b[^"']*["'])"""
+    r"""(?=[^>]*\bhref\s*=\s*["']#)[^>]*>.*?</a>\s*""",
+    flags=re.I | re.S,
+)
+
+
+def unify_skip_target(slug: str, html: str) -> tuple[str, str]:
+    """Give the article one main-content target and drop source skip links.
+
+    The shared header supplies the only skip link, so any skip link the source
+    document carries is a duplicate. The main element keeps an id it already
+    has; otherwise it receives id="main-content".
+    """
+    match = re.search(r"<main\b([^>]*)>", html, flags=re.I)
+    if not match:
+        die(f"{slug} has no <main> for the skip link to target")
+    attributes = match.group(1)
+    existing = re.search(r"""\bid\s*=\s*(?:"([^"]*)"|'([^']*)')""", attributes, flags=re.I)
+    if existing:
+        target = existing.group(1) or existing.group(2)
+        tag = match.group(0)
+    else:
+        target = "main-content"
+        tag = f'<main{attributes} id="main-content">'
+    if not re.search(r"\btabindex\s*=", tag, flags=re.I):
+        tag = tag[:-1] + ' tabindex="-1">'
+    html = html[: match.start()] + tag + html[match.end() :]
+    html = SKIP_LINK_RE.sub("", html)
+    return html, "#" + target
+
+
+def article_bar(site: dict, note: dict, outline: list[tuple[str, str]], skip_href: str = "#main-content") -> str:
     links = "".join(
         f'<li><a href="#{escape(target, quote=True)}">{escape(label)}</a></li>'
         for target, label in outline
@@ -1024,7 +1056,7 @@ def article_bar(site: dict, note: dict, outline: list[tuple[str, str]]) -> str:
         f'{disclosure}'
         f'{guide}'
     )
-    return site_header(site, "../", f'{note["slug"]}/', context)
+    return site_header(site, "../", f'{note["slug"]}/', context, skip_href=skip_href)
 
 
 RELATED_LINKS = 3
@@ -1304,6 +1336,7 @@ def render_article(
         die(f"{note['slug']} is missing </head>")
     html = html[: head_match.start()] + extra + html[head_match.start() :]
     html, outline = article_outline(html)
+    html, skip_href = unify_skip_target(note["slug"], html)
     body_match = re.search(r"<body\b[^>]*>", html, flags=re.I)
     if not body_match:
         die(f"{note['slug']} is missing <body>")
@@ -1321,7 +1354,7 @@ def render_article(
         opening = opening[:-1] + f' class="{article_classes}">'
     html = html[:body_match.start()] + opening + html[body_match.end():]
     body_match = re.search(r"<body\b[^>]*>", html, flags=re.I)
-    bar = article_bar(site, note, outline)
+    bar = article_bar(site, note, outline, skip_href)
     related = add_article_footer(render_related_notes(note, notes), note, site)
     body_end = re.search(r"</body>", html, flags=re.I)
     if not body_end:
@@ -2009,7 +2042,7 @@ def verify(notes: list[dict]) -> None:
         for href in related_parser.hrefs:
             resolve_local(page, href)
         visible_body = strip_related_nav(strip_site_bar(body))
-        if visible_text(visible_body.replace(SWIPE_CUE, "")) != visible_text(body_inner(note["html"])):
+        if visible_text(visible_body.replace(SWIPE_CUE, "")) != visible_text(SKIP_LINK_RE.sub("", body_inner(note["html"]))):
             die(f"{note['slug']} body text changed during the build")
         if note["image"]:
             img = note["image"]

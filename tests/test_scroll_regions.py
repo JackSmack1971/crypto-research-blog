@@ -77,6 +77,8 @@ class ScrollRegionsTest(unittest.TestCase):
                 # uniqueness and preservation are checked in test_editorial_design.
                 built_body = re.sub(r'(<h2\b[^>]*?) id="cr-section-\d+(?:-section)*"(?=>)', r'\1', built_body)
                 expected = build.add_swipe_cues(build.add_scroll_region_accessibility(slug, source))
+                # The shared header supplies the one skip link and its main target.
+                expected, _ = build.unify_skip_target(slug, expected)
                 self.assertEqual(built_body, body_inner(expected))
 
 
