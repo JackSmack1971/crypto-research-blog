@@ -481,3 +481,5 @@ body.cr-article .cr-swipe-cue { display: none; }
     & :is(th:first-child, td:first-child) { position: sticky; left: 0; z-index: 2; background: var(--cr-bg); }
   }
 }
+
+iframe#nl-badge-frame, #nl-badge-frame { display: none; visibility: hidden; }
