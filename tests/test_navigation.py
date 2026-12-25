@@ -68,17 +68,16 @@ class NavigationTest(unittest.TestCase):
         for page in sorted(build.DIST.rglob("*.html")):
             relative = page.relative_to(build.DIST).as_posix()
             html = page.read_text(encoding="utf-8")
-            if 'id="cr-sitebar"' in html:
-                header = re.search(r'<nav id="cr-sitebar".*?</nav>', html, re.S).group(0)
+            start, end = build.site_bar_bounds(html)
+            header = html[start:end]
+            self.assertEqual(html.count('id="cr-sitebar"'), 1, relative)
+            self.assertIn('class="cr-monogram"', header, relative)
+            header_links = {link.removesuffix("index.html") for link in self.links(relative, header)}
+            self.assertLessEqual(targets | {self.base + "#latest"}, header_links, relative)
+            if 'class="cr-sitefooter"' in html:
                 footer = re.search(r'<div class="cr-sitefooter">.*?</div>', html, re.S).group(0)
-                # The article header names Home and Archive with its own two links.
-                header_targets = targets - {urljoin(self.base, "feed.xml")}
-                header_links = {link.removesuffix("index.html") for link in self.links(relative, header)}
-                self.assertLessEqual(header_targets - header_links, set(), relative)
             else:
-                header = re.search(r'<nav class="tools".*?</nav>', html, re.S).group(0)
                 footer = re.search(r"<footer>.*?</footer>", html, re.S).group(0)
-                self.assertLessEqual(targets - self.links(relative, header) - {self.base + "#notes"}, set(), relative)
             found = self.links(relative, footer)
             found |= {self.base + "#notes"} if urljoin(self.base + relative, "#notes") in found else set()
             self.assertLessEqual(targets - found, set(), relative)
@@ -86,8 +85,24 @@ class NavigationTest(unittest.TestCase):
 
     def test_market_snapshots_state_the_disclosure_at_the_top(self) -> None:
         for note in self.notes:
-            header = re.search(r'<nav id="cr-sitebar".*?</nav>', read(f"{note['slug']}/index.html"), re.S).group(0)
+            html = read(f"{note['slug']}/index.html")
+            start, end = build.site_bar_bounds(html)
+            header = html[start:end]
             self.assertEqual(build.DISCLOSURE in header, note["research_type"] == "market-snapshot", note["slug"])
+
+    def test_current_page_is_marked_in_both_responsive_menus(self) -> None:
+        for page, href in (("index.html", "./"), ("about/index.html", "../about/"),
+                           ("methodology/index.html", "../methodology/"),
+                           ("glossary/index.html", "../glossary/"),
+                           ("start-here/index.html", "../start-here/")):
+            with self.subTest(page=page):
+                html = read(page)
+                start, end = build.site_bar_bounds(html)
+                self.assertEqual(html[start:end].count(f'href="{href}" aria-current="page"'), 2)
+
+    def test_site_bar_strip_keeps_following_article_content(self) -> None:
+        bar = build.site_header(self.site, "../", "article/", '<span>Metadata</span>')
+        self.assertEqual(build.strip_site_bar(bar + '<main><p>Article</p></main>'), '<main><p>Article</p></main>')
 
     def test_every_glossary_link_has_a_definition(self) -> None:
         ids = set(re.findall(r'<h2 id="([^"]+)">', read("glossary/index.html")))

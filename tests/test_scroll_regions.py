@@ -70,14 +70,7 @@ class ScrollRegionsTest(unittest.TestCase):
             with self.subTest(slug=slug):
                 source = (ROOT / "content" / f"{slug}.html").read_text(encoding="utf-8")
                 built = (build.DIST / slug / "index.html").read_text(encoding="utf-8")
-                built_body, bar_count = re.subn(
-                    r'<nav id="cr-sitebar"[^>]*>.*?</nav>',
-                    "",
-                    body_inner(built),
-                    count=1,
-                    flags=re.I | re.S,
-                )
-                self.assertEqual(bar_count, 1, "expected the generated site bar")
+                built_body = build.strip_site_bar(body_inner(built))
                 built_body = build.strip_related_nav(built_body)
 
                 # The shared reading layer adds only section anchors. Their

@@ -428,11 +428,13 @@ test.describe("editorial hierarchy", () => {
     await page.setViewportSize({ width: 320, height: 900 });
     for (const article of articles) {
       await prepare(page, `/${article.slug}/`);
-      const summary = page.locator("#cr-sitebar summary");
+      const meta = page.locator("#cr-sitebar .cr-note-meta");
+      await meta.locator(":scope > summary").click();
+      const summary = meta.locator(".cr-outline > summary");
       await summary.focus();
       await page.keyboard.press("Enter");
-      await expect(page.locator("#cr-sitebar details")).toHaveAttribute("open", "");
-      const links = page.locator("#cr-sitebar ol a");
+      await expect(meta.locator(".cr-outline")).toHaveAttribute("open", "");
+      const links = meta.locator("ol a");
       expect(await links.count()).toBeGreaterThan(0);
       for (const link of await links.all()) {
         const target = (await link.getAttribute("href"))!.slice(1);
