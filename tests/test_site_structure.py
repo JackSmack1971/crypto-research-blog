@@ -127,6 +127,14 @@ class SiteStructureTest(unittest.TestCase):
             self.assertIn('href="../design-system.css"', html)
             self.assertNotIn("site-bar.css", html)
 
+    def test_all_articles_use_the_light_reading_layer(self) -> None:
+        for entry in self.catalog:
+            with self.subTest(slug=entry["slug"]):
+                html = (build.DIST / entry["slug"] / "index.html").read_text(encoding="utf-8")
+                body = re.search(r"<body\b[^>]*>", html, re.I).group()
+                self.assertRegex(body, r'\bcr-article\b')
+                self.assertNotIn("cr-dark", html)
+
     def test_homepage_loads_shared_tokens(self) -> None:
         index = (build.DIST / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="design-system.css"', index)
