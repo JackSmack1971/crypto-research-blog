@@ -184,15 +184,39 @@
 
 /* Reading layer. Narrative type, headings, notes and citations are shared;
    SVG labels, charts, colored series, metric grids and table sizing stay local. */
-body.cr-article { margin: 0; background: var(--cr-bg); color: var(--cr-ink); font: 400 var(--cr-text)/var(--cr-leading) var(--cr-serif); }
+body.cr-article {
+  --bg: var(--cr-bg);
+  --paper: var(--cr-bg);
+  --imn-paper: var(--cr-bg);
+  --surface: var(--cr-surface);
+  --wash: var(--cr-surface);
+  --soft: var(--cr-surface);
+  --panel: var(--cr-surface);
+  --imn-panel: var(--cr-surface);
+  --ink: var(--cr-ink);
+  --imn-ink: var(--cr-ink);
+  --muted: var(--cr-muted);
+  --dim: var(--cr-muted);
+  --sub: var(--cr-muted);
+  --mute: var(--cr-muted);
+  --imn-muted: var(--cr-muted);
+  --line: var(--cr-line);
+  --rule: var(--cr-line);
+  --border: var(--cr-line);
+  --hair: var(--cr-line);
+  --imn-line: var(--cr-line);
+  --accent: var(--cr-accent);
+  --teal: var(--cr-accent);
+  --link: var(--cr-accent);
+  --imn-teal: var(--cr-accent);
+  --navy: var(--cr-accent);
+  margin: 0;
+  background: var(--cr-bg);
+  color: var(--cr-ink);
+  color-scheme: light;
+  font: 400 var(--cr-text)/var(--cr-leading) var(--cr-serif);
+}
 body.cr-article :is(main, article) { min-width: 0; }
-/* Essays with their own dark palette (color-scheme: dark) keep it; the light reading layer yields. */
-body.cr-article.cr-dark { background: var(--bg, var(--cr-bg)); color: var(--ink, var(--cr-ink)); }
-body.cr-article.cr-dark :is(h1, h2, h3) { color: var(--ink, var(--cr-ink)); }
-body.cr-article.cr-dark > footer { background: var(--bg, var(--cr-bg)); color: var(--muted, var(--cr-muted)); }
-body.cr-article.cr-dark :is(.dek, .deck) { color: var(--muted, #51465e); }
-body.cr-article.cr-dark :is(.eyebrow, .kicker) { color: var(--accent, var(--cr-accent)); }
-body.cr-article.cr-dark :is(.meta, figcaption, .dateline, .byline), body.cr-article.cr-dark section > .note { color: var(--muted, var(--cr-muted)); }
 body.cr-article h1 { color: var(--cr-ink); font: 500 var(--cr-h1)/1.08 var(--cr-serif); letter-spacing: -.045em; text-wrap: balance; }
 body.cr-article :is(h1, h2, h3) { text-wrap: balance; }
 body.cr-article :is(h2, h3):not(svg *) { font-family: var(--cr-serif); letter-spacing: -.025em; line-height: 1.2; scroll-margin-top: 24px; }
@@ -230,7 +254,8 @@ body.cr-article :is(.lead, .lede) { font-size: var(--cr-lead); line-height: 1.6;
 body.cr-article :is(.meta, .byline, .dateline) { font-size: var(--cr-caption); line-height: 1.6; }
 /* Some essays put these classes on the whole reading column; containers keep the body size. */
 body.cr-article :is(.note, .small, .disclosure):not(main, article, section, svg *) { font-size: var(--cr-small); line-height: 1.6; }
-body.cr-article :is(blockquote, .pull, .quote) { font-family: var(--cr-serif); font-size: 1.5rem; line-height: 1.45; }
+body.cr-article :is(blockquote, .pull, .quote) { color: var(--cr-ink); font-family: var(--cr-serif); font-size: 1.5rem; line-height: 1.45; }
+body.cr-article :is(p, span, strong, td, li).negative:not(svg *) { color: var(--cr-chart-neg); }
 body.cr-article table { font-size: var(--cr-table-size); line-height: 1.5; }
 body.cr-article :is(th, td) { font-size: var(--cr-table-size); line-height: 1.5; }
 body.cr-article caption { font-family: var(--cr-sans); font-size: var(--cr-caption); line-height: 1.6; }
@@ -263,8 +288,6 @@ body.cr-article .cr-figure details { margin-block-start: var(--cr-s1); font-fami
 body.cr-article .cr-term { text-decoration: underline dotted; text-underline-offset: 3px; }
 body.cr-article .cr-ladder { max-width: var(--cr-measure); margin-block: var(--cr-s4); padding: 0; list-style-position: inside; }
 body.cr-article .cr-ladder > li { margin-block-end: var(--cr-s1); padding: var(--cr-s1) var(--cr-s2); border-left: 3px solid var(--cr-accent); background: var(--cr-surface); color: var(--cr-ink); font-family: var(--cr-sans); font-size: var(--cr-small); }
-body.cr-article.cr-dark :is(.cr-takeaways, .cr-readers-q, .cr-callout, .cr-ladder > li) { background: transparent; color: inherit; }
-body.cr-article.cr-dark :is(.cr-figure__title, .cr-figure__subtitle, .cr-figure__source) { color: var(--ink, var(--cr-ink)); }
 
 /* Homepage foundation and accessible primitives. */
 html:has(body.cr-home) { scroll-behavior: smooth; }
