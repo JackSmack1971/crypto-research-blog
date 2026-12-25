@@ -801,6 +801,7 @@ def article_extra_head(note: dict, site: dict) -> str:
     title = note["title"]
     description = note["description"]
     parts = [
+        '<link rel="preload" href="../assets/fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>',
         '<link rel="stylesheet" href="../design-system.css">',
     ]
     if 'rel="canonical"' not in head and "rel='canonical'" not in head:
@@ -1313,6 +1314,7 @@ def page_shell(
   <meta name="description" content="{escape(description, quote=True)}">
   {head_directives}
   <link rel="icon" href="{escape(asset_base, quote=True)}favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="{escape(asset_base, quote=True)}assets/fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{escape(asset_base, quote=True)}design-system.css">
   <link rel="alternate" type="application/rss+xml" title="{escape(site["title"], quote=True)}" href="{escape(asset_base, quote=True)}feed.xml">
   <meta property="og:site_name" content="{escape(site["title"], quote=True)}">
@@ -1973,6 +1975,7 @@ def main() -> None:
     shutil.copyfile(FAVICON, DIST / "favicon.svg")
     shutil.copyfile(DESIGN_SYSTEM, DIST / "design-system.css")
     shutil.copyfile(SEARCH_SCRIPT, DIST / "search.js")
+    shutil.copytree(ROOT / "assets" / "fonts", DIST / "assets" / "fonts")
     for relative in sorted({n["image"]["path"] for n in notes if n["image"]}):
         target = DIST / relative
         target.parent.mkdir(parents=True, exist_ok=True)
