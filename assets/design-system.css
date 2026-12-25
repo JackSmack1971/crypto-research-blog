@@ -12,7 +12,8 @@
   --cr-line: #e0d9ea;
   --cr-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --cr-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --cr-measure: 70ch;
+  --cr-measure: 66ch;
+  --cr-measure-trust: 68ch;
   --cr-container: 72.5rem;
   --cr-focus: #6432c2;
   --cr-bar: #211832;
@@ -144,13 +145,13 @@ body.cr-article.cr-dark :is(.dek, .deck) { color: var(--muted, #51465e); }
 body.cr-article.cr-dark :is(.eyebrow, .kicker) { color: var(--accent, var(--cr-accent)); }
 body.cr-article.cr-dark :is(.meta, figcaption, .dateline, .byline), body.cr-article.cr-dark section > .note { color: var(--muted, var(--cr-muted)); }
 body.cr-article h1 { color: var(--cr-ink); font: 500 var(--cr-h1)/1.08 var(--cr-serif); letter-spacing: -.045em; text-wrap: balance; }
+body.cr-article :is(h1, h2, h3) { text-wrap: balance; }
 body.cr-article :is(h2, h3):not(svg *) { font-family: var(--cr-serif); letter-spacing: -.025em; line-height: 1.2; scroll-margin-top: 24px; }
 body.cr-article h2 { font-size: var(--cr-h2); }
 body.cr-article h3 { font-size: var(--cr-h3); }
-body.cr-article :is(article, .prose, .story) > p:not([class]),
-body.cr-article section > p:not([class]) { max-width: var(--cr-measure); font: 400 var(--cr-text)/var(--cr-leading) var(--cr-serif); }
+body.cr-article :is(article, .prose, .story, section, main) > :is(p, ul, ol) { max-width: var(--cr-measure); font: 400 var(--cr-text)/var(--cr-leading) var(--cr-serif); }
 body.cr-article :is(article, .prose, .story, main, section) > p { overflow-wrap: anywhere; }
-body.cr-article :is(.dek, .deck) { color: #51465e; font: 400 var(--cr-dek)/1.5 var(--cr-serif); max-width: 64ch; }
+body.cr-article :is(.dek, .deck) { color: #51465e; font: 400 var(--cr-dek)/1.5 var(--cr-serif); max-width: 60ch; }
 body.cr-article :is(.eyebrow, .kicker, .dateline, .byline, .meta) { font-family: var(--cr-sans); }
 body.cr-article :is(.eyebrow, .kicker) { color: var(--cr-accent); font-size: 12px; letter-spacing: .1em; }
 body.cr-article :is(.dateline, .byline) { color: var(--cr-muted); font-size: 13px; line-height: 1.6; }
@@ -418,6 +419,8 @@ body.cr-home .hub-grid > li { padding: 20px; }
 body.cr-home .hub-grid h3 { margin: 0 0 8px; font-size: 22px; }
 body.cr-home .hub-grid p { margin: 0 0 8px; color: #d0c5df; font: 400 14px/1.6 var(--cr-sans); }
 body.cr-home .prose-page { padding-block: 32px 56px; }
+body.cr-home .prose-page :is(p, ul, ol, dl),
+body.cr-home .prose-page.start-page :is(p, ul, ol, dl) { max-width: var(--cr-measure-trust); }
 body.cr-home .prose-page .shelf { margin-block: 24px; }
 
 @media (max-width: 639px) {
