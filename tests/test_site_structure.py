@@ -108,6 +108,7 @@ class SiteStructureTest(unittest.TestCase):
             "favicon.svg",
             "design-system.css",
             "search.js",
+            "show-more.js",
             "search-index.json",
         ):
             self.assertTrue((build.DIST / relative).is_file(), relative)

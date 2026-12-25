@@ -10,6 +10,9 @@
   const status = document.querySelector("[data-search-status]");
   const count = document.querySelector("[data-result-count]");
   const empty = document.querySelector("[data-empty-state]");
+  const more = document.querySelector("[data-show-more]");
+  const STEP = 20;
+  let shown = STEP;
   const search = form.elements.namedItem("q");
   const topic = form.elements.namedItem("topic");
   const researchType = form.elements.namedItem("research_type");
@@ -79,6 +82,14 @@
     const visible = new Set(matches.map(({ record }) => record.slug));
     for (const record of records) record.card.hidden = !visible.has(record.slug);
 
+    if (filtering) shown = STEP;
+    const rows = matches.filter(({ record }) => !record.isFeatured);
+    if (!filtering) rows.forEach(({ record }, index) => { record.card.hidden = index >= shown; });
+    if (more instanceof HTMLButtonElement) {
+      more.hidden = filtering || shown >= rows.length;
+      more.textContent = `Show more (${shown} of ${rows.length})`;
+    }
+
     const featuredMatch = matches.some(({ record }) => record.isFeatured);
     if (featured instanceof HTMLElement) {
       if (filtering && featuredMatch) {
@@ -113,6 +124,10 @@
     window.history.replaceState(null, "", next);
   }
 
+  more?.addEventListener("click", () => {
+    shown += STEP;
+    update();
+  });
   document.body.classList.add("js-ready");
   form.addEventListener("input", update);
   form.addEventListener("change", update);
