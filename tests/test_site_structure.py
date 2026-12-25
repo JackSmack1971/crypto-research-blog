@@ -138,6 +138,22 @@ class SiteStructureTest(unittest.TestCase):
         without_comments = re.sub(r"/\*.*?\*/", "", tokens, flags=re.S)
         self.assertNotIn("!important", without_comments)
 
+    def test_self_hosted_fonts_and_relative_preloads(self) -> None:
+        for name in ("source-serif-4-var.woff2", "source-serif-4-var-italic.woff2", "OFL.txt"):
+            self.assertEqual(
+                (build.DIST / "assets" / "fonts" / name).read_bytes(),
+                (ROOT / "assets" / "fonts" / name).read_bytes(),
+            )
+        for page, base in (("index.html", ""), ("about/index.html", "../"),
+                           ("topics/bitcoin/index.html", "../../"),
+                           (f'{self.catalog[0]["slug"]}/index.html', "../")):
+            with self.subTest(page=page):
+                html = (build.DIST / page).read_text(encoding="utf-8")
+                self.assertIn(
+                    f'<link rel="preload" href="{base}assets/fonts/source-serif-4-var.woff2" '
+                    'as="font" type="font/woff2" crossorigin>', html,
+                )
+
     def test_homepage_lists_catalog_copy(self) -> None:
         index = (build.DIST / "index.html").read_text(encoding="utf-8")
         self.assertEqual(page_metadata(index), self.metadata["home"])
