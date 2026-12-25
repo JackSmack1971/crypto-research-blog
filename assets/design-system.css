@@ -458,3 +458,15 @@ body.cr-article :is(main, article):not(#cr-sitebar):not(#cr-related) a:not(.cr-b
 body.cr-article > :is(section, div, p):not(#cr-sitebar):not(#cr-related) a:not(.cr-btn):not(.primary-link):active {
   color: var(--cr-accent-active);
 }
+
+#cr-sitebar nav a, #cr-sitebar .cr-identity a, #cr-sitebar a.cr-all,
+body.cr-home .tools a, body.cr-home .colophon a, #cr-related .cr-footer-links a,
+body.cr-home nav a, #cr-related a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+#cr-sitebar a.cr-all { white-space: nowrap; max-width: none; }
