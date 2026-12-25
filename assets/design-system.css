@@ -6,6 +6,8 @@
   --cr-ink: #211b30;
   --cr-muted: #625b70;
   --cr-accent: #6c36c9;
+  --cr-accent-hover: #5324a6;
+  --cr-accent-active: #3d1780;
   --cr-gold: #ba89ff;
   --cr-line: #e0d9ea;
   --cr-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
@@ -19,6 +21,7 @@
   --cr-bar-focus: #d5a8ff;
   --cr-space: clamp(3rem, 6vw, 5rem);
 }
+
 /* Article tokens: one type scale, spacing scale, table and figure values. */
 .cr-article {
   --cr-text: 18px;
@@ -429,4 +432,26 @@ body.cr-home .prose-page .shelf { margin-block: 24px; }
   body.cr-home .start-here .shelf-best { margin: 0; font-size: 11px; }
   body.cr-home .start-here .shelf-card h3 { margin: 2px 0 4px; font-size: 17px; }
   body.cr-home .start-here .shelf-card .entry-meta { margin: 0; gap: 0 10px; line-height: 1.6; }
+}
+
+body.cr-article :is(main, article) a:not(.cr-btn):not(.primary-link),
+body.cr-article :is(main, article):not(#cr-sitebar):not(#cr-related) a:not(.cr-btn):not(.primary-link),
+body.cr-article > :is(section, div, p):not(#cr-sitebar):not(#cr-related) a:not(.cr-btn):not(.primary-link) {
+  color: var(--cr-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+body.cr-article :is(main, article) a:not(.cr-btn):not(.primary-link):hover,
+body.cr-article :is(main, article):not(#cr-sitebar):not(#cr-related) a:not(.cr-btn):not(.primary-link):hover,
+body.cr-article > :is(section, div, p):not(#cr-sitebar):not(#cr-related) a:not(.cr-btn):not(.primary-link):hover {
+  color: var(--cr-accent-hover);
+  text-decoration-thickness: 2px;
+}
+
+body.cr-article :is(main, article) a:not(.cr-btn):not(.primary-link):active,
+body.cr-article :is(main, article):not(#cr-sitebar):not(#cr-related) a:not(.cr-btn):not(.primary-link):active,
+body.cr-article > :is(section, div, p):not(#cr-sitebar):not(#cr-related) a:not(.cr-btn):not(.primary-link):active {
+  color: var(--cr-accent-active);
 }
