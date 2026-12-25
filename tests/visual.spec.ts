@@ -124,6 +124,9 @@ test.describe("layout", () => {
 test("every catalog article appears on the homepage", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await prepare(page, "/");
+  await expect(page.locator(".entry:visible")).toHaveCount(20);
+  const more = page.locator("[data-show-more]");
+  while (await more.isVisible()) await more.click();
   for (const article of articles) {
     const link = page.locator(`a[href="${article.slug}/"]`).first();
     await expect(link, `homepage is missing ${article.slug}`).toBeVisible();
@@ -158,7 +161,7 @@ test.describe("research archive search", () => {
     await expect(page.locator(".entry:visible")).toHaveCount(expected);
     await expect(page.locator("[data-search-status]")).toContainText(`${expected} ${plural} found`);
     await page.getByRole("button", { name: "Clear" }).click();
-    await expect(page.locator(".entry:visible")).toHaveCount(articles.length - 1);
+    await expect(page.locator(".entry:visible")).toHaveCount(20);
     await expect(page.locator("[data-search-status]")).toContainText(`${articles.length} investigations`);
   });
 
@@ -419,7 +422,7 @@ test.describe("editorial hierarchy", () => {
     await expect(page.getByLabel("Filter by topic")).toHaveValue("tokenomics");
     await expect(page.locator('.entry[data-slug="aero-at-0-68"]')).toBeVisible();
     await page.getByRole("button", { name: "Clear", exact: true }).click();
-    await expect(page.locator(".entry:visible")).toHaveCount(articles.length - 1);
+    await expect(page.locator(".entry:visible")).toHaveCount(20);
     await expect(page).toHaveURL(/\?ref=reader#notes$/);
     await expect(page.locator("#latest")).toBeVisible();
   });

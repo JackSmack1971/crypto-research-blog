@@ -32,6 +32,7 @@ DATA_AS_OF_PATH = CONTENT / "data-as-of.json"
 FAVICON = ROOT / "assets" / "favicon.svg"
 DESIGN_SYSTEM = ROOT / "assets" / "design-system.css"
 SEARCH_SCRIPT = ROOT / "assets" / "search.js"
+SHOW_MORE_SCRIPT = ROOT / "assets" / "show-more.js"
 
 NETLIFY_HEADERS = """/*
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
@@ -52,6 +53,9 @@ NETLIFY_HEADERS = """/*
   Cache-Control: public, max-age=86400
 
 /search.js
+  Cache-Control: public, max-age=86400
+
+/show-more.js
   Cache-Control: public, max-age=86400
 """
 
@@ -1539,6 +1543,7 @@ def render_home(notes: list[dict], site: dict) -> str:
       <div class="archive-grid" data-archive-grid>
       {"".join(entries)}
       </div>
+      <button type="button" class="cr-show-more" data-show-more hidden>Show more (20 of {len(entries)})</button>
       <p class="empty-state" data-empty-state hidden>No investigations match those filters. Try a broader search.</p>
     </section>
     <section class="method wrap" id="methodology" aria-labelledby="method-title">
@@ -1620,6 +1625,7 @@ def render_topic_hub(topic: str, notes: list[dict], site: dict) -> str:
       <div class="archive-grid">
       {entries}
       </div>
+      <button type="button" class="cr-show-more" data-show-more hidden>Show more (20 of {count})</button>
       <nav class="topic-nav" aria-label="Other topics">{others}</nav>
     </section>
   </main>
@@ -1655,7 +1661,7 @@ def render_topic_hub(topic: str, notes: list[dict], site: dict) -> str:
             },
         ],
     }
-    return page_shell(
+    hub = page_shell(
         site,
         document_title=f"{label} research notes \u2014 {site['title']}",
         description=description,
@@ -1664,6 +1670,7 @@ def render_topic_hub(topic: str, notes: list[dict], site: dict) -> str:
         structured_data=data,
         asset_base="../../",
     )
+    return hub.replace("</body>", '  <script src="../../show-more.js" defer></script>\n</body>')
 
 
 STATIC_PAGES = {
@@ -2078,6 +2085,7 @@ def main() -> None:
     shutil.copyfile(FAVICON, DIST / "favicon.svg")
     shutil.copyfile(DESIGN_SYSTEM, DIST / "design-system.css")
     shutil.copyfile(SEARCH_SCRIPT, DIST / "search.js")
+    shutil.copyfile(SHOW_MORE_SCRIPT, DIST / "show-more.js")
     shutil.copytree(ROOT / "assets" / "fonts", DIST / "assets" / "fonts")
     for relative in sorted({n["image"]["path"] for n in notes if n["image"]}):
         target = DIST / relative
