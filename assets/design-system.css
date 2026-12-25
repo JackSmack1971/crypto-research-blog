@@ -494,7 +494,11 @@ body.cr-home .prose-page .shelf { margin-block: 24px; }
 
 @media (max-width: 639px) {
     body.cr-home .tools { gap: 0 18px; }
-  body.cr-home .entry-link:has(> .card-thumb) { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  body.cr-home .entry-link:has(> .card-thumb) { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding: 14px 8px; align-items: start; }
+  body.cr-home .entry-link > .card-thumb { width: 88px; height: 56px; aspect-ratio: auto; border-radius: 6px; object-fit: cover; }
+  body.cr-home .entry h3 { font-size: 20px; line-height: 1.22; margin: 4px 0 0; }
+  body.cr-home .entry .entry-meta { margin-bottom: 0; }
+  body.cr-home .entry :is(.dek, .asset-tags) { display: none; }
   /* Start-here cards become compact rows so Latest is not pushed far down on phones. */
   body.cr-home .start-here .shelf { gap: 8px; }
   body.cr-home .start-here .shelf-card a { padding: 12px; }
