@@ -471,3 +471,13 @@ body.cr-home nav a, #cr-related a {
 }
 
 #cr-sitebar a.cr-all { white-space: nowrap; max-width: none; }
+
+body.cr-article .cr-swipe-cue { display: none; }
+
+@media (max-width: 600px) {
+  body.cr-article .cr-swipe-cue { display: block; margin: 0 0 6px; color: var(--cr-muted); font: 500 13px/1.4 var(--cr-sans); }
+  body.cr-article :is(.table-wrap, .table-scroll, .tablewrap, .scroll, .cr-table, .data-table-scroll, .data-scroll, .imn-table-scroll, .imn-table-wrap, .stage-table, .chart-scroll) {
+    &::before { content: ""; position: sticky; right: 0; z-index: 3; float: right; width: 24px; height: 100vh; margin-left: -24px; margin-bottom: -100vh; pointer-events: none; background: linear-gradient(to right, transparent, var(--cr-bg)); }
+    & :is(th:first-child, td:first-child) { position: sticky; left: 0; z-index: 2; background: var(--cr-bg); }
+  }
+}

@@ -161,6 +161,49 @@ def editorial_body(html: str, *, strip_bar: bool) -> str:
     # The fixed skip link is page navigation, not editorial article copy.
     # Match its exact markup so unrelated link or text edits remain protected.
     body = body.replace('<a class="skip-link" href="#article-content">Skip to article</a>', "")
+    # Remove generated presentation elements without serializing editorial markup.
+    line_starts = [0] + [match.end() for match in re.finditer("\n", body)]
+
+    class PresentationElements(HTMLParser):
+        void = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+
+        def __init__(self):
+            super().__init__()
+            self.depth = 0
+            self.start = None
+            self.spans = []
+
+        def position(self):
+            line, column = self.getpos()
+            return line_starts[line - 1] + column
+
+        def handle_starttag(self, tag, attrs):
+            marked = any(key == "data-cr-presentation" for key, _ in attrs)
+            if self.depth:
+                if tag not in self.void:
+                    self.depth += 1
+            elif marked:
+                self.start = self.position()
+                if tag in self.void:
+                    self.spans.append((self.start, self.start + len(self.get_starttag_text())))
+                else:
+                    self.depth = 1
+
+        def handle_startendtag(self, tag, attrs):
+            if not self.depth and any(key == "data-cr-presentation" for key, _ in attrs):
+                self.spans.append((self.position(), self.position() + len(self.get_starttag_text())))
+
+        def handle_endtag(self, tag):
+            if self.depth:
+                self.depth -= 1
+                if not self.depth:
+                    end = body.find(">", self.position()) + 1
+                    self.spans.append((self.start, end))
+
+    parser = PresentationElements()
+    parser.feed(body)
+    for start, end in reversed(parser.spans):
+        body = body[:start] + body[end:]
     return body
 
 

@@ -80,21 +80,11 @@ class ScrollRegionsTest(unittest.TestCase):
                 self.assertEqual(bar_count, 1, "expected the generated site bar")
                 built_body = build.strip_related_nav(built_body)
 
-                wrapper, count = re.subn(
-                    rf'<div class="{re.escape(class_name)}"[^>]*>',
-                    lambda match: re.sub(
-                        r'\s+(?:tabindex="[^"]*"|role="[^"]*"|aria-label="[^"]*")',
-                        "",
-                        match.group(0),
-                    ),
-                    built_body,
-                    count=1,
-                )
-                self.assertEqual(count, 1, f"expected one generated .{class_name} wrapper")
                 # The shared reading layer adds only section anchors. Their
                 # uniqueness and preservation are checked in test_editorial_design.
-                wrapper = re.sub(r'(<h2\b[^>]*?) id="cr-section-\d+(?:-section)*"(?=>)', r'\1', wrapper)
-                self.assertEqual(wrapper, body_inner(source))
+                built_body = re.sub(r'(<h2\b[^>]*?) id="cr-section-\d+(?:-section)*"(?=>)', r'\1', built_body)
+                expected = build.add_swipe_cues(build.add_scroll_region_accessibility(slug, source))
+                self.assertEqual(built_body, body_inner(expected))
 
 
 if __name__ == "__main__":
