@@ -31,6 +31,14 @@ class ContentIntegrityTest(unittest.TestCase):
         slugs = [note["slug"] for note in self.notes]
         self.assertEqual(list(self.fixture), slugs)
 
+    def test_swipe_cue_is_excluded_but_editorial_changes_are_not(self) -> None:
+        source = '<html><body><p>Original sentence.</p><div class="chart-scroll"><table><tr><td>Value</td></tr></table></div></body></html>'
+        rendered = build.add_swipe_cues(source)
+        self.assertIn('class="cr-swipe-cue"', rendered)
+        self.assertEqual(signatures.signature(source, strip_bar=False), signatures.signature(rendered, strip_bar=False))
+        edited = rendered.replace('Original sentence.', 'Edited sentence.')
+        self.assertNotEqual(signatures.signature(source, strip_bar=False), signatures.signature(edited, strip_bar=False))
+
     def test_source_matches_reviewed_baseline(self) -> None:
         for note in self.notes:
             current = signatures.signature(note["html"], strip_bar=False)

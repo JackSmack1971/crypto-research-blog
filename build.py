@@ -1130,6 +1130,62 @@ def add_scroll_region_accessibility(slug: str, html: str) -> str:
     return html[: match.start()] + accessible_tag + html[match.end() :]
 
 
+SCROLL_WRAPPER_CLASSES = frozenset({
+    "table-wrap", "table-scroll", "tablewrap", "scroll", "cr-table",
+    "data-table-scroll", "data-scroll", "imn-table-scroll", "imn-table-wrap",
+    "stage-table", "chart-scroll",
+})
+SWIPE_CUE = '<p class="cr-swipe-cue" data-cr-presentation aria-hidden="true">Swipe for more →</p>'
+
+
+def add_swipe_cues(html: str) -> str:
+    """Add temporary cues to potential scroll regions without rewriting source markup."""
+    line_starts = [0] + [m.end() for m in re.finditer("\n", html)]
+
+    class CueCollector(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.edits = []
+            self.label = "Data table"
+            self.title_depth = 0
+            self.title_parts = []
+
+        def handle_starttag(self, tag, attrs):
+            values = dict(attrs)
+            if self.title_depth:
+                self.title_depth += 1
+            elif tag == "caption" or "cr-figure__title" in (values.get("class") or "").split():
+                self.title_depth = 1
+                self.title_parts = []
+            if tag != "div" or not SCROLL_WRAPPER_CLASSES.intersection((values.get("class") or "").split()):
+                return
+            line, column = self.getpos()
+            start = line_starts[line - 1] + column
+            opening = self.get_starttag_text()
+            additions = []
+            for key, value in (("tabindex", "0"), ("role", "region"), ("aria-label", self.label)):
+                if key not in values:
+                    additions.append(f' {key}="{escape(value, quote=True)}"')
+            replacement = opening[:-1] + "".join(additions) + ">"
+            self.edits.append((start, start + len(opening), SWIPE_CUE + replacement))
+
+        def handle_data(self, data):
+            if self.title_depth:
+                self.title_parts.append(data)
+
+        def handle_endtag(self, tag):
+            if self.title_depth:
+                self.title_depth -= 1
+                if not self.title_depth:
+                    self.label = " ".join("".join(self.title_parts).split()) or "Data table"
+
+    parser = CueCollector()
+    parser.feed(html)
+    for start, end, replacement in reversed(parser.edits):
+        html = html[:start] + replacement + html[end:]
+    return html
+
+
 ROBOTS_CONTENT = "index,follow,max-image-preview:large"
 ROBOTS_META = f'<meta name="robots" content="{ROBOTS_CONTENT}">'
 
@@ -1187,6 +1243,7 @@ def render_article(
     html = normalize_robots_meta(html, note["slug"])
     html = augment_article_schema(html, note, site)
     html = add_scroll_region_accessibility(note["slug"], html)
+    html = add_swipe_cues(html)
     extra = article_extra_head(dict(note, html=html), site)
     head_match = re.search(r"</head>", html, flags=re.I)
     if not head_match:
@@ -1880,7 +1937,7 @@ def verify(notes: list[dict]) -> None:
         for href in related_parser.hrefs:
             resolve_local(page, href)
         visible_body = strip_related_nav(strip_site_bar(body))
-        if visible_text(visible_body) != visible_text(body_inner(note["html"])):
+        if visible_text(visible_body.replace(SWIPE_CUE, "")) != visible_text(body_inner(note["html"])):
             die(f"{note['slug']} body text changed during the build")
         if note["image"]:
             img = note["image"]
