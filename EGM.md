@@ -10,7 +10,7 @@ This repository builds a static publication of independent digital-asset researc
 - `site.json` supplies the site title, canonical URL, RSS GUID origin, language, and featured article. [site.json:title] [site.json:url] [site.json:rss_guid_origin] [site.json:language] [site.json:featured_slug]
 - `package.json` defines Python and Playwright development checks; `playwright.config.ts` runs the browser regression suite against a locally built site. [package.json:scripts] [playwright.config.ts:webServer]
 - The committed screenshot baselines cover 390, 768, and 1440 pixel viewports. Their `maxDiffPixelRatio` is `0.001`; do not raise it to mask visual changes. [tests/visual.spec.ts:widths] [playwright.config.ts:maxDiffPixelRatio] [README.md:Reviewing a visual change]
-- Screenshot rendering is pinned to Tinos for the editorial serif stack and Noto Sans for interface text. Substituting Noto Serif changes wrapping and invalidates screenshot comparisons. The current CI workflow has no browser or font-install step. [tests/ci-fonts.conf:fontconfig]
+- Typography is set in `assets/design-system.css`: the editorial serif stack leads with self-hosted Source Serif 4 and interface text uses the system UI stack. System fonts differ by machine, so screenshot comparisons depend on the capture environment. The current CI workflow has no browser or font-install step. [assets/design-system.css:--cr-serif] [assets/design-system.css:--cr-sans]
 - [Editorial catalog contract](./content/EGM.md)
 - [Browser and content verification contract](./tests/EGM.md)
 - [Maintenance scripts](./scripts/EGM.md)
