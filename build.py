@@ -696,9 +696,9 @@ START_HERE = (
     ("bitcoin-etf-flows-spot-etf-creation-and-redemption-mechanics", "ETF headline readers"),
     ("on-chain-forensics-tracing-funds-across-wallet-clusters", "Hack and scam news readers"),
     ("binance-four-hour-wallet-takeover", "Narrative readers"),
+    ("gamestop-bitcoin-exit-loss-claims", "Also worth reading"),
 )
 ALSO_WORTH_READING = (
-    "gamestop-bitcoin-exit-loss-claims",
     "token-unlocks-cliff-vesting-versus-linear-vesting",
 )
 

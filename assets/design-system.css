@@ -494,6 +494,9 @@ body.cr-home .prose-page { padding-block: 32px 56px; }
 body.cr-home .prose-page :is(p, ul, ol, dl),
 body.cr-home .prose-page.start-page :is(p, ul, ol, dl) { max-width: var(--cr-measure-trust); }
 body.cr-home .prose-page .shelf { margin-block: 24px; }
+@media (min-width: 1024px) {
+  body.cr-home .start-here .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
 @media (max-width: 639px) {
     body.cr-home .tools { gap: 0 18px; }
@@ -505,8 +508,8 @@ body.cr-home .prose-page .shelf { margin-block: 24px; }
   /* Start-here cards become compact rows so Latest is not pushed far down on phones. */
   body.cr-home .start-here .shelf { gap: 8px; }
   body.cr-home .start-here .shelf-card a { padding: 12px; }
-  body.cr-home .start-here .shelf-card a:has(> .card-thumb) { display: grid; grid-template-columns: 72px minmax(0,1fr); grid-template-rows: auto auto 1fr; column-gap: 12px; }
-  body.cr-home .start-here .card-thumb { grid-row: 1 / span 3; border-radius: 6px; }
+  body.cr-home .start-here .shelf-card a:has(> .card-thumb) { display: grid; grid-template-columns: 88px minmax(0,1fr); grid-template-rows: auto auto 1fr; column-gap: 12px; }
+  body.cr-home .start-here .card-thumb { grid-row: 1 / span 3; width: 88px; height: 56px; aspect-ratio: auto; border-radius: 6px; }
   body.cr-home .start-here .shelf-best { margin: 0; font-size: 11px; }
   body.cr-home .start-here .shelf-card h3 { margin: 2px 0 4px; font-size: 17px; }
   body.cr-home .start-here .shelf-card .entry-meta { margin: 0; gap: 0 10px; line-height: 1.6; }

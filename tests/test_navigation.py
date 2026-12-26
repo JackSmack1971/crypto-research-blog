@@ -34,9 +34,9 @@ class NavigationTest(unittest.TestCase):
         here = self.base + relative
         return {urljoin(here, href) for href in re.findall(r'<a\b[^>]*?\bhref="([^"]+)"', html)}
 
-    def test_start_here_lists_the_seven_explainers_in_order(self) -> None:
+    def test_start_here_lists_the_eight_notes_in_order(self) -> None:
         wanted = [slug for slug, _ in build.START_HERE]
-        self.assertEqual(len(wanted), 7)
+        self.assertEqual(len(wanted), 8)
         home_shelf = re.search(r'<ol class="shelf">.*?</ol>', read("index.html"), re.S).group(0)
         self.assertEqual(re.findall(r'<a href="([^"]+)/">', home_shelf), wanted)
         page = read("start-here/index.html")
