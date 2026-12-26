@@ -148,7 +148,6 @@
 }
 #cr-sitebar a.cr-all { color: var(--cr-bar-muted); font-weight: 400; }
 #cr-sitebar a:hover { color: white; text-decoration: underline; text-underline-offset: 4px; }
-#cr-sitebar :is(a, summary):focus-visible { outline: 2px solid var(--cr-bar-focus); outline-offset: 4px; }
 #cr-sitebar .cr-context {
   display: flex;
   flex-wrap: wrap;
@@ -396,7 +395,6 @@ body.cr-home .method-principles p { font: 400 14px/1.7 var(--cr-sans); color: #d
 #cr-footer a { color: var(--cr-bar-text); display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding-block: 12px; }
 #cr-footer .cr-footer-notes a { color: var(--cr-bar-text); }
 #cr-footer a:hover { color: var(--cr-bar-focus); }
-#cr-footer a:focus-visible { outline: 2px solid var(--cr-bar-focus); outline-offset: 2px; }
 body.cr-home .missing { padding-block: 80px; }
 body.cr-home .missing .lede { color: #d0c5df; }
 body.cr-home .back { display: inline-block; margin-top: 24px; color: #cca0ff; }
@@ -652,4 +650,35 @@ iframe#nl-badge-frame, #nl-badge-frame { display: none; visibility: hidden; }
   #cr-sitebar .cr-sitebar-inner { min-height: 68px; }
   #cr-sitebar .cr-note-meta > summary { justify-content: flex-start; width: min(var(--cr-container), calc(100% - 32px)); margin: 0 auto; padding-inline: 0; border-top: 1px solid var(--cr-dark-line); }
   #cr-sitebar .cr-note-meta .cr-context { width: calc(100% - 32px); }
+}
+
+/* Component states (spec section 6). :not(#_) lifts a rule above essay-local styles without !important. */
+body.cr-home :is(.primary-link, .cr-btn-primary),
+body.cr-article:not(#_) :is(.primary-link, .cr-btn-primary) { display: inline-flex; align-items: center; min-height: 44px; padding: 12px 20px; border-radius: 10px; background: var(--cr-cta-bg); color: #fff; font: 600 14px/1.4 var(--cr-sans); }
+body.cr-home .mast :is(.primary-link, .cr-btn-primary):hover,
+body.cr-article:not(#_) :is(.primary-link, .cr-btn-primary):hover { background: var(--cr-bar-focus); color: var(--cr-bar); }
+body.cr-home .mast :is(.primary-link, .cr-btn-primary):active,
+body.cr-article:not(#_) :is(.primary-link, .cr-btn-primary):active { background: var(--cr-gold); color: var(--cr-bar); }
+
+body.cr-home .feature { border-color: var(--cr-dark-line); }
+body.cr-home :is(.feature, .shelf-card, .latest-entry, .hub-grid > li):is(:hover, :active) { border-color: var(--cr-input-border); background: var(--cr-dark-hover); }
+body.cr-home :is(.feature:hover h2 a, .shelf-card:hover h3, .latest-entry:hover h3 a, .hub-grid > li:hover h3 a) { color: var(--cr-dark-link-hover); text-decoration: underline; text-underline-offset: 4px; }
+
+body.cr-home :is(a, button, input, select, summary, [tabindex="0"]):focus-visible,
+:is(#cr-sitebar, #cr-footer) :is(a, button, input, select, summary, [tabindex="0"]):focus-visible { outline: 3px solid var(--cr-bar-focus); outline-offset: 4px; }
+body.cr-article:not(#_) :is(a, button, input, select, summary, [tabindex="0"]):not(#cr-sitebar *, #cr-footer *):focus-visible { outline: 3px solid var(--cr-focus); outline-offset: 4px; }
+
+/* The one slider on a panel that stays dark inside a light article takes the dark-surface ring. */
+body.cr-article:not(#_):not(#_) input#salePct:focus-visible { outline-color: var(--cr-bar-focus); }
+body.cr-article:not(#_) .takeaways { max-width: 66ch; padding: 24px; border: 1px solid var(--cr-line); border-top: 3px solid var(--cr-accent); background: var(--cr-surface); color: var(--cr-ink); }
+body.cr-article :is(.callout, aside.callout, .evidence-note, .key-findings, .cr-callout) { max-width: 66ch; }
+body.cr-article :is(.cr-takeaways, .cr-readers-q) { max-width: 66ch; padding: 24px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(#_), html:not(#_) *, html:not(#_) *::before, html:not(#_) *::after { scroll-behavior: auto; transition: none; }
+}
+@media print {
+  body.cr-article:not(#_) :is(.table-wrap, .table-scroll, .tablewrap, .scroll, .cr-table, .data-table-scroll, .data-scroll, .imn-table-wrap, .imn-table-scroll, .stage-table, .chart-scroll, .chart-wrap, .chart, .data, .data-table, .formula, .wide, .svg-wrap, .line-scroll, .graphic-scroll, .diagram, pre, table, [tabindex="0"]) { overflow: visible; max-height: none; }
+  body.cr-article:not(#_) pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  body.cr-article:not(#_) :is(table, svg) { min-width: 0; max-width: 100%; }
 }
