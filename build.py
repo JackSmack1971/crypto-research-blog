@@ -22,6 +22,7 @@ from urllib.parse import urlsplit
 from xml.sax.saxutils import escape as xml_escape
 
 from image_validation import MAX_BYTES, inspect_image
+from scripts import chart_inventory
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
@@ -1313,6 +1314,169 @@ def add_article_footer(related: str, note: dict, site: dict) -> str:
     return related.removesuffix("</nav>") + site_footer(site, "../", notes_html=notes_html) + "</nav>"
 
 
+# A caption such as "0–100 scale": the longest bar is then not the full width.
+STATED_SCALE_RE = re.compile(r"\d\s*[\u2013-]\s*\d+%?\s+scale", re.I)
+CHART_TICK_RE = re.compile(r"^[+\u2212-]?\$?\d[\d.,]*\s*[%KMBkmb\u00d7]?$")
+
+
+def read_bar_chart(svg) -> tuple[list[dict], list[str], list[str]] | str:
+    """Read (rows, notes above, notes below) from a horizontal bar SVG.
+
+    Returns the reason as a string when a label or value would have to be guessed.
+    """
+    nodes = list(svg.walk())
+    if any("transform" in node.attrs for node in nodes):
+        return "transformed coordinates"
+    view_box = (svg.attrs.get("viewbox") or "").replace(",", " ").split()
+    view_width = float(view_box[2]) if len(view_box) == 4 else 0.0
+    number = chart_inventory.number
+
+    stacks: dict[tuple[float, float, float], list[tuple[float, str]]] = {}
+    for rect in (node for node in nodes if node.tag == "rect"):
+        x = number(rect.attrs.get("x"), view_width)
+        y = number(rect.attrs.get("y"))
+        width = number(rect.attrs.get("width"), view_width)
+        height = number(rect.attrs.get("height"))
+        if not 0 < height <= 60 or (width == height and height <= 20):  # box or swatch
+            continue
+        stacks.setdefault((y, height, x), []).append((width, (rect.attrs.get("fill") or "").lower()))
+    keys = sorted(stacks)
+    if len(keys) < 2:
+        return "fewer than two bars"
+    if len({key[0] for key in keys}) != len(keys):
+        return "more than one bar segment in a row"
+    tracks = set()
+    for drawn in stacks.values():
+        if len(drawn) > 2 or (len(drawn) == 2 and drawn[1][0] > drawn[0][0]):
+            return "overlapping bars"
+        if len(drawn) == 2:
+            tracks.add(drawn[0][0])
+    if len(tracks) > 1:
+        return "tracks of different widths"
+    scale = next(iter(tracks), max(drawn[-1][0] for drawn in stacks.values()))
+    if scale <= 0 or any(drawn[-1][0] > scale for drawn in stacks.values()):
+        return "bar wider than its track"
+
+    texts = []
+    for node in (node for node in nodes if node.tag == "text"):
+        spans = list(node.walk())[1:]
+        if spans and (node.text.strip() or any({"x", "y", "dx", "dy"} & set(span.attrs) for span in spans)):
+            return "positioned or mixed text spans"
+        content = " ".join("".join(part.text for part in node.walk()).split())
+        if content:
+            texts.append((number(node.attrs.get("x"), view_width), number(node.attrs.get("y")), content))
+
+    found: list[list[tuple[float, str]]] = [[] for _ in keys]
+    loose = []
+    for x, baseline, content in texts:
+        distances = [max(y - baseline, baseline - y - height, 0) for y, height, _ in keys]
+        nearest = min(distances)
+        if nearest > 16:
+            loose.append((baseline, content))
+        elif distances.count(nearest) > 1:
+            return "text between two bars"
+        else:
+            found[distances.index(nearest)].append((x, content))
+
+    rows = []
+    for key, items in zip(keys, found):
+        if len(items) != 2:
+            return "a bar without exactly one label and one value"
+        (label_x, label), (value_x, value) = sorted(items, key=lambda item: item[0])
+        if label_x == value_x or not re.search(r"\d", value):
+            return "label and value cannot be told apart"
+        width, fill = stacks[key][-1]
+        rows.append({"label": label, "value": value, "pct": round(width / scale * 100, 2), "fill": fill})
+
+    # Axis ticks repeat what each row states; every other line is kept.
+    ticks = {
+        baseline for baseline, _ in loose
+        if len(line := [text for y, text in loose if y == baseline]) > 1
+        and all(CHART_TICK_RE.match(text) for text in line)
+    }
+    kept = [(y, text) for y, text in loose if y not in ticks]
+    if not tracks and any(STATED_SCALE_RE.search(text) for _, text in kept):
+        return "stated scale without a drawn track"
+    first = keys[0][0]
+    return rows, [t for y, t in kept if y < first], [t for y, t in kept if y >= first]
+
+
+# Matches exactly what render_bar_chart() emits, so verify() can set it aside.
+MOBILE_BARS_RE = re.compile(
+    r'<div class="cr-chart-bars" data-cr-presentation>.*?<!--/cr-chart-bars--></div>', re.S
+)
+
+
+def render_bar_chart(rows: list[dict], above: list[str], below: list[str]) -> str:
+    def notes(lines: list[str]) -> str:
+        return "".join(f'<p class="cr-bar-note">{escape(line)}</p>' for line in lines)
+
+    items = []
+    for row in rows:
+        variant = ""
+        if row["value"].startswith(("-", "\u2212")):
+            variant = " cr-bar-row--neg"
+        elif row["fill"] == "#8a5a00":
+            variant = " cr-bar-row--alt"
+        items.append(
+            f'<div class="cr-bar-row{variant}">'
+            f'<div class="cr-bar-label">{escape(row["label"])}</div>'
+            '<div class="cr-bar-track" aria-hidden="true">'
+            f'<div class="cr-bar-fill" style="--bar-pct: {row["pct"]:g}%"></div></div>'
+            f'<div class="cr-bar-val">{escape(row["value"])}</div></div>'
+        )
+    return (
+        '<div class="cr-chart-bars" data-cr-presentation>'
+        + notes(above) + "".join(items) + notes(below) + "<!--/cr-chart-bars--></div>"
+    )
+
+
+def add_mobile_bars(html: str) -> str:
+    """Follow each readable horizontal bar SVG with a stacked-row copy for phones."""
+    line_starts = [0] + [m.end() for m in re.finditer("\n", html)]
+
+    class SvgCollector(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.spans = []
+            self.start = None
+
+        def position(self):
+            line, column = self.getpos()
+            return line_starts[line - 1] + column
+
+        def handle_starttag(self, tag, attrs):
+            if tag == "svg" and self.start is None:
+                self.start = self.position()
+
+        def handle_endtag(self, tag):
+            if tag == "svg" and self.start is not None:
+                self.spans.append((self.start, html.index(">", self.position()) + 1))
+                self.start = None
+
+    parser = SvgCollector()
+    parser.feed(html)
+    for start, end in reversed(parser.spans):
+        tree = chart_inventory.Tree()
+        tree.feed(html[start:end])
+        svg = tree.root.children[0]
+        view_box = (svg.attrs.get("viewbox") or "").replace(",", " ").split()
+        if not chart_inventory.is_horizontal_bar(svg, float(view_box[2]) if len(view_box) == 4 else 0):
+            continue
+        chart = read_bar_chart(svg)
+        if isinstance(chart, str):
+            continue
+        # A wrapper holding only this SVG is hidden with it, so the rows go after it.
+        opening = re.search(r"<div\b([^>]*)>\s*$", html[:start])
+        closing = re.match(r"\s*</div>", html[end:])
+        if opening and closing:
+            classes = re.search(r'\bclass=["\']([^"\']*)["\']', opening[1])
+            if classes and SCROLL_WRAPPER_CLASSES.intersection(classes[1].split()):
+                end += closing.end()
+        html = html[:end] + render_bar_chart(*chart) + html[end:]
+    return html
+
+
 def render_article(
     note: dict, site: dict, notes: list[dict] | None = None
 ) -> str:
@@ -1334,6 +1498,7 @@ def render_article(
     html = augment_article_schema(html, note, site)
     html = add_scroll_region_accessibility(note["slug"], html)
     html = add_swipe_cues(html)
+    html = add_mobile_bars(html)
     extra = article_extra_head(dict(note, html=html), site)
     head_match = re.search(r"</head>", html, flags=re.I)
     if not head_match:
@@ -2049,7 +2214,7 @@ def verify(notes: list[dict]) -> None:
         for href in related_parser.hrefs:
             resolve_local(page, href)
         visible_body = strip_related_nav(strip_site_bar(body))
-        if visible_text(visible_body.replace(SWIPE_CUE, "")) != visible_text(SKIP_LINK_RE.sub("", body_inner(note["html"]))):
+        if visible_text(MOBILE_BARS_RE.sub("", visible_body.replace(SWIPE_CUE, ""))) != visible_text(SKIP_LINK_RE.sub("", body_inner(note["html"]))):
             die(f"{note['slug']} body text changed during the build")
         if note["image"]:
             img = note["image"]

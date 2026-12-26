@@ -3,12 +3,14 @@
 
 Writes docs/redesign/chart-inventory.json. A chart is "horizontal-bar" when it
 has rows of <rect> bars of differing length, no <path>/<polyline> series, and
-each row has text including a value. Everything else is "non-bar".
+each row has text including a value. Everything else is "non-bar". Bar charts
+that build.py cannot read without guessing are listed as "unconverted".
 """
 from __future__ import annotations
 
 import json
 import re
+import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -291,6 +293,9 @@ def scroll_wrapper(svg: Node, styles: Styles) -> bool:
 
 
 def inventory() -> list[dict]:
+    sys.path.insert(0, str(ROOT))
+    import build  # build.py imports this module, so import it late
+
     catalog = json.loads((ROOT / "content" / "articles.json").read_text(encoding="utf-8"))
     shared_css = (ROOT / "assets" / "design-system.css").read_text(encoding="utf-8")
     charts = []
@@ -303,6 +308,13 @@ def inventory() -> list[dict]:
             view_width = float(view_box[2]) if len(view_box) == 4 else None
             tags = {n.tag for n in svg.walk()}
             sizes = [font_size(n, styles) for n in svg.walk() if n.tag in ("text", "tspan")]
+            is_bar = is_horizontal_bar(svg, view_width or 0)
+            chart = build.read_bar_chart(svg) if is_bar else None
+            conversion = {}
+            if is_bar:
+                conversion["conversion"] = "unconverted" if isinstance(chart, str) else "stacked"
+                if isinstance(chart, str):
+                    conversion["unconvertedReason"] = chart
             charts.append({
                 "slug": slug,
                 "index": index,
@@ -310,7 +322,8 @@ def inventory() -> list[dict]:
                 **{shape: shape in tags for shape in SHAPES},
                 "minTextSize": round(min(sizes), 2) if sizes else None,
                 "scrollWrapper": scroll_wrapper(svg, styles),
-                "type": "horizontal-bar" if is_horizontal_bar(svg, view_width or 0) else "non-bar",
+                "type": "horizontal-bar" if is_bar else "non-bar",
+                **conversion,
             })
     return charts
 
@@ -322,6 +335,10 @@ def main() -> None:
         "svgCount": len(charts),
         "horizontalBarCount": bars,
         "nonBarCount": len(charts) - bars,
+        "unconverted": [
+            f'{chart["slug"]}#{chart["index"]}' for chart in charts
+            if chart.get("conversion") == "unconverted"
+        ],
         "charts": charts,
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)

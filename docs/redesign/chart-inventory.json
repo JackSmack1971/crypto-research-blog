@@ -2,6 +2,19 @@
   "svgCount": 175,
   "horizontalBarCount": 68,
   "nonBarCount": 107,
+  "unconverted": [
+    "bitcoin-bearish-trap#1",
+    "bitcoin-christmas-expiry-liquidity-trap#2",
+    "bitcoin-etf-flows-spot-etf-creation-and-redemption-mechanics#0",
+    "bitcoin-open-interest-filter-test#0",
+    "circle-arc-revenue-valuation-investigation#0",
+    "crypto-market-fear-beneath-the-surface#0",
+    "crypto-recovery-without-participation#0",
+    "pu55y-dormant-supply-two-second-exit#1",
+    "uni-rebound-liquidity-test#0",
+    "zetachain-migration-liquidity-shock#1",
+    "zetachain-migration-liquidity-shock#2"
+  ],
   "charts": [
     {
       "slug": "allora-unlock-accounting-versus-selling",
@@ -79,7 +92,8 @@
       "line": false,
       "minTextSize": 14.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-10000-crash-thesis",
@@ -92,7 +106,8 @@
       "line": false,
       "minTextSize": 14.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-10000-crash-thesis",
@@ -105,7 +120,8 @@
       "line": false,
       "minTextSize": 14.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-10000-crash-thesis",
@@ -118,7 +134,8 @@
       "line": false,
       "minTextSize": 14.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-10000-crash-thesis",
@@ -131,7 +148,8 @@
       "line": false,
       "minTextSize": 14.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-10000-crash-thesis",
@@ -222,7 +240,9 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "unconverted",
+      "unconvertedReason": "stated scale without a drawn track"
     },
     {
       "slug": "bitcoin-bearish-trap",
@@ -235,7 +255,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-bearish-trap",
@@ -261,7 +282,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-bearish-trap",
@@ -404,7 +426,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-christmas-expiry-liquidity-trap",
@@ -417,7 +440,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-christmas-expiry-liquidity-trap",
@@ -430,7 +454,9 @@
       "line": false,
       "minTextSize": 11.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "unconverted",
+      "unconvertedReason": "a bar without exactly one label and one value"
     },
     {
       "slug": "bitcoin-christmas-expiry-liquidity-trap",
@@ -443,7 +469,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-christmas-expiry-liquidity-trap",
@@ -456,7 +483,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-christmas-expiry-liquidity-trap",
@@ -469,7 +497,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-christmas-expiry-liquidity-trap",
@@ -482,7 +511,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-christmas-expiry-liquidity-trap",
@@ -508,7 +538,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-christmas-expiry-liquidity-trap",
@@ -521,7 +552,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-christmas-expiry-liquidity-trap",
@@ -534,7 +566,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-cycle-institutional-stress",
@@ -573,7 +606,9 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "unconverted",
+      "unconvertedReason": "a bar without exactly one label and one value"
     },
     {
       "slug": "bitcoin-etf-flows-spot-etf-creation-and-redemption-mechanics",
@@ -664,7 +699,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-fragile-leverage-macro-event",
@@ -677,7 +713,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-fragile-leverage-macro-event",
@@ -690,7 +727,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-fragile-leverage-macro-event",
@@ -703,7 +741,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-fragile-leverage-macro-event",
@@ -716,7 +755,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-fragile-leverage-macro-event",
@@ -729,7 +769,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-fragile-leverage-macro-event",
@@ -742,7 +783,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-fragile-leverage-macro-event",
@@ -755,7 +797,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-fragile-leverage-macro-event",
@@ -768,7 +811,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-fragile-leverage-macro-event",
@@ -781,7 +825,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-holding-up",
@@ -872,7 +917,8 @@
       "line": false,
       "minTextSize": 11.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-oil-shock-spot-demand",
@@ -924,7 +970,8 @@
       "line": true,
       "minTextSize": 11.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-open-interest-filter-test",
@@ -937,7 +984,9 @@
       "line": false,
       "minTextSize": 11.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "unconverted",
+      "unconvertedReason": "more than one bar segment in a row"
     },
     {
       "slug": "bitcoin-ppi-short-failed-test",
@@ -950,7 +999,8 @@
       "line": true,
       "minTextSize": 15.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-q4-rebound",
@@ -1002,7 +1052,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "bitcoin-rebound-spot-demand",
@@ -1145,7 +1196,9 @@
       "line": true,
       "minTextSize": 15.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "unconverted",
+      "unconvertedReason": "a bar without exactly one label and one value"
     },
     {
       "slug": "crypto-breadth-beneath-bitcoin",
@@ -1171,7 +1224,8 @@
       "line": false,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "crypto-edge-evidence-gap",
@@ -1210,7 +1264,8 @@
       "line": false,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "crypto-liquidity-basics-liquidity-versus-daily-volume",
@@ -1223,7 +1278,8 @@
       "line": true,
       "minTextSize": 13.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "crypto-liquidity-basics-liquidity-versus-daily-volume",
@@ -1249,7 +1305,9 @@
       "line": false,
       "minTextSize": 12.0,
       "scrollWrapper": true,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "unconverted",
+      "unconvertedReason": "more than one bar segment in a row"
     },
     {
       "slug": "crypto-rebound-without-conviction",
@@ -1262,7 +1320,8 @@
       "line": true,
       "minTextSize": 13.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "crypto-rebound-without-conviction",
@@ -1301,7 +1360,8 @@
       "line": false,
       "minTextSize": 14.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "crypto-recovery-without-participation",
@@ -1314,7 +1374,9 @@
       "line": true,
       "minTextSize": 16.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "unconverted",
+      "unconvertedReason": "a bar without exactly one label and one value"
     },
     {
       "slug": "dacity-the-contract-was-not-the-whole-risk",
@@ -1327,7 +1389,8 @@
       "line": true,
       "minTextSize": 13.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "does-hanukkah-move-crypto-markets",
@@ -1522,7 +1585,8 @@
       "line": true,
       "minTextSize": 13.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "institutional-adoption-token-demand",
@@ -1561,7 +1625,8 @@
       "line": false,
       "minTextSize": 14.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "monad-november-unlock-liquidity-test",
@@ -1574,7 +1639,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "monad-november-unlock-liquidity-test",
@@ -1587,7 +1653,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "monday-market-selloff-crypto-liquidity-test",
@@ -1639,7 +1706,8 @@
       "line": true,
       "minTextSize": 14.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "opcat-wbtc-hidden-liquidity-risk",
@@ -1704,7 +1772,9 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": true,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "unconverted",
+      "unconvertedReason": "a bar without exactly one label and one value"
     },
     {
       "slug": "pu55y-dormant-supply-two-second-exit",
@@ -1743,7 +1813,8 @@
       "line": false,
       "minTextSize": 13.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "quantum-upgrade-scorecard",
@@ -1756,7 +1827,8 @@
       "line": false,
       "minTextSize": 13.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "quantum-upgrade-scorecard",
@@ -1769,7 +1841,8 @@
       "line": false,
       "minTextSize": 13.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "quantum-upgrade-scorecard",
@@ -1782,7 +1855,8 @@
       "line": false,
       "minTextSize": 13.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "small-cap-crypto-liquidity-illusion",
@@ -1860,7 +1934,8 @@
       "line": false,
       "minTextSize": 15.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "token-unlocks-cliff-vesting-versus-linear-vesting",
@@ -1912,7 +1987,8 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "tokenomics-fundamentals-circulating-versus-total-versus-max-supply",
@@ -1951,7 +2027,9 @@
       "line": true,
       "minTextSize": 12.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "unconverted",
+      "unconvertedReason": "text between two bars"
     },
     {
       "slug": "usd1-conversion-evidence",
@@ -2016,7 +2094,8 @@
       "line": true,
       "minTextSize": 14.0,
       "scrollWrapper": false,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "wlfi-collateral-problem",
@@ -2042,7 +2121,8 @@
       "line": false,
       "minTextSize": 18.0,
       "scrollWrapper": true,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "wlfi-settlement-ledger",
@@ -2055,7 +2135,8 @@
       "line": false,
       "minTextSize": 18.0,
       "scrollWrapper": true,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "wlfi-settlement-ledger",
@@ -2068,7 +2149,8 @@
       "line": false,
       "minTextSize": 18.0,
       "scrollWrapper": true,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "wlfi-settlement-ledger",
@@ -2081,7 +2163,8 @@
       "line": false,
       "minTextSize": 18.0,
       "scrollWrapper": true,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "wlfi-settlement-ledger",
@@ -2094,7 +2177,8 @@
       "line": false,
       "minTextSize": 18.0,
       "scrollWrapper": true,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "wlfi-settlement-ledger",
@@ -2120,7 +2204,8 @@
       "line": false,
       "minTextSize": 18.0,
       "scrollWrapper": true,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "wlfi-settlement-ledger",
@@ -2133,7 +2218,8 @@
       "line": false,
       "minTextSize": 18.0,
       "scrollWrapper": true,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "wlfi-settlement-ledger",
@@ -2146,7 +2232,8 @@
       "line": false,
       "minTextSize": 18.0,
       "scrollWrapper": true,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "wlfi-settlement-ledger",
@@ -2159,7 +2246,8 @@
       "line": false,
       "minTextSize": 18.0,
       "scrollWrapper": true,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "stacked"
     },
     {
       "slug": "xten-scarcity-custody-demand",
@@ -2263,7 +2351,9 @@
       "line": false,
       "minTextSize": 13.0,
       "scrollWrapper": true,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "unconverted",
+      "unconvertedReason": "a bar without exactly one label and one value"
     },
     {
       "slug": "zetachain-migration-liquidity-shock",
@@ -2276,7 +2366,9 @@
       "line": false,
       "minTextSize": 14.0,
       "scrollWrapper": true,
-      "type": "horizontal-bar"
+      "type": "horizontal-bar",
+      "conversion": "unconverted",
+      "unconvertedReason": "a bar without exactly one label and one value"
     }
   ]
 }
