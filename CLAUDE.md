@@ -79,6 +79,7 @@ Skills live in `.agents/skills/`. Load the relevant `SKILL.md` before acting on 
 - Prefer source-backed defaults over questions. Leave decisions explicit when authority is missing.
 - No automatic deploy, merge, or baseline refresh without explicit authorization + verification.
 - After any interruption, re-verify repo state before continuing.
+- The unittest suite can take over 10 minutes on Windows. Run it in the background, send stdout and stderr to separate scratch files, then report the exit code and the end of stderr. Do not pipe it into `tail`.
 
 ## Output Discipline
 
