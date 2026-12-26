@@ -5,7 +5,7 @@
   const FLOOR = 13;
   const phone = window.matchMedia("screen and (max-width: 600px)");
   const WRAPPERS = ".table-wrap, .table-scroll, .tablewrap, .scroll, .cr-table, .data-table-scroll, " +
-    ".data-scroll, .imn-table-scroll, .imn-table-wrap, .stage-table, .chart-scroll, .cr-chart-scroll";
+    ".data-scroll, .imn-table-scroll, .imn-table-wrap, .stage-table, .chart-scroll, .cr-chart-scroll, .cr-table-scroll";
   const originals = new Map(); // element -> the inline style it had before we changed it
 
   const charts = () => [...document.querySelectorAll("body.cr-article svg")].filter(
@@ -92,8 +92,20 @@
     wrapper.toggleAttribute("data-cr-fits", !overflows);
   }
 
+  // Tables of 1-3 columns must fit a phone; unbroken strings need breaking anywhere.
+  function fitNarrowTables() {
+    for (const element of document.querySelectorAll('[data-cols="1"], [data-cols="2"], [data-cols="3"]')) {
+      element.removeAttribute("data-cr-tight");
+      if (!phone.matches) continue;
+      const box = element.tagName === "TABLE" ? element.parentElement : element;
+      const width = element.tagName === "TABLE" ? element.offsetWidth : element.scrollWidth;
+      if (box.clientWidth > 0 && width > box.clientWidth + 1) element.setAttribute("data-cr-tight", "");
+    }
+  }
+
   function apply() {
     restore();
+    fitNarrowTables();
     const wrappers = new Set(document.querySelectorAll(WRAPPERS));
     if (phone.matches) {
       charts().forEach(enlarge);
@@ -111,6 +123,13 @@
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(apply);
   };
+
+  // Drop the edge fade once the reader reaches the last column. Scroll does not bubble.
+  document.addEventListener("scroll", ({ target }) => {
+    if (target instanceof Element && target.matches(WRAPPERS)) {
+      target.toggleAttribute("data-cr-end", target.scrollLeft + target.clientWidth >= target.scrollWidth - 1);
+    }
+  }, true);
 
   apply();
   // Phone browsers resize on scroll as the address bar moves; only a new width matters,

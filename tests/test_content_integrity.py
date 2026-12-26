@@ -32,11 +32,20 @@ class ContentIntegrityTest(unittest.TestCase):
         self.assertEqual(list(self.fixture), slugs)
 
     def test_swipe_cue_is_excluded_but_editorial_changes_are_not(self) -> None:
-        source = '<html><body><p>Original sentence.</p><div class="chart-scroll"><table><tr><td>Value</td></tr></table></div></body></html>'
+        source = '<html><body><p>Original sentence.</p><div class="chart-scroll"><table><tr><td>Value</td><td>B</td><td>C</td><td>D</td></tr></table></div></body></html>'
         rendered = build.add_swipe_cues(source)
         self.assertIn('class="cr-swipe-cue"', rendered)
         self.assertEqual(signatures.signature(source, strip_bar=False), signatures.signature(rendered, strip_bar=False))
         edited = rendered.replace('Original sentence.', 'Edited sentence.')
+        self.assertNotEqual(signatures.signature(source, strip_bar=False), signatures.signature(edited, strip_bar=False))
+
+    def test_generated_table_wrapper_keeps_its_table_in_the_signature(self) -> None:
+        source = ('<html><body><table><tr><td><div>One</div></td><td>Two</td><td>Three</td>'
+                  '<td>Four</td></tr></table><p>After.</p></body></html>')
+        rendered = build.add_swipe_cues(source)
+        self.assertIn('data-cr-presentation="wrapper"', rendered)
+        self.assertEqual(signatures.signature(source, strip_bar=False), signatures.signature(rendered, strip_bar=False))
+        edited = rendered.replace("Four", "Five")
         self.assertNotEqual(signatures.signature(source, strip_bar=False), signatures.signature(edited, strip_bar=False))
 
     def test_source_matches_reviewed_baseline(self) -> None:
