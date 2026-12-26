@@ -2294,7 +2294,7 @@ def main() -> None:
         )
     (DIST / "search-index.json").write_text(json.dumps(index_data, ensure_ascii=False).replace("<", "\\u003c"), encoding="utf-8")
     verify(notes)
-    print(f"Built {len(notes)} notes → {DIST.relative_to(ROOT)}")
+    print(f"Built {len(notes)} notes -> {DIST.relative_to(ROOT)}")
     for note in notes:
         print(f"  {note['date']}  {note['slug']}")
 

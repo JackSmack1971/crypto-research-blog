@@ -15,6 +15,7 @@ Use when changing or assessing `build.py`, generated routes/chrome, canonical or
 - `site.json.url` supplies canonical HTTPS URLs and public metadata links. `rss_guid_origin` independently maintains stable feed GUID identity. Do not conflate them or change either incidentally.
 - Generated internal navigation and local asset references must resolve on both the Netlify origin and GitHub Pages project path. Canonical absolute URLs are appropriate for metadata; root-absolute local paths can break project-site routing.
 - Preserve catalog ordering and featured-article selection, route/link verification, JSON-LD semantics, social metadata, RSS, sitemap, robots, 404 output, and legacy no-image behavior unless the requested scope intentionally changes one of these contracts.
+- A new build-time injection into article bodies needs `data-cr-presentation`, handling in `build.py` `verify()`, and a step in the expected output in `tests/test_scroll_regions.py`. An edited sentence must still fail both.
 - Avoid duplicate structured-data entities or conflicting article-authored social tags. Keep generated metadata derived from catalog and article source.
 
 ## Verify affected output
