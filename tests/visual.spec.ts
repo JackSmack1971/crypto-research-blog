@@ -300,8 +300,9 @@ test.describe("related notes", () => {
         expect(relatedLinks).toBeGreaterThanOrEqual(1);
         expect(relatedLinks).toBeLessThanOrEqual(3);
         const footerLinks = nav.locator(".cr-footer-links a");
-        await expect(footerLinks).toHaveText(["Home", "Archive", "Start here", "Methodology", "About", "Glossary", "RSS"]);
-        await expect(nav.locator("a")).toHaveCount(relatedLinks + 1 + await footerLinks.count());
+        await expect(footerLinks).toHaveText(["Home", "Archive", "Start here", "Methodology", "About", "Glossary", "RSS", "Author", "Corrections", "Conflicts policy"]);
+        await expect(nav.locator("a")).toHaveCount(relatedLinks + 1 + await footerLinks.count()
+          + await nav.locator(".cr-footer-notes a").count());
         for (const link of await nav.locator("a").all()) await expect(link).toBeVisible();
         await expect(nav.getByRole("link", { name: "All notes" })).toHaveAttribute("href", "../");
       }
