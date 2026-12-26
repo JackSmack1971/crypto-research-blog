@@ -415,11 +415,11 @@ body.cr-home .back { display: inline-block; margin-top: 24px; color: #cca0ff; }
 }
 @media (max-width: 520px) {
   /* Bare tables (no scroll wrapper) must wrap inside the viewport instead of widening the page. */
-  body.cr-article table:not(:is(.table-wrap, .table-scroll, .tablewrap, .chart-scroll, .cr-table) table) {
+  body.cr-article table:not(:is(.table-wrap, .table-scroll, .tablewrap, .chart-scroll, .cr-table, .cr-table-scroll) table) {
     table-layout: fixed;
     width: 100%;
   }
-  body.cr-article table:not(:is(.table-wrap, .table-scroll, .tablewrap, .chart-scroll, .cr-table) table) :is(th, td) {
+  body.cr-article table:not(:is(.table-wrap, .table-scroll, .tablewrap, .chart-scroll, .cr-table, .cr-table-scroll) table) :is(th, td) {
     overflow-wrap: anywhere;
   }
 }
@@ -567,14 +567,30 @@ body.cr-article .cr-swipe-cue { display: none; }
 
 @media (max-width: 600px) {
   body.cr-article .cr-swipe-cue { display: block; margin: 0 0 6px; color: var(--cr-muted); font: 500 13px/1.4 var(--cr-sans); }
-  body.cr-article :is(.table-wrap, .table-scroll, .tablewrap, .scroll, .cr-table, .data-table-scroll, .data-scroll, .imn-table-scroll, .imn-table-wrap, .stage-table, .chart-scroll, .cr-chart-scroll) {
-    &::before { content: ""; position: sticky; right: 0; z-index: 3; float: right; width: 24px; height: 100vh; margin-left: -24px; margin-bottom: -100vh; pointer-events: none; background: linear-gradient(to right, transparent, var(--cr-bg)); }
+  body.cr-article :is(.table-wrap, .table-scroll, .tablewrap, .scroll, .cr-table, .data-table-scroll, .data-scroll, .imn-table-scroll, .imn-table-wrap, .stage-table, .chart-scroll, .cr-chart-scroll, .cr-table-scroll) {
+    /* A mask stays on the wrapper's right edge while its content scrolls. */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
     & :is(th:first-child, td:first-child) { position: sticky; left: 0; z-index: 2; background: var(--cr-bg); }
   }
 }
 
-/* charts.js marks wrappers that do not scroll, so they get no edge fade. */
-body.cr-article:not(#_) [data-cr-fits]::before { content: none; }
+/* Spec 7.2: build.py counts columns. 1-3 columns wrap to fit a phone; 4+ scroll. */
+@media screen and (max-width: 600px) {
+  body.cr-article:not(#_) .cr-table-scroll { max-width: 100%; overflow-x: auto; }
+  body.cr-article:not(#_) :is([data-cols="1"], [data-cols="2"], [data-cols="3"]) { min-width: 0; max-width: 100%; }
+  body.cr-article:not(#_) :is(table:is([data-cols="1"], [data-cols="2"], [data-cols="3"]), :is([data-cols="1"], [data-cols="2"], [data-cols="3"]) table) { table-layout: auto; width: 100%; min-width: 0; }
+  body.cr-article:not(#_) :is([data-cols="1"], [data-cols="2"], [data-cols="3"]) :is(th, td) { min-width: 0; padding-inline: 8px; white-space: normal; overflow-wrap: break-word; }
+  /* charts.js: a table still too wide (hashes, addresses) may break anywhere. */
+  body.cr-article:not(#_) [data-cr-tight] :is(th, td), body.cr-article:not(#_) table[data-cr-tight] :is(th, td) { overflow-wrap: anywhere; }
+  /* One light header, so a pinned header cell stays readable on every article. */
+  body.cr-article:not(#_) .cr-table-scroll thead th { background: var(--cr-surface); color: var(--cr-ink); }
+  /* Keep the sticky first column narrow enough to read the others beside it. */
+  body.cr-article:not(#_) .cr-table-scroll :is(th, td):first-child:not([colspan]) { width: 8rem; white-space: normal; }
+  body.cr-article:not(#_) .cr-table-scroll :is(th, td):first-child[colspan] { position: static; }
+}
+
+/* No fade on tables that wrap, at the end of a scroll, on a focus ring, or (charts.js) on wrappers that do not scroll. */
+body.cr-article:not(#_) :is([data-cr-fits], [data-cr-end], [data-cols="1"], [data-cols="2"], [data-cols="3"], :focus-visible) { -webkit-mask-image: none; mask-image: none; }
 
 iframe#nl-badge-frame, #nl-badge-frame { display: none; visibility: hidden; }
 
@@ -697,7 +713,7 @@ body.cr-article :is(.cr-takeaways, .cr-readers-q) { max-width: 66ch; padding: 24
   html:not(#_), html:not(#_) *, html:not(#_) *::before, html:not(#_) *::after { scroll-behavior: auto; transition: none; }
 }
 @media print {
-  body.cr-article:not(#_) :is(.table-wrap, .table-scroll, .tablewrap, .scroll, .cr-table, .data-table-scroll, .data-scroll, .imn-table-wrap, .imn-table-scroll, .stage-table, .chart-scroll, .chart-wrap, .chart, .data, .data-table, .formula, .wide, .svg-wrap, .line-scroll, .graphic-scroll, .diagram, pre, table, [tabindex="0"]) { overflow: visible; max-height: none; }
+  body.cr-article:not(#_) :is(.table-wrap, .table-scroll, .tablewrap, .scroll, .cr-table, .data-table-scroll, .data-scroll, .imn-table-wrap, .imn-table-scroll, .stage-table, .chart-scroll, .cr-table-scroll, .chart-wrap, .chart, .data, .data-table, .formula, .wide, .svg-wrap, .line-scroll, .graphic-scroll, .diagram, pre, table, [tabindex="0"]) { overflow: visible; max-height: none; }
   body.cr-article:not(#_) pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   body.cr-article:not(#_) :is(table, svg) { min-width: 0; max-width: 100%; }
 }

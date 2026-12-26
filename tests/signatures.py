@@ -172,6 +172,7 @@ def editorial_body(html: str, *, strip_bar: bool) -> str:
             self.depth = 0
             self.start = None
             self.spans = []
+            self.wrappers = []  # open div depth inside each unwrapped element
 
         def position(self):
             line, column = self.getpos()
@@ -182,12 +183,18 @@ def editorial_body(html: str, *, strip_bar: bool) -> str:
             if self.depth:
                 if tag not in self.void:
                     self.depth += 1
+            elif ("data-cr-presentation", "wrapper") in attrs:
+                # A generated wrapper holds editorial content: drop its tags only.
+                self.spans.append((self.position(), self.position() + len(self.get_starttag_text())))
+                self.wrappers.append(0)
             elif marked:
                 self.start = self.position()
                 if tag in self.void:
                     self.spans.append((self.start, self.start + len(self.get_starttag_text())))
                 else:
                     self.depth = 1
+            elif tag == "div" and self.wrappers:
+                self.wrappers[-1] += 1
 
         def handle_startendtag(self, tag, attrs):
             if not self.depth and any(key == "data-cr-presentation" for key, _ in attrs):
@@ -199,10 +206,16 @@ def editorial_body(html: str, *, strip_bar: bool) -> str:
                 if not self.depth:
                     end = body.find(">", self.position()) + 1
                     self.spans.append((self.start, end))
+            elif tag == "div" and self.wrappers:
+                if self.wrappers[-1]:
+                    self.wrappers[-1] -= 1
+                else:
+                    self.wrappers.pop()
+                    self.spans.append((self.position(), body.find(">", self.position()) + 1))
 
     parser = PresentationElements()
     parser.feed(body)
-    for start, end in reversed(parser.spans):
+    for start, end in sorted(parser.spans, reverse=True):
         body = body[:start] + body[end:]
     return body
 

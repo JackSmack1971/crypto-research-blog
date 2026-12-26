@@ -1229,41 +1229,66 @@ def add_scroll_region_accessibility(slug: str, html: str) -> str:
 SCROLL_WRAPPER_CLASSES = frozenset({
     "table-wrap", "table-scroll", "tablewrap", "scroll", "cr-table",
     "data-table-scroll", "data-scroll", "imn-table-scroll", "imn-table-wrap",
-    "stage-table", "chart-scroll",
+    "stage-table", "chart-scroll", "cr-table-scroll",
 })
 SWIPE_CUE = '<p class="cr-swipe-cue" data-cr-presentation aria-hidden="true">Swipe for more →</p>'
 
 
 def add_swipe_cues(html: str) -> str:
-    """Add temporary cues to potential scroll regions without rewriting source markup."""
-    line_starts = [0] + [m.end() for m in re.finditer("\n", html)]
+    """Mark table column counts and add swipe cues without rewriting source markup.
 
-    class CueCollector(HTMLParser):
+    A table's columns are its first row's cells, counting colspan. The nearest
+    scroll wrapper (else the table itself) gets data-cols. Wrappers of 4+ column
+    tables get cr-table-scroll, and bare ones are wrapped. Tables of 1-3 columns
+    wrap on phones, so they get no cue. Wrappers without a table keep the cue.
+    """
+    line_starts = [0] + [m.end() for m in re.finditer("\n", html)]
+    void = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+    class WrapperCollector(HTMLParser):
         def __init__(self):
             super().__init__(convert_charrefs=True)
-            self.edits = []
+            self.stack = []  # (tag, wrapper record or None)
+            self.wrappers = []
+            self.tables = []
+            self.open_tables = []
             self.label = "Data table"
             self.title_depth = 0
             self.title_parts = []
 
+        def position(self):
+            line, column = self.getpos()
+            return line_starts[line - 1] + column
+
         def handle_starttag(self, tag, attrs):
             values = dict(attrs)
+            table = self.open_tables[-1] if self.open_tables else None
             if self.title_depth:
                 self.title_depth += 1
             elif tag == "caption" or "cr-figure__title" in (values.get("class") or "").split():
                 self.title_depth = 1
                 self.title_parts = []
-            if tag != "div" or not SCROLL_WRAPPER_CLASSES.intersection((values.get("class") or "").split()):
-                return
-            line, column = self.getpos()
-            start = line_starts[line - 1] + column
-            opening = self.get_starttag_text()
-            additions = []
-            for key, value in (("tabindex", "0"), ("role", "region"), ("aria-label", self.label)):
-                if key not in values:
-                    additions.append(f' {key}="{escape(value, quote=True)}"')
-            replacement = opening[:-1] + "".join(additions) + ">"
-            self.edits.append((start, start + len(opening), SWIPE_CUE + replacement))
+                self.title_owner = table if tag == "caption" else None
+            record = None
+            if tag == "div" and SCROLL_WRAPPER_CLASSES.intersection((values.get("class") or "").split()):
+                record = {"start": self.position(), "opening": self.get_starttag_text(),
+                          "attrs": values, "label": self.label, "tables": []}
+                self.wrappers.append(record)
+            elif tag == "table":
+                wrapper = next((r for _, r in reversed(self.stack) if r), None)
+                table = {"start": self.position(), "end": None, "opening": self.get_starttag_text(),
+                         "rows": 0, "cols": 0, "wrapper": wrapper, "label": self.label, "caption": ""}
+                self.tables.append(table)
+                self.open_tables.append(table)
+                if wrapper:
+                    wrapper["tables"].append(table)
+            elif table and tag == "tr":
+                table["rows"] += 1
+            elif table and tag in ("td", "th") and table["rows"] == 1:
+                span = values.get("colspan") or ""
+                table["cols"] += int(span) if span.isdigit() else 1
+            if tag not in void:
+                self.stack.append((tag, record))
 
         def handle_data(self, data):
             if self.title_depth:
@@ -1274,10 +1299,58 @@ def add_swipe_cues(html: str) -> str:
                 self.title_depth -= 1
                 if not self.title_depth:
                     self.label = " ".join("".join(self.title_parts).split()) or "Data table"
+                    if self.title_owner:
+                        self.title_owner["caption"] = self.label
+            if tag == "table" and self.open_tables:
+                self.open_tables.pop()["end"] = html.index(">", self.position()) + 1
+            for index in range(len(self.stack) - 1, -1, -1):
+                if self.stack[index][0] == tag:
+                    del self.stack[index:]
+                    break
 
-    parser = CueCollector()
+    parser = WrapperCollector()
     parser.feed(html)
-    for start, end, replacement in reversed(parser.edits):
+
+    def region(opening, attrs, label):
+        additions = [
+            f' {key}="{escape(value, quote=True)}"'
+            for key, value in (("tabindex", "0"), ("role", "region"), ("aria-label", label))
+            if key not in attrs
+        ]
+        return opening[:-1] + "".join(additions) + ">"
+
+    edits = []  # (start, end, replacement)
+    for wrapper in parser.wrappers:
+        opening = wrapper["opening"]
+        end = wrapper["start"] + len(opening)
+        cols = max((table["cols"] for table in wrapper["tables"]), default=0)
+        if cols:
+            opening = opening[:-1] + f' data-cols="{cols}">'
+        if 0 < cols <= 3:
+            edits.append((wrapper["start"], end, opening))
+            continue
+        label = wrapper["label"]
+        if cols:
+            label = next((t["caption"] for t in wrapper["tables"] if t["caption"]), label)
+            opening = re.sub(r'(\sclass\s*=\s*["\'])', r"\1cr-table-scroll ", opening, count=1, flags=re.I)
+        edits.append((wrapper["start"], end, SWIPE_CUE + region(opening, wrapper["attrs"], label)))
+
+    for table in parser.tables:
+        if table["wrapper"] or not table["cols"] or table["end"] is None:
+            continue
+        if table["cols"] <= 3:
+            opening = table["opening"]
+            edits.append((table["start"], table["start"] + len(opening),
+                          opening[:-1] + f' data-cols="{table["cols"]}">'))
+            continue
+        wrapper = region(
+            f'<div class="cr-table-scroll" data-cr-presentation="wrapper" data-cols="{table["cols"]}">',
+            {}, table["caption"] or table["label"],
+        )
+        edits.append((table["start"], table["start"], SWIPE_CUE + wrapper))
+        edits.append((table["end"], table["end"], "</div>"))
+
+    for start, end, replacement in sorted(edits, reverse=True):
         html = html[:start] + replacement + html[end:]
     return html
 
