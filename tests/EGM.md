@@ -17,7 +17,7 @@
 - Structure checks compare generated metadata with the reviewed metadata fixture and validate generated routes, canonical URLs, feeds, and taxonomy. [test_site_structure.py:SiteStructureTest]
 - Browser tests preserve article links, search and filter behavior, focus visibility, accessibility checks, overflow coverage, and screenshot contracts. [visual.spec.ts:all catalog article appears on the homepage] [visual.spec.ts:research archive search] [visual.spec.ts:keyboard] [visual.spec.ts:accessibility] [visual.spec.ts:visual baseline]
 - Screenshot baselines cover 390, 768, and 1440 pixel widths. The configured screenshot tolerance is `maxDiffPixelRatio: 0.001` and must not be raised to hide a mismatch. [visual.spec.ts:widths] [playwright.config.ts:maxDiffPixelRatio] [README.md:Reviewing a visual change]
-- Screenshot baselines are pinned to Tinos and Noto Sans; substituting Noto Serif changes line wrapping. The current CI workflow has no browser or font-install step. [ci-fonts.conf:fontconfig]
+- Editorial serif text uses self-hosted Source Serif 4; interface text uses the system UI stack, so screenshot rendering still depends on the machine's fonts. The current CI workflow has no browser or font-install step. [../assets/design-system.css:--cr-serif] [../assets/design-system.css:--cr-sans]
 
 ## Side Effects
 
