@@ -349,7 +349,8 @@ body.cr-home .latest-entry .section-label { margin-top: 24px; font-size: 12px; }
 
 /* Archive: text-led rows, with fully server-rendered article links. */
 body.cr-home .filters { display: grid; grid-template-columns: minmax(200px,1fr) minmax(155px,.6fr) minmax(190px,.7fr) auto; gap: 12px; padding: 20px; border: 1px solid #59466f; border-radius: 16px; background: #2a2139; }
-body.cr-home .filters :is(input,select,button) { min-width: 0; width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--cr-input-border); border-radius: 9px; background: #21182e; color: #f8f4ff; font: 400 14px/1.4 var(--cr-sans); }
+body.cr-home .filters :is(input,select,button) { min-width: 0; width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--cr-input-border); border-radius: 9px; background: var(--cr-input-bg); color: #f8f4ff; font: 400 14px/1.4 var(--cr-sans); }
+body.cr-home .filters :is(input,select):focus { border-color: var(--cr-bar-focus); }
 body.cr-home .filters select { appearance: none; padding-right: 36px; background-image: linear-gradient(45deg,transparent 50%,#d5a8ff 50%),linear-gradient(135deg,#d5a8ff 50%,transparent 50%); background-position: calc(100% - 20px) 20px,calc(100% - 15px) 20px; background-size: 5px 5px; background-repeat: no-repeat; }
 body.cr-home .filters input::placeholder { color: #c9bbdc; opacity: 1; }
 body.cr-home .filters button { background: #58338a; color: #f8f4ff; border-color: #9975c8; cursor: pointer; }
@@ -521,6 +522,9 @@ body.cr-home .prose-page .shelf { margin-block: 24px; }
   body.cr-home .hub-grid > li { padding: 12px; }
   body.cr-home .hub-grid p:not(.count) { display: none; }
   body.cr-home .hub-grid p { margin: 0; }
+  body.cr-home .filters { position: sticky; top: 0; z-index: 5; }
+  /* Keep a focused archive link from scrolling underneath the sticky filters. */
+  body.cr-home .archive-grid a { scroll-margin-top: 260px; }
 }
 
 body.cr-article :is(main, article) a:not(.cr-btn):not(.primary-link),
