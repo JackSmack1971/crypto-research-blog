@@ -575,6 +575,22 @@ body.cr-article .cr-swipe-cue { display: none; }
 
 iframe#nl-badge-frame, #nl-badge-frame { display: none; visibility: hidden; }
 
+/* Spec 10.2: stacked rows stand in for horizontal bar SVGs on phones. */
+body.cr-article .cr-chart-bars { display: none; }
+
+@media screen and (max-width: 600px) {
+  body.cr-article:not(#_) .cr-chart-bars { display: grid; gap: 12px; width: 100%; min-width: 0; overflow-x: visible; }
+  body.cr-article:not(#_) :is(svg:has(+ .cr-chart-bars), .chart-scroll:has(+ .cr-chart-bars), .cr-swipe-cue:has(+ * + .cr-chart-bars)) { display: none; }
+  body.cr-article:not(#_) .cr-bar-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; font: 500 13px/1.35 var(--cr-sans); font-variant-numeric: tabular-nums; }
+  body.cr-article:not(#_) .cr-bar-label { grid-column: 1 / -1; color: var(--cr-ink); }
+  body.cr-article:not(#_) .cr-bar-track { height: 12px; background: var(--cr-chart-track); border-radius: 4px; overflow: hidden; }
+  body.cr-article:not(#_) .cr-bar-fill { height: 100%; width: var(--bar-pct, 0%); background: var(--cr-chart-1); border-radius: 4px; }
+  body.cr-article:not(#_) .cr-bar-row--alt .cr-bar-fill { background: var(--cr-chart-2); }
+  body.cr-article:not(#_) .cr-bar-row--neg .cr-bar-fill { background: var(--cr-chart-neg); }
+  body.cr-article:not(#_) .cr-bar-val { color: var(--cr-ink); font-weight: 600; text-align: right; }
+  body.cr-article:not(#_) .cr-bar-note { margin: 0; color: var(--cr-muted); font: 400 13px/1.45 var(--cr-sans); }
+}
+
 /* Spec 3.2: fixed editorial type scale, without changing chart typography. */
 @media screen {
   body.cr-article { font: 400 18px/30.6px var(--cr-serif); }
