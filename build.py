@@ -34,6 +34,7 @@ FAVICON = ROOT / "assets" / "favicon.svg"
 DESIGN_SYSTEM = ROOT / "assets" / "design-system.css"
 SEARCH_SCRIPT = ROOT / "assets" / "search.js"
 SHOW_MORE_SCRIPT = ROOT / "assets" / "show-more.js"
+CHARTS_SCRIPT = ROOT / "assets" / "charts.js"
 
 NETLIFY_HEADERS = """/*
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
@@ -57,6 +58,9 @@ NETLIFY_HEADERS = """/*
   Cache-Control: public, max-age=86400
 
 /show-more.js
+  Cache-Control: public, max-age=86400
+
+/charts.js
   Cache-Control: public, max-age=86400
 """
 
@@ -838,6 +842,7 @@ def article_extra_head(note: dict, site: dict) -> str:
     parts = [
         '<link rel="preload" href="../assets/fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>',
         '<link rel="stylesheet" href="../design-system.css">',
+        '<script src="../charts.js" defer data-cr-presentation></script>',
     ]
     if 'rel="canonical"' not in head and "rel='canonical'" not in head:
         parts.append(f'<link rel="canonical" href="{escape(url, quote=True)}">')
@@ -2251,6 +2256,7 @@ def main() -> None:
     shutil.copyfile(DESIGN_SYSTEM, DIST / "design-system.css")
     shutil.copyfile(SEARCH_SCRIPT, DIST / "search.js")
     shutil.copyfile(SHOW_MORE_SCRIPT, DIST / "show-more.js")
+    shutil.copyfile(CHARTS_SCRIPT, DIST / "charts.js")
     shutil.copytree(ROOT / "assets" / "fonts", DIST / "assets" / "fonts")
     for relative in sorted({n["image"]["path"] for n in notes if n["image"]}):
         target = DIST / relative
