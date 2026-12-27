@@ -292,6 +292,131 @@ def scroll_wrapper(svg: Node, styles: Styles) -> bool:
     return False
 
 
+# Spec 7.1 figure anatomy. Drawn charts only: flows, timelines, tables and
+# illustrations are not charts.
+CHART_CLASSES = frozenset(
+    "bar bars barrow bar-row barline barplot bar-track hbar track rail stack "
+    "range chart result-plot viz-row rv-grid imn-bars imn-track".split()
+)
+TITLE_CLASSES = frozenset("figtitle figure-title imn-fig-title chart-title".split())
+SOURCE_RE = re.compile(r"^\s*Sources?\b|\bSources?:")
+
+
+class LocatedTree(Tree):
+    """A Tree whose nodes remember where their start tag sits in the document."""
+
+    def __init__(self, html: str):
+        super().__init__()
+        self.line_starts = [0] + [m.end() for m in re.finditer("\n", html)]
+        self.feed(html)
+
+    def _locate(self, node: Node) -> None:
+        line, column = self.getpos()
+        node.start = self.line_starts[line - 1] + column
+        node.opening = self.get_starttag_text()
+
+    def handle_starttag(self, tag, attrs):
+        parent = self.current
+        super().handle_starttag(tag, attrs)
+        self._locate(parent.children[-1])
+
+    def handle_startendtag(self, tag, attrs):
+        super().handle_startendtag(tag, attrs)
+        self._locate(self.current.children[-1])
+
+    def handle_data(self, data):
+        super().handle_data(data)
+        if self.current.tag != "style":
+            # Keep reading order: text is also a child, so content() can interleave it.
+            text = Node("#text", {}, self.current)
+            text.data = data
+            self.current.children.append(text)
+
+
+def content(node: Node) -> str:
+    return " ".join("".join(n.data for n in node.walk() if n.tag == "#text").split())
+
+
+def _is_drawing(node: Node) -> bool:
+    if node.tag == "svg":
+        return any(n.tag == "text" for n in node.walk())
+    return bool(node.classes & CHART_CLASSES)
+
+
+def _within(node: Node, figure: Node, tags: tuple[str, ...]) -> bool:
+    for ancestor in node.ancestors():
+        if ancestor is figure:
+            return False
+        if ancestor.tag in tags:
+            return True
+    return False
+
+
+def chart_figures(tree: Tree) -> list[dict]:
+    """Every <figure> (or .cr-figure block) that holds a drawn chart, and its parts."""
+    found = [
+        node for node in tree.root.walk()
+        if (node.tag == "figure" or "cr-figure" in node.classes)
+        and any(_is_drawing(n) for n in node.walk() if n is not node)
+    ]
+    outer = {a for node in found for a in node.ancestors()}
+    figures = []
+    for figure in (node for node in found if node not in outer):
+        nodes = [n for n in figure.walk() if n is not figure and n.tag != "#text"]
+        titles = [n for n in nodes if "cr-figure__title" in n.classes]
+        if not titles:
+            # Promote an existing heading only when it is the one candidate above the chart.
+            candidates = [
+                n for n in nodes
+                if (n.tag in ("h3", "h4") or n.classes & TITLE_CLASSES)
+                and not _within(n, figure, ("details", "table", "svg"))
+            ]
+            drawing = next(n for n in nodes if _is_drawing(n))
+            if len(candidates) == 1 and candidates[0].start < drawing.start:
+                titles = candidates
+        source = next((n for n in nodes if "cr-figure__source" in n.classes), None) or next((
+            n for n in nodes
+            if (n.tag == "figcaption" or n.tag == "p")
+            and not _within(n, figure, ("details", "table", "svg"))
+            and SOURCE_RE.search(content(n))
+        ), None)
+        tables = [
+            n for n in nodes
+            if n.tag == "table" and _within(n, figure, ("details",))
+        ]
+        figures.append({
+            "node": figure,
+            "title": titles[0] if titles else None,
+            "source": source,
+            "tables": tables,
+            "visibleTable": any(n.tag == "table" and n not in tables for n in nodes),
+        })
+    return figures
+
+
+def figure_report() -> list[dict]:
+    catalog = json.loads((ROOT / "content" / "articles.json").read_text(encoding="utf-8"))
+    report = []
+    for slug in sorted(article["slug"] for article in catalog):
+        tree = LocatedTree((DIST / slug / "index.html").read_text(encoding="utf-8"))
+        for index, figure in enumerate(chart_figures(tree)):
+            tables = figure["tables"]
+            report.append({
+                "id": f"{slug}#figure-{index}",
+                "crFigure": "cr-figure" in figure["node"].classes,
+                "title": figure["title"] is not None,
+                "source": figure["source"] is not None,
+                "dataTable": "present" if tables else "missing-data-table",
+                "visibleTable": figure["visibleTable"],
+                "caption": all(any(n.tag == "caption" for n in t.walk()) for t in tables) if tables else None,
+                "thWithoutScope": sum(
+                    n.tag == "th" and n.attrs.get("scope") not in ("col", "row", "colgroup", "rowgroup")
+                    for table in tables for n in table.walk()
+                ),
+            })
+    return report
+
+
 def inventory() -> list[dict]:
     sys.path.insert(0, str(ROOT))
     import build  # build.py imports this module, so import it late
@@ -331,7 +456,19 @@ def inventory() -> list[dict]:
 def main() -> None:
     charts = inventory()
     bars = sum(chart["type"] == "horizontal-bar" for chart in charts)
+    figures = figure_report()
     report = {
+        "figureCounts": {
+            "chartFigures": len(figures),
+            "withDataTable": sum(f["dataTable"] == "present" for f in figures),
+            "missingDataTable": sum(f["dataTable"] == "missing-data-table" for f in figures),
+            "missingTitle": sum(not f["title"] for f in figures),
+            "missingSource": sum(not f["source"] for f in figures),
+            "missingCaption": sum(f["caption"] is False for f in figures),
+            "thWithoutScope": sum(f["thWithoutScope"] for f in figures),
+        },
+        "missingDataTable": [f["id"] for f in figures if f["dataTable"] == "missing-data-table"],
+        "figures": figures,
         "svgCount": len(charts),
         "horizontalBarCount": bars,
         "nonBarCount": len(charts) - bars,
@@ -344,6 +481,7 @@ def main() -> None:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(charts)} SVGs: {bars} horizontal-bar, {len(charts) - bars} non-bar -> {OUTPUT}")
+    print(report["figureCounts"])
 
 
 if __name__ == "__main__":
