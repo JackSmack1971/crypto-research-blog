@@ -62,8 +62,8 @@ function typeFindings(page: Page, h2Size: string): Promise<string[]> {
     // tables, headers, asides, footers or source lists, which have their own sizes.
     const apart = "header, footer, nav, aside, figure, table, blockquote, details, "
       + ".sources, .references, .source-list, .callout, .cr-callout, .cr-takeaways, "
-      // Pull quotes (20px on phones, spec 3.2) and calculator widgets are not body prose.
-      + ".pull, .quote, .calc";
+      // Spec 3.2 sizes pull quotes separately from body prose.
+      + ".pull, .quote";
     for (const p of essay(":is(main, article) :is(p, li):not([class])")) {
       if (p.closest(apart)) continue;
       const { fontSize } = getComputedStyle(p);
@@ -132,7 +132,7 @@ function chartFindings(page: Page): Promise<string[]> {
       const matrix = text.getScreenCTM();
       if (!matrix) continue;
       const size = parseFloat(getComputedStyle(text).fontSize) * Math.hypot(matrix.c, matrix.d);
-      if (size < 12.95) found.push(`IMN-006 svg text "${text.textContent!.trim().slice(0, 30)}" renders at ${size.toFixed(1)}px`);
+      if (size < 12.99) found.push(`IMN-006 svg text "${text.textContent!.trim().slice(0, 30)}" renders at ${size.toFixed(1)}px`);
     }
     // HTML labels of CSS charts.
     for (const box of boxes) {
@@ -140,7 +140,7 @@ function chartFindings(page: Page): Promise<string[]> {
         if (element.closest("svg") || !element.checkVisibility({ visibilityProperty: true })) continue;
         if (![...element.childNodes].some((child) => child.nodeType === 3 && child.textContent!.trim())) continue;
         const size = parseFloat(getComputedStyle(element).fontSize);
-        if (size < 12.95) found.push(`IMN-006 chart text "${element.textContent!.trim().slice(0, 30)}" is ${size}px`);
+        if (size < 12.99) found.push(`IMN-006 chart text "${element.textContent!.trim().slice(0, 30)}" is ${size}px`);
       }
     }
     return [...new Set(found)];
@@ -210,6 +210,29 @@ function headerFindings(page: Page): Promise<string[]> {
   });
 }
 
+/**
+ * IMN-009: featured images are 1.9:1 with width, height and alt.
+ * The photo WARN is left to tools/imn_design_lint.py, which owns that heuristic.
+ */
+function imageFindings(page: Page): Promise<string[]> {
+  return page.evaluate(async () => {
+    const found: string[] = [];
+    for (const image of document.querySelectorAll<HTMLImageElement>('img[src*="assets/featured/"]')) {
+      const file = image.getAttribute("src")!.split("/").pop();
+      for (const name of ["width", "height", "alt"]) {
+        if (!image.hasAttribute(name)) found.push(`IMN-009 ${file} has no ${name} attribute`);
+      }
+      // A separate Image measures the file even when the page's copy is lazy or hidden.
+      const source = new Image();
+      source.src = image.src;
+      await source.decode();
+      const ratio = source.naturalWidth / source.naturalHeight;
+      if (ratio < 1.86 || ratio > 1.94) found.push(`IMN-009 ${file} ratio is ${ratio.toFixed(3)}`);
+    }
+    return [...new Set(found)];
+  });
+}
+
 /** IMN-010: no horizontal overflow and 44px nav, footer, button and filter controls. */
 async function reflowFindings(page: Page, width: number): Promise<string[]> {
   const overflow = await page.evaluate(() =>
@@ -224,7 +247,7 @@ async function reflowFindings(page: Page, width: number): Promise<string[]> {
       .filter((control) => control.checkVisibility({ visibilityProperty: true }))
       .flatMap((control) => {
         const box = control.getBoundingClientRect();
-        if (box.width >= 43.5 && box.height >= 43.5) return [];
+        if (box.width >= 43.99 && box.height >= 43.99) return [];
         const label = (control.textContent || control.getAttribute("aria-label") || control.tagName).trim();
         return [`"${label.slice(0, 30)}" is ${Math.round(box.width)}x${Math.round(box.height)}`];
       }));
@@ -239,14 +262,16 @@ const report = (route: string, findings: string[]) =>
 
 test.describe("design lint @1440", () => {
   for (const route of routes) {
-    test(`IMN-003 to IMN-005 ${route}`, async ({ page }) => {
+    test(`IMN-003 to IMN-005, IMN-009 ${route}`, async ({ page }) => {
       await load(page, route, DESKTOP);
-      if (!articles.has(route)) return;
+      const images = await imageFindings(page);
+      if (!articles.has(route)) return report(route, images);
       await expect(page.locator("body")).toHaveClass(/\bcr-article\b/);
       report(route, [
         ...await linkFindings(page),
         ...await typeFindings(page, "36px"),
         ...await templateFindings(page),
+        ...images,
       ]);
     });
   }
@@ -270,7 +295,15 @@ test.describe("design lint @390 and @320", () => {
   }
 });
 
-// IMN-011 is a post-deploy check in the spec; locally, prove the stylesheet hides the badge.
+// IMN-011 is a post-deploy check in the spec: set IMN_LIVE_URL to run it against a deployed site.
+test("IMN-011 live site has no hosting badge", async ({ page }) => {
+  const live = process.env.IMN_LIVE_URL;
+  test.skip(!live, "IMN_LIVE_URL is not set");
+  await page.goto(live!, { waitUntil: "networkidle" });
+  await expect(page.locator("iframe#nl-badge-frame")).toHaveCount(0);
+});
+
+// Before deploy (checklist L.2), prove the stylesheet hides the badge.
 test("IMN-011 stylesheet carries the badge rule", () => {
   expect(readFileSync("assets/design-system.css", "utf8"))
     .toMatch(/#nl-badge-frame[^{}]*\{[^}]*display:\s*none/);
