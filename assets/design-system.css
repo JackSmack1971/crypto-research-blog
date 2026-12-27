@@ -717,3 +717,14 @@ body.cr-article :is(.cr-takeaways, .cr-readers-q) { max-width: 66ch; padding: 24
   body.cr-article:not(#_) pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   body.cr-article:not(#_) :is(table, svg) { min-width: 0; max-width: 100%; }
 }
+
+/* Design lint fixes (IMN-004, IMN-006, IMN-007, IMN-010). */
+body.cr-article:not(#_) .calc p:not([class]) { font-size: 18px; line-height: 30.6px; }
+@media (max-width: 639px) {
+  body.cr-article:not(#_) :is(nav, footer) a:not(#cr-sitebar a, #cr-related a) { display: inline-block; min-width: 44px; min-height: 44px; padding-block: 12px; vertical-align: middle; }
+  body.cr-article:not(#_) button { min-height: 44px; }
+}
+@media (max-width: 600px) {
+  body.cr-article:not(#_) :is(.cr-chart-bars, [data-cols="1"], [data-cols="2"], [data-cols="3"]) { max-width: calc(100vw - 32px); margin-inline: auto; }
+  body.cr-article:not(#_) .chart :is(.barrow, .bar-row) :is(span, b) { font-size: 13px; }
+}
