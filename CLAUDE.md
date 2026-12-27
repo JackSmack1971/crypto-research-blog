@@ -80,6 +80,10 @@ Skills live in `.agents/skills/`. Load the relevant `SKILL.md` before acting on 
 - No automatic deploy, merge, or baseline refresh without explicit authorization + verification.
 - After any interruption, re-verify repo state before continuing.
 - The unittest suite can take over 10 minutes on Windows. Run it in the background, send stdout and stderr to separate scratch files, then report the exit code and the end of stderr. Do not pipe it into `tail`.
+- For one test module, use `python -X utf8 -m unittest discover -s tests -p <file>`, and read stderr separately.
+- The unittest suite rebuilds `dist/`. Don't serve or measure `dist/` while it runs.
+- On this Windows machine, don't run the full Playwright suite. Run the specs that cover the change, in the foreground with `--workers=1`, and use WSL2 or a freer machine for the per-article loops. Report a killed or timed-out run as incomplete.
+- For page overflow and phone table layout, run `python -X utf8 build.py`, then `node scripts/check_layout.mjs`. It exits 1 on any finding.
 
 ## Output Discipline
 
