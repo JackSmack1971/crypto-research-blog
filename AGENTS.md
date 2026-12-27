@@ -17,7 +17,7 @@ The tests rebuild `dist/`, so finish them before serving or measuring it. Result
 
 ## Publishing gates
 
-`.github/workflows/pages.yml` runs the build and the Python suite on pull requests and on `main`, and deploys Pages from `main`. `netlify.toml` runs both and publishes only if they pass. A push to `main` can publish to both hosts.
+`.github/workflows/pages.yml` runs the build, the Python suite and the static design lint (`tools/imn_design_lint.py`) on pull requests and on `main`, and deploys Pages from `main`. `netlify.toml` runs all three and publishes only if they pass. A push to `main` can publish to both hosts.
 
 Browser checks are local evidence only. Keep Node, Chromium and Playwright out of CI and Netlify. If those files disagree with this section, follow them and report the drift.
 
