@@ -4,19 +4,15 @@
 
 ## Project skills
 
-Claude Code does not discover skills under `.agents/`, so open the matching file at `.agents/skills/<name>/SKILL.md` and follow it.
+Skills are in `.claude/skills/`. Where `AGENTS.md` points at `.agents/skills/`, those are the Codex copies; use the Claude ones. A change moves through these stages; skip any that don't apply.
 
-| When the task is | Skill |
-|---|---|
-| Planning, reviewing or changing the generator, catalog, UX, regression checks or deployment | `imn-elephant`, before the others; stop if it concludes BLOCKED or INCONCLUSIVE |
-| Adding a supplied article package (HTML, artwork, metadata) | `imn-article-ingestion` |
-| `build.py`, routes, metadata, feeds, generated output | `imn-generator-contract` |
-| Taxonomy, search, navigation, related notes | `imn-content-discovery` |
-| An approved UX or accessibility change | `imn-ux-change-validation` |
-| Choosing and interpreting verification for any change | `imn-regression-gate` |
-| An authorized push or release, or checking either host | `imn-dual-host-release` |
-| Recurring local tooling or shell friction | `imn-friction-intelligence` |
-| Splitting a feature into tickets | `write-tickets` |
+1. **Tickets**, only when asked to scope or split work: `write-tickets`.
+2. **Context**, before changing the generator, catalog, UX, regression checks or deployment: `imn-elephant`. Skip it for adding a supplied article or checking a deploy status. Stop if it concludes BLOCKED or INCONCLUSIVE.
+3. **Change**, the skill for each surface touched: `imn-article-ingestion` (supplied article), `imn-generator-contract` (`build.py` and its output), `imn-content-discovery` (taxonomy, search, navigation, related notes), `imn-ux-change-validation` (approved UX or accessibility change).
+4. **Verify**, after any edit: `imn-regression-gate`.
+5. **Release**: `/imn-dual-host-release`, which only the user can start. If asked to push, deploy or diagnose a host without it, ask them to run it before any remote write.
+
+`imn-friction-intelligence` is a side track for failures that keep recurring.
 
 ## Running checks
 
