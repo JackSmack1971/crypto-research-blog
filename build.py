@@ -1234,6 +1234,52 @@ SCROLL_WRAPPER_CLASSES = frozenset({
 SWIPE_CUE = '<p class="cr-swipe-cue" data-cr-presentation aria-hidden="true">Swipe for more →</p>'
 
 
+GENERATED_CAPTION_RE = re.compile(r"<caption data-cr-presentation>.*?</caption>", re.S)
+
+
+def add_class(opening: str, name: str) -> str:
+    match = re.search(r"""\sclass\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""", opening, flags=re.I)
+    if not match:
+        end = -2 if opening.endswith("/>") else -1
+        return f'{opening[:end]} class="{name}"{opening[end:]}'
+    value = next(group for group in match.groups() if group is not None)
+    if name in value.split():
+        return opening
+    return f'{opening[:match.start()]} class="{escape(f"{value} {name}".strip(), quote=True)}"{opening[match.end():]}'
+
+
+def add_figure_anatomy(html: str) -> str:
+    """Mark the parts of each chart figure. No title, source or data is invented.
+
+    Existing headings and source lines get the shared classes. Data tables get
+    th scope, and a caption repeating the figure's own title where one is absent.
+    """
+    edits = {}  # start -> (end, replacement)
+
+    def retag(node, opening):
+        edits[node.start] = (node.start + len(node.opening), opening)
+
+    for figure in chart_inventory.chart_figures(chart_inventory.LocatedTree(html)):
+        for node, name in ((figure["node"], "cr-figure"), (figure["title"], "cr-figure__title"),
+                           (figure["source"], "cr-figure__source")):
+            if node is not None and name not in node.classes:
+                retag(node, add_class(node.opening, name))
+        title = chart_inventory.content(figure["title"]) if figure["title"] is not None else ""
+        for table in figure["tables"]:
+            for cell in (n for n in table.walk() if n.tag == "th" and "scope" not in n.attrs):
+                row = cell.parent
+                column = row.parent.tag == "thead" or all(c.tag in ("th", "#text") for c in row.children)
+                retag(cell, f'{cell.opening[:-1]} scope="{"col" if column else "row"}">')
+            if title and not any(n.tag == "caption" for n in table.walk()):
+                end = table.start + len(table.opening)
+                edits[end] = (end, f"<caption data-cr-presentation>{escape(title, quote=False)}</caption>")
+
+    for start in sorted(edits, reverse=True):
+        end, replacement = edits[start]
+        html = html[:start] + replacement + html[end:]
+    return html
+
+
 def add_swipe_cues(html: str) -> str:
     """Mark table column counts and add swipe cues without rewriting source markup.
 
@@ -1575,6 +1621,7 @@ def render_article(
     html = normalize_article_h2_font_size(html)
     html = augment_article_schema(html, note, site)
     html = add_scroll_region_accessibility(note["slug"], html)
+    html = add_figure_anatomy(html)
     html = add_swipe_cues(html)
     html = add_mobile_bars(html)
     extra = article_extra_head(dict(note, html=html), site)
@@ -2292,6 +2339,7 @@ def verify(notes: list[dict]) -> None:
         for href in related_parser.hrefs:
             resolve_local(page, href)
         visible_body = strip_related_nav(strip_site_bar(body))
+        visible_body = GENERATED_CAPTION_RE.sub("", visible_body)
         if visible_text(MOBILE_BARS_RE.sub("", visible_body.replace(SWIPE_CUE, ""))) != visible_text(SKIP_LINK_RE.sub("", body_inner(note["html"]))):
             die(f"{note['slug']} body text changed during the build")
         if note["image"]:
