@@ -20,3 +20,8 @@ docs/designs/IMN-Redesign-Spec.pdf
 # Local Claude Code skills and settings
 .claude/*
 !.claude/skills/
+# Track the shared harness, not only the skills
+!.claude/agents/
+!.claude/hooks/
+!.claude/tools/
+!.claude/settings.json
