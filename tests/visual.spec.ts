@@ -325,6 +325,7 @@ test.describe("related notes", () => {
   });
 
   test("adds no axe violations", async ({ page }) => {
+    test.slow(); // one axe scan per article outgrows the default 120 s budget
     for (const article of articles) {
       await prepare(page, `/${article.slug}/`);
       const results = await new AxeBuilder({ page }).include("#cr-related").analyze();
