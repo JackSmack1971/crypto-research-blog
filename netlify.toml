@@ -1,6 +1,7 @@
 [build]
   command = "python3 build.py && python3 -m unittest discover -s tests -p 'test_*.py' && python3 tools/imn_design_lint.py"
   publish = "dist"
+  ignore = "[ \"$CONTEXT\" != \"production\" ] || git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)docs' ':(exclude)examples' ':(exclude)visual-baselines'"
 
 [[headers]]
   for = "/*"
