@@ -1,4 +1,443 @@
 {
+  "token-unlock-dates-explained": {
+    "text": "Tokenomics · Investigative analysis · XRP, ARB, HBAR Token Unlock Dates Explained: Code, Promise or Forecast? An unlock date can mark a rule, a published schedule or an estimate. The difference is what makes the date happen and who can change it. By Bret Tousignant, Lead Quant Researcher Data as of December 30, 2026, 14:13 UTC. Key takeaways An unlock date tells you when something is allowed, planned or expected. Vesting is not the same event as release. A missed forecast does not by itself explain why the outcome differed. Token unlock dates can look precise while describing very different events. In the XRP escrow records, releases appeared on the ledger within seconds of the scheduled time. Later on each of those days, accounts labelled as Ripple’s placed a substantial amount into new escrows. The date described when funds could leave one set of escrows; it did not determine how much would remain outside them. My answer to the title is that an unlock date can be enforced by code, stated as a promise, or presented as a forecast. I treat those as starting descriptions, not grades. The decisive follow-up is who can change the arrangement and what evidence would show the event actually happened. What token unlock dates actually describe An unlock date tells you when something is allowed, planned or expected. A code date rests on a verified rule that restricts an action until conditions are met. A promise date comes from a published commitment or schedule whose enforcement has not been established for the case. A forecast is an estimate of what might happen, with room for the outcome to differ. These categories describe evidence, not a claim about someone’s intentions. A published schedule can be backed by a contract; a contract can have an administrator who can move funds; and an estimate can be accurate. A single allocation can combine several arrangements. When the mechanism is unclear, I would keep it unclear rather than force a confident label. Vesting means a recipient earns access under a schedule. Release is the separate act by which tokens leave a lock or vesting arrangement. A beneficiary is the designated recipient under that arrangement. A date may describe the first event, the second, or only an expectation about one of them. The existing guide to cliff and linear vesting explains the shape of those schedules. Four cases, four readings of a dateWhat sets the dateWho can change itWhat the record shows XRP: ledger escrow rulesNo cancellation for these escrows; protocol rules are separateFinish transactions, then new escrows ARB Foundation: vesting contractOwner can migrate tokens; other powers also matterSome vested tokens had not been released ARB team and investors: published scheduleNot established for the whole groupEnforcing contracts not verified for the whole group HBAR ecosystem: issuer forecastIssuer can revise estimatesNo Q4 ecosystem release reported That table is a map of the evidence available for each case. It is not a ranking of the people or projects involved. The same word, “unlock,” can cover a legal commitment, an on-chain restriction and a forecast of a future movement. Those distinctions are especially useful when an unlock calendar gives all three the same visual treatment. XRP: the ledger enforces a threshold, not a sales plan An escrow holds funds under specified conditions until they can be delivered. In the XRP example, the ledger enforces the time condition. It does not make the funds move simply because a clock reaches the stated time: an eligible escrow still needs an EscrowFinish transaction. XRPL says any account can submit that transaction when the conditions permit it. According to XRP Ledger records, the selected escrows finished 1 billion XRP in each of October, November and December 2026. The ledger times were two to ten seconds after 00:00 UTC on the first day of each month. An individual November transaction provides a readable example of a finish. Later the same day in each month, accounts labelled as Ripple’s put 700 million XRP into new escrows. That works out to 70% of each release, leaving a net 300 million XRP outside escrow for this selected group in each month. Those changes in escrow status do not trace individual units or establish that any amount was sold. The scope is important. The totals cover eight accounts labelled as Ripple’s by a block explorer; Ripple’s ownership is inferred, not confirmed by a company-published list. Ripple’s reported September 30 total matched the group’s 31.7 billion XRP just before the October release, at October 1, 2026, 00:00:01 UTC. At December 30, 2026, 14:08 UTC, the same group held 30.8 billion XRP in escrow. None of those selected escrows had a cancellation date. Under the ledger’s cancellation rules, an escrow without that date cannot be cancelled through the normal cancellation transaction. That applies to the observed objects, not every possible escrow. Protocol changes are a separate question, and the creation of a new escrow is a separate choice rather than a requirement of the old one. Ripple described the practice of placing XRP in escrow as a supply-predictability policy. The practical lesson is narrower than a market prediction: a ledger can enforce an earliest release condition while leaving later decisions outside that condition. The supply-transmission explainer follows those later stages in more detail. ARB Foundation: code can vest tokens and still allow a change The listed Foundation vesting wallet presents a different code case. Its schedule began on April 17, 2023, at 18:00 UTC and is scheduled to end on April 17, 2027, at 18:00 UTC. Tokens vest continuously across that period. The beneficiary must call the release function; vesting alone does not cause a release. Vesting is not the same event as release. At December 30, 2026, 14:13:44 UTC, the contract reported 647,716,343 ARB vested and 633,357,748 ARB released. Subtracting released from vested gives 14,358,595 ARB vested but not released. The distinction matters because a calendar date or an accrued amount can describe access without showing a completed transfer. Released ARB made up most of the Foundation wallet’s accounted tokens. Released ARB made up most of the Foundation wallet’s accounted tokens.Released, vested but not released, and held but not yet vested; ARB at December 30, 2026, 14:13:44 UTC. Foundation wallet token statusReleased: 633,357,748 ARB. Vested but not released: 14,358,595 ARB. Held but not yet vested: 51,783,649 ARB. Released · 633,357,748 ARB Vested, not released14,358,595 ARB Held, not yet vested51,783,649 ARB Data tableFoundation wallet status, ARBStatusARBReleased633,357,748Vested, not released14,358,595Held, not yet vested51,783,649 Source: Arbitrum Foundation vesting wallet · IMN analysis · data as of December 30, 2026, 14:13:44 UTC At that same time, the wallet still held 66,142,244 ARB. Subtracting the vested but unreleased amount leaves 51,783,649 ARB held and not yet vested. Released plus held was 699,499,992 ARB, around 500,000 below the stated 700 million allocation. The reason for that difference is unknown; it should not be filled in with a guess. The wallet’s source code also matters. It gives the owner a way to migrate remaining tokens to another wallet, and its comments contemplate a different schedule there. The owner at the observed block was Arbitrum’s Upgrade Executor. The current beneficiary can also change the beneficiary under the code, so “the DAO alone controls every change” would be too simple. There is a concrete reason to read the setup as well as the calendar. An earlier proposal referred to a contract with a March 23, 2023 start. A replacement proposal used the intended April 17 start, which is the date shown by the observed wallet. Whether the earlier contract had been funded was not established. For me, this is still a code case: the observed contract calculates vesting and restricts release. But the existence of migration and beneficiary powers means a reader should inspect the authority around that code. A verified implementation tells you what that implementation does; it does not guarantee that the same arrangement will govern every future token movement. ARB team and investors: a schedule with a verification boundary Arbitrum publishes a four-year schedule for team and investor tokens, with the first unlock in March 2024 and monthly unlocks afterward. That is useful information about the stated plan. It is not, by itself, proof that every allocation in the group is governed by the same contract. Arbitrum publishes a schedule for team and investor tokens. We could not verify which contracts, if any, enforce this schedule for the whole group. Some or all tokens may be subject to arrangements that were not established here. The absence of a verified group-wide mapping is a limit on the conclusion, not proof that a contract does not exist. A careful reader can still use the published date as a prompt to look for evidence. The questions are whether the relevant recipients and contracts are identifiable, what each contract permits, and whether a release or transfer record corresponds to the scheduled group. Without that mapping, an estimated total should not be presented as an observed release. HBAR: a forecast can come close or miss Hedera’s treasury reports offer a different kind of date. The Q1 2025 forecast, using data as of January 14, 2025, put ecosystem releases at 3.60 billion HBAR. Hedera later reported 3.50 billion for the period. Using the underlying reported figures, that works out to 97.1% of the forecast. The Q4 2025 forecast, using data as of October 3, 2025, projected 3.57 billion HBAR for the ecosystem. The later report shows a dash in that ecosystem entry: Hedera reported no ecosystem release. The dash is not proof that exactly zero HBAR moved on-chain. The ecosystem forecast came close in Q1 and had no reported release in Q4. The ecosystem forecast came close in Q1 and had no reported release in Q4.Forecast and reported ecosystem releases, billions of HBAR, for the completed 2025 quarters. Hedera ecosystem forecasts and reportsQ1 2025: forecast 3.60 billion HBAR, reported 3.50 billion. Q4 2025: forecast 3.57 billion; no release reported, represented by a dash in the report. Q1 2025Forecast · 3.60 billionReported · 3.50 billion Q4 2025Forecast · 3.57 billionReported · No release reported Data tableHedera ecosystem release forecasts and reports, billions of HBARPeriodForecastReportedQ1 20253.603.50Q4 20253.57No release reported (dash) Source: January forecast, October forecast, Hedera Council · IMN analysis · data as of December 30, 2026 For all Q4 categories together, the forecast was 3.72 billion HBAR and the reported total was 383.8 million. On the underlying figures, the reported total was 10.3% of the forecast. The ecosystem entry and the total entry have different scopes; the total cannot be treated as an ecosystem release. The Q4 report warned that “no assurance can be made that any or all of the events in such forward-looking statements will occur”. On October 29, 2025, the Council voted to re-allocate 3,567,018,957 HBAR to a general ecosystem fund. That vote was an allocation decision, not itself a token release. A missed forecast does not by itself explain why the outcome differed. The documents do not establish the reason for the Q4 gap. The Q1 result matters just as much: an estimate can be close without becoming an enforcing rule. Conversely, one miss cannot tell us how often Hedera or any other issuer will meet a forecast. If code can change, why keep the categories? The strongest objection is that the labels can produce false confidence. A coded schedule may include an upgrade or migration power, while a published schedule may have enforcement that an outside reader has not identified. A forecast may prove accurate. Those facts weaken any claim that the labels, by themselves, tell us which date deserves more trust. I would keep the categories because they direct attention to different evidence. For code, inspect the deployed rule and its controls. For a published schedule, identify the source and look for the enforcement that has or has not been verified. For a forecast, compare the estimate and its stated conditions with a later report of the same category. In every case, ask who can change the terms. The labels also stop a calendar’s precision from doing more work than its source allows. A date with a time attached may still be an estimate; a schedule can be well documented while its group-wide enforcement remains unknown. Neither point implies misconduct. It means a reader needs a second question before treating a date as a fact about future supply. Five questions to check any unlock date What event does the date describe? Separate vesting, eligibility, release and a later transfer.What makes it happen? Look for an enforceable rule, a published schedule or a stated estimate; a case can combine them.Who can change it? Inspect cancellation, migration, upgrade and beneficiary powers where applicable.What record would show it happened? Match the relevant contract or account and the category, amount and time in the record.What would still be unknown? Account ownership, subsequent transfers and sales may require separate evidence. If the answer is missing, write down the gap instead of treating it as a negative result. A release record may show that tokens became available or moved; it does not automatically identify the people behind every address. Nor does availability show that tokens reached an exchange or were sold. The price-impact explainer addresses why those later steps need their own analysis. Two dates to watch January 1, 2027, 00:00 UTC: the next 1 billion XRP is scheduled to become eligible for finishing, subject to ledger timing and the required transaction. A comparable pattern would be a successful finish and later new escrows totaling 700 million XRP from the identified group that day. A different finished amount, missing finish, or different new-escrow total would break that specific pattern; it would not by itself prove sales. April 17, 2027, 18:00 UTC: the ARB Foundation vesting schedule is due to end. Check the active wallet, its owner and beneficiary, the schedule and the release record at that time. A migration to a different contract or an altered schedule would mean the original date alone is no longer sufficient to describe the governing arrangement. Vesting completion would still be distinct from release. My judgment I would use an unlock date as the beginning of a verification, not the end of one. A clear code restriction can answer when an action is permitted, while a public schedule or a forecast can tell a reader what was planned. None of those answers alone establishes a sale. The useful question is which action the date describes under the rules and authorities actually in force. Methods and sources The XRP comparison uses XRP Ledger finish and escrow-creation records for the selected explorer-labelled accounts; the ARB Foundation figures use the contract reading at December 30, 2026, 14:13:44 UTC. The team-and-investor case uses Arbitrum’s published schedule. Hedera’s comparison uses its archived forecasts, later treasury report and Council minutes. The reports are not a complete on-chain flow audit. The selected account labels do not independently prove Ripple ownership, and a group-wide enforcing contract for the ARB team and investors was not verified. The cases were selected to illustrate different mechanisms; they do not measure reliability rates. For context on supply definitions, see circulating, total and maximum supply.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Token Unlock Dates Explained: Code, Promise or Forecast?"
+      },
+      {
+        "tag": "h2",
+        "text": "Key takeaways"
+      },
+      {
+        "tag": "h2",
+        "text": "What token unlock dates actually describe"
+      },
+      {
+        "tag": "h2",
+        "text": "XRP: the ledger enforces a threshold, not a sales plan"
+      },
+      {
+        "tag": "h2",
+        "text": "ARB Foundation: code can vest tokens and still allow a change"
+      },
+      {
+        "tag": "h2",
+        "text": "ARB team and investors: a schedule with a verification boundary"
+      },
+      {
+        "tag": "h2",
+        "text": "HBAR: a forecast can come close or miss"
+      },
+      {
+        "tag": "h2",
+        "text": "If code can change, why keep the categories?"
+      },
+      {
+        "tag": "h2",
+        "text": "Five questions to check any unlock date"
+      },
+      {
+        "tag": "h2",
+        "text": "Two dates to watch"
+      },
+      {
+        "tag": "h2",
+        "text": "My judgment"
+      },
+      {
+        "tag": "h2",
+        "text": "Methods and sources"
+      }
+    ],
+    "links": [
+      {
+        "href": "../token-unlocks-cliff-vesting-versus-linear-vesting/",
+        "text": "guide to cliff and linear vesting"
+      },
+      {
+        "href": "https://xrpl.org/docs/references/protocol/transactions/types/escrowfinish",
+        "text": "EscrowFinish transaction"
+      },
+      {
+        "href": "https://xrpscan.com/tx/3CB037A5F9BC193427592EDB87C49C1ABE499F80F5C049090141B4EDE539F948",
+        "text": "individual November transaction"
+      },
+      {
+        "href": "https://ripple.com/xrp/",
+        "text": "reported September 30 total"
+      },
+      {
+        "href": "https://xrpl.org/docs/references/protocol/transactions/types/escrowcancel",
+        "text": "ledger’s cancellation rules"
+      },
+      {
+        "href": "https://ripple.com/insights/ripple-escrows-55-billion-xrp-for-supply-predictability/",
+        "text": "supply-predictability policy"
+      },
+      {
+        "href": "../second-unlock-supply-transmission/",
+        "text": "supply-transmission explainer"
+      },
+      {
+        "href": "https://docs.arbitrum.foundation/deployment-addresses",
+        "text": "listed Foundation vesting wallet"
+      },
+      {
+        "href": "https://arbiscan.io/address/0x15533b77981cDa0F85c4F9a485237DF4285D6844",
+        "text": "Arbitrum Foundation vesting wallet"
+      },
+      {
+        "href": "https://github.com/ArbitrumFoundation/governance/blob/main/src/ArbitrumFoundationVestingWallet.sol",
+        "text": "wallet’s source code"
+      },
+      {
+        "href": "https://gov.arbitrum.foundation/proposal/70545629960586317780628692755032548222173912190231545322320044688071893662480",
+        "text": "replacement proposal"
+      },
+      {
+        "href": "https://docs.arbitrum.foundation/token-supply",
+        "text": "publishes a four-year schedule"
+      },
+      {
+        "href": "https://web.archive.org/web/20250116022520/https://hedera.com/treasury-management-report",
+        "text": "Q1 2025 forecast"
+      },
+      {
+        "href": "https://web.archive.org/web/20251102144012/https://www.hederacouncil.org/treasury",
+        "text": "Q4 2025 forecast"
+      },
+      {
+        "href": "https://www.hederacouncil.org/treasury",
+        "text": "later report"
+      },
+      {
+        "href": "https://web.archive.org/web/20250116022520/https://hedera.com/treasury-management-report",
+        "text": "January forecast"
+      },
+      {
+        "href": "https://web.archive.org/web/20251102144012/https://www.hederacouncil.org/treasury",
+        "text": "October forecast"
+      },
+      {
+        "href": "https://www.hederacouncil.org/treasury",
+        "text": "Hedera Council"
+      },
+      {
+        "href": "https://hederacouncil.org/2025-10-29%20Special%20Meeting%20Minutes%20v.1%20%281%29.pdf",
+        "text": "voted to re-allocate"
+      },
+      {
+        "href": "../token-unlock-price-impact/",
+        "text": "price-impact explainer"
+      },
+      {
+        "href": "../tokenomics-fundamentals-circulating-versus-total-versus-max-supply/",
+        "text": "circulating, total and maximum supply"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Tokenomics · Investigative analysis · XRP, ARB, HBAR"
+      },
+      {
+        "tag": "p",
+        "text": "An unlock date can mark a rule, a published schedule or an estimate. The difference is what makes the date happen and who can change it."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher"
+      },
+      {
+        "tag": "p",
+        "text": "Data as of December 30, 2026, 14:13 UTC."
+      },
+      {
+        "tag": "li",
+        "text": "An unlock date tells you when something is allowed, planned or expected."
+      },
+      {
+        "tag": "li",
+        "text": "Vesting is not the same event as release."
+      },
+      {
+        "tag": "li",
+        "text": "A missed forecast does not by itself explain why the outcome differed."
+      },
+      {
+        "tag": "p",
+        "text": "Token unlock dates can look precise while describing very different events. In the XRP escrow records, releases appeared on the ledger within seconds of the scheduled time. Later on each of those days, accounts labelled as Ripple’s placed a substantial amount into new escrows. The date described when funds could leave one set of escrows; it did not determine how much would remain outside them."
+      },
+      {
+        "tag": "p",
+        "text": "My answer to the title is that an unlock date can be enforced by code, stated as a promise, or presented as a forecast. I treat those as starting descriptions, not grades. The decisive follow-up is who can change the arrangement and what evidence would show the event actually happened."
+      },
+      {
+        "tag": "p",
+        "text": "An unlock date tells you when something is allowed, planned or expected. A code date rests on a verified rule that restricts an action until conditions are met. A promise date comes from a published commitment or schedule whose enforcement has not been established for the case. A forecast is an estimate of what might happen, with room for the outcome to differ."
+      },
+      {
+        "tag": "p",
+        "text": "These categories describe evidence, not a claim about someone’s intentions. A published schedule can be backed by a contract; a contract can have an administrator who can move funds; and an estimate can be accurate. A single allocation can combine several arrangements. When the mechanism is unclear, I would keep it unclear rather than force a confident label."
+      },
+      {
+        "tag": "p",
+        "text": "Vesting means a recipient earns access under a schedule. Release is the separate act by which tokens leave a lock or vesting arrangement. A beneficiary is the designated recipient under that arrangement. A date may describe the first event, the second, or only an expectation about one of them. The existing guide to cliff and linear vesting explains the shape of those schedules."
+      },
+      {
+        "tag": "caption",
+        "text": "Four cases, four readings of a date"
+      },
+      {
+        "tag": "p",
+        "text": "That table is a map of the evidence available for each case. It is not a ranking of the people or projects involved. The same word, “unlock,” can cover a legal commitment, an on-chain restriction and a forecast of a future movement. Those distinctions are especially useful when an unlock calendar gives all three the same visual treatment."
+      },
+      {
+        "tag": "p",
+        "text": "An escrow holds funds under specified conditions until they can be delivered. In the XRP example, the ledger enforces the time condition. It does not make the funds move simply because a clock reaches the stated time: an eligible escrow still needs an EscrowFinish transaction. XRPL says any account can submit that transaction when the conditions permit it."
+      },
+      {
+        "tag": "p",
+        "text": "According to XRP Ledger records, the selected escrows finished 1 billion XRP in each of October, November and December 2026. The ledger times were two to ten seconds after 00:00 UTC on the first day of each month. An individual November transaction provides a readable example of a finish."
+      },
+      {
+        "tag": "p",
+        "text": "Later the same day in each month, accounts labelled as Ripple’s put 700 million XRP into new escrows. That works out to 70% of each release, leaving a net 300 million XRP outside escrow for this selected group in each month. Those changes in escrow status do not trace individual units or establish that any amount was sold."
+      },
+      {
+        "tag": "p",
+        "text": "The scope is important. The totals cover eight accounts labelled as Ripple’s by a block explorer; Ripple’s ownership is inferred, not confirmed by a company-published list. Ripple’s reported September 30 total matched the group’s 31.7 billion XRP just before the October release, at October 1, 2026, 00:00:01 UTC. At December 30, 2026, 14:08 UTC, the same group held 30.8 billion XRP in escrow."
+      },
+      {
+        "tag": "p",
+        "text": "None of those selected escrows had a cancellation date. Under the ledger’s cancellation rules, an escrow without that date cannot be cancelled through the normal cancellation transaction. That applies to the observed objects, not every possible escrow. Protocol changes are a separate question, and the creation of a new escrow is a separate choice rather than a requirement of the old one."
+      },
+      {
+        "tag": "p",
+        "text": "Ripple described the practice of placing XRP in escrow as a supply-predictability policy. The practical lesson is narrower than a market prediction: a ledger can enforce an earliest release condition while leaving later decisions outside that condition. The supply-transmission explainer follows those later stages in more detail."
+      },
+      {
+        "tag": "p",
+        "text": "The listed Foundation vesting wallet presents a different code case. Its schedule began on April 17, 2023, at 18:00 UTC and is scheduled to end on April 17, 2027, at 18:00 UTC. Tokens vest continuously across that period. The beneficiary must call the release function; vesting alone does not cause a release."
+      },
+      {
+        "tag": "p",
+        "text": "Vesting is not the same event as release. At December 30, 2026, 14:13:44 UTC, the contract reported 647,716,343 ARB vested and 633,357,748 ARB released. Subtracting released from vested gives 14,358,595 ARB vested but not released. The distinction matters because a calendar date or an accrued amount can describe access without showing a completed transfer. Released ARB made up most of the Foundation wallet’s accounted tokens."
+      },
+      {
+        "tag": "p",
+        "text": "Released ARB made up most of the Foundation wallet’s accounted tokens."
+      },
+      {
+        "tag": "p",
+        "text": "Released, vested but not released, and held but not yet vested; ARB at December 30, 2026, 14:13:44 UTC."
+      },
+      {
+        "tag": "caption",
+        "text": "Foundation wallet status, ARB"
+      },
+      {
+        "tag": "p",
+        "text": "Source: Arbitrum Foundation vesting wallet · IMN analysis · data as of December 30, 2026, 14:13:44 UTC"
+      },
+      {
+        "tag": "p",
+        "text": "At that same time, the wallet still held 66,142,244 ARB. Subtracting the vested but unreleased amount leaves 51,783,649 ARB held and not yet vested. Released plus held was 699,499,992 ARB, around 500,000 below the stated 700 million allocation. The reason for that difference is unknown; it should not be filled in with a guess."
+      },
+      {
+        "tag": "p",
+        "text": "The wallet’s source code also matters. It gives the owner a way to migrate remaining tokens to another wallet, and its comments contemplate a different schedule there. The owner at the observed block was Arbitrum’s Upgrade Executor. The current beneficiary can also change the beneficiary under the code, so “the DAO alone controls every change” would be too simple."
+      },
+      {
+        "tag": "p",
+        "text": "There is a concrete reason to read the setup as well as the calendar. An earlier proposal referred to a contract with a March 23, 2023 start. A replacement proposal used the intended April 17 start, which is the date shown by the observed wallet. Whether the earlier contract had been funded was not established."
+      },
+      {
+        "tag": "p",
+        "text": "For me, this is still a code case: the observed contract calculates vesting and restricts release. But the existence of migration and beneficiary powers means a reader should inspect the authority around that code. A verified implementation tells you what that implementation does; it does not guarantee that the same arrangement will govern every future token movement."
+      },
+      {
+        "tag": "p",
+        "text": "Arbitrum publishes a four-year schedule for team and investor tokens, with the first unlock in March 2024 and monthly unlocks afterward. That is useful information about the stated plan. It is not, by itself, proof that every allocation in the group is governed by the same contract."
+      },
+      {
+        "tag": "p",
+        "text": "Arbitrum publishes a schedule for team and investor tokens. We could not verify which contracts, if any, enforce this schedule for the whole group. Some or all tokens may be subject to arrangements that were not established here. The absence of a verified group-wide mapping is a limit on the conclusion, not proof that a contract does not exist."
+      },
+      {
+        "tag": "p",
+        "text": "A careful reader can still use the published date as a prompt to look for evidence. The questions are whether the relevant recipients and contracts are identifiable, what each contract permits, and whether a release or transfer record corresponds to the scheduled group. Without that mapping, an estimated total should not be presented as an observed release."
+      },
+      {
+        "tag": "p",
+        "text": "Hedera’s treasury reports offer a different kind of date. The Q1 2025 forecast, using data as of January 14, 2025, put ecosystem releases at 3.60 billion HBAR. Hedera later reported 3.50 billion for the period. Using the underlying reported figures, that works out to 97.1% of the forecast."
+      },
+      {
+        "tag": "p",
+        "text": "The Q4 2025 forecast, using data as of October 3, 2025, projected 3.57 billion HBAR for the ecosystem. The later report shows a dash in that ecosystem entry: Hedera reported no ecosystem release. The dash is not proof that exactly zero HBAR moved on-chain. The ecosystem forecast came close in Q1 and had no reported release in Q4."
+      },
+      {
+        "tag": "p",
+        "text": "The ecosystem forecast came close in Q1 and had no reported release in Q4."
+      },
+      {
+        "tag": "p",
+        "text": "Forecast and reported ecosystem releases, billions of HBAR, for the completed 2025 quarters."
+      },
+      {
+        "tag": "caption",
+        "text": "Hedera ecosystem release forecasts and reports, billions of HBAR"
+      },
+      {
+        "tag": "p",
+        "text": "Source: January forecast, October forecast, Hedera Council · IMN analysis · data as of December 30, 2026"
+      },
+      {
+        "tag": "p",
+        "text": "For all Q4 categories together, the forecast was 3.72 billion HBAR and the reported total was 383.8 million. On the underlying figures, the reported total was 10.3% of the forecast. The ecosystem entry and the total entry have different scopes; the total cannot be treated as an ecosystem release."
+      },
+      {
+        "tag": "p",
+        "text": "The Q4 report warned that “no assurance can be made that any or all of the events in such forward-looking statements will occur”. On October 29, 2025, the Council voted to re-allocate 3,567,018,957 HBAR to a general ecosystem fund. That vote was an allocation decision, not itself a token release."
+      },
+      {
+        "tag": "p",
+        "text": "A missed forecast does not by itself explain why the outcome differed. The documents do not establish the reason for the Q4 gap. The Q1 result matters just as much: an estimate can be close without becoming an enforcing rule. Conversely, one miss cannot tell us how often Hedera or any other issuer will meet a forecast."
+      },
+      {
+        "tag": "p",
+        "text": "The strongest objection is that the labels can produce false confidence. A coded schedule may include an upgrade or migration power, while a published schedule may have enforcement that an outside reader has not identified. A forecast may prove accurate. Those facts weaken any claim that the labels, by themselves, tell us which date deserves more trust."
+      },
+      {
+        "tag": "p",
+        "text": "I would keep the categories because they direct attention to different evidence. For code, inspect the deployed rule and its controls. For a published schedule, identify the source and look for the enforcement that has or has not been verified. For a forecast, compare the estimate and its stated conditions with a later report of the same category. In every case, ask who can change the terms."
+      },
+      {
+        "tag": "p",
+        "text": "The labels also stop a calendar’s precision from doing more work than its source allows. A date with a time attached may still be an estimate; a schedule can be well documented while its group-wide enforcement remains unknown. Neither point implies misconduct. It means a reader needs a second question before treating a date as a fact about future supply."
+      },
+      {
+        "tag": "li",
+        "text": "What event does the date describe? Separate vesting, eligibility, release and a later transfer."
+      },
+      {
+        "tag": "li",
+        "text": "What makes it happen? Look for an enforceable rule, a published schedule or a stated estimate; a case can combine them."
+      },
+      {
+        "tag": "li",
+        "text": "Who can change it? Inspect cancellation, migration, upgrade and beneficiary powers where applicable."
+      },
+      {
+        "tag": "li",
+        "text": "What record would show it happened? Match the relevant contract or account and the category, amount and time in the record."
+      },
+      {
+        "tag": "li",
+        "text": "What would still be unknown? Account ownership, subsequent transfers and sales may require separate evidence."
+      },
+      {
+        "tag": "p",
+        "text": "If the answer is missing, write down the gap instead of treating it as a negative result. A release record may show that tokens became available or moved; it does not automatically identify the people behind every address. Nor does availability show that tokens reached an exchange or were sold. The price-impact explainer addresses why those later steps need their own analysis."
+      },
+      {
+        "tag": "p",
+        "text": "January 1, 2027, 00:00 UTC: the next 1 billion XRP is scheduled to become eligible for finishing, subject to ledger timing and the required transaction. A comparable pattern would be a successful finish and later new escrows totaling 700 million XRP from the identified group that day. A different finished amount, missing finish, or different new-escrow total would break that specific pattern; it would not by itself prove sales."
+      },
+      {
+        "tag": "p",
+        "text": "April 17, 2027, 18:00 UTC: the ARB Foundation vesting schedule is due to end. Check the active wallet, its owner and beneficiary, the schedule and the release record at that time. A migration to a different contract or an altered schedule would mean the original date alone is no longer sufficient to describe the governing arrangement. Vesting completion would still be distinct from release."
+      },
+      {
+        "tag": "p",
+        "text": "I would use an unlock date as the beginning of a verification, not the end of one. A clear code restriction can answer when an action is permitted, while a public schedule or a forecast can tell a reader what was planned. None of those answers alone establishes a sale. The useful question is which action the date describes under the rules and authorities actually in force."
+      },
+      {
+        "tag": "p",
+        "text": "The XRP comparison uses XRP Ledger finish and escrow-creation records for the selected explorer-labelled accounts; the ARB Foundation figures use the contract reading at December 30, 2026, 14:13:44 UTC. The team-and-investor case uses Arbitrum’s published schedule. Hedera’s comparison uses its archived forecasts, later treasury report and Council minutes. The reports are not a complete on-chain flow audit."
+      },
+      {
+        "tag": "p",
+        "text": "The selected account labels do not independently prove Ripple ownership, and a group-wide enforcing contract for the ARB team and investors was not verified. The cases were selected to illustrate different mechanisms; they do not measure reliability rates. For context on supply definitions, see circulating, total and maximum supply."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "What sets the date",
+          "Who can change it",
+          "What the record shows"
+        ],
+        [
+          "XRP: ledger escrow rules",
+          "No cancellation for these escrows; protocol rules are separate",
+          "Finish transactions, then new escrows"
+        ],
+        [
+          "ARB Foundation: vesting contract",
+          "Owner can migrate tokens; other powers also matter",
+          "Some vested tokens had not been released"
+        ],
+        [
+          "ARB team and investors: published schedule",
+          "Not established for the whole group",
+          "Enforcing contracts not verified for the whole group"
+        ],
+        [
+          "HBAR ecosystem: issuer forecast",
+          "Issuer can revise estimates",
+          "No Q4 ecosystem release reported"
+        ]
+      ],
+      [
+        [
+          "Status",
+          "ARB"
+        ],
+        [
+          "Released",
+          "633,357,748"
+        ],
+        [
+          "Vested, not released",
+          "14,358,595"
+        ],
+        [
+          "Held, not yet vested",
+          "51,783,649"
+        ]
+      ],
+      [
+        [
+          "Period",
+          "Forecast",
+          "Reported"
+        ],
+        [
+          "Q1 2025",
+          "3.60",
+          "3.50"
+        ],
+        [
+          "Q4 2025",
+          "3.57",
+          "No release reported (dash)"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 2,
+    "svgSha256": [
+      "db76da74617deeb040380ff54b6a8218db161b131e0d030eca21bfabdf6b4739",
+      "d4c9e03f7216b07a1bfdded2c1d7672c968d3d3c47c3282126b8328f920e9e26"
+    ],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 0,
+    "scriptSha256": []
+  },
   "cow-protocol-buybacks-token-holder-value": {
     "text": "Protocol research · Investigative analysis · COWCoW Protocol Reports 136.7 Million COW in Buybacks. What Do Holders Gain?The protocol’s own trade records point to substantial purchasing activity, but treasury transfers, solver incentives and unresolved funding questions complicate the implications for token holders.By Bret Tousignant, Lead Quant ResearcherData as of December 29, 2026, 00:00 UTC (exclusive).Key takeawaysA reconstruction of official orderbook records gives approximately 135 million COW in qualifying purchases before the stated historical boundary.In the currently visible query, Ethereum and Gnosis trading records are combined with a separate Ethereum token-transfer category.What the records cannot establish is that the apparent excess of purchases represents an enforceable, lasting economic benefit for holders. CoW Protocol’s public buyback dashboard displays cumulative repurchases of 136.7 million COW against almost 114 million COW in solver rewards. Does the difference mean the protocol generates sustainable value for holders? The available records suggest substantial buying activity, but they do not establish durable scarcity or a recurring claim on earnings. A reconstruction of official orderbook records gives approximately 135 million COW in qualifying purchases before the stated historical boundary. The visible dashboard calculation also includes certain treasury transfers, which are economically distinct from open-market trades. I read the apparent excess of purchases as a reason to examine the treasury ledger, not as proof that the difference is unavailable to the market. What this article does and does not establish In plain terms. CoW may acquire tokens to reward trading-service providers. Buying tokens can support demand, but holding or paying them out is different from permanently destroying them. Evidence boundary. The public table and official orderbook records are available, and one purchase has an independently matched receipt. Complete settlement and inventory histories, the original dashboard execution and the source of all purchase funds remain unverified. Buying tokens to operate a protocol Buybacks are attractive to investors because, under the right conditions, they offer a route from business activity to ownership economics. A conventional company that uses its surplus cash to repurchase shares may reduce the number of claims on its future profits. The result can benefit remaining shareholders, depending on the price paid, subsequent issuance and the alternatives for using that cash. For a governance token, the analogy is imperfect. Repurchasing a token does not necessarily give holders a legal or contractual claim on the income that funded the purchase. Nor does it necessarily change the number of tokens that exist. The particular complication at CoW Protocol is that COW serves an operational purpose. Solvers compete to satisfy users' trading orders. Their services are compensated through an incentive structure that includes COW, and the DAO also uses bonding arrangements that connect token holdings with participation in the solver network. The project's discussion of value distribution and its CIP-94 bonding-pool proposal explicitly link the protocol's repurchase and reward mechanisms to these broader operational priorities. The operational-offset interpretation therefore deserves attention alongside the conventional buyback story. Acquiring tokens to compensate solvers may help reduce dependence on other token supplies and provide genuine market demand. A buyback program can serve that function successfully without behaving like an irreversible capital return to investors. What CoW Protocol buybacks actually measure The CoW-authored Dune query covers a program beginning in April 2024. Its displayed cumulative buyback figure is 136,725,915 COW. Adding its 11 displayed quarterly buyback figures produces 136,725,914 COW instead. A one-token difference between separately rounded cells and a cumulative display is consistent with ordinary rounding. It is not evidence of manipulation. The original unrounded execution results were not available to establish the exact rounding mechanism. The same public table displays 113,957,775 COW in cumulative solver rewards. Taking the sum of the quarterly buybacks and subtracting that reported reward figure gives 22,768,139 COW, an apparent excess of purchases over solver rewards. It is tempting to describe those 22.77 million tokens as an accumulation of capital for token holders. But the calculation compares two aggregate categories, not two independently reconciled sides of a complete treasury ledger. It says nothing directly about opening inventory, other contributor allocations, discretionary transfers or the ability to release tokens again. The solver-reward total itself has not been independently reconstructed. Following the purchases The official CoW orderbook provides more granular evidence through Ethereum trade records and Gnosis trade records. The records cover identified trading addresses, not a complete transaction census. Of 4,879 records, 4,131 meet the reconstructed trading-pair and historical-period filters: 2,101 on Ethereum and 2,030 on Gnosis. The recorded COW bought across those qualifying fills totals 134,987,766, calculated from the integer token quantities before rounding for display. In each of the ten reporting quarters preceding the unfinished fourth quarter of 2026, the reconstructed amount agrees with the displayed quarterly figure to within half a COW. The first quarter begins partway through April 2024. The close numerical agreement is favorable evidence for the aggregate's connection to the recorded trading activity, particularly in the earlier periods. It should not be confused with verification of every underlying settlement. The orderbook and the dashboard are related sources, and the exact historical query execution and complete canonical receipt population were unavailable. One qualifying purchase was independently matched to a transaction receipt. The Ethereum transaction records the matching order identifier and economic transfer legs for approximately 90,853 COW. That is approximately 0.07% of the scoped volume and one of 4,131 qualifying fills. It confirms a specific example rather than all the other trades. Ten earlier reporting quarters agree within display rounding.Quarterly buybacks versus scoped purchases (million COW).Ten earlier reporting quarters agree within display rounding.Grouped bars show the earlier quarters align within half a COW. In fourth quarter 2026 the displayed value is 32,784,685 COW versus 31,046,536 scoped COW. The first and last quarters are partial.Dune displayed: solid inkScoped orderbook: purple with outline010203040M COW2024Q22024Q42025Q22025Q42026Q22026Q4Q4 2026: 1.738M gapFirst and last quarters partial; dashboard snapshot time unknown.Data tableQuarterly quantities in COWQuarterDune displayedScoped orderbookFills2024Q26,224,0706,224,070.002,1872024Q35,184,1835,184,183.311522024Q43,246,2203,246,220.041292025Q14,537,1534,537,152.951392025Q26,606,7256,606,725.292132025Q310,354,09910,354,099.312002025Q416,077,43116,077,430.862022026Q122,786,21522,786,215.462412026Q214,585,98114,585,980.611802026Q314,339,15214,339,152.152062026Q432,784,68531,046,535.69282Source: CoW Protocol Dune dashboard and official orderbook records · IMN analysis · data as of December 29, 2026, 00:00 UTC (exclusive for orderbook) The treasury transfer inside the buyback calculation Against the displayed cumulative figure of 136,725,915 COW, the orderbook reconstruction falls short by about 1,738,149 COW. The public Dune SQL provides one plausible explanation for much of that difference. In the currently visible query, Ethereum and Gnosis trading records are combined with a separate Ethereum token-transfer category. Beginning October 15, 2026, that category adds COW sent from the documented Managed Treasury address to the documented Buyback Safe address. A transfer is not inherently a market trade. When tokens are moved between wallets on the same economic balance sheet, the movement changes their location, not the group's aggregate position. On October 22, 2026, explorer records identify a transfer of 1,179,455.7 COW from the treasury to the buyback address. The chain, token, addresses and date match the visible SQL's transfer conditions. An independent block record places the transaction in its reported block, but the independent receipt needed to authenticate the event contents was unavailable. There is also a plausible economic reason for the classification. In the CIP-89 governance thread, CoW's treasury manager reported on October 15 that the unwinding of an arrangement with Balancer had returned exactly 1,179,455.7 COW to CoW DAO, against a return of BAL and an ETH payment. The October treasury report also describes the unwind. That disclosure is consistent with an acquisition of COW outside the trades captured by the orderbook scope. Moving the same quantity to the buyback address could be an accounting convention for recognizing such an acquisition. The transfer record alone cannot verify the complete preceding economic transaction or establish that the cached dashboard counted it exactly as the visible SQL would suggest. Crucially, the visible calculation does not prove that every transfer has no underlying acquisition. Nor does it prove that a purchase was counted twice. The concern is the definition of the headline: a category containing both market-trade records and transfers needs its economic components reconciled before it can be interpreted as a pure measure of open-market demand. A nearly exact fit that remains unproven Subtracting the identified transfer from the difference between the displayed cumulative total and the scoped orderbook purchases leaves 558,693.64 COW unexplained at the strict historical cutoff. A separate sensitivity considers 24 recorded fills outside that cutoff. The first 13 of those later fills, selected because their combined amount fits the discrepancy, account for 558,693.29 COW. Including them purely as a sensitivity test reduces the remaining numerical difference to less than one COW. For the fourth-quarter cell considered separately, the sensitivity residual is about 0.327208 COW. The numerical fit is striking. A difference in snapshot timing combined with the transfer category could plausibly account for the discrepancy without any deeper inconsistency. But the later fills were chosen because they produced a close fit. The original dashboard’s execution timestamp, timezone and query revision are not authenticated. A numerical match cannot establish that the cached result contained those trades. The historical comparison therefore retains approximately 135 million scoped COW purchases. Later fills belong only in the sensitivity calculation, not the primary historical amount. A candidate transfer and later trades nearly reconcile the displayed difference.Difference from the cumulative Dune display (COW).A candidate transfer and later trades nearly reconcile the displayed difference.Initial gap 1,738,149.34 COW. Candidate transfer 1,179,455.70 COW. Strict cutoff residual 558,693.64 COW. In a separate scenario only, 558,693.29 COW from later fills leaves 0.351401 COW. Original query inclusion and snapshot time are unknown.Strict historical comparisonSeparate sensitivity (later trades excluded above)Initial difference1,738,149.34Candidate transfer1,179,455.70Strict-cutoff difference558,693.64Strict residual558,693.6413 later fills558,693.29Sensitivity residual: 0.351401 COW (too small to show at scale).Candidate classification and snapshot timing are not authenticated.Data tableCumulative reconciliation; later-fill scenario shown separatelyMeasureCOWDisplayed cumulative buybacks136,725,915.00Scoped purchases134,987,765.66Initial difference1,738,149.34Candidate transfer1,179,455.70Strict-cutoff difference after candidate transfer558,693.64Sensitivity only: later fills558,693.29Sensitivity residual0.351401Source: CoW Protocol Dune dashboard, official orderbook records and explorer observations · IMN analysis · data as of December 29, 2026, 00:00 UTC (exclusive for primary orderbook period) Buying back COW does not settle where it goes Using the reconstructed purchase amount rather than the reported buyback aggregate, the arithmetic excess over the reported solver rewards is approximately 21.03 million COW. That number carries the same limitations as the original 22.77 million: the reward side and matched source cutoffs have not been independently reconciled, and the excess is not traced inventory. A separate treasury event illustrates why that matters. On May 19, 2026, explorer records show a transfer of 25 million COW to the address designated in a CIP-83 team-grant request. The treasury manager subsequently described the movement as a replenishment under CIP-83 in its May monthly report. The independent block record confirms the transaction's inclusion, although independent authentication of its receipt remained unavailable. This is evidence of a reported and explorer-observed allocation transfer, not proof of a 25 million COW mint, sale or final payment to contributors. Nor can the amount be identified with an earlier cohort of repurchased tokens. It nevertheless illustrates the importance of tracking sources and uses separately. The DAO may obtain COW through market purchases, retain pre-existing inventory or receive tokens through other transactions. It may then allocate COW to service providers, contributors or other programs. The gross buyback number captures only part of the resulting economic activity. It would be just as misleading to deduct the entire CIP-83 allocation from the apparent buyback excess and declare net selling as it would be to assume every token in that excess remains in a treasury. Without consolidated opening and closing balances, full transfer histories and verified restrictions, neither conclusion follows. The economic consequences depend on whether assets remain under discretionary DAO control, have become liquid compensation for external recipients, serve as restricted collateral, or have been permanently removed. The distinction between revenue and available treasury capital CoW's November treasury report describes regular inflows of protocol revenue and ETH sent to the buyback Safe. That is consistent with a mechanism in which operating receipts contribute to buying COW. It is stronger evidence of a plausible funding channel than a buyback announcement alone. It does not, however, specify the economic source of every executed purchase or establish that the protocol can indefinitely sustain the observed rate. The November orderbook scope contains 44 fills with approximately 425.71 WETH in recorded consideration. Separately, the scoped explorer records show gross treasury-to-buyback transfers of 410 WETH and a return of approximately 120.62 WETH. Comparing those net transfers with the recorded purchase consideration leaves around 136.33 WETH of resources not accounted for by that limited flow comparison. That is not missing money. It means the limited records do not include the full opening inventory, other incoming funds, or all native ETH and WETH movements necessary to balance the account. Wrapping ETH into WETH would also change the form of the asset without creating new funding. For investors, the broader distinction is between a business generating revenue and a business generating distributable surplus. Even when a protocol has sufficient cash to fund purchases today, operating expenses, solver compensation, development commitments and competing uses of capital determine whether that spending is repeatable without depleting treasury reserves. To demonstrate sustainable revenue-funded value capture would require matching realized revenue and costs over the relevant periods, tracing purchase consideration to its sources and establishing what lasting benefit accrues to holders. The available data do not permit a defensible calculation of that share or recurring economic surplus. Restriction is not permanent removal A buyback program need not rely exclusively on burns to influence token economics. Tokens retained in a treasury or committed to a bonding arrangement can be less immediately available to the market. The terms of the arrangement determine whether that reduction is durable. CIP-94 describes a mechanism for directing 20% of rewards for solvers remaining in the DAO bonding pool into designated Solver Bond Safes. If implemented as proposed, it could reduce the immediately liquid portion of eligible compensation while supporting the bond requirements of solver operations. The relevant questions are how many rewards were eligible, how much was actually deposited, who controls the balances and under which conditions they can be released or forfeited. The proposal supplies a rule to test, not the realized retention rate. A deposit into a bond Safe is also distinct from the destruction of the underlying token. A May DAO recap discussed a possible 60–85 million COW removal. Complete canonical mint-and-burn history and historical total-supply states are not established in the available records. Neither execution of the proposed removal nor net supply reduction can be asserted. There may be economic benefits from holding inventory or restricting incentives even when total supply is unchanged. Their size, permanence and reversibility are the unresolved variables, not reasons to assume the benefits are absent. Which records would close the ledger? The economic question requires three matched records: the original Dune execution and its row-level trade, transfer and reward branches; independent settlement receipts and canonical supply history; and complete treasury, fee and recipient wallet histories connected to realized revenue and expense records. These would distinguish acquired inventory from external distributions and establish whether recurring surplus is retained for holders. What the records support The favorable interpretation deserves serious weight. The transaction-level orderbook records closely track the published buying figures across ten earlier reporting quarters. There is a credible, documented route from protocol activity to treasury funding. Solver rewards support an essential service, and the DAO has considered ways of retaining a portion of compensation in bonds. These mechanisms could complement one another. An operational interpretation is equally consistent with much of the evidence: purchases help replenish token inventory used to compensate participants. The aggregate relationship between purchases and solver rewards supports that possibility, but does not trace the rewards to the acquired tokens. Discretionary inventory management and operational offsets can coexist with genuine holder-oriented objectives, rather than being mutually exclusive explanations. What the records cannot establish is that the apparent excess of purchases represents an enforceable, lasting economic benefit for holders. CoW's public buyback figures and the reconstructed orderbook activity warrant attention. The central investment question is still inconclusive. Buying tokens, retaining them temporarily, paying for services with them and permanently reducing their supply are different economic actions. Understanding which of those actions CoW's program actually performs is more important to holders than the magnitude of the headline by itself. Selected transaction records These are distinct Ethereum events, not an additive purchase total. Block inclusion alone does not authenticate transfer contents or establish successful execution. Selected Ethereum events, through December 29, 2026TransactionBlock / logCOWEvidence scopeOrderbook purchase26731932 / 23690,853Independent receipt matched to order and transfer legs; one fill only.Treasury to buyback, October 2226247086 / 1861,179,455.7Explorer observation with separate block inclusion; independent receipt unavailable.CIP-83 allocation, May 1925128236 / 24425,000,000Explorer observation with separate block inclusion; independent receipt unavailable. Methods and sources The comparison covers April 17, 2024 through December 29, 2026, 00:00 UTC exclusive. It uses the linked public dashboard, official CoW orderbook records, governance disclosures and selected Ethereum records. Historical execution-specific rows, complete independent receipts, supply histories and economic funding ledgers remain unavailable. Later fills appear only in sensitivity analysis. Related IMN investigations: Spark’s buyback funding question, Who benefits from crypto buybacks? and DeepBook’s treasury supply question.",
     "headings": [
