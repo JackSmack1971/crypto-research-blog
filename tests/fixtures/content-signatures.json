@@ -1,4 +1,503 @@
 {
+  "bitcoin-open-interest-funding-liquidations-explained": {
+    "text": "Market structure · Investigative analysis · BTC Reading Bitcoin Open Interest, Funding and Liquidations Together Open interest, funding and liquidations answer three different questions, and none of them says by itself who is buying, who is selling or why. By Bret Tousignant, Lead Quant Researcher Data as of December 31, 2026, 02:00 UTC. Case figures are historical observations from earlier notes, not live quotes. Key takeaways A reported liquidation total measures the forced closures captured by that source. A dollar chart can show “leverage leaving” when no position closed. Funding is the one number here that converts directly into money. Traders often read a derivatives dashboard as a story: open interest rose, funding turned negative, liquidations spiked, so someone must have lost control. My answer is more cautious. Open interest, funding and liquidations answer three different questions, and none of them says by itself who is buying, who is selling or why. Each number is observable, but its economic meaning is a separate question that needs a second source of evidence. This guide defines the three metrics, shows where each commonly misleads, and tests five popular readings against Bitcoin cases this publication has already examined. It ends with a funding-cost calculator. For quick reference, the glossary has entries for open interest, funding, liquidation and the perpetual contract. Three numbers, three different questions Open interest is the amount of outstanding derivative exposure. Every contract has a long and a short, so the total cannot say which side is winning. It increases when a trade creates new positions on both sides and decreases when a trade extinguishes positions on both sides. If one participant opens while another closes, open interest can stay unchanged. Each outstanding contract is counted once, not once for the long and again for the short. Funding is a periodic payment between longs and shorts on a perpetual contract. It is peer to peer: Hyperliquid’s documentation says funding “is purely peer-to-peer and no fees are collected on the payments,” and OKX says it does not retain any part of the fee. When the rate is positive, longs pay shorts; when it is negative, shorts pay longs. Both venues build the rate from an interest component and a premium component, so it is not a count of bullish traders. A liquidation is the forced closing of a leveraged position when its collateral falls below the required minimum. Closing a long means selling and closing a short means buying. A reported liquidation total measures the forced closures captured by that source. Coverage and notional conventions can differ. It does not tell you what set the price in motion. Native units and notional dollars are different measures The glossary entry on native versus notional open interest gives the short version. Open interest can be reported in the asset (for example BTC) or in dollars. The two diverge whenever price moves. Take a hypothetical market with 40,000 BTC of open interest. At $100,000 that is $4.0 billion. If price falls to $90,000 and nobody opens or closes a contract, the dollar figure falls to $3.6 billion, a 10% drop, while the BTC figure is unchanged. A dollar chart can show “leverage leaving” when no position closed. The reverse reading appears in real data. In this publication’s Hyperliquid study, BTC-denominated open interest rose 9.88%, from about 38,251 BTC to 42,031 BTC, while the mark price fell 10.26% between the first and last hourly snapshots. Multiplying the two endpoint ratios gives a dollar figure about 1.4% lower. The same market looks like it gained exposure in BTC and lost a little in dollars, depending on the unit. The four price and open-interest combinations A common shortcut classifies the market by whether price and open interest rose or fell. The table lists the usual story and a competing story for each case. These are hypotheses to check, not findings. Four combinations, two readings eachPriceOpen interestCommon readingCompeting reading UpUpNew longs add convictionNew shorts are being squeezed or hedged against spot buying UpDownShorts are coveringLongs are taking profit DownUpNew shorts press the moveLongs are adding on the way down DownDownLongs are being flushed outShorts are closing for profit Open interest alone cannot separate the columns. Funding, the unit of measure, trade-level aggressor data and the liquidation record are the tie-breakers, and even together they may leave the question open. Five common readings, tested on earlier cases Reading 1: Rising open interest means conviction In the Hyperliquid study above, price fell 10.26% while BTC open interest rose 9.88% over 29 days. That shows outstanding BTC-denominated exposure increased, which open interest alone does not translate into leverage or margin, and it does not say whether the new positions were bullish dip buyers or bearish traders pressing the decline. The note left the dominant source of selling unresolved. The open-interest filter test asked a sharper question on OKX BTC-USDT perpetual data: does requiring rising open interest improve a long-only rule that already requires positive price momentum? The hypothetical net returns, after recorded funding and an assumed 9 basis points of round-trip cost, were 6.52% for price plus open interest against 9.31% for price alone in the development window, and 1.19% against 1.78% in the later window. In those windows, the filter reduced exposure and did not add return. The later window was not an untouched holdout, and the results are hypothetical. Reading 2: Positive funding means traders are euphoric The same Hyperliquid note reported that, on OKX, 83 of 90 eight-hour funding observations in a 30-day window ending November 9, 2026 were positive, with an average of about +0.00643% per interval. Longs paid shorts through a month in which Bitcoin fell. Positive funding meant longs paid shorts under that venue’s settlement rules. The rate reflects the venue’s funding formula, including its interest and premium components; it did not establish trader sentiment or predict a reversal. Reading 3: Deeply negative funding marks a bottom The ONDO note recorded OKX eight-hour funding rates of −0.10658% and −0.09046% on December 21, 2026, which annualize to about −116.7% and −99.1% if each rate simply repeated. ONDO fell 26.66% over the window, against about 3.65% for BTC and ETH. Open interest in ONDO tokens on Hyperliquid rose 30.09% over the same window. That note also quoted a dollar notional that I could not reconcile to its token counts and prices, so I leave the dollar comparison out here. The note concluded that the data showed exceptional stress but did not establish an overshoot, because the missing quantity was the supply the estate could actually sell. Extreme funding described the cost of holding shorts. It did not mark a low. Reading 4: Liquidations caused the drop The table lists four large daily declines from the Hyperliquid study. The figures are Hyperliquid BTC perpetual hourly aggregates, summed to UTC days, October 12 to November 9, 2026. Liquidations are reported long-side venue aggregates, not market-wide totals, and the feed may be incomplete. Four sharp days, four different configurationsUTC dateBTC returnBTC open interest changeReported long liquidations Oct 22−3.13%+1.93%$50.5 million Oct 29−4.15%−0.14%$100.2 million Nov 2−1.94%+0.84%$16.2 million Nov 5−5.47%−1.14%$76.1 million Only November 5 shows the textbook pattern of falling price, falling open interest and large long liquidations. October 22 had rising open interest, and October 29 had almost no net open-interest change despite $100.2 million of reported long liquidations. Across 695 hourly changes, the correlation between log returns and reported long liquidations was about −0.373, and about +0.209 with open-interest changes. Same-hour correlations do not identify which came first. The reported liquidations are consistent with forced selling contributing to parts of the decline; the available hourly data cannot establish its causal contribution, and the dominant source of sustained pressure remained unresolved. The rebound runs the other way. In Bitcoin’s December rebound, Hyperliquid recorded about $24 million of BTC short liquidations over three hours from 14:00 UTC on December 18, while taker buys exceeded sells by about $152 million in those buckets. That supports a possible short-covering contribution. It does not measure a share of the 5.47% perpetual rise, and the note describes incomplete liquidation rows. Reading 5: A leverage flush clears the market A leverage flush is a sharp fall in open interest with a burst of forced closures. The October 29 case shows why the label needs care. A dated note found a clear pocket of forced selling between 01:00 and 03:00 UTC, yet open interest on two perpetual venues ended the observation window higher. A liquidation event had occurred without a clean, market-wide reset. Price fell on all four days, but open interest rose on two of them.Daily BTC return and daily BTC open-interest change, percent, Hyperliquid, four selected UTC days in October and November 2026. The days are examples, not a representative sample. Daily BTC return and open-interest changeOct 22: return −3.13, open interest +1.93. Oct 29: −4.15, −0.14. Nov 2: −1.94, +0.84. Nov 5: −5.47, −1.14. Percent, selected days. Oct 22 Return −3.13% OI +1.93% Oct 29 Return −4.15% OI −0.14% Nov 2 Return −1.94% OI +0.84% Nov 5 Return −5.47% OI −1.14% Red: BTC return · Purple: open interest Data tableDaily changes, percentUTC dateBTC returnBTC open interestOct 22−3.13+1.93Oct 29−4.15−0.14Nov 2−1.94+0.84Nov 5−5.47−1.14 Source: Hyperliquid BTC market-state and candle aggregates, as reported in the earlier note · IMN analysis · data as of November 10, 2026 What funding costs: a calculator Funding is the one number here that converts directly into money. Under OKX’s rules a position is charged or credited if it is held at the assessment time, and OKX says assessment can take up to a minute, so a position opened just before the boundary may still be charged. Other venues have their own rules. OKX applies a default eight-hour interval, at 00:00, 08:00 and 16:00 UTC, and can set intervals of one, two or four hours for some contracts. Hyperliquid pays every hour, at one eighth of the eight-hour rate. Hyperliquid computes the payment from position size times the oracle price, while OKX uses the mark price for USDT-margined contracts. Hyperliquid also publishes a fixed interest component of 0.01% per eight hours and a cap of 0.5% per hour. Funding-cost calculatorThis is a hypothetical estimate that assumes the rate stays constant. Real rates change at every settlement and notional changes with price, and the result excludes trading fees, price profit or loss, and margin costs. The settlement count is an estimate: it assumes entry and exit fall on the settlement clock. Position notional (USD) Funding rate per interval (%) Interval length (hours)8 hours4 hours2 hours1 hour Days held Position sideLongShort 90Settlements while held$90.00 paidNet funding0.90%Of notional over the period Positive rates mean longs pay shorts. The default is the 0.01% per eight hours that Hyperliquid documents as its fixed interest component, not a forecast. For readers without JavaScript, the table shows three worked cases on a $10,000 position. Each assumes the rate repeats at every settlement while the position is held. Hypothetical funding cost on a $10,000 long, if the stated rate repeatedRate per eight hoursHolding periodSettlementsLong pays (receives) +0.01% (Hyperliquid fixed interest component)30 days90$90.00 (0.90%) +0.00643% (OKX BTC average, Oct–Nov window)30 days90$57.87 (0.58%) −0.10658% (OKX ONDO, Dec 21 00:00 UTC)1 day3($31.97) received by the long (0.32%) The third row shows why extreme funding is not automatically a signal. The row is hypothetical: a short would pay about 0.32% if that rate repeated for three settlements, and a long would receive it. It was not an observed payment, and the ONDO note could not say whether the traders on the other side were hedgers, speculators or arbitrageurs. The other side The strongest objection is that the common readings are shorthand, not claims, and that experienced traders combine them. That is fair. Several of the cases above are consistent with the usual stories, such as the November 5 liquidation day and the short-covering component of the December rebound. My concern is narrower: each reading is sometimes presented as sufficient on its own, and the cases show configurations that fit none of them cleanly. The cases were chosen because they were already studied here, so they are examples, not a sample, and they cannot estimate how often any reading holds. Most come from one venue each and from October to December 2026. Five questions before trusting a leverage chart Which unit? Check whether open interest is in the asset or in dollars before reading a change as positions opening or closing.Which venue and clock? Funding intervals, timestamps and contract multipliers differ, so aggregates need reconciling.Who paid whom? Funding sign shows direction of payment, not the identity or motive of traders.What came first? Same-hour totals cannot order liquidations and price moves; trade-level data can.What does it cost to hold? Convert the rate into dollars over the holding period before treating it as signal. What would change my view I would revise the claim that no single metric suffices if a synchronized, multi-venue panel with aggressor-classified spot trades showed one pattern, such as open-interest contraction before most large declines, holding across the largest drawdowns in several separate windows. I would also revise if a pre-specified test with synchronized venue coverage, an untouched holdout, costs and competing explanations showed that open-interest filters beat price momentum alone. Even then, predictive usefulness would not show why traders acted. Neither test has been run here. Conclusion The record shows that open interest, funding and liquidations are useful measurements with narrow meanings. The cases do not support treating any one of them as proof of conviction, euphoria, a bottom or a cause. What remains unresolved is how often each reading holds across venues and cycles. A correction to the units, a venue-level confirmation or a trade-level test would change the answer for a particular episode. The distinction matters because a leverage chart is easy to read as a verdict when it is only one input. Sources and method Hyperliquid documentation, Funding. Retrieved December 30, 2026, 14:03 UTC. Payment interval, direction, interest component, cap and payment formula. OKX help, Perpetual funding fee mechanism. Retrieved December 31, 2026, 00:00 UTC. Default interval, direction, position-value formula and holding requirement. Bitcoin Fell While Open Interest Rose, November 10, 2026, for the Hyperliquid and OKX figures cited. Bitcoin’s Open-Interest Filter Failed Its Simplest Test, November 4, 2026. ONDO’s Probate Shock, December 22, 2026. Bitcoin’s Violent Rebound, December 19, 2026, and Bitcoin’s Selloff Was Real, October 29, 2026. Case figures are reproduced from those notes as published and were not re-queried for this guide; their underlying exchange data were not independently re-pulled here. Calculated figures: the dollar open-interest change multiplies 1.0988 by 0.8974; annualized funding multiplies each eight-hour rate by 1,095 settlements; the worked table multiplies notional by rate by settlements. Funding rates annualized this way are simple, not compounded, and assume repetition. Hypothetical figures are before fees and slippage.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Reading Bitcoin Open Interest, Funding and Liquidations Together"
+      },
+      {
+        "tag": "h2",
+        "text": "Key takeaways"
+      },
+      {
+        "tag": "h2",
+        "text": "Three numbers, three different questions"
+      },
+      {
+        "tag": "h3",
+        "text": "Native units and notional dollars are different measures"
+      },
+      {
+        "tag": "h2",
+        "text": "The four price and open-interest combinations"
+      },
+      {
+        "tag": "h2",
+        "text": "Five common readings, tested on earlier cases"
+      },
+      {
+        "tag": "h3",
+        "text": "Reading 1: Rising open interest means conviction"
+      },
+      {
+        "tag": "h3",
+        "text": "Reading 2: Positive funding means traders are euphoric"
+      },
+      {
+        "tag": "h3",
+        "text": "Reading 3: Deeply negative funding marks a bottom"
+      },
+      {
+        "tag": "h3",
+        "text": "Reading 4: Liquidations caused the drop"
+      },
+      {
+        "tag": "h3",
+        "text": "Reading 5: A leverage flush clears the market"
+      },
+      {
+        "tag": "h2",
+        "text": "What funding costs: a calculator"
+      },
+      {
+        "tag": "h3",
+        "text": "Funding-cost calculator"
+      },
+      {
+        "tag": "h2",
+        "text": "The other side"
+      },
+      {
+        "tag": "h2",
+        "text": "Five questions before trusting a leverage chart"
+      },
+      {
+        "tag": "h2",
+        "text": "What would change my view"
+      },
+      {
+        "tag": "h2",
+        "text": "Conclusion"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources and method"
+      }
+    ],
+    "links": [
+      {
+        "href": "../glossary/#open-interest",
+        "text": "open interest"
+      },
+      {
+        "href": "../glossary/#funding",
+        "text": "funding"
+      },
+      {
+        "href": "../glossary/#liquidation",
+        "text": "liquidation"
+      },
+      {
+        "href": "../glossary/#perpetual",
+        "text": "perpetual"
+      },
+      {
+        "href": "../glossary/#native-vs-notional-open-interest",
+        "text": "native versus notional open interest"
+      },
+      {
+        "href": "../bitcoin-selling-pressure-investigation/",
+        "text": "Hyperliquid study"
+      },
+      {
+        "href": "../bitcoin-open-interest-filter-test/",
+        "text": "open-interest filter test"
+      },
+      {
+        "href": "../ondo-probate-liquidity-overshoot/",
+        "text": "ONDO note"
+      },
+      {
+        "href": "../bitcoin-q4-rebound/",
+        "text": "Bitcoin’s December rebound"
+      },
+      {
+        "href": "../glossary/#leverage-flush",
+        "text": "leverage flush"
+      },
+      {
+        "href": "../bitcoin-selloff-leverage/",
+        "text": "dated note"
+      },
+      {
+        "href": "../bitcoin-selling-pressure-investigation/",
+        "text": "Hyperliquid BTC market-state and candle aggregates, as reported in the earlier note"
+      },
+      {
+        "href": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/funding",
+        "text": "Hyperliquid documentation, Funding"
+      },
+      {
+        "href": "https://www.okx.com/help/perps-funding-fee-mechanism",
+        "text": "OKX help, Perpetual funding fee mechanism"
+      },
+      {
+        "href": "../bitcoin-selling-pressure-investigation/",
+        "text": "Bitcoin Fell While Open Interest Rose"
+      },
+      {
+        "href": "../bitcoin-open-interest-filter-test/",
+        "text": "Bitcoin’s Open-Interest Filter Failed Its Simplest Test"
+      },
+      {
+        "href": "../ondo-probate-liquidity-overshoot/",
+        "text": "ONDO’s Probate Shock"
+      },
+      {
+        "href": "../bitcoin-q4-rebound/",
+        "text": "Bitcoin’s Violent Rebound"
+      },
+      {
+        "href": "../bitcoin-selloff-leverage/",
+        "text": "Bitcoin’s Selloff Was Real"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Market structure · Investigative analysis · BTC"
+      },
+      {
+        "tag": "p",
+        "text": "Open interest, funding and liquidations answer three different questions, and none of them says by itself who is buying, who is selling or why."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher"
+      },
+      {
+        "tag": "p",
+        "text": "Data as of December 31, 2026, 02:00 UTC. Case figures are historical observations from earlier notes, not live quotes."
+      },
+      {
+        "tag": "li",
+        "text": "A reported liquidation total measures the forced closures captured by that source."
+      },
+      {
+        "tag": "li",
+        "text": "A dollar chart can show “leverage leaving” when no position closed."
+      },
+      {
+        "tag": "li",
+        "text": "Funding is the one number here that converts directly into money."
+      },
+      {
+        "tag": "p",
+        "text": "Traders often read a derivatives dashboard as a story: open interest rose, funding turned negative, liquidations spiked, so someone must have lost control. My answer is more cautious. Open interest, funding and liquidations answer three different questions, and none of them says by itself who is buying, who is selling or why. Each number is observable, but its economic meaning is a separate question that needs a second source of evidence."
+      },
+      {
+        "tag": "p",
+        "text": "This guide defines the three metrics, shows where each commonly misleads, and tests five popular readings against Bitcoin cases this publication has already examined. It ends with a funding-cost calculator. For quick reference, the glossary has entries for open interest, funding, liquidation and the perpetual contract."
+      },
+      {
+        "tag": "p",
+        "text": "Open interest is the amount of outstanding derivative exposure. Every contract has a long and a short, so the total cannot say which side is winning. It increases when a trade creates new positions on both sides and decreases when a trade extinguishes positions on both sides. If one participant opens while another closes, open interest can stay unchanged. Each outstanding contract is counted once, not once for the long and again for the short."
+      },
+      {
+        "tag": "p",
+        "text": "Funding is a periodic payment between longs and shorts on a perpetual contract. It is peer to peer: Hyperliquid’s documentation says funding “is purely peer-to-peer and no fees are collected on the payments,” and OKX says it does not retain any part of the fee. When the rate is positive, longs pay shorts; when it is negative, shorts pay longs. Both venues build the rate from an interest component and a premium component, so it is not a count of bullish traders."
+      },
+      {
+        "tag": "p",
+        "text": "A liquidation is the forced closing of a leveraged position when its collateral falls below the required minimum. Closing a long means selling and closing a short means buying. A reported liquidation total measures the forced closures captured by that source. Coverage and notional conventions can differ. It does not tell you what set the price in motion."
+      },
+      {
+        "tag": "p",
+        "text": "The glossary entry on native versus notional open interest gives the short version."
+      },
+      {
+        "tag": "p",
+        "text": "Open interest can be reported in the asset (for example BTC) or in dollars. The two diverge whenever price moves. Take a hypothetical market with 40,000 BTC of open interest. At $100,000 that is $4.0 billion. If price falls to $90,000 and nobody opens or closes a contract, the dollar figure falls to $3.6 billion, a 10% drop, while the BTC figure is unchanged. A dollar chart can show “leverage leaving” when no position closed."
+      },
+      {
+        "tag": "p",
+        "text": "The reverse reading appears in real data. In this publication’s Hyperliquid study, BTC-denominated open interest rose 9.88%, from about 38,251 BTC to 42,031 BTC, while the mark price fell 10.26% between the first and last hourly snapshots. Multiplying the two endpoint ratios gives a dollar figure about 1.4% lower. The same market looks like it gained exposure in BTC and lost a little in dollars, depending on the unit."
+      },
+      {
+        "tag": "p",
+        "text": "A common shortcut classifies the market by whether price and open interest rose or fell. The table lists the usual story and a competing story for each case. These are hypotheses to check, not findings."
+      },
+      {
+        "tag": "caption",
+        "text": "Four combinations, two readings each"
+      },
+      {
+        "tag": "p",
+        "text": "Open interest alone cannot separate the columns. Funding, the unit of measure, trade-level aggressor data and the liquidation record are the tie-breakers, and even together they may leave the question open."
+      },
+      {
+        "tag": "p",
+        "text": "In the Hyperliquid study above, price fell 10.26% while BTC open interest rose 9.88% over 29 days. That shows outstanding BTC-denominated exposure increased, which open interest alone does not translate into leverage or margin, and it does not say whether the new positions were bullish dip buyers or bearish traders pressing the decline. The note left the dominant source of selling unresolved."
+      },
+      {
+        "tag": "p",
+        "text": "The open-interest filter test asked a sharper question on OKX BTC-USDT perpetual data: does requiring rising open interest improve a long-only rule that already requires positive price momentum? The hypothetical net returns, after recorded funding and an assumed 9 basis points of round-trip cost, were 6.52% for price plus open interest against 9.31% for price alone in the development window, and 1.19% against 1.78% in the later window. In those windows, the filter reduced exposure and did not add return. The later window was not an untouched holdout, and the results are hypothetical."
+      },
+      {
+        "tag": "p",
+        "text": "The same Hyperliquid note reported that, on OKX, 83 of 90 eight-hour funding observations in a 30-day window ending November 9, 2026 were positive, with an average of about +0.00643% per interval. Longs paid shorts through a month in which Bitcoin fell. Positive funding meant longs paid shorts under that venue’s settlement rules. The rate reflects the venue’s funding formula, including its interest and premium components; it did not establish trader sentiment or predict a reversal."
+      },
+      {
+        "tag": "p",
+        "text": "The ONDO note recorded OKX eight-hour funding rates of −0.10658% and −0.09046% on December 21, 2026, which annualize to about −116.7% and −99.1% if each rate simply repeated. ONDO fell 26.66% over the window, against about 3.65% for BTC and ETH. Open interest in ONDO tokens on Hyperliquid rose 30.09% over the same window. That note also quoted a dollar notional that I could not reconcile to its token counts and prices, so I leave the dollar comparison out here. The note concluded that the data showed exceptional stress but did not establish an overshoot, because the missing quantity was the supply the estate could actually sell. Extreme funding described the cost of holding shorts. It did not mark a low."
+      },
+      {
+        "tag": "p",
+        "text": "The table lists four large daily declines from the Hyperliquid study. The figures are Hyperliquid BTC perpetual hourly aggregates, summed to UTC days, October 12 to November 9, 2026. Liquidations are reported long-side venue aggregates, not market-wide totals, and the feed may be incomplete."
+      },
+      {
+        "tag": "caption",
+        "text": "Four sharp days, four different configurations"
+      },
+      {
+        "tag": "p",
+        "text": "Only November 5 shows the textbook pattern of falling price, falling open interest and large long liquidations. October 22 had rising open interest, and October 29 had almost no net open-interest change despite $100.2 million of reported long liquidations. Across 695 hourly changes, the correlation between log returns and reported long liquidations was about −0.373, and about +0.209 with open-interest changes. Same-hour correlations do not identify which came first. The reported liquidations are consistent with forced selling contributing to parts of the decline; the available hourly data cannot establish its causal contribution, and the dominant source of sustained pressure remained unresolved."
+      },
+      {
+        "tag": "p",
+        "text": "The rebound runs the other way. In Bitcoin’s December rebound, Hyperliquid recorded about $24 million of BTC short liquidations over three hours from 14:00 UTC on December 18, while taker buys exceeded sells by about $152 million in those buckets. That supports a possible short-covering contribution. It does not measure a share of the 5.47% perpetual rise, and the note describes incomplete liquidation rows."
+      },
+      {
+        "tag": "p",
+        "text": "A leverage flush is a sharp fall in open interest with a burst of forced closures. The October 29 case shows why the label needs care. A dated note found a clear pocket of forced selling between 01:00 and 03:00 UTC, yet open interest on two perpetual venues ended the observation window higher. A liquidation event had occurred without a clean, market-wide reset."
+      },
+      {
+        "tag": "p",
+        "text": "Price fell on all four days, but open interest rose on two of them."
+      },
+      {
+        "tag": "p",
+        "text": "Daily BTC return and daily BTC open-interest change, percent, Hyperliquid, four selected UTC days in October and November 2026. The days are examples, not a representative sample."
+      },
+      {
+        "tag": "caption",
+        "text": "Daily changes, percent"
+      },
+      {
+        "tag": "p",
+        "text": "Source: Hyperliquid BTC market-state and candle aggregates, as reported in the earlier note · IMN analysis · data as of November 10, 2026"
+      },
+      {
+        "tag": "p",
+        "text": "Funding is the one number here that converts directly into money. Under OKX’s rules a position is charged or credited if it is held at the assessment time, and OKX says assessment can take up to a minute, so a position opened just before the boundary may still be charged. Other venues have their own rules. OKX applies a default eight-hour interval, at 00:00, 08:00 and 16:00 UTC, and can set intervals of one, two or four hours for some contracts. Hyperliquid pays every hour, at one eighth of the eight-hour rate. Hyperliquid computes the payment from position size times the oracle price, while OKX uses the mark price for USDT-margined contracts. Hyperliquid also publishes a fixed interest component of 0.01% per eight hours and a cap of 0.5% per hour."
+      },
+      {
+        "tag": "p",
+        "text": "This is a hypothetical estimate that assumes the rate stays constant. Real rates change at every settlement and notional changes with price, and the result excludes trading fees, price profit or loss, and margin costs. The settlement count is an estimate: it assumes entry and exit fall on the settlement clock."
+      },
+      {
+        "tag": "p",
+        "text": "Positive rates mean longs pay shorts. The default is the 0.01% per eight hours that Hyperliquid documents as its fixed interest component, not a forecast."
+      },
+      {
+        "tag": "p",
+        "text": "For readers without JavaScript, the table shows three worked cases on a $10,000 position. Each assumes the rate repeats at every settlement while the position is held."
+      },
+      {
+        "tag": "caption",
+        "text": "Hypothetical funding cost on a $10,000 long, if the stated rate repeated"
+      },
+      {
+        "tag": "p",
+        "text": "The third row shows why extreme funding is not automatically a signal. The row is hypothetical: a short would pay about 0.32% if that rate repeated for three settlements, and a long would receive it. It was not an observed payment, and the ONDO note could not say whether the traders on the other side were hedgers, speculators or arbitrageurs."
+      },
+      {
+        "tag": "p",
+        "text": "The strongest objection is that the common readings are shorthand, not claims, and that experienced traders combine them. That is fair. Several of the cases above are consistent with the usual stories, such as the November 5 liquidation day and the short-covering component of the December rebound. My concern is narrower: each reading is sometimes presented as sufficient on its own, and the cases show configurations that fit none of them cleanly."
+      },
+      {
+        "tag": "p",
+        "text": "The cases were chosen because they were already studied here, so they are examples, not a sample, and they cannot estimate how often any reading holds. Most come from one venue each and from October to December 2026."
+      },
+      {
+        "tag": "li",
+        "text": "Which unit? Check whether open interest is in the asset or in dollars before reading a change as positions opening or closing."
+      },
+      {
+        "tag": "li",
+        "text": "Which venue and clock? Funding intervals, timestamps and contract multipliers differ, so aggregates need reconciling."
+      },
+      {
+        "tag": "li",
+        "text": "Who paid whom? Funding sign shows direction of payment, not the identity or motive of traders."
+      },
+      {
+        "tag": "li",
+        "text": "What came first? Same-hour totals cannot order liquidations and price moves; trade-level data can."
+      },
+      {
+        "tag": "li",
+        "text": "What does it cost to hold? Convert the rate into dollars over the holding period before treating it as signal."
+      },
+      {
+        "tag": "p",
+        "text": "I would revise the claim that no single metric suffices if a synchronized, multi-venue panel with aggressor-classified spot trades showed one pattern, such as open-interest contraction before most large declines, holding across the largest drawdowns in several separate windows. I would also revise if a pre-specified test with synchronized venue coverage, an untouched holdout, costs and competing explanations showed that open-interest filters beat price momentum alone. Even then, predictive usefulness would not show why traders acted. Neither test has been run here."
+      },
+      {
+        "tag": "p",
+        "text": "The record shows that open interest, funding and liquidations are useful measurements with narrow meanings. The cases do not support treating any one of them as proof of conviction, euphoria, a bottom or a cause. What remains unresolved is how often each reading holds across venues and cycles. A correction to the units, a venue-level confirmation or a trade-level test would change the answer for a particular episode. The distinction matters because a leverage chart is easy to read as a verdict when it is only one input."
+      },
+      {
+        "tag": "li",
+        "text": "Hyperliquid documentation, Funding. Retrieved December 30, 2026, 14:03 UTC. Payment interval, direction, interest component, cap and payment formula."
+      },
+      {
+        "tag": "li",
+        "text": "OKX help, Perpetual funding fee mechanism. Retrieved December 31, 2026, 00:00 UTC. Default interval, direction, position-value formula and holding requirement."
+      },
+      {
+        "tag": "li",
+        "text": "Bitcoin Fell While Open Interest Rose, November 10, 2026, for the Hyperliquid and OKX figures cited."
+      },
+      {
+        "tag": "li",
+        "text": "Bitcoin’s Open-Interest Filter Failed Its Simplest Test, November 4, 2026."
+      },
+      {
+        "tag": "li",
+        "text": "ONDO’s Probate Shock, December 22, 2026."
+      },
+      {
+        "tag": "li",
+        "text": "Bitcoin’s Violent Rebound, December 19, 2026, and Bitcoin’s Selloff Was Real, October 29, 2026."
+      },
+      {
+        "tag": "p",
+        "text": "Case figures are reproduced from those notes as published and were not re-queried for this guide; their underlying exchange data were not independently re-pulled here. Calculated figures: the dollar open-interest change multiplies 1.0988 by 0.8974; annualized funding multiplies each eight-hour rate by 1,095 settlements; the worked table multiplies notional by rate by settlements. Funding rates annualized this way are simple, not compounded, and assume repetition. Hypothetical figures are before fees and slippage."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Price",
+          "Open interest",
+          "Common reading",
+          "Competing reading"
+        ],
+        [
+          "Up",
+          "Up",
+          "New longs add conviction",
+          "New shorts are being squeezed or hedged against spot buying"
+        ],
+        [
+          "Up",
+          "Down",
+          "Shorts are covering",
+          "Longs are taking profit"
+        ],
+        [
+          "Down",
+          "Up",
+          "New shorts press the move",
+          "Longs are adding on the way down"
+        ],
+        [
+          "Down",
+          "Down",
+          "Longs are being flushed out",
+          "Shorts are closing for profit"
+        ]
+      ],
+      [
+        [
+          "UTC date",
+          "BTC return",
+          "BTC open interest change",
+          "Reported long liquidations"
+        ],
+        [
+          "Oct 22",
+          "−3.13%",
+          "+1.93%",
+          "$50.5 million"
+        ],
+        [
+          "Oct 29",
+          "−4.15%",
+          "−0.14%",
+          "$100.2 million"
+        ],
+        [
+          "Nov 2",
+          "−1.94%",
+          "+0.84%",
+          "$16.2 million"
+        ],
+        [
+          "Nov 5",
+          "−5.47%",
+          "−1.14%",
+          "$76.1 million"
+        ]
+      ],
+      [
+        [
+          "UTC date",
+          "BTC return",
+          "BTC open interest"
+        ],
+        [
+          "Oct 22",
+          "−3.13",
+          "+1.93"
+        ],
+        [
+          "Oct 29",
+          "−4.15",
+          "−0.14"
+        ],
+        [
+          "Nov 2",
+          "−1.94",
+          "+0.84"
+        ],
+        [
+          "Nov 5",
+          "−5.47",
+          "−1.14"
+        ]
+      ],
+      [
+        [
+          "Rate per eight hours",
+          "Holding period",
+          "Settlements",
+          "Long pays (receives)"
+        ],
+        [
+          "+0.01% (Hyperliquid fixed interest component)",
+          "30 days",
+          "90",
+          "$90.00 (0.90%)"
+        ],
+        [
+          "+0.00643% (OKX BTC average, Oct–Nov window)",
+          "30 days",
+          "90",
+          "$57.87 (0.58%)"
+        ],
+        [
+          "−0.10658% (OKX ONDO, Dec 21 00:00 UTC)",
+          "1 day",
+          "3",
+          "($31.97) received by the long (0.32%)"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 1,
+    "svgSha256": [
+      "83ff79ed803976d900c795e3b1762bcf293f7527a5ee346d78d72068b7507a49"
+    ],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 1,
+    "scriptSha256": [
+      "c15fd5c71bd4aa4b832da1bab65c3ada923d894400bef60861c82d25ab68b07f"
+    ]
+  },
   "token-unlock-dates-explained": {
     "text": "Tokenomics · Investigative analysis · XRP, ARB, HBAR Token Unlock Dates Explained: Code, Promise or Forecast? An unlock date can mark a rule, a published schedule or an estimate. The difference is what makes the date happen and who can change it. By Bret Tousignant, Lead Quant Researcher Data as of December 30, 2026, 14:13 UTC. Key takeaways An unlock date tells you when something is allowed, planned or expected. Vesting is not the same event as release. A missed forecast does not by itself explain why the outcome differed. Token unlock dates can look precise while describing very different events. In the XRP escrow records, releases appeared on the ledger within seconds of the scheduled time. Later on each of those days, accounts labelled as Ripple’s placed a substantial amount into new escrows. The date described when funds could leave one set of escrows; it did not determine how much would remain outside them. My answer to the title is that an unlock date can be enforced by code, stated as a promise, or presented as a forecast. I treat those as starting descriptions, not grades. The decisive follow-up is who can change the arrangement and what evidence would show the event actually happened. What token unlock dates actually describe An unlock date tells you when something is allowed, planned or expected. A code date rests on a verified rule that restricts an action until conditions are met. A promise date comes from a published commitment or schedule whose enforcement has not been established for the case. A forecast is an estimate of what might happen, with room for the outcome to differ. These categories describe evidence, not a claim about someone’s intentions. A published schedule can be backed by a contract; a contract can have an administrator who can move funds; and an estimate can be accurate. A single allocation can combine several arrangements. When the mechanism is unclear, I would keep it unclear rather than force a confident label. Vesting means a recipient earns access under a schedule. Release is the separate act by which tokens leave a lock or vesting arrangement. A beneficiary is the designated recipient under that arrangement. A date may describe the first event, the second, or only an expectation about one of them. The existing guide to cliff and linear vesting explains the shape of those schedules. Four cases, four readings of a dateWhat sets the dateWho can change itWhat the record shows XRP: ledger escrow rulesNo cancellation for these escrows; protocol rules are separateFinish transactions, then new escrows ARB Foundation: vesting contractOwner can migrate tokens; other powers also matterSome vested tokens had not been released ARB team and investors: published scheduleNot established for the whole groupEnforcing contracts not verified for the whole group HBAR ecosystem: issuer forecastIssuer can revise estimatesNo Q4 ecosystem release reported That table is a map of the evidence available for each case. It is not a ranking of the people or projects involved. The same word, “unlock,” can cover a legal commitment, an on-chain restriction and a forecast of a future movement. Those distinctions are especially useful when an unlock calendar gives all three the same visual treatment. XRP: the ledger enforces a threshold, not a sales plan An escrow holds funds under specified conditions until they can be delivered. In the XRP example, the ledger enforces the time condition. It does not make the funds move simply because a clock reaches the stated time: an eligible escrow still needs an EscrowFinish transaction. XRPL says any account can submit that transaction when the conditions permit it. According to XRP Ledger records, the selected escrows finished 1 billion XRP in each of October, November and December 2026. The ledger times were two to ten seconds after 00:00 UTC on the first day of each month. An individual November transaction provides a readable example of a finish. Later the same day in each month, accounts labelled as Ripple’s put 700 million XRP into new escrows. That works out to 70% of each release, leaving a net 300 million XRP outside escrow for this selected group in each month. Those changes in escrow status do not trace individual units or establish that any amount was sold. The scope is important. The totals cover eight accounts labelled as Ripple’s by a block explorer; Ripple’s ownership is inferred, not confirmed by a company-published list. Ripple’s reported September 30 total matched the group’s 31.7 billion XRP just before the October release, at October 1, 2026, 00:00:01 UTC. At December 30, 2026, 14:08 UTC, the same group held 30.8 billion XRP in escrow. None of those selected escrows had a cancellation date. Under the ledger’s cancellation rules, an escrow without that date cannot be cancelled through the normal cancellation transaction. That applies to the observed objects, not every possible escrow. Protocol changes are a separate question, and the creation of a new escrow is a separate choice rather than a requirement of the old one. Ripple described the practice of placing XRP in escrow as a supply-predictability policy. The practical lesson is narrower than a market prediction: a ledger can enforce an earliest release condition while leaving later decisions outside that condition. The supply-transmission explainer follows those later stages in more detail. ARB Foundation: code can vest tokens and still allow a change The listed Foundation vesting wallet presents a different code case. Its schedule began on April 17, 2023, at 18:00 UTC and is scheduled to end on April 17, 2027, at 18:00 UTC. Tokens vest continuously across that period. The beneficiary must call the release function; vesting alone does not cause a release. Vesting is not the same event as release. At December 30, 2026, 14:13:44 UTC, the contract reported 647,716,343 ARB vested and 633,357,748 ARB released. Subtracting released from vested gives 14,358,595 ARB vested but not released. The distinction matters because a calendar date or an accrued amount can describe access without showing a completed transfer. Released ARB made up most of the Foundation wallet’s accounted tokens. Released ARB made up most of the Foundation wallet’s accounted tokens.Released, vested but not released, and held but not yet vested; ARB at December 30, 2026, 14:13:44 UTC. Foundation wallet token statusReleased: 633,357,748 ARB. Vested but not released: 14,358,595 ARB. Held but not yet vested: 51,783,649 ARB. Released · 633,357,748 ARB Vested, not released14,358,595 ARB Held, not yet vested51,783,649 ARB Data tableFoundation wallet status, ARBStatusARBReleased633,357,748Vested, not released14,358,595Held, not yet vested51,783,649 Source: Arbitrum Foundation vesting wallet · IMN analysis · data as of December 30, 2026, 14:13:44 UTC At that same time, the wallet still held 66,142,244 ARB. Subtracting the vested but unreleased amount leaves 51,783,649 ARB held and not yet vested. Released plus held was 699,499,992 ARB, around 500,000 below the stated 700 million allocation. The reason for that difference is unknown; it should not be filled in with a guess. The wallet’s source code also matters. It gives the owner a way to migrate remaining tokens to another wallet, and its comments contemplate a different schedule there. The owner at the observed block was Arbitrum’s Upgrade Executor. The current beneficiary can also change the beneficiary under the code, so “the DAO alone controls every change” would be too simple. There is a concrete reason to read the setup as well as the calendar. An earlier proposal referred to a contract with a March 23, 2023 start. A replacement proposal used the intended April 17 start, which is the date shown by the observed wallet. Whether the earlier contract had been funded was not established. For me, this is still a code case: the observed contract calculates vesting and restricts release. But the existence of migration and beneficiary powers means a reader should inspect the authority around that code. A verified implementation tells you what that implementation does; it does not guarantee that the same arrangement will govern every future token movement. ARB team and investors: a schedule with a verification boundary Arbitrum publishes a four-year schedule for team and investor tokens, with the first unlock in March 2024 and monthly unlocks afterward. That is useful information about the stated plan. It is not, by itself, proof that every allocation in the group is governed by the same contract. Arbitrum publishes a schedule for team and investor tokens. We could not verify which contracts, if any, enforce this schedule for the whole group. Some or all tokens may be subject to arrangements that were not established here. The absence of a verified group-wide mapping is a limit on the conclusion, not proof that a contract does not exist. A careful reader can still use the published date as a prompt to look for evidence. The questions are whether the relevant recipients and contracts are identifiable, what each contract permits, and whether a release or transfer record corresponds to the scheduled group. Without that mapping, an estimated total should not be presented as an observed release. HBAR: a forecast can come close or miss Hedera’s treasury reports offer a different kind of date. The Q1 2025 forecast, using data as of January 14, 2025, put ecosystem releases at 3.60 billion HBAR. Hedera later reported 3.50 billion for the period. Using the underlying reported figures, that works out to 97.1% of the forecast. The Q4 2025 forecast, using data as of October 3, 2025, projected 3.57 billion HBAR for the ecosystem. The later report shows a dash in that ecosystem entry: Hedera reported no ecosystem release. The dash is not proof that exactly zero HBAR moved on-chain. The ecosystem forecast came close in Q1 and had no reported release in Q4. The ecosystem forecast came close in Q1 and had no reported release in Q4.Forecast and reported ecosystem releases, billions of HBAR, for the completed 2025 quarters. Hedera ecosystem forecasts and reportsQ1 2025: forecast 3.60 billion HBAR, reported 3.50 billion. Q4 2025: forecast 3.57 billion; no release reported, represented by a dash in the report. Q1 2025Forecast · 3.60 billionReported · 3.50 billion Q4 2025Forecast · 3.57 billionReported · No release reported Data tableHedera ecosystem release forecasts and reports, billions of HBARPeriodForecastReportedQ1 20253.603.50Q4 20253.57No release reported (dash) Source: January forecast, October forecast, Hedera Council · IMN analysis · data as of December 30, 2026 For all Q4 categories together, the forecast was 3.72 billion HBAR and the reported total was 383.8 million. On the underlying figures, the reported total was 10.3% of the forecast. The ecosystem entry and the total entry have different scopes; the total cannot be treated as an ecosystem release. The Q4 report warned that “no assurance can be made that any or all of the events in such forward-looking statements will occur”. On October 29, 2025, the Council voted to re-allocate 3,567,018,957 HBAR to a general ecosystem fund. That vote was an allocation decision, not itself a token release. A missed forecast does not by itself explain why the outcome differed. The documents do not establish the reason for the Q4 gap. The Q1 result matters just as much: an estimate can be close without becoming an enforcing rule. Conversely, one miss cannot tell us how often Hedera or any other issuer will meet a forecast. If code can change, why keep the categories? The strongest objection is that the labels can produce false confidence. A coded schedule may include an upgrade or migration power, while a published schedule may have enforcement that an outside reader has not identified. A forecast may prove accurate. Those facts weaken any claim that the labels, by themselves, tell us which date deserves more trust. I would keep the categories because they direct attention to different evidence. For code, inspect the deployed rule and its controls. For a published schedule, identify the source and look for the enforcement that has or has not been verified. For a forecast, compare the estimate and its stated conditions with a later report of the same category. In every case, ask who can change the terms. The labels also stop a calendar’s precision from doing more work than its source allows. A date with a time attached may still be an estimate; a schedule can be well documented while its group-wide enforcement remains unknown. Neither point implies misconduct. It means a reader needs a second question before treating a date as a fact about future supply. Five questions to check any unlock date What event does the date describe? Separate vesting, eligibility, release and a later transfer.What makes it happen? Look for an enforceable rule, a published schedule or a stated estimate; a case can combine them.Who can change it? Inspect cancellation, migration, upgrade and beneficiary powers where applicable.What record would show it happened? Match the relevant contract or account and the category, amount and time in the record.What would still be unknown? Account ownership, subsequent transfers and sales may require separate evidence. If the answer is missing, write down the gap instead of treating it as a negative result. A release record may show that tokens became available or moved; it does not automatically identify the people behind every address. Nor does availability show that tokens reached an exchange or were sold. The price-impact explainer addresses why those later steps need their own analysis. Two dates to watch January 1, 2027, 00:00 UTC: the next 1 billion XRP is scheduled to become eligible for finishing, subject to ledger timing and the required transaction. A comparable pattern would be a successful finish and later new escrows totaling 700 million XRP from the identified group that day. A different finished amount, missing finish, or different new-escrow total would break that specific pattern; it would not by itself prove sales. April 17, 2027, 18:00 UTC: the ARB Foundation vesting schedule is due to end. Check the active wallet, its owner and beneficiary, the schedule and the release record at that time. A migration to a different contract or an altered schedule would mean the original date alone is no longer sufficient to describe the governing arrangement. Vesting completion would still be distinct from release. My judgment I would use an unlock date as the beginning of a verification, not the end of one. A clear code restriction can answer when an action is permitted, while a public schedule or a forecast can tell a reader what was planned. None of those answers alone establishes a sale. The useful question is which action the date describes under the rules and authorities actually in force. Methods and sources The XRP comparison uses XRP Ledger finish and escrow-creation records for the selected explorer-labelled accounts; the ARB Foundation figures use the contract reading at December 30, 2026, 14:13:44 UTC. The team-and-investor case uses Arbitrum’s published schedule. Hedera’s comparison uses its archived forecasts, later treasury report and Council minutes. The reports are not a complete on-chain flow audit. The selected account labels do not independently prove Ripple ownership, and a group-wide enforcing contract for the ARB team and investors was not verified. The cases were selected to illustrate different mechanisms; they do not measure reliability rates. For context on supply definitions, see circulating, total and maximum supply.",
     "headings": [
