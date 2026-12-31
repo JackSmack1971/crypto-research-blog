@@ -657,7 +657,8 @@ body.cr-article .cr-chart-bars { display: none; }
 #cr-sitebar { background: var(--cr-bar); border-bottom: 1px solid var(--cr-dark-line); }
 #cr-sitebar .cr-sitebar-inner { position: relative; gap: 16px; }
 #cr-sitebar a { min-width: 44px; }
-#cr-sitebar .cr-home { flex: 0 0 auto; gap: 12px; font-weight: 600; }
+#cr-sitebar .cr-home { flex: 0 1 auto; min-width: 0; gap: 12px; font-weight: 600; }
+#cr-sitebar .cr-menu { flex: 0 0 auto; }
 #cr-sitebar .cr-monogram { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 6px 8px; border: 1px solid #8065a3; color: var(--cr-bar-focus); font: 500 20px/1 var(--cr-serif); }
 #cr-sitebar .tools { display: flex; align-items: center; flex-wrap: wrap; gap: 0 8px; }
 #cr-sitebar .tools a { display: inline-flex; justify-content: center; min-width: 44px; min-height: 44px; padding: 8px 6px; color: var(--cr-bar-text); font: 500 13px/1.4 var(--cr-sans); }
