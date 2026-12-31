@@ -1,4 +1,1039 @@
 {
+  "token-buybacks-explained-burn-treasury-holders": {
+    "text": "Tokenomics · Explainer · COW, HYPE, SPK, XTEN Token Buybacks Explained: Burn, Treasury or Holder Payout? A buyback is a purchase; what it does to supply, to the project's treasury and to any one holder depends on where the purchased tokens go next. By Bret Tousignant, Lead Quant Researcher Data as of December 31, 2026, 15:49 UTC: API observations 13:55–13:58 UTC, explorer and filing pages 14:23–15:49 UTC. Historical snapshot, not a live quote. Key takeaways A buyback is a purchase; what it does to supply, to the project's treasury and to any one holder depends on where the purchased tokens go next. A burn lowers a circulating figure only if the burned tokens were counted in it, and only by the net of any other changes the provider makes at the same time. An explorer may display a burn as a transfer to the zero address; that display alone does not establish how total supply changed. When a project announces that it bought its own token, what can you conclude? Less than the headline suggests. A buyback is a purchase; what it does to supply, to the project's treasury and to any one holder depends on where the purchased tokens go next. Four questions hide inside the announcement. Was the purchase made? Where did the tokens go? How does a named supply measure change as a result? Does any particular holder receive anything? Each has its own evidence, and the answer to one does not settle the next. This article defines the terms, works one made-up example, and then sets four public programs side by side: what each project says, what an API or block explorer displayed, and what remains open. It does not rank the programs or test whether buybacks move prices. Where bought tokens can go A purchase moves tokens from other holders to the buyer's wallet, which the project, a custodian or another party may control. Nothing is created or destroyed. What happens next is a separate decision, and the terms below are often mixed up. What each destination can change, by measure (definitions, not case data) Destination of purchased tokensWhat it meansContract-reported total supplyProvider circulating figureHolder's rights Purchase onlyThe tokens sit in the buyer's or custodian's wallet, which may be the project's or a third party'sNo changeFalls if the provider excludes that wallet; no change if it counts itNone Contract burnThe token's own code destroys the tokensFalls by the amount burned, for a standard burn with no simultaneous mintFalls only if the burned tokens were counted before, and by the net of any other reclassification at the same timeNone directly; any holder's share also depends on every other change in the window Sink transferTokens are sent to an address such as the zero address; whether they are irretrievable depends on the contract and who can act on themDepends on how the contract or data source counts that addressDepends on the same choiceNone directly Treasury custodyA project or governance wallet holds the tokens; custody is not a burn, and the tokens may still be spendable or tradableNo changeDepends on provider classificationNone, unless governance commits the tokens Restriction or lockWritten rules hold the tokens, such as a vesting contract, timelock or staking vaultNo changeDepends on provider classificationSet by the stated rule RedistributionTokens go back out, for example as pay for services or participation rewardsNo changeRises only if the recipients' tokens were not counted beforeOnly for recipients, under the payout rule Holder distributionTokens or cash reach holders under a rule on eligibility and amountsNo changeMay riseThe written rule decides Source: Independent Market Notes analysis. Effects depend on each provider's published or unpublished definitions; none is assumed. \"Locked\" says little until the rule, who can change it and its end date are named. Fees, revenue, treasury and rights are different pools A protocol's gross fees are what users pay. Protocol revenue is what remains after payments to liquidity providers, validators, operators or others under the protocol's rules. Treasury resources are what the project holds, including tokens issued to it earlier, and can be larger or smaller than any year's revenue. A buyback budget can come from any of these. A purchase paid from recurring surplus differs from one paid from reserves built earlier, and a public record often cannot say which. A holder's rights are a fourth pool. A token may carry a vote, a staking reward, a payout rule or none of those. A direct payout needs an actual distribution and an eligibility rule. A purchase could affect demand without creating a payout, which is a separate question. One event, two supply measures Total supply is the amount a contract or source reports as existing. Circulating supply is a provider's estimate of what is available to trade, and each provider decides which wallets to exclude. That produces three rules of thumb. A purchase from the market into a wallet the provider excludes lowers its circulating figure, though nothing was destroyed. A burn lowers a circulating figure only if the burned tokens were counted in it, and only by the net of any other changes the provider makes at the same time. Paying tokens out of an excluded wallet raises the figure, while a provider that already counted the wallet shows no change. An explorer may display a burn as a transfer to the zero address; that display alone does not establish how total supply changed. Only a before-and-after supply reading shows whether total supply fell. A holder's percentage of a supply total can also move for other reasons: new issuance, scheduled releases or burns. Always name the denominator and the window. A worked example with made-up numbers This example is hypothetical. Every number is assumed, and it describes no real token. The window is one period of 30 days. The token has three kinds of holders: market holders, a project-controlled wallet, and a restricted account. Provider A counts only market-held tokens as circulating. Provider B counts market-held tokens plus the project wallet. Both exclude the restricted account. Total supply is the sum of the three groups, and the five events happen in order. Hypothetical stock-and-flow example: one 30-day window, tokens StepMarketProject walletRestrictedTotal supplyCirculating, provider ACirculating, provider B Start7002001001,000700900 1. Purchase of 50 from the market6502501001,000650900 2. Contract burn of 50 from the project wallet650200100950650850 3. Redistribution of 30 from the project wallet to market recipients680170100950680850 4. Release of 20 from the restricted account to the market70017080950700870 5. New issuance of 10 to the project wallet70018080960700880 Source: hypothetical; every number is assumed. Rows are mutually exclusive holder groups and sum to total supply at each step. Total supply changes only at steps 2 and 5: 1,000 plus 10 issued minus 50 burned equals 960. The purchase, the redistribution and the release move tokens between groups without creating or destroying any. Over the window, provider A's circulating figure ends where it began, at 700, because the purchase lowered it by 50 and the redistribution and release raised it by 30 and 20. Provider B's figure falls by 20, from 900 to 880, because the burn removed 50 tokens it had been counting, while the release added 20 and the issuance added 10. The same five events give two different circulating-supply stories. A holder with 7 market tokens owned 0.70% of total supply at the start and owns 0.73% at the end, 7 divided by 960. The change came from the burn and the issuance, not from anything the holder did. Four programs, three kinds of evidence Real programs show how far an announcement can be checked. The table separates what each project or governance document says, what an API or explorer page displayed, and what stays open. Project statements are attributed and are not treated as verified. What the record shows for four buyback programs, December 31, 2026 ProgramThe project or governance saysAn API or explorer displayedOpen CoW Protocol (COW)A 2025 DAO post names a Buyback Recipient Safe as main receiver since August 2024, mostly idle, used for strategic initiatives and solver-reward top-upsOrderbook fills for four addresses; the Safe named as receiver on 1,026 of 1,032 orders for one address; a dated balance snapshot of about 28.81 million COW on the Safe's address pageThe Safe's flows; complete owner set; 4.23 million COW difference from this publication's earlier count Hyperliquid (HYPE)Fee documentation says Assistance Fund HYPE is burned and removed from circulating and total supply; Hyperion DeFi's 10-K reports a validator voteThe info API lists the fund's 50.66 million HYPE inside total supply and outside circulating supplyWhy the documentation and API differ; the cause of the 1.51 million gap between maximum and total supply Spark (SPK)A governance proposal requires a one-time burn of 203.8 million purchased SPK; Spark's documentation reports burns on December 10 and 25Two successful transactions displayed as sending 8.39 million and 203.81 million SPK to the zero address; the SubProxy's SPK balance falls by 203.81 million (screenshots)Contract total supply before and after; circulating classification Extended (XTEN)The issuer says purchased XTEN is burned and reports weekly burnsTwo successful burn calls totaling 7.6 million XTEN, matching two dated issuer reports; the sender's balance goes to zero each time (screenshots)Purchases behind the burns; contract total supply; later burns Source: documents, APIs and explorer pages listed under Sources and method; Independent Market Notes analysis. Explorer displays are indexed data captured by screenshot, not raw receipts or supply readings. CoW Protocol: a receiver and a balance, no flows CoW's public orderbook lists the swaps. This publication queried it for four addresses it identified as buyback-related, three on Ethereum and one on Gnosis Chain, between about 13:45 and 13:58 UTC on December 31. Fills whose orders were created before December 29, 2026, 00:00 UTC totaled 1,989 on Ethereum and 2,030 on Gnosis Chain, and bought 130,757,044.60 COW (about 130.76 million). The identification is a working one. It rests on tracing a buyback transaction cited in public CoW materials and on the orders' receiver field. Other addresses may exist, and creation time is not execution time. For one of the four addresses, 1,026 of 1,032 listed orders, created from July 23, 2025 to October 21, 2026, name one Safe, 0xA2BF…8200, as receiver. The field shows where the output was directed at creation, not where the tokens are now. A 2025 DAO treasury post lists that Safe as the Ethereum Buyback Recipient. It says the Safe has been the main receiver since August 7, 2024, that its funds are mostly idle, and that the treasury team uses them for strategic initiatives or top-ups of the solver rewards budget. Some extraordinary purchases, it adds, went to other treasury Safes. Blockscout's address page for the Safe displayed 28,808,067.78 COW at about 14:28 UTC on December 31 and the same quantity in a screenshot taken at 15:20 UTC. That is a dated snapshot, not a reproduced balance query, and its block was not established. A present balance cannot be subtracted from cumulative purchases to infer what was paid out, sold or burned, so 28.81 million is not a remainder of 130.76 million. What the Safe's address page displayed, December 31, 2026 ItemDisplayed Address0xA2BF…8200, labeled Proxy and Multisig: Safe TokenCoW Protocol Token (COW), contract 0xDEf1…497aB Quantity28,808,067.78410382 COW Seen atAbout 14:28 UTC (viewing); 15:20 UTC (screenshot) Activity counts25 transactions; 50 or more token transfers, not reconciled Source: Blockscout address page, Figure 1. A displayed snapshot; it shows nothing about inflows, outflows or burns. Figure 1. The CoW Buyback Recipient Safe's COW balance as displayed on December 31, 2026, at 15:20 UTC. Source: Blockscout address page, screenshot. A displayed snapshot, not a block-pinned reading; it shows nothing about inflows, outflows or burns. The dollar values on the page are the explorer's own and are not used here. Select the image to open it full size. The same post describes the program's purpose as offsetting the inflationary effect of solver rewards on circulating supply. That is the strongest competing reading of CoW's purchases: they may neutralize tokens paid out for services rather than shrink supply. The record here neither confirms nor refutes it. This publication's December 29 note on CoW buybacks reported 134,987,766 COW from its own orderbook reconstruction. That is 4,230,721 COW above the figure here for a similar window, covering 112 Ethereum fills. The difference is unexplained, and it should not be read as unsold tokens or as evidence that either count is wrong. Hyperliquid: documentation and API count differently Hyperliquid's fee documentation says the Assistance Fund uses the system address 0xfefe…fefe and converts trading fees to HYPE automatically. The HYPE in the fund, it says, \"is burned, removing the tokens permanently from the circulating and total supply.\" A Foundation announcement says the address has never had a private key. Hyperion DeFi's annual report on Form 10-K, viewed on the SEC website, says validators approved a vote in December 2025 to treat the fund's HYPE as permanently burned. That is the filing company's account. This publication did not see the vote record, and the filing does not say how the API computes supply. The public info API, queried at 13:55 UTC on December 31, 2026, tells a different accounting story. It lists that address as holding 50.66 million HYPE, which it counts inside a total supply of 998.49 million HYPE (5.07%) and outside circulating supply of 300.34 million. This publication queried the address as the Assistance Fund address on the strength of the documentation; it did not verify who controls it. Hyperliquid info API, December 31, 2026, 13:55 UTC, HYPE ItemHYPE Total supply998,490,709.52 Circulating supply300,341,930.12 Future emissions408,668,071.65 Balances listed as non-circulating289,480,707.75 of which the fund address50,664,350.90 of which zero and dead addresses1,676.84 Maximum supply minus total supply1,509,290.48 Source: Hyperliquid info API (tokenDetails and spotClearinghouseState); Independent Market Notes calculations. Circulating supply, future emissions and non-circulating balances sum to total supply within rounding. Two points follow. For this API, tokens at the zero and dead addresses are still inside total supply, so a transfer to a sink does not by itself lower the figure. And the gap between maximum and total supply, 1.51 million HYPE, is a difference between two fields whose cause the capture does not state. Whether the documentation's \"burned\" and the API's accounting reflect a definition, a lag or an implementation difference is not established here. A reader who sees \"burned\" in a headline should ask which count it refers to. Spark: a burn that waited in custody Spark's governance proposal SAEP-27, posted on December 2, 2026, by Phoenix Labs, shows how a purchase can sit in custody before a burn. It says SPK bought through buybacks had been moved to the Spark SubProxy, a governance-controlled wallet, in six transfers starting April 6, 2026. It would require a one-time burn of that stock, 203,814,464.43 SPK, by calling the token contract's burn function. After that, each month's purchases would be split 30% to burning and 70% to stSPK staking rewards. The proposal is not proof of adoption or execution. Spark's documentation reports two burns: 8,386,092 SPK on December 10, 2026, and 203,814,464 SPK from the SubProxy on December 25. Blockscout displayed two matching successful transactions, set out in the table below. The December 10 page shows destination addresses for the other two transfers. It does not show who ultimately received those rewards or whether any were claimed, and neither is verified here. Spark burn of December 10, 2026, as displayed by Blockscout ItemDisplayed Transaction0xe37c…504f Time (UTC); block2026-12-10 17:04:47; 26601178 SPK burnt8,386,092.19, displayed as sent from a Safe to the zero address Other SPK sent587,026.45 to 0xea…7DAB; 18,980,521.98 to an address labeled Angle Protocol: Distributor ShareThe burn is 30.0% of the three amounts (27,953,640.62) Source: Blockscout transaction page, captured December 31, 2026, 15:19 UTC. An explorer display, not a raw receipt or supply reading. Spark burn of December 25, 2026, as displayed by Blockscout ItemDisplayed Transaction0xe174…745b Time (UTC); block2026-12-25 17:16:35; 26708801 SPK burnt203,814,464.43, displayed as sent from SubProxy to the zero address (the explorer shows 203,814,464.42742…) SubProxy balance963,896,894.03 before; 760,082,429.60 after Zero-address row (explorer's presentation)0 before; 203,814,464.43 after Source: Blockscout transaction page captured 15:20 UTC and state view captured 15:46 UTC, December 31, 2026 (Figure 2). Balances are full-precision values rounded here. An explorer display, not a raw receipt or supply reading. The explorer's state view for the December 25 transaction adds a balance row for the SubProxy and one for the zero address, which it labels Burn Address. The SubProxy row falls by the burned amount. The zero-address row is the explorer's presentation of a transfer to that address, not an independently verified account balance. Figure 2. Spark, December 25, 2026: account balances in the transaction's state view. Source: Blockscout state view, screenshots captured December 31, 2026, 15:46 UTC. Three excerpts from two captures of the same view (the column header, the SubProxy row, the zero-address row) stacked; the explorer truncates the amounts. The zero-address row is the explorer's presentation. Balances at two addresses, not a reading of the contract's total supply. Select the image to open it full size. That strengthens the claim but does not complete it. An account balance is not total supply. The explorer displays a transfer to the zero address; whether supply fell, or the tokens are irretrievable, depends on the contract and its accounting, and a before-and-after supply reading would show it. This publication did not compare the contract's total supply before and after, and did not check how any provider classified the burned tokens. The 70% leg is a different outcome. The proposal says staking rewards are obligations of Spark owed to its governance and create no contractual or other entitlement for any stSPK holder. A burn and a payout rule are separate facts, and neither shows what a holder receives. Extended: burns displayed, purchases not Extended's channel on Telegram says all XTEN bought under its program will be burned, and reports 4,200,000 XTEN burned on December 18 and 3,400,000 on December 24. It also reports purchases of 2,476,921 XTEN from December 9 to 14 and 3,183,610 from December 14 to 20. The issuer's percentages use a claimed-token denominator, not a general circulating figure, and its purchase periods and burn dates have not been reconciled. The Arc network's block explorer displayed two successful burn calls on the XTEN token, displayed as moving tokens from one address to the zero address, 7.6 million XTEN in total, matching the two dated issuer reports. The state views show the sending address going to zero (Figure 3); the zero-address rows are the explorer's presentation. XTEN burn of December 18, 2026, as displayed by the Arc explorer ItemDisplayed Transaction0x7db4…8bd5 Time (UTC); block2026-12-18 15:06:21; 37026454 XTEN burnt4,200,000, displayed as sent from 0x4f…eF15 to the zero address Sender's balance4,200,000 before; 0 after Source: Arc explorer state tab captured 15:48 UTC, December 31, 2026 (Figure 3). An explorer display, not a raw receipt or supply reading. XTEN burn of December 24, 2026, as displayed by the Arc explorer ItemDisplayed Transaction0x6839…59ff Time (UTC); block2026-12-24 15:57:06; 38069298 XTEN burnt3,400,000, displayed as sent from 0x4f…eF15 to the zero address Sender's balance3,400,000 before; 0 after Source: Arc explorer state tab captured 15:47 UTC, December 31, 2026 (Figure 3). An explorer display, not a raw receipt or supply reading. Figure 3. XTEN burns of December 18 and 24, 2026: account balances in each transaction's state view. Source: Arc explorer state tabs for the December 18 and December 24 transactions, captured December 31, 2026, 15:48 and 15:47 UTC. Each transaction's title, column header and burn rows are stacked. The zero-address rows are the explorer's presentation. Balances at two addresses, not a reading of the token's total supply. Select the image to open it full size. The pages do not show the purchases that funded the burns, who controls the burning address, or the token's total supply before and after. Reported, displayed and measured: three levels of burn evidence For both programs the record now has three levels, and only the last would show what happened to supply. A balance change at the burning address is what a burn would produce, but it is not a reading of total supply. What each level of evidence shows, December 31, 2026 LevelSpark, December 25 burnXTEN, December 18 and 24 burns Reported by the projectYes, in Spark's documentationYes, in issuer posts Transaction displayedSuccessful; 203.81 million SPK displayed as sent to the zero addressTwo successful burn calls Account balances displayedSubProxy: 963.90 million to 760.08 million SPK0x4f…eF15: 4.2 million to 0 and 3.4 million to 0 Contract total supply, before and afterNot obtainedNot obtained Provider circulating classificationNot checkedNot checked Source: documents and explorer pages listed under Sources and method; Independent Market Notes analysis. Explorer displays are not raw receipts. The strongest case for buybacks A fair rival reading holds that buybacks matter even without a burn or a payout. Purchases add a buyer for as long as they continue. A published rule can signal that a project intends to keep spending on its token. Tokens held in a treasury or a restricted account may be harder to trade, depending on who can move them and under what rule. Each channel is plausible. The records above test none of them. They show that purchases and receivers can be observed, that some burns can be seen as transfers, and that supply figures depend on definitions. The distinguishing evidence would be: a rule written in advance, with purchases that follow it on schedule; destination records showing tokens burned, restricted or paid out, with before-and-after supply readings; purchase size relative to trading volume and to scheduled token releases over the same window; a comparison against similar tokens without buybacks, with controls for market-wide moves, which would still show association unless designed to isolate cause. This publication has not run that comparison, and nothing here shows that a buyback changed a price. What would change my view I would revise these conclusions in three cases. A burn, not a restriction. I would call tokens removed from supply when a transaction record shows the burn and the contract's total supply, read before and after, falls by that amount. A restriction is different: tokens under a lock, vesting rule or staking vault stay inside total supply and can be released when the rule allows. I would call a restriction established only when the written rule, who can change it and its end date are shown. A provider's treatment of treasury wallets. Whether a purchase lowers a circulating figure depends on the named provider. If it documents that treasury wallets count as circulating, a purchase into one leaves its figure unchanged; if it excludes them, the figure falls. I would revise the example provider by provider, after reading each methodology. An event study. I would read a test of prices around purchases as measuring an association. I would call the result causal only if the design supports it: purchase timing set independently of price, comparison tokens, controls for market-wide moves and a window fixed in advance. Even then it would cover the programs tested, not buybacks in general. Questions to ask of any buyback announcement Which token, on which chain and contract, was bought, and where? Which wallet bought it, and where do the tokens sit now? Was the destination a burn, a sink transfer, custody, a restriction or a payout? Can you read the transaction? Is a burn shown by a transaction and a before-and-after supply reading, or only by the project's statement? What funded the purchase: current revenue, earlier reserves, token issuance or other financing, and over what period? Which supply measure is meant, from which provider, at what time, and are the buyback wallets inside it? What else changed in the same window: new issuance, scheduled releases, treasury payouts? What does a holder receive, under which written rule, and who can change it? What stays unknowable without the records A destination needs the wallet's transaction history, a circulating figure needs the provider's list of excluded wallets, a funding source needs cost and revenue records, and a holder's benefit needs the token's terms. A price effect needs a designed test. Where any is missing, \"unresolved\" is the honest finding, as it is for where the purchased COW went. Bottom line A buyback announcement is the start of four checks, not the end of one. A purchase on a public chain can be observed, though a purchase on a centralized exchange may not be. The destination, the effect on a named supply measure and any benefit to a holder each need their own records, and a burn is established only when a transaction and the contract's total supply confirm it. Related notes from this publication: Who Actually Benefits From Crypto Buybacks? EDGE, STONK and the Missing Ledger: an earlier case study with its own stated limits. None of its figures are used here. CoW Protocol Reports 136.7 Million COW in Buybacks. What Do Holders Gain?: the CoW note referred to above. Spark's SPK Buybacks: Profit Engine or Reserve Release? and Extended's XTEN: The 500 Million Token Custody Question: single-program notes. Tokenomics Fundamentals: Why Circulating, Total and Max Supply Tell Different Stories and Fully Diluted Valuation in Crypto: The Supply Behind the Price: supply definitions. Token Unlock Dates Explained: Code, Promise or Forecast?: scheduled releases. Crypto Due Diligence Checklist: a broader project review. Sources and method CoW Protocol orderbook API, trades by owner address, retrieved December 31, 2026, 13:45–13:58 UTC. Ethereum owners 0xb64963f95215fde6510657e719bd832bb8bb941b, 0x22af3d38e50ddedeb7c47f36fab321ec3bb72a76 and 0xA2BFc70e63a48BDfc3F8013a44B04b6c33fb8200; Gnosis Chain owner 0x6b3214fd11dc91de14718dee98ef59bcbfcfb432. CoW Protocol orderbook API, order list and order records (creation time and receiver), owner 0x22af3d38e50ddedeb7c47f36fab321ec3bb72a76, retrieved December 31, 2026. CoW DAO forum, \"COW token buyback - An update on 1 year of execution\", treasury team post dated August 25, 2025, read December 31, 2026. Blockscout, Ethereum address page for the CoW Buyback Recipient Safe, viewed about 14:27–14:29 UTC and captured by screenshot at 15:20 UTC, December 31, 2026 (Figure 1). Live page; contents change. Hyperliquid info API (POST to https://api.hyperliquid.xyz/info with request types tokenDetails for HYPE and spotClearinghouseState for the fund address), observed December 31, 2026, 13:55 UTC. Hyperliquid documentation, Fees, and Hyperliquid Foundation announcement, Telegram post 484, both read December 31, 2026. Hyperion DeFi, Inc., annual report on Form 10-K for 2025, viewed on the SEC website on December 31, 2026; a screenshot captured at 15:47 UTC is kept in the source archive. Phoenix Labs, SAEP-27: Update SubProxy Management to fund stSPK staking rewards from SPK buybacks, Sky Forum, December 2, 2026. Spark documentation, SPK token. Both read December 31, 2026. Blockscout, Ethereum transaction pages, viewed about 14:23–14:25 UTC and captured by screenshot at 15:19–15:20 UTC, December 31, 2026; the December 25 state view, captured at 15:46 UTC, is Figure 2: December 10, block 26601178, and December 25, block 26708801. The second page lists many unrelated transfers; the SPK row is the one cited. Extended, Extended Updates channel, read December 31, 2026. Arc explorer transaction pages, viewed about 14:25–14:27 UTC and captured by screenshot at 15:20 UTC (details tabs) and 15:47–15:48 UTC (state tabs, Figure 3), December 31, 2026: December 18, block 37026454, and December 24, block 38069298. Independent Market Notes, CoW Protocol Reports 136.7 Million COW in Buybacks. What Do Holders Gain?, December 29, 2026. Method. CoW totals sum the bought amount of COW over every fill for the listed addresses, in 18-decimal token units. The cutoff uses the creation time of each order, because the trades endpoint does not return execution time. Hyperliquid figures are the API's own fields, summed and compared in exact decimal arithmetic. The worked example is hypothetical, and its arithmetic can be redone by applying the five events in order. Explorer observations are indexed pages captured by screenshot, not downloaded receipts or raw logs. Screenshots are cropped to the relevant rows, and the figures stack excerpts, as each caption says. Captures not shown as figures (the December 10 and 25 transaction pages, the XTEN details tabs, the CoW Safe's outgoing WETH view and the filing) stay in the source archive. The package keeps the untouched screenshot archives, a derivation record, and the raw API captures and recomputation scripts behind the CoW and Hyperliquid figures. State views are the explorers' own presentation of a transaction's balance changes. Explorer times shown at −05:00 are converted to UTC. Project and governance documents were retrieved through a text-retrieval service as parsed text, not original pages, so a retrieval time does not show what a page said earlier. Not checked: any Safe or contract balance by direct query, the sending Safe's address on the December 10 page (the capture does not display it), the contract total supply of SPK or XTEN before and after any burn, how any provider classifies these tokens, who controls the XTEN burning address, the Hyperliquid proposal and vote record, the outgoing-transfer history of the CoW Safe, the owner addresses of 112 Ethereum fills in this publication's earlier count, and any price effect.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Token Buybacks Explained: Burn, Treasury or Holder Payout?"
+      },
+      {
+        "tag": "h2",
+        "text": "Key takeaways"
+      },
+      {
+        "tag": "h2",
+        "text": "Where bought tokens can go"
+      },
+      {
+        "tag": "h2",
+        "text": "Fees, revenue, treasury and rights are different pools"
+      },
+      {
+        "tag": "h2",
+        "text": "One event, two supply measures"
+      },
+      {
+        "tag": "h2",
+        "text": "A worked example with made-up numbers"
+      },
+      {
+        "tag": "h2",
+        "text": "Four programs, three kinds of evidence"
+      },
+      {
+        "tag": "h3",
+        "text": "CoW Protocol: a receiver and a balance, no flows"
+      },
+      {
+        "tag": "h3",
+        "text": "Hyperliquid: documentation and API count differently"
+      },
+      {
+        "tag": "h3",
+        "text": "Spark: a burn that waited in custody"
+      },
+      {
+        "tag": "h3",
+        "text": "Extended: burns displayed, purchases not"
+      },
+      {
+        "tag": "h3",
+        "text": "Reported, displayed and measured: three levels of burn evidence"
+      },
+      {
+        "tag": "h2",
+        "text": "The strongest case for buybacks"
+      },
+      {
+        "tag": "h2",
+        "text": "What would change my view"
+      },
+      {
+        "tag": "h2",
+        "text": "Questions to ask of any buyback announcement"
+      },
+      {
+        "tag": "h2",
+        "text": "What stays unknowable without the records"
+      },
+      {
+        "tag": "h2",
+        "text": "Bottom line"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources and method"
+      }
+    ],
+    "links": [
+      {
+        "href": "https://eth.blockscout.com/address/0xA2BFc70e63a48BDfc3F8013a44B04b6c33fb8200?tab=tokens",
+        "text": "Blockscout address page"
+      },
+      {
+        "href": "../inline/token-buybacks-explained-burn-treasury-holders-1.jpg",
+        "text": ""
+      },
+      {
+        "href": "https://eth.blockscout.com/address/0xA2BFc70e63a48BDfc3F8013a44B04b6c33fb8200?tab=tokens",
+        "text": "Blockscout address page"
+      },
+      {
+        "href": "../cow-protocol-buybacks-token-holder-value/",
+        "text": "December 29 note on CoW buybacks"
+      },
+      {
+        "href": "https://www.sec.gov/Archives/edgar/data/1682639/000110465926036286/hypd-20251231x10k.htm",
+        "text": "viewed on the SEC website"
+      },
+      {
+        "href": "https://eth.blockscout.com/tx/0xe37c795724337fbce24bf69de7fd5846835cfa32048bcebe09fd94f3f593504f",
+        "text": "0xe37c…504f"
+      },
+      {
+        "href": "https://eth.blockscout.com/tx/0xe174e68143958af858c587ab69a22132a7066def95ccbec0685e95d41e7d745b?tab=state",
+        "text": "0xe174…745b"
+      },
+      {
+        "href": "https://eth.blockscout.com/tx/0xe174e68143958af858c587ab69a22132a7066def95ccbec0685e95d41e7d745b?tab=state",
+        "text": "state view"
+      },
+      {
+        "href": "../inline/token-buybacks-explained-burn-treasury-holders-4.jpg",
+        "text": ""
+      },
+      {
+        "href": "https://eth.blockscout.com/tx/0xe174e68143958af858c587ab69a22132a7066def95ccbec0685e95d41e7d745b?tab=state",
+        "text": "Blockscout state view"
+      },
+      {
+        "href": "https://explorer.arc.io/tx/0x7db4693d3ed96e9bc4cb90e4c9a7c13eeb1d737433fa8383187ca2b2f9de8bd5?tab=state",
+        "text": "0x7db4…8bd5"
+      },
+      {
+        "href": "https://explorer.arc.io/tx/0x683923712887e3edbd87c153088583708bdc42b7e91b40639f6b35573e9e59ff?tab=state",
+        "text": "0x6839…59ff"
+      },
+      {
+        "href": "../inline/token-buybacks-explained-burn-treasury-holders-5.jpg",
+        "text": ""
+      },
+      {
+        "href": "https://explorer.arc.io/tx/0x7db4693d3ed96e9bc4cb90e4c9a7c13eeb1d737433fa8383187ca2b2f9de8bd5?tab=state",
+        "text": "December 18"
+      },
+      {
+        "href": "https://explorer.arc.io/tx/0x683923712887e3edbd87c153088583708bdc42b7e91b40639f6b35573e9e59ff?tab=state",
+        "text": "December 24"
+      },
+      {
+        "href": "../crypto-buybacks/",
+        "text": "Who Actually Benefits From Crypto Buybacks? EDGE, STONK and the Missing Ledger"
+      },
+      {
+        "href": "../cow-protocol-buybacks-token-holder-value/",
+        "text": "CoW Protocol Reports 136.7 Million COW in Buybacks. What Do Holders Gain?"
+      },
+      {
+        "href": "../spark-buyback-capital-surplus/",
+        "text": "Spark's SPK Buybacks: Profit Engine or Reserve Release?"
+      },
+      {
+        "href": "../xten-scarcity-custody-demand/",
+        "text": "Extended's XTEN: The 500 Million Token Custody Question"
+      },
+      {
+        "href": "../tokenomics-fundamentals-circulating-versus-total-versus-max-supply/",
+        "text": "Tokenomics Fundamentals: Why Circulating, Total and Max Supply Tell Different Stories"
+      },
+      {
+        "href": "../fully-diluted-valuation-crypto/",
+        "text": "Fully Diluted Valuation in Crypto: The Supply Behind the Price"
+      },
+      {
+        "href": "../token-unlock-dates-explained/",
+        "text": "Token Unlock Dates Explained: Code, Promise or Forecast?"
+      },
+      {
+        "href": "../crypto-due-diligence-checklist/",
+        "text": "Crypto Due Diligence Checklist"
+      },
+      {
+        "href": "https://api.cow.fi/mainnet/api/v2/trades?owner=0xb64963f95215fde6510657e719bd832bb8bb941b&offset=0&limit=1000",
+        "text": "0xb64963f95215fde6510657e719bd832bb8bb941b"
+      },
+      {
+        "href": "https://api.cow.fi/mainnet/api/v2/trades?owner=0x22af3d38e50ddedeb7c47f36fab321ec3bb72a76&offset=0&limit=1000",
+        "text": "0x22af3d38e50ddedeb7c47f36fab321ec3bb72a76"
+      },
+      {
+        "href": "https://api.cow.fi/mainnet/api/v2/trades?owner=0xA2BFc70e63a48BDfc3F8013a44B04b6c33fb8200&offset=0&limit=1000",
+        "text": "0xA2BFc70e63a48BDfc3F8013a44B04b6c33fb8200"
+      },
+      {
+        "href": "https://api.cow.fi/xdai/api/v2/trades?owner=0x6b3214fd11dc91de14718dee98ef59bcbfcfb432&offset=0&limit=1000",
+        "text": "0x6b3214fd11dc91de14718dee98ef59bcbfcfb432"
+      },
+      {
+        "href": "https://api.cow.fi/mainnet/api/v1/account/0x22af3d38e50ddedeb7c47f36fab321ec3bb72a76/orders?offset=0&limit=1000",
+        "text": "0x22af3d38e50ddedeb7c47f36fab321ec3bb72a76"
+      },
+      {
+        "href": "https://forum.cow.fi/t/cow-token-buyback-an-update-on-1-year-of-execution/3168",
+        "text": "\"COW token buyback - An update on 1 year of execution\""
+      },
+      {
+        "href": "https://eth.blockscout.com/address/0xA2BFc70e63a48BDfc3F8013a44B04b6c33fb8200?tab=tokens",
+        "text": "Ethereum address page for the CoW Buyback Recipient Safe"
+      },
+      {
+        "href": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees",
+        "text": "Fees"
+      },
+      {
+        "href": "https://t.me/s/hyperliquid_announcements/484",
+        "text": "Telegram post 484"
+      },
+      {
+        "href": "https://www.sec.gov/Archives/edgar/data/1682639/000110465926036286/hypd-20251231x10k.htm",
+        "text": "annual report on Form 10-K for 2025"
+      },
+      {
+        "href": "https://forum.skyeco.com/t/saep-27-update-subproxy-management-to-fund-stspk-staking-rewards-from-spk-buybacks/28563/1",
+        "text": "SAEP-27: Update SubProxy Management to fund stSPK staking rewards from SPK buybacks"
+      },
+      {
+        "href": "https://docs.spark.finance/governance/spk-token",
+        "text": "SPK token"
+      },
+      {
+        "href": "https://eth.blockscout.com/tx/0xe37c795724337fbce24bf69de7fd5846835cfa32048bcebe09fd94f3f593504f",
+        "text": "December 10"
+      },
+      {
+        "href": "https://eth.blockscout.com/tx/0xe174e68143958af858c587ab69a22132a7066def95ccbec0685e95d41e7d745b?tab=token_transfers",
+        "text": "December 25"
+      },
+      {
+        "href": "https://t.me/s/extended_updates?before=438",
+        "text": "Extended Updates channel"
+      },
+      {
+        "href": "https://explorer.arc.io/tx/0x7db4693d3ed96e9bc4cb90e4c9a7c13eeb1d737433fa8383187ca2b2f9de8bd5",
+        "text": "December 18"
+      },
+      {
+        "href": "https://explorer.arc.io/tx/0x683923712887e3edbd87c153088583708bdc42b7e91b40639f6b35573e9e59ff",
+        "text": "December 24"
+      },
+      {
+        "href": "../cow-protocol-buybacks-token-holder-value/",
+        "text": "CoW Protocol Reports 136.7 Million COW in Buybacks. What Do Holders Gain?"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Tokenomics · Explainer · COW, HYPE, SPK, XTEN"
+      },
+      {
+        "tag": "p",
+        "text": "A buyback is a purchase; what it does to supply, to the project's treasury and to any one holder depends on where the purchased tokens go next."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher"
+      },
+      {
+        "tag": "p",
+        "text": "Data as of December 31, 2026, 15:49 UTC: API observations 13:55–13:58 UTC, explorer and filing pages 14:23–15:49 UTC. Historical snapshot, not a live quote."
+      },
+      {
+        "tag": "li",
+        "text": "A buyback is a purchase; what it does to supply, to the project's treasury and to any one holder depends on where the purchased tokens go next."
+      },
+      {
+        "tag": "li",
+        "text": "A burn lowers a circulating figure only if the burned tokens were counted in it, and only by the net of any other changes the provider makes at the same time."
+      },
+      {
+        "tag": "li",
+        "text": "An explorer may display a burn as a transfer to the zero address; that display alone does not establish how total supply changed."
+      },
+      {
+        "tag": "p",
+        "text": "When a project announces that it bought its own token, what can you conclude? Less than the headline suggests. A buyback is a purchase; what it does to supply, to the project's treasury and to any one holder depends on where the purchased tokens go next."
+      },
+      {
+        "tag": "p",
+        "text": "Four questions hide inside the announcement. Was the purchase made? Where did the tokens go? How does a named supply measure change as a result? Does any particular holder receive anything? Each has its own evidence, and the answer to one does not settle the next."
+      },
+      {
+        "tag": "p",
+        "text": "This article defines the terms, works one made-up example, and then sets four public programs side by side: what each project says, what an API or block explorer displayed, and what remains open. It does not rank the programs or test whether buybacks move prices."
+      },
+      {
+        "tag": "p",
+        "text": "A purchase moves tokens from other holders to the buyer's wallet, which the project, a custodian or another party may control. Nothing is created or destroyed. What happens next is a separate decision, and the terms below are often mixed up."
+      },
+      {
+        "tag": "caption",
+        "text": "What each destination can change, by measure (definitions, not case data)"
+      },
+      {
+        "tag": "p",
+        "text": "A protocol's gross fees are what users pay. Protocol revenue is what remains after payments to liquidity providers, validators, operators or others under the protocol's rules. Treasury resources are what the project holds, including tokens issued to it earlier, and can be larger or smaller than any year's revenue."
+      },
+      {
+        "tag": "p",
+        "text": "A buyback budget can come from any of these. A purchase paid from recurring surplus differs from one paid from reserves built earlier, and a public record often cannot say which."
+      },
+      {
+        "tag": "p",
+        "text": "A holder's rights are a fourth pool. A token may carry a vote, a staking reward, a payout rule or none of those. A direct payout needs an actual distribution and an eligibility rule. A purchase could affect demand without creating a payout, which is a separate question."
+      },
+      {
+        "tag": "p",
+        "text": "Total supply is the amount a contract or source reports as existing. Circulating supply is a provider's estimate of what is available to trade, and each provider decides which wallets to exclude."
+      },
+      {
+        "tag": "p",
+        "text": "That produces three rules of thumb. A purchase from the market into a wallet the provider excludes lowers its circulating figure, though nothing was destroyed. A burn lowers a circulating figure only if the burned tokens were counted in it, and only by the net of any other changes the provider makes at the same time. Paying tokens out of an excluded wallet raises the figure, while a provider that already counted the wallet shows no change."
+      },
+      {
+        "tag": "p",
+        "text": "An explorer may display a burn as a transfer to the zero address; that display alone does not establish how total supply changed. Only a before-and-after supply reading shows whether total supply fell."
+      },
+      {
+        "tag": "p",
+        "text": "A holder's percentage of a supply total can also move for other reasons: new issuance, scheduled releases or burns. Always name the denominator and the window."
+      },
+      {
+        "tag": "p",
+        "text": "This example is hypothetical. Every number is assumed, and it describes no real token. The window is one period of 30 days. The token has three kinds of holders: market holders, a project-controlled wallet, and a restricted account. Provider A counts only market-held tokens as circulating. Provider B counts market-held tokens plus the project wallet. Both exclude the restricted account. Total supply is the sum of the three groups, and the five events happen in order."
+      },
+      {
+        "tag": "caption",
+        "text": "Hypothetical stock-and-flow example: one 30-day window, tokens"
+      },
+      {
+        "tag": "p",
+        "text": "Total supply changes only at steps 2 and 5: 1,000 plus 10 issued minus 50 burned equals 960. The purchase, the redistribution and the release move tokens between groups without creating or destroying any."
+      },
+      {
+        "tag": "p",
+        "text": "Over the window, provider A's circulating figure ends where it began, at 700, because the purchase lowered it by 50 and the redistribution and release raised it by 30 and 20. Provider B's figure falls by 20, from 900 to 880, because the burn removed 50 tokens it had been counting, while the release added 20 and the issuance added 10. The same five events give two different circulating-supply stories."
+      },
+      {
+        "tag": "p",
+        "text": "A holder with 7 market tokens owned 0.70% of total supply at the start and owns 0.73% at the end, 7 divided by 960. The change came from the burn and the issuance, not from anything the holder did."
+      },
+      {
+        "tag": "p",
+        "text": "Real programs show how far an announcement can be checked. The table separates what each project or governance document says, what an API or explorer page displayed, and what stays open. Project statements are attributed and are not treated as verified."
+      },
+      {
+        "tag": "caption",
+        "text": "What the record shows for four buyback programs, December 31, 2026"
+      },
+      {
+        "tag": "p",
+        "text": "CoW's public orderbook lists the swaps. This publication queried it for four addresses it identified as buyback-related, three on Ethereum and one on Gnosis Chain, between about 13:45 and 13:58 UTC on December 31. Fills whose orders were created before December 29, 2026, 00:00 UTC totaled 1,989 on Ethereum and 2,030 on Gnosis Chain, and bought 130,757,044.60 COW (about 130.76 million)."
+      },
+      {
+        "tag": "p",
+        "text": "The identification is a working one. It rests on tracing a buyback transaction cited in public CoW materials and on the orders' receiver field. Other addresses may exist, and creation time is not execution time. For one of the four addresses, 1,026 of 1,032 listed orders, created from July 23, 2025 to October 21, 2026, name one Safe, 0xA2BF…8200, as receiver. The field shows where the output was directed at creation, not where the tokens are now."
+      },
+      {
+        "tag": "p",
+        "text": "A 2025 DAO treasury post lists that Safe as the Ethereum Buyback Recipient. It says the Safe has been the main receiver since August 7, 2024, that its funds are mostly idle, and that the treasury team uses them for strategic initiatives or top-ups of the solver rewards budget. Some extraordinary purchases, it adds, went to other treasury Safes."
+      },
+      {
+        "tag": "p",
+        "text": "Blockscout's address page for the Safe displayed 28,808,067.78 COW at about 14:28 UTC on December 31 and the same quantity in a screenshot taken at 15:20 UTC. That is a dated snapshot, not a reproduced balance query, and its block was not established. A present balance cannot be subtracted from cumulative purchases to infer what was paid out, sold or burned, so 28.81 million is not a remainder of 130.76 million."
+      },
+      {
+        "tag": "caption",
+        "text": "What the Safe's address page displayed, December 31, 2026"
+      },
+      {
+        "tag": "figcaption",
+        "text": "Figure 1. The CoW Buyback Recipient Safe's COW balance as displayed on December 31, 2026, at 15:20 UTC. Source: Blockscout address page, screenshot. A displayed snapshot, not a block-pinned reading; it shows nothing about inflows, outflows or burns. The dollar values on the page are the explorer's own and are not used here. Select the image to open it full size."
+      },
+      {
+        "tag": "p",
+        "text": "The same post describes the program's purpose as offsetting the inflationary effect of solver rewards on circulating supply. That is the strongest competing reading of CoW's purchases: they may neutralize tokens paid out for services rather than shrink supply. The record here neither confirms nor refutes it."
+      },
+      {
+        "tag": "p",
+        "text": "This publication's December 29 note on CoW buybacks reported 134,987,766 COW from its own orderbook reconstruction. That is 4,230,721 COW above the figure here for a similar window, covering 112 Ethereum fills. The difference is unexplained, and it should not be read as unsold tokens or as evidence that either count is wrong."
+      },
+      {
+        "tag": "p",
+        "text": "Hyperliquid's fee documentation says the Assistance Fund uses the system address 0xfefe…fefe and converts trading fees to HYPE automatically. The HYPE in the fund, it says, \"is burned, removing the tokens permanently from the circulating and total supply.\" A Foundation announcement says the address has never had a private key."
+      },
+      {
+        "tag": "p",
+        "text": "Hyperion DeFi's annual report on Form 10-K, viewed on the SEC website, says validators approved a vote in December 2025 to treat the fund's HYPE as permanently burned. That is the filing company's account. This publication did not see the vote record, and the filing does not say how the API computes supply."
+      },
+      {
+        "tag": "p",
+        "text": "The public info API, queried at 13:55 UTC on December 31, 2026, tells a different accounting story. It lists that address as holding 50.66 million HYPE, which it counts inside a total supply of 998.49 million HYPE (5.07%) and outside circulating supply of 300.34 million. This publication queried the address as the Assistance Fund address on the strength of the documentation; it did not verify who controls it."
+      },
+      {
+        "tag": "caption",
+        "text": "Hyperliquid info API, December 31, 2026, 13:55 UTC, HYPE"
+      },
+      {
+        "tag": "p",
+        "text": "Two points follow. For this API, tokens at the zero and dead addresses are still inside total supply, so a transfer to a sink does not by itself lower the figure. And the gap between maximum and total supply, 1.51 million HYPE, is a difference between two fields whose cause the capture does not state."
+      },
+      {
+        "tag": "p",
+        "text": "Whether the documentation's \"burned\" and the API's accounting reflect a definition, a lag or an implementation difference is not established here. A reader who sees \"burned\" in a headline should ask which count it refers to."
+      },
+      {
+        "tag": "p",
+        "text": "Spark's governance proposal SAEP-27, posted on December 2, 2026, by Phoenix Labs, shows how a purchase can sit in custody before a burn. It says SPK bought through buybacks had been moved to the Spark SubProxy, a governance-controlled wallet, in six transfers starting April 6, 2026."
+      },
+      {
+        "tag": "p",
+        "text": "It would require a one-time burn of that stock, 203,814,464.43 SPK, by calling the token contract's burn function. After that, each month's purchases would be split 30% to burning and 70% to stSPK staking rewards. The proposal is not proof of adoption or execution."
+      },
+      {
+        "tag": "p",
+        "text": "Spark's documentation reports two burns: 8,386,092 SPK on December 10, 2026, and 203,814,464 SPK from the SubProxy on December 25. Blockscout displayed two matching successful transactions, set out in the table below."
+      },
+      {
+        "tag": "p",
+        "text": "The December 10 page shows destination addresses for the other two transfers. It does not show who ultimately received those rewards or whether any were claimed, and neither is verified here."
+      },
+      {
+        "tag": "caption",
+        "text": "Spark burn of December 10, 2026, as displayed by Blockscout"
+      },
+      {
+        "tag": "caption",
+        "text": "Spark burn of December 25, 2026, as displayed by Blockscout"
+      },
+      {
+        "tag": "p",
+        "text": "The explorer's state view for the December 25 transaction adds a balance row for the SubProxy and one for the zero address, which it labels Burn Address. The SubProxy row falls by the burned amount. The zero-address row is the explorer's presentation of a transfer to that address, not an independently verified account balance."
+      },
+      {
+        "tag": "figcaption",
+        "text": "Figure 2. Spark, December 25, 2026: account balances in the transaction's state view. Source: Blockscout state view, screenshots captured December 31, 2026, 15:46 UTC. Three excerpts from two captures of the same view (the column header, the SubProxy row, the zero-address row) stacked; the explorer truncates the amounts. The zero-address row is the explorer's presentation. Balances at two addresses, not a reading of the contract's total supply. Select the image to open it full size."
+      },
+      {
+        "tag": "p",
+        "text": "That strengthens the claim but does not complete it. An account balance is not total supply. The explorer displays a transfer to the zero address; whether supply fell, or the tokens are irretrievable, depends on the contract and its accounting, and a before-and-after supply reading would show it. This publication did not compare the contract's total supply before and after, and did not check how any provider classified the burned tokens."
+      },
+      {
+        "tag": "p",
+        "text": "The 70% leg is a different outcome. The proposal says staking rewards are obligations of Spark owed to its governance and create no contractual or other entitlement for any stSPK holder. A burn and a payout rule are separate facts, and neither shows what a holder receives."
+      },
+      {
+        "tag": "p",
+        "text": "Extended's channel on Telegram says all XTEN bought under its program will be burned, and reports 4,200,000 XTEN burned on December 18 and 3,400,000 on December 24. It also reports purchases of 2,476,921 XTEN from December 9 to 14 and 3,183,610 from December 14 to 20. The issuer's percentages use a claimed-token denominator, not a general circulating figure, and its purchase periods and burn dates have not been reconciled."
+      },
+      {
+        "tag": "p",
+        "text": "The Arc network's block explorer displayed two successful burn calls on the XTEN token, displayed as moving tokens from one address to the zero address, 7.6 million XTEN in total, matching the two dated issuer reports. The state views show the sending address going to zero (Figure 3); the zero-address rows are the explorer's presentation."
+      },
+      {
+        "tag": "caption",
+        "text": "XTEN burn of December 18, 2026, as displayed by the Arc explorer"
+      },
+      {
+        "tag": "caption",
+        "text": "XTEN burn of December 24, 2026, as displayed by the Arc explorer"
+      },
+      {
+        "tag": "figcaption",
+        "text": "Figure 3. XTEN burns of December 18 and 24, 2026: account balances in each transaction's state view. Source: Arc explorer state tabs for the December 18 and December 24 transactions, captured December 31, 2026, 15:48 and 15:47 UTC. Each transaction's title, column header and burn rows are stacked. The zero-address rows are the explorer's presentation. Balances at two addresses, not a reading of the token's total supply. Select the image to open it full size."
+      },
+      {
+        "tag": "p",
+        "text": "The pages do not show the purchases that funded the burns, who controls the burning address, or the token's total supply before and after."
+      },
+      {
+        "tag": "p",
+        "text": "For both programs the record now has three levels, and only the last would show what happened to supply. A balance change at the burning address is what a burn would produce, but it is not a reading of total supply."
+      },
+      {
+        "tag": "caption",
+        "text": "What each level of evidence shows, December 31, 2026"
+      },
+      {
+        "tag": "p",
+        "text": "A fair rival reading holds that buybacks matter even without a burn or a payout. Purchases add a buyer for as long as they continue. A published rule can signal that a project intends to keep spending on its token. Tokens held in a treasury or a restricted account may be harder to trade, depending on who can move them and under what rule. Each channel is plausible."
+      },
+      {
+        "tag": "p",
+        "text": "The records above test none of them. They show that purchases and receivers can be observed, that some burns can be seen as transfers, and that supply figures depend on definitions. The distinguishing evidence would be:"
+      },
+      {
+        "tag": "li",
+        "text": "a rule written in advance, with purchases that follow it on schedule;"
+      },
+      {
+        "tag": "li",
+        "text": "destination records showing tokens burned, restricted or paid out, with before-and-after supply readings;"
+      },
+      {
+        "tag": "li",
+        "text": "purchase size relative to trading volume and to scheduled token releases over the same window;"
+      },
+      {
+        "tag": "li",
+        "text": "a comparison against similar tokens without buybacks, with controls for market-wide moves, which would still show association unless designed to isolate cause."
+      },
+      {
+        "tag": "p",
+        "text": "This publication has not run that comparison, and nothing here shows that a buyback changed a price."
+      },
+      {
+        "tag": "p",
+        "text": "I would revise these conclusions in three cases."
+      },
+      {
+        "tag": "li",
+        "text": "A burn, not a restriction. I would call tokens removed from supply when a transaction record shows the burn and the contract's total supply, read before and after, falls by that amount. A restriction is different: tokens under a lock, vesting rule or staking vault stay inside total supply and can be released when the rule allows. I would call a restriction established only when the written rule, who can change it and its end date are shown."
+      },
+      {
+        "tag": "li",
+        "text": "A provider's treatment of treasury wallets. Whether a purchase lowers a circulating figure depends on the named provider. If it documents that treasury wallets count as circulating, a purchase into one leaves its figure unchanged; if it excludes them, the figure falls. I would revise the example provider by provider, after reading each methodology."
+      },
+      {
+        "tag": "li",
+        "text": "An event study. I would read a test of prices around purchases as measuring an association. I would call the result causal only if the design supports it: purchase timing set independently of price, comparison tokens, controls for market-wide moves and a window fixed in advance. Even then it would cover the programs tested, not buybacks in general."
+      },
+      {
+        "tag": "li",
+        "text": "Which token, on which chain and contract, was bought, and where?"
+      },
+      {
+        "tag": "li",
+        "text": "Which wallet bought it, and where do the tokens sit now?"
+      },
+      {
+        "tag": "li",
+        "text": "Was the destination a burn, a sink transfer, custody, a restriction or a payout? Can you read the transaction?"
+      },
+      {
+        "tag": "li",
+        "text": "Is a burn shown by a transaction and a before-and-after supply reading, or only by the project's statement?"
+      },
+      {
+        "tag": "li",
+        "text": "What funded the purchase: current revenue, earlier reserves, token issuance or other financing, and over what period?"
+      },
+      {
+        "tag": "li",
+        "text": "Which supply measure is meant, from which provider, at what time, and are the buyback wallets inside it?"
+      },
+      {
+        "tag": "li",
+        "text": "What else changed in the same window: new issuance, scheduled releases, treasury payouts?"
+      },
+      {
+        "tag": "li",
+        "text": "What does a holder receive, under which written rule, and who can change it?"
+      },
+      {
+        "tag": "p",
+        "text": "A destination needs the wallet's transaction history, a circulating figure needs the provider's list of excluded wallets, a funding source needs cost and revenue records, and a holder's benefit needs the token's terms. A price effect needs a designed test. Where any is missing, \"unresolved\" is the honest finding, as it is for where the purchased COW went."
+      },
+      {
+        "tag": "p",
+        "text": "A buyback announcement is the start of four checks, not the end of one. A purchase on a public chain can be observed, though a purchase on a centralized exchange may not be. The destination, the effect on a named supply measure and any benefit to a holder each need their own records, and a burn is established only when a transaction and the contract's total supply confirm it."
+      },
+      {
+        "tag": "p",
+        "text": "Related notes from this publication:"
+      },
+      {
+        "tag": "li",
+        "text": "Who Actually Benefits From Crypto Buybacks? EDGE, STONK and the Missing Ledger: an earlier case study with its own stated limits. None of its figures are used here."
+      },
+      {
+        "tag": "li",
+        "text": "CoW Protocol Reports 136.7 Million COW in Buybacks. What Do Holders Gain?: the CoW note referred to above."
+      },
+      {
+        "tag": "li",
+        "text": "Spark's SPK Buybacks: Profit Engine or Reserve Release? and Extended's XTEN: The 500 Million Token Custody Question: single-program notes."
+      },
+      {
+        "tag": "li",
+        "text": "Tokenomics Fundamentals: Why Circulating, Total and Max Supply Tell Different Stories and Fully Diluted Valuation in Crypto: The Supply Behind the Price: supply definitions."
+      },
+      {
+        "tag": "li",
+        "text": "Token Unlock Dates Explained: Code, Promise or Forecast?: scheduled releases."
+      },
+      {
+        "tag": "li",
+        "text": "Crypto Due Diligence Checklist: a broader project review."
+      },
+      {
+        "tag": "li",
+        "text": "CoW Protocol orderbook API, trades by owner address, retrieved December 31, 2026, 13:45–13:58 UTC. Ethereum owners 0xb64963f95215fde6510657e719bd832bb8bb941b, 0x22af3d38e50ddedeb7c47f36fab321ec3bb72a76 and 0xA2BFc70e63a48BDfc3F8013a44B04b6c33fb8200; Gnosis Chain owner 0x6b3214fd11dc91de14718dee98ef59bcbfcfb432."
+      },
+      {
+        "tag": "li",
+        "text": "CoW Protocol orderbook API, order list and order records (creation time and receiver), owner 0x22af3d38e50ddedeb7c47f36fab321ec3bb72a76, retrieved December 31, 2026."
+      },
+      {
+        "tag": "li",
+        "text": "CoW DAO forum, \"COW token buyback - An update on 1 year of execution\", treasury team post dated August 25, 2025, read December 31, 2026."
+      },
+      {
+        "tag": "li",
+        "text": "Blockscout, Ethereum address page for the CoW Buyback Recipient Safe, viewed about 14:27–14:29 UTC and captured by screenshot at 15:20 UTC, December 31, 2026 (Figure 1). Live page; contents change."
+      },
+      {
+        "tag": "li",
+        "text": "Hyperliquid info API (POST to https://api.hyperliquid.xyz/info with request types tokenDetails for HYPE and spotClearinghouseState for the fund address), observed December 31, 2026, 13:55 UTC."
+      },
+      {
+        "tag": "li",
+        "text": "Hyperliquid documentation, Fees, and Hyperliquid Foundation announcement, Telegram post 484, both read December 31, 2026. Hyperion DeFi, Inc., annual report on Form 10-K for 2025, viewed on the SEC website on December 31, 2026; a screenshot captured at 15:47 UTC is kept in the source archive."
+      },
+      {
+        "tag": "li",
+        "text": "Phoenix Labs, SAEP-27: Update SubProxy Management to fund stSPK staking rewards from SPK buybacks, Sky Forum, December 2, 2026. Spark documentation, SPK token. Both read December 31, 2026."
+      },
+      {
+        "tag": "li",
+        "text": "Blockscout, Ethereum transaction pages, viewed about 14:23–14:25 UTC and captured by screenshot at 15:19–15:20 UTC, December 31, 2026; the December 25 state view, captured at 15:46 UTC, is Figure 2: December 10, block 26601178, and December 25, block 26708801. The second page lists many unrelated transfers; the SPK row is the one cited."
+      },
+      {
+        "tag": "li",
+        "text": "Extended, Extended Updates channel, read December 31, 2026. Arc explorer transaction pages, viewed about 14:25–14:27 UTC and captured by screenshot at 15:20 UTC (details tabs) and 15:47–15:48 UTC (state tabs, Figure 3), December 31, 2026: December 18, block 37026454, and December 24, block 38069298."
+      },
+      {
+        "tag": "li",
+        "text": "Independent Market Notes, CoW Protocol Reports 136.7 Million COW in Buybacks. What Do Holders Gain?, December 29, 2026."
+      },
+      {
+        "tag": "p",
+        "text": "Method. CoW totals sum the bought amount of COW over every fill for the listed addresses, in 18-decimal token units. The cutoff uses the creation time of each order, because the trades endpoint does not return execution time. Hyperliquid figures are the API's own fields, summed and compared in exact decimal arithmetic. The worked example is hypothetical, and its arithmetic can be redone by applying the five events in order."
+      },
+      {
+        "tag": "p",
+        "text": "Explorer observations are indexed pages captured by screenshot, not downloaded receipts or raw logs. Screenshots are cropped to the relevant rows, and the figures stack excerpts, as each caption says. Captures not shown as figures (the December 10 and 25 transaction pages, the XTEN details tabs, the CoW Safe's outgoing WETH view and the filing) stay in the source archive."
+      },
+      {
+        "tag": "p",
+        "text": "The package keeps the untouched screenshot archives, a derivation record, and the raw API captures and recomputation scripts behind the CoW and Hyperliquid figures. State views are the explorers' own presentation of a transaction's balance changes. Explorer times shown at −05:00 are converted to UTC. Project and governance documents were retrieved through a text-retrieval service as parsed text, not original pages, so a retrieval time does not show what a page said earlier."
+      },
+      {
+        "tag": "p",
+        "text": "Not checked: any Safe or contract balance by direct query, the sending Safe's address on the December 10 page (the capture does not display it), the contract total supply of SPK or XTEN before and after any burn, how any provider classifies these tokens, who controls the XTEN burning address, the Hyperliquid proposal and vote record, the outgoing-transfer history of the CoW Safe, the owner addresses of 112 Ethereum fills in this publication's earlier count, and any price effect."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Destination of purchased tokens",
+          "What it means",
+          "Contract-reported total supply",
+          "Provider circulating figure",
+          "Holder's rights"
+        ],
+        [
+          "Purchase only",
+          "The tokens sit in the buyer's or custodian's wallet, which may be the project's or a third party's",
+          "No change",
+          "Falls if the provider excludes that wallet; no change if it counts it",
+          "None"
+        ],
+        [
+          "Contract burn",
+          "The token's own code destroys the tokens",
+          "Falls by the amount burned, for a standard burn with no simultaneous mint",
+          "Falls only if the burned tokens were counted before, and by the net of any other reclassification at the same time",
+          "None directly; any holder's share also depends on every other change in the window"
+        ],
+        [
+          "Sink transfer",
+          "Tokens are sent to an address such as the zero address; whether they are irretrievable depends on the contract and who can act on them",
+          "Depends on how the contract or data source counts that address",
+          "Depends on the same choice",
+          "None directly"
+        ],
+        [
+          "Treasury custody",
+          "A project or governance wallet holds the tokens; custody is not a burn, and the tokens may still be spendable or tradable",
+          "No change",
+          "Depends on provider classification",
+          "None, unless governance commits the tokens"
+        ],
+        [
+          "Restriction or lock",
+          "Written rules hold the tokens, such as a vesting contract, timelock or staking vault",
+          "No change",
+          "Depends on provider classification",
+          "Set by the stated rule"
+        ],
+        [
+          "Redistribution",
+          "Tokens go back out, for example as pay for services or participation rewards",
+          "No change",
+          "Rises only if the recipients' tokens were not counted before",
+          "Only for recipients, under the payout rule"
+        ],
+        [
+          "Holder distribution",
+          "Tokens or cash reach holders under a rule on eligibility and amounts",
+          "No change",
+          "May rise",
+          "The written rule decides"
+        ],
+        [
+          "Source: Independent Market Notes analysis. Effects depend on each provider's published or unpublished definitions; none is assumed. \"Locked\" says little until the rule, who can change it and its end date are named."
+        ]
+      ],
+      [
+        [
+          "Step",
+          "Market",
+          "Project wallet",
+          "Restricted",
+          "Total supply",
+          "Circulating, provider A",
+          "Circulating, provider B"
+        ],
+        [
+          "Start",
+          "700",
+          "200",
+          "100",
+          "1,000",
+          "700",
+          "900"
+        ],
+        [
+          "1. Purchase of 50 from the market",
+          "650",
+          "250",
+          "100",
+          "1,000",
+          "650",
+          "900"
+        ],
+        [
+          "2. Contract burn of 50 from the project wallet",
+          "650",
+          "200",
+          "100",
+          "950",
+          "650",
+          "850"
+        ],
+        [
+          "3. Redistribution of 30 from the project wallet to market recipients",
+          "680",
+          "170",
+          "100",
+          "950",
+          "680",
+          "850"
+        ],
+        [
+          "4. Release of 20 from the restricted account to the market",
+          "700",
+          "170",
+          "80",
+          "950",
+          "700",
+          "870"
+        ],
+        [
+          "5. New issuance of 10 to the project wallet",
+          "700",
+          "180",
+          "80",
+          "960",
+          "700",
+          "880"
+        ],
+        [
+          "Source: hypothetical; every number is assumed. Rows are mutually exclusive holder groups and sum to total supply at each step."
+        ]
+      ],
+      [
+        [
+          "Program",
+          "The project or governance says",
+          "An API or explorer displayed",
+          "Open"
+        ],
+        [
+          "CoW Protocol (COW)",
+          "A 2025 DAO post names a Buyback Recipient Safe as main receiver since August 2024, mostly idle, used for strategic initiatives and solver-reward top-ups",
+          "Orderbook fills for four addresses; the Safe named as receiver on 1,026 of 1,032 orders for one address; a dated balance snapshot of about 28.81 million COW on the Safe's address page",
+          "The Safe's flows; complete owner set; 4.23 million COW difference from this publication's earlier count"
+        ],
+        [
+          "Hyperliquid (HYPE)",
+          "Fee documentation says Assistance Fund HYPE is burned and removed from circulating and total supply; Hyperion DeFi's 10-K reports a validator vote",
+          "The info API lists the fund's 50.66 million HYPE inside total supply and outside circulating supply",
+          "Why the documentation and API differ; the cause of the 1.51 million gap between maximum and total supply"
+        ],
+        [
+          "Spark (SPK)",
+          "A governance proposal requires a one-time burn of 203.8 million purchased SPK; Spark's documentation reports burns on December 10 and 25",
+          "Two successful transactions displayed as sending 8.39 million and 203.81 million SPK to the zero address; the SubProxy's SPK balance falls by 203.81 million (screenshots)",
+          "Contract total supply before and after; circulating classification"
+        ],
+        [
+          "Extended (XTEN)",
+          "The issuer says purchased XTEN is burned and reports weekly burns",
+          "Two successful burn calls totaling 7.6 million XTEN, matching two dated issuer reports; the sender's balance goes to zero each time (screenshots)",
+          "Purchases behind the burns; contract total supply; later burns"
+        ],
+        [
+          "Source: documents, APIs and explorer pages listed under Sources and method; Independent Market Notes analysis. Explorer displays are indexed data captured by screenshot, not raw receipts or supply readings."
+        ]
+      ],
+      [
+        [
+          "Item",
+          "Displayed"
+        ],
+        [
+          "Address",
+          "0xA2BF…8200, labeled Proxy and Multisig: Safe"
+        ],
+        [
+          "Token",
+          "CoW Protocol Token (COW), contract 0xDEf1…497aB"
+        ],
+        [
+          "Quantity",
+          "28,808,067.78410382 COW"
+        ],
+        [
+          "Seen at",
+          "About 14:28 UTC (viewing); 15:20 UTC (screenshot)"
+        ],
+        [
+          "Activity counts",
+          "25 transactions; 50 or more token transfers, not reconciled"
+        ],
+        [
+          "Source: Blockscout address page, Figure 1. A displayed snapshot; it shows nothing about inflows, outflows or burns."
+        ]
+      ],
+      [
+        [
+          "Item",
+          "HYPE"
+        ],
+        [
+          "Total supply",
+          "998,490,709.52"
+        ],
+        [
+          "Circulating supply",
+          "300,341,930.12"
+        ],
+        [
+          "Future emissions",
+          "408,668,071.65"
+        ],
+        [
+          "Balances listed as non-circulating",
+          "289,480,707.75"
+        ],
+        [
+          "of which the fund address",
+          "50,664,350.90"
+        ],
+        [
+          "of which zero and dead addresses",
+          "1,676.84"
+        ],
+        [
+          "Maximum supply minus total supply",
+          "1,509,290.48"
+        ],
+        [
+          "Source: Hyperliquid info API (tokenDetails and spotClearinghouseState); Independent Market Notes calculations. Circulating supply, future emissions and non-circulating balances sum to total supply within rounding."
+        ]
+      ],
+      [
+        [
+          "Item",
+          "Displayed"
+        ],
+        [
+          "Transaction",
+          "0xe37c…504f"
+        ],
+        [
+          "Time (UTC); block",
+          "2026-12-10 17:04:47; 26601178"
+        ],
+        [
+          "SPK burnt",
+          "8,386,092.19, displayed as sent from a Safe to the zero address"
+        ],
+        [
+          "Other SPK sent",
+          "587,026.45 to 0xea…7DAB; 18,980,521.98 to an address labeled Angle Protocol: Distributor"
+        ],
+        [
+          "Share",
+          "The burn is 30.0% of the three amounts (27,953,640.62)"
+        ],
+        [
+          "Source: Blockscout transaction page, captured December 31, 2026, 15:19 UTC. An explorer display, not a raw receipt or supply reading."
+        ]
+      ],
+      [
+        [
+          "Item",
+          "Displayed"
+        ],
+        [
+          "Transaction",
+          "0xe174…745b"
+        ],
+        [
+          "Time (UTC); block",
+          "2026-12-25 17:16:35; 26708801"
+        ],
+        [
+          "SPK burnt",
+          "203,814,464.43, displayed as sent from SubProxy to the zero address (the explorer shows 203,814,464.42742…)"
+        ],
+        [
+          "SubProxy balance",
+          "963,896,894.03 before; 760,082,429.60 after"
+        ],
+        [
+          "Zero-address row (explorer's presentation)",
+          "0 before; 203,814,464.43 after"
+        ],
+        [
+          "Source: Blockscout transaction page captured 15:20 UTC and state view captured 15:46 UTC, December 31, 2026 (Figure 2). Balances are full-precision values rounded here. An explorer display, not a raw receipt or supply reading."
+        ]
+      ],
+      [
+        [
+          "Item",
+          "Displayed"
+        ],
+        [
+          "Transaction",
+          "0x7db4…8bd5"
+        ],
+        [
+          "Time (UTC); block",
+          "2026-12-18 15:06:21; 37026454"
+        ],
+        [
+          "XTEN burnt",
+          "4,200,000, displayed as sent from 0x4f…eF15 to the zero address"
+        ],
+        [
+          "Sender's balance",
+          "4,200,000 before; 0 after"
+        ],
+        [
+          "Source: Arc explorer state tab captured 15:48 UTC, December 31, 2026 (Figure 3). An explorer display, not a raw receipt or supply reading."
+        ]
+      ],
+      [
+        [
+          "Item",
+          "Displayed"
+        ],
+        [
+          "Transaction",
+          "0x6839…59ff"
+        ],
+        [
+          "Time (UTC); block",
+          "2026-12-24 15:57:06; 38069298"
+        ],
+        [
+          "XTEN burnt",
+          "3,400,000, displayed as sent from 0x4f…eF15 to the zero address"
+        ],
+        [
+          "Sender's balance",
+          "3,400,000 before; 0 after"
+        ],
+        [
+          "Source: Arc explorer state tab captured 15:47 UTC, December 31, 2026 (Figure 3). An explorer display, not a raw receipt or supply reading."
+        ]
+      ],
+      [
+        [
+          "Level",
+          "Spark, December 25 burn",
+          "XTEN, December 18 and 24 burns"
+        ],
+        [
+          "Reported by the project",
+          "Yes, in Spark's documentation",
+          "Yes, in issuer posts"
+        ],
+        [
+          "Transaction displayed",
+          "Successful; 203.81 million SPK displayed as sent to the zero address",
+          "Two successful burn calls"
+        ],
+        [
+          "Account balances displayed",
+          "SubProxy: 963.90 million to 760.08 million SPK",
+          "0x4f…eF15: 4.2 million to 0 and 3.4 million to 0"
+        ],
+        [
+          "Contract total supply, before and after",
+          "Not obtained",
+          "Not obtained"
+        ],
+        [
+          "Provider circulating classification",
+          "Not checked",
+          "Not checked"
+        ],
+        [
+          "Source: documents and explorer pages listed under Sources and method; Independent Market Notes analysis. Explorer displays are not raw receipts."
+        ]
+      ]
+    ],
+    "alts": [
+      "Blockscout address page for 0xA2BFc70e63a48BDfc3F8013a44B04b6c33fb8200, labeled Proxy and Multisig: Safe, showing 25 transactions and 50-plus token transfers. The Assets tab lists CoW Protocol Token (COW) with a quantity of 28,808,067.78410382.",
+      "Excerpts of the Blockscout state view for the December 25 Spark transaction. The SubProxy row shows SPK 963,896,894.03 before, 760,082,429.60 after, and a change of minus 203,814,464.43. A row for the zero address, labeled Burn Address by the explorer, which presents it this way, shows 0 before, 203,814,464.43 after and a change of plus 203,814,464.43.",
+      "Excerpts of the state views of two XTEN burn transactions on the Arc explorer. For the 4.20 million burn, a zero-address row labeled Burn Address by the explorer goes from 0 to 4,200,000 XTEN and the address 0x4f…eF15 goes from 4,200,000 to 0. For the 3.40 million burn, the zero-address row goes from 0 to 3,400,000 and 0x4f…eF15 goes from 3,400,000 to 0."
+    ],
+    "svgCount": 0,
+    "svgSha256": [],
+    "imageCount": 3,
+    "imageSha256": [
+      "7584fa9eac7347254c027ffd09458e45f0ea7b41851c30213e5a3d9657058498",
+      "aa1858e78d6d398de2f9079a3bfbd36adfbee6b1d3030911987db48a9fa871a9",
+      "65a9967c5c2f2f9c4c51d050e9a1fda7f93ede50a7eaac76db6072046fce6c50"
+    ],
+    "scriptCount": 0,
+    "scriptSha256": []
+  },
   "bitcoin-open-interest-funding-liquidations-explained": {
     "text": "Market structure · Investigative analysis · BTC Reading Bitcoin Open Interest, Funding and Liquidations Together Open interest, funding and liquidations answer three different questions, and none of them says by itself who is buying, who is selling or why. By Bret Tousignant, Lead Quant Researcher Data as of December 31, 2026, 02:00 UTC. Case figures are historical observations from earlier notes, not live quotes. Key takeaways A reported liquidation total measures the forced closures captured by that source. A dollar chart can show “leverage leaving” when no position closed. Funding is the one number here that converts directly into money. Traders often read a derivatives dashboard as a story: open interest rose, funding turned negative, liquidations spiked, so someone must have lost control. My answer is more cautious. Open interest, funding and liquidations answer three different questions, and none of them says by itself who is buying, who is selling or why. Each number is observable, but its economic meaning is a separate question that needs a second source of evidence. This guide defines the three metrics, shows where each commonly misleads, and tests five popular readings against Bitcoin cases this publication has already examined. It ends with a funding-cost calculator. For quick reference, the glossary has entries for open interest, funding, liquidation and the perpetual contract. Three numbers, three different questions Open interest is the amount of outstanding derivative exposure. Every contract has a long and a short, so the total cannot say which side is winning. It increases when a trade creates new positions on both sides and decreases when a trade extinguishes positions on both sides. If one participant opens while another closes, open interest can stay unchanged. Each outstanding contract is counted once, not once for the long and again for the short. Funding is a periodic payment between longs and shorts on a perpetual contract. It is peer to peer: Hyperliquid’s documentation says funding “is purely peer-to-peer and no fees are collected on the payments,” and OKX says it does not retain any part of the fee. When the rate is positive, longs pay shorts; when it is negative, shorts pay longs. Both venues build the rate from an interest component and a premium component, so it is not a count of bullish traders. A liquidation is the forced closing of a leveraged position when its collateral falls below the required minimum. Closing a long means selling and closing a short means buying. A reported liquidation total measures the forced closures captured by that source. Coverage and notional conventions can differ. It does not tell you what set the price in motion. Native units and notional dollars are different measures The glossary entry on native versus notional open interest gives the short version. Open interest can be reported in the asset (for example BTC) or in dollars. The two diverge whenever price moves. Take a hypothetical market with 40,000 BTC of open interest. At $100,000 that is $4.0 billion. If price falls to $90,000 and nobody opens or closes a contract, the dollar figure falls to $3.6 billion, a 10% drop, while the BTC figure is unchanged. A dollar chart can show “leverage leaving” when no position closed. The reverse reading appears in real data. In this publication’s Hyperliquid study, BTC-denominated open interest rose 9.88%, from about 38,251 BTC to 42,031 BTC, while the mark price fell 10.26% between the first and last hourly snapshots. Multiplying the two endpoint ratios gives a dollar figure about 1.4% lower. The same market looks like it gained exposure in BTC and lost a little in dollars, depending on the unit. The four price and open-interest combinations A common shortcut classifies the market by whether price and open interest rose or fell. The table lists the usual story and a competing story for each case. These are hypotheses to check, not findings. Four combinations, two readings eachPriceOpen interestCommon readingCompeting reading UpUpNew longs add convictionNew shorts are being squeezed or hedged against spot buying UpDownShorts are coveringLongs are taking profit DownUpNew shorts press the moveLongs are adding on the way down DownDownLongs are being flushed outShorts are closing for profit Open interest alone cannot separate the columns. Funding, the unit of measure, trade-level aggressor data and the liquidation record are the tie-breakers, and even together they may leave the question open. Five common readings, tested on earlier cases Reading 1: Rising open interest means conviction In the Hyperliquid study above, price fell 10.26% while BTC open interest rose 9.88% over 29 days. That shows outstanding BTC-denominated exposure increased, which open interest alone does not translate into leverage or margin, and it does not say whether the new positions were bullish dip buyers or bearish traders pressing the decline. The note left the dominant source of selling unresolved. The open-interest filter test asked a sharper question on OKX BTC-USDT perpetual data: does requiring rising open interest improve a long-only rule that already requires positive price momentum? The hypothetical net returns, after recorded funding and an assumed 9 basis points of round-trip cost, were 6.52% for price plus open interest against 9.31% for price alone in the development window, and 1.19% against 1.78% in the later window. In those windows, the filter reduced exposure and did not add return. The later window was not an untouched holdout, and the results are hypothetical. Reading 2: Positive funding means traders are euphoric The same Hyperliquid note reported that, on OKX, 83 of 90 eight-hour funding observations in a 30-day window ending November 9, 2026 were positive, with an average of about +0.00643% per interval. Longs paid shorts through a month in which Bitcoin fell. Positive funding meant longs paid shorts under that venue’s settlement rules. The rate reflects the venue’s funding formula, including its interest and premium components; it did not establish trader sentiment or predict a reversal. Reading 3: Deeply negative funding marks a bottom The ONDO note recorded OKX eight-hour funding rates of −0.10658% and −0.09046% on December 21, 2026, which annualize to about −116.7% and −99.1% if each rate simply repeated. ONDO fell 26.66% over the window, against about 3.65% for BTC and ETH. Open interest in ONDO tokens on Hyperliquid rose 30.09% over the same window. That note also quoted a dollar notional that I could not reconcile to its token counts and prices, so I leave the dollar comparison out here. The note concluded that the data showed exceptional stress but did not establish an overshoot, because the missing quantity was the supply the estate could actually sell. Extreme funding described the cost of holding shorts. It did not mark a low. Reading 4: Liquidations caused the drop The table lists four large daily declines from the Hyperliquid study. The figures are Hyperliquid BTC perpetual hourly aggregates, summed to UTC days, October 12 to November 9, 2026. Liquidations are reported long-side venue aggregates, not market-wide totals, and the feed may be incomplete. Four sharp days, four different configurationsUTC dateBTC returnBTC open interest changeReported long liquidations Oct 22−3.13%+1.93%$50.5 million Oct 29−4.15%−0.14%$100.2 million Nov 2−1.94%+0.84%$16.2 million Nov 5−5.47%−1.14%$76.1 million Only November 5 shows the textbook pattern of falling price, falling open interest and large long liquidations. October 22 had rising open interest, and October 29 had almost no net open-interest change despite $100.2 million of reported long liquidations. Across 695 hourly changes, the correlation between log returns and reported long liquidations was about −0.373, and about +0.209 with open-interest changes. Same-hour correlations do not identify which came first. The reported liquidations are consistent with forced selling contributing to parts of the decline; the available hourly data cannot establish its causal contribution, and the dominant source of sustained pressure remained unresolved. The rebound runs the other way. In Bitcoin’s December rebound, Hyperliquid recorded about $24 million of BTC short liquidations over three hours from 14:00 UTC on December 18, while taker buys exceeded sells by about $152 million in those buckets. That supports a possible short-covering contribution. It does not measure a share of the 5.47% perpetual rise, and the note describes incomplete liquidation rows. Reading 5: A leverage flush clears the market A leverage flush is a sharp fall in open interest with a burst of forced closures. The October 29 case shows why the label needs care. A dated note found a clear pocket of forced selling between 01:00 and 03:00 UTC, yet open interest on two perpetual venues ended the observation window higher. A liquidation event had occurred without a clean, market-wide reset. Price fell on all four days, but open interest rose on two of them.Daily BTC return and daily BTC open-interest change, percent, Hyperliquid, four selected UTC days in October and November 2026. The days are examples, not a representative sample. Daily BTC return and open-interest changeOct 22: return −3.13, open interest +1.93. Oct 29: −4.15, −0.14. Nov 2: −1.94, +0.84. Nov 5: −5.47, −1.14. Percent, selected days. Oct 22 Return −3.13% OI +1.93% Oct 29 Return −4.15% OI −0.14% Nov 2 Return −1.94% OI +0.84% Nov 5 Return −5.47% OI −1.14% Red: BTC return · Purple: open interest Data tableDaily changes, percentUTC dateBTC returnBTC open interestOct 22−3.13+1.93Oct 29−4.15−0.14Nov 2−1.94+0.84Nov 5−5.47−1.14 Source: Hyperliquid BTC market-state and candle aggregates, as reported in the earlier note · IMN analysis · data as of November 10, 2026 What funding costs: a calculator Funding is the one number here that converts directly into money. Under OKX’s rules a position is charged or credited if it is held at the assessment time, and OKX says assessment can take up to a minute, so a position opened just before the boundary may still be charged. Other venues have their own rules. OKX applies a default eight-hour interval, at 00:00, 08:00 and 16:00 UTC, and can set intervals of one, two or four hours for some contracts. Hyperliquid pays every hour, at one eighth of the eight-hour rate. Hyperliquid computes the payment from position size times the oracle price, while OKX uses the mark price for USDT-margined contracts. Hyperliquid also publishes a fixed interest component of 0.01% per eight hours and a cap of 0.5% per hour. Funding-cost calculatorThis is a hypothetical estimate that assumes the rate stays constant. Real rates change at every settlement and notional changes with price, and the result excludes trading fees, price profit or loss, and margin costs. The settlement count is an estimate: it assumes entry and exit fall on the settlement clock. Position notional (USD) Funding rate per interval (%) Interval length (hours)8 hours4 hours2 hours1 hour Days held Position sideLongShort 90Settlements while held$90.00 paidNet funding0.90%Of notional over the period Positive rates mean longs pay shorts. The default is the 0.01% per eight hours that Hyperliquid documents as its fixed interest component, not a forecast. For readers without JavaScript, the table shows three worked cases on a $10,000 position. Each assumes the rate repeats at every settlement while the position is held. Hypothetical funding cost on a $10,000 long, if the stated rate repeatedRate per eight hoursHolding periodSettlementsLong pays (receives) +0.01% (Hyperliquid fixed interest component)30 days90$90.00 (0.90%) +0.00643% (OKX BTC average, Oct–Nov window)30 days90$57.87 (0.58%) −0.10658% (OKX ONDO, Dec 21 00:00 UTC)1 day3($31.97) received by the long (0.32%) The third row shows why extreme funding is not automatically a signal. The row is hypothetical: a short would pay about 0.32% if that rate repeated for three settlements, and a long would receive it. It was not an observed payment, and the ONDO note could not say whether the traders on the other side were hedgers, speculators or arbitrageurs. The other side The strongest objection is that the common readings are shorthand, not claims, and that experienced traders combine them. That is fair. Several of the cases above are consistent with the usual stories, such as the November 5 liquidation day and the short-covering component of the December rebound. My concern is narrower: each reading is sometimes presented as sufficient on its own, and the cases show configurations that fit none of them cleanly. The cases were chosen because they were already studied here, so they are examples, not a sample, and they cannot estimate how often any reading holds. Most come from one venue each and from October to December 2026. Five questions before trusting a leverage chart Which unit? Check whether open interest is in the asset or in dollars before reading a change as positions opening or closing.Which venue and clock? Funding intervals, timestamps and contract multipliers differ, so aggregates need reconciling.Who paid whom? Funding sign shows direction of payment, not the identity or motive of traders.What came first? Same-hour totals cannot order liquidations and price moves; trade-level data can.What does it cost to hold? Convert the rate into dollars over the holding period before treating it as signal. What would change my view I would revise the claim that no single metric suffices if a synchronized, multi-venue panel with aggressor-classified spot trades showed one pattern, such as open-interest contraction before most large declines, holding across the largest drawdowns in several separate windows. I would also revise if a pre-specified test with synchronized venue coverage, an untouched holdout, costs and competing explanations showed that open-interest filters beat price momentum alone. Even then, predictive usefulness would not show why traders acted. Neither test has been run here. Conclusion The record shows that open interest, funding and liquidations are useful measurements with narrow meanings. The cases do not support treating any one of them as proof of conviction, euphoria, a bottom or a cause. What remains unresolved is how often each reading holds across venues and cycles. A correction to the units, a venue-level confirmation or a trade-level test would change the answer for a particular episode. The distinction matters because a leverage chart is easy to read as a verdict when it is only one input. Sources and method Hyperliquid documentation, Funding. Retrieved December 30, 2026, 14:03 UTC. Payment interval, direction, interest component, cap and payment formula. OKX help, Perpetual funding fee mechanism. Retrieved December 31, 2026, 00:00 UTC. Default interval, direction, position-value formula and holding requirement. Bitcoin Fell While Open Interest Rose, November 10, 2026, for the Hyperliquid and OKX figures cited. Bitcoin’s Open-Interest Filter Failed Its Simplest Test, November 4, 2026. ONDO’s Probate Shock, December 22, 2026. Bitcoin’s Violent Rebound, December 19, 2026, and Bitcoin’s Selloff Was Real, October 29, 2026. Case figures are reproduced from those notes as published and were not re-queried for this guide; their underlying exchange data were not independently re-pulled here. Calculated figures: the dollar open-interest change multiplies 1.0988 by 0.8974; annualized funding multiplies each eight-hour rate by 1,095 settlements; the worked table multiplies notional by rate by settlements. Funding rates annualized this way are simple, not compounded, and assume repetition. Hypothetical figures are before fees and slippage.",
     "headings": [
