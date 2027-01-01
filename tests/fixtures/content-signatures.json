@@ -1,4 +1,328 @@
 {
+  "bitcoin-near-realized-price-support": {
+    "text": "Bitcoin · Market snapshot · BTC Bitcoin Near Realized Price: Is the Level Support? Bitcoin ended 2026 near two realized-price estimates, but the available trading evidence cannot establish that the level is durable support. By Bret Tousignant, Lead Quant Researcher Data as of January 1, 2027, 14:42 UTC. Historical snapshot, not a live quote. Key takeaways The two realized-price estimates are close, but they draw on the same Bitcoin transaction history. A price near realized price describes the market’s relationship to an aggregate on-chain valuation, not the amount of buying available at that price. On December 31, the Hyperliquid perpetual closed about 4.6% below its daily high, so a daily close alone says little about the path or the liquidity behind it. Bitcoin ended 2026 near two realized-price estimates, but the available trading evidence cannot establish that the level is durable support. The distinction matters because an aggregate measure of where coins last moved does not tell a reader how much buying would appear if the market fell again. Two providers put their December 31 closes within $80 of their own realized-price estimates. That proximity is observable. Whether it marks a floor is a separate question, and the record gathered here does not answer it. Earlier notes asked the same question near $50,000, when Bitcoin at the $50,000 Fault Line put the test as whether buyers could absorb the next wave of selling, and Bitcoin’s Bottom Is Not a Matter of Belief found the evidence for distress stronger than the evidence for a durable reversal. Two providers place the close near aggregate cost Realized price is an on-chain valuation measure. It values each coin at the market price when it last moved, sums those values into realized capitalization, and divides by supply. The result is the average cost basis of the coins in circulation, as the ledger records it. For December 31, Godric reports a daily close of $49,331 and a realized price of $49,255.73. The close was $75.27 higher, about 0.15% of realized price. Godric displays the realized price rounded to $49,256; the calculation here uses the unrounded figure. Axel Adler Jr. reports a December 31 close of $49,383 and a realized price of $49,303. The close was $80 higher, about 0.16% of realized price. Each provider is compared with its own close, because the two report different closes and this publication has not established that they use the same venue or sampling. Provider-reported December 31, 2026 BTC readings, US dollars ProviderBTC closeRealized priceClose minus realized price Godric$49,331$49,255.73$75.27 Axel Adler Jr.$49,383$49,303$80 Source: Godric and Axel Adler Jr. pages listed under Sources and method, read January 1, 2027. Differences calculated from the displayed figures. Exact calculation times are unavailable. Each provider’s close sat about 0.15% to 0.16% above its own realized price.BTC daily close (dark) and realized price (purple), US dollars, December 31, 2026 UTC, as each provider reported them. The price axis is truncated to $49,200–$49,450 so the gaps are visible; each gap is about 0.15% to 0.16% of price. Each provider’s December 31 close beside its own realized priceGodric: realized price $49,255.73, close $49,331, gap $75.27. Axel Adler Jr.: realized price $49,303, close $49,383, gap $80. US dollars, December 31, 2026. The price axis is truncated to $49,200 to $49,450. $49,250 $49,300 $49,350 $49,400 US dollars; axis starts at $49,200 Godric: gap $75.27 Realized $49,255.73 Close $49,331 Axel Adler Jr.: gap $80 Realized $49,303 Close $49,383 Chart valuesValues plotted, US dollarsProviderCloseRealized priceGapGodric$49,331$49,255.73$75.27Axel Adler Jr.$49,383$49,303$80 Both providers calculate from the same Bitcoin transaction history, so the two rows are not independent confirmation. Source: Godric and Axel Adler Jr. realized-price pages · IMN analysis · data as of January 1, 2027, 14:42 UTC The two realized-price estimates are close, but they draw on the same Bitcoin transaction history. They are separate calculations on a shared ledger, not two independent observations. The realized prices differ by $47.27, and the pages read do not state why. Both providers also report that the last daily close below realized price came on December 29, 2026. Axel Adler Jr. adds that price traded below it from December 4 through December 29, and that its realized price fell from $49,486 on December 24 to $49,303 on December 31. One perpetual venue shows a wider path A perpetual future is a derivatives contract with no expiry. Its price can differ from spot, where BTC itself changes hands, so it is a different series from a network-wide valuation. Hyperliquid’s own market data for its BTC perpetual shows daily closes of $48,062 on December 29 and $49,992 on December 30. On December 31, the contract reached $51,750 during the day and closed at $49,372. These are dollar-denominated prices from one venue, not a consolidated spot index. Hyperliquid BTC perpetual, completed UTC daily candles, US dollars UTC day, 2026CloseDaily high December 29$48,062$49,283 December 30$49,992$50,178 December 31$49,372$51,750 Source: Hyperliquid info API, candleSnapshot, retrieved January 1, 2027, 14:21 UTC. Perpetual prices, not spot. From the December 31 high to that day’s close, the price fell $2,378, about 4.6% of the high. On December 31, the Hyperliquid perpetual closed about 4.6% below its daily high, so a daily close alone says little about the path or the liquidity behind it. The candle does not say when the high occurred or which orders sat behind the decline. Proximity is a reference, not a queue of buyers Take Godric’s December 31 figures. A $49,331 close against a $49,255.73 realized price leaves a $75.27 gap, and dividing the gap by realized price gives about 0.15%. That measures how close price sat to one provider’s aggregate reference. It does not mean each coin was bought at $49,255.73. Some coins last moved at much lower prices and some at higher ones, and coins that have not moved in years keep their old valuations in the average. A transfer between addresses of one owner also resets a coin’s last-moved price without any sale. The economic question is what happens when price revisits a level many participants watch. Some holders may sell near their own cost; others may buy. Realized capitalization cannot show those intentions. They would have to appear as orders and trades, and displayed orders can be canceled before they execute. A price near realized price describes the market’s relationship to an aggregate on-chain valuation, not the amount of buying available at that price. The other side A market can trade near a widely followed valuation measure while buyers gradually absorb selling. Price closed below realized price as recently as December 29, and two closes above it is a short record. A further run of closes above it, with persistent bids and spot buying behind them, would make a support reading more persuasive. The record does not rule that out. It also does not establish it. The two estimates share one chain, the candle series comes from one venue, and no order-book or trade record through a retest was gathered. What the record does not show How much depth stood near realized price on either side. This note did not measure order-book liquidity, so it makes no claim about executable buying or selling. Open interest, the amount of derivative contracts still outstanding. Readings for one venue disagreed in a way I could not reconcile, so the note makes no claim about its level or direction. A December 31 total for US spot Bitcoin exchange-traded funds. One fund’s daily share count and net asset value were not available, and a missing entry is not a zero. Whether closes near realized price have preceded anything in past episodes. No set of comparable episodes, chosen by a stated rule, was completed. Why the two providers’ figures differ. What would change my view These are conditions for reassessing the finding, not forecasts. The historical data and the complete order-and-trade record they call for have not yet been obtained. A retest of the same provider’s realized price, accompanied by timestamped order-book updates and signed trades for identified spot and perpetual markets. I would look for whether bids persist and trades execute near the level. The retest alone would not establish support. Historical episodes selected by a stated rule: a completed daily BTC close within 2% of the same provider’s realized price, with episodes separated by at least 90 days. I would examine the following 14 and 30 completed daily closes against their contemporaneous realized prices, and report unsuccessful examples as well as successful ones. Two consecutive completed UTC closes more than 2% above or below the same provider’s realized price. This is a subjective monitoring rule of mine, not a validated signal. Bottom line Two providers place Bitcoin’s December 31 close near their realized-price estimates. The record gathered here leaves the support question open. The more useful next observation is a documented retest with matched orders and trades, not another reading of the same aggregate cost measure. Sources and method Godric, Bitcoin realized price, December 31, 2026 UTC daily record, read January 1, 2027, about 14:30 UTC. Exact calculation time unavailable. Axel Adler Jr., Bitcoin Realized Price, updated December 31, 2026, read January 1, 2027, about 14:30 UTC. Exact calculation time unavailable. Hyperliquid info API (POST to https://api.hyperliquid.xyz/info, request type candleSnapshot, coin BTC, interval 1d), retrieved January 1, 2027, 14:21 UTC; re-pulled for December 28 at 14:36 UTC. Method. Each close-to-realized-price gap is the provider’s close minus its own realized price, divided by that realized price for the percentage. The high-to-close decline uses the same candle’s high as the denominator. Windows are completed UTC calendar days. The candle series is a perpetual contract, not spot BTC. Provider pages were read as text, so a retrieval time does not show what a page said earlier. Not checked: realized price recomputed from the chain, the providers’ block cutoffs, the cause of the $47.27 difference, order-book depth, open interest, ETF flows for December 31, and any price effect from the level itself.",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Bitcoin Near Realized Price: Is the Level Support?"
+      },
+      {
+        "tag": "h2",
+        "text": "Key takeaways"
+      },
+      {
+        "tag": "h2",
+        "text": "Two providers place the close near aggregate cost"
+      },
+      {
+        "tag": "h2",
+        "text": "One perpetual venue shows a wider path"
+      },
+      {
+        "tag": "h2",
+        "text": "Proximity is a reference, not a queue of buyers"
+      },
+      {
+        "tag": "h2",
+        "text": "The other side"
+      },
+      {
+        "tag": "h2",
+        "text": "What the record does not show"
+      },
+      {
+        "tag": "h2",
+        "text": "What would change my view"
+      },
+      {
+        "tag": "h2",
+        "text": "Bottom line"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources and method"
+      }
+    ],
+    "links": [
+      {
+        "href": "../bitcoin-at-the-50000-fault-line/",
+        "text": "Bitcoin at the $50,000 Fault Line"
+      },
+      {
+        "href": "../bitcoin-bottom-evidence/",
+        "text": "Bitcoin’s Bottom Is Not a Matter of Belief"
+      },
+      {
+        "href": "https://godric.io/bitcoin-realized-price",
+        "text": "Godric"
+      },
+      {
+        "href": "https://axeladlerjr.com/charts/bitcoin-realized-price/",
+        "text": "Axel Adler Jr."
+      },
+      {
+        "href": "https://godric.io/bitcoin-realized-price",
+        "text": "Bitcoin realized price"
+      },
+      {
+        "href": "https://axeladlerjr.com/charts/bitcoin-realized-price/",
+        "text": "Bitcoin Realized Price"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Bitcoin · Market snapshot · BTC"
+      },
+      {
+        "tag": "p",
+        "text": "Bitcoin ended 2026 near two realized-price estimates, but the available trading evidence cannot establish that the level is durable support."
+      },
+      {
+        "tag": "p",
+        "text": "By Bret Tousignant, Lead Quant Researcher"
+      },
+      {
+        "tag": "p",
+        "text": "Data as of January 1, 2027, 14:42 UTC. Historical snapshot, not a live quote."
+      },
+      {
+        "tag": "li",
+        "text": "The two realized-price estimates are close, but they draw on the same Bitcoin transaction history."
+      },
+      {
+        "tag": "li",
+        "text": "A price near realized price describes the market’s relationship to an aggregate on-chain valuation, not the amount of buying available at that price."
+      },
+      {
+        "tag": "li",
+        "text": "On December 31, the Hyperliquid perpetual closed about 4.6% below its daily high, so a daily close alone says little about the path or the liquidity behind it."
+      },
+      {
+        "tag": "p",
+        "text": "Bitcoin ended 2026 near two realized-price estimates, but the available trading evidence cannot establish that the level is durable support. The distinction matters because an aggregate measure of where coins last moved does not tell a reader how much buying would appear if the market fell again."
+      },
+      {
+        "tag": "p",
+        "text": "Two providers put their December 31 closes within $80 of their own realized-price estimates. That proximity is observable. Whether it marks a floor is a separate question, and the record gathered here does not answer it. Earlier notes asked the same question near $50,000, when Bitcoin at the $50,000 Fault Line put the test as whether buyers could absorb the next wave of selling, and Bitcoin’s Bottom Is Not a Matter of Belief found the evidence for distress stronger than the evidence for a durable reversal."
+      },
+      {
+        "tag": "p",
+        "text": "Realized price is an on-chain valuation measure. It values each coin at the market price when it last moved, sums those values into realized capitalization, and divides by supply. The result is the average cost basis of the coins in circulation, as the ledger records it."
+      },
+      {
+        "tag": "p",
+        "text": "For December 31, Godric reports a daily close of $49,331 and a realized price of $49,255.73. The close was $75.27 higher, about 0.15% of realized price. Godric displays the realized price rounded to $49,256; the calculation here uses the unrounded figure."
+      },
+      {
+        "tag": "p",
+        "text": "Axel Adler Jr. reports a December 31 close of $49,383 and a realized price of $49,303. The close was $80 higher, about 0.16% of realized price. Each provider is compared with its own close, because the two report different closes and this publication has not established that they use the same venue or sampling."
+      },
+      {
+        "tag": "caption",
+        "text": "Provider-reported December 31, 2026 BTC readings, US dollars"
+      },
+      {
+        "tag": "p",
+        "text": "Each provider’s close sat about 0.15% to 0.16% above its own realized price."
+      },
+      {
+        "tag": "p",
+        "text": "BTC daily close (dark) and realized price (purple), US dollars, December 31, 2026 UTC, as each provider reported them. The price axis is truncated to $49,200–$49,450 so the gaps are visible; each gap is about 0.15% to 0.16% of price."
+      },
+      {
+        "tag": "caption",
+        "text": "Values plotted, US dollars"
+      },
+      {
+        "tag": "p",
+        "text": "Both providers calculate from the same Bitcoin transaction history, so the two rows are not independent confirmation. Source: Godric and Axel Adler Jr. realized-price pages · IMN analysis · data as of January 1, 2027, 14:42 UTC"
+      },
+      {
+        "tag": "p",
+        "text": "The two realized-price estimates are close, but they draw on the same Bitcoin transaction history. They are separate calculations on a shared ledger, not two independent observations. The realized prices differ by $47.27, and the pages read do not state why."
+      },
+      {
+        "tag": "p",
+        "text": "Both providers also report that the last daily close below realized price came on December 29, 2026. Axel Adler Jr. adds that price traded below it from December 4 through December 29, and that its realized price fell from $49,486 on December 24 to $49,303 on December 31."
+      },
+      {
+        "tag": "p",
+        "text": "A perpetual future is a derivatives contract with no expiry. Its price can differ from spot, where BTC itself changes hands, so it is a different series from a network-wide valuation."
+      },
+      {
+        "tag": "p",
+        "text": "Hyperliquid’s own market data for its BTC perpetual shows daily closes of $48,062 on December 29 and $49,992 on December 30. On December 31, the contract reached $51,750 during the day and closed at $49,372. These are dollar-denominated prices from one venue, not a consolidated spot index."
+      },
+      {
+        "tag": "caption",
+        "text": "Hyperliquid BTC perpetual, completed UTC daily candles, US dollars"
+      },
+      {
+        "tag": "p",
+        "text": "From the December 31 high to that day’s close, the price fell $2,378, about 4.6% of the high. On December 31, the Hyperliquid perpetual closed about 4.6% below its daily high, so a daily close alone says little about the path or the liquidity behind it. The candle does not say when the high occurred or which orders sat behind the decline."
+      },
+      {
+        "tag": "p",
+        "text": "Take Godric’s December 31 figures. A $49,331 close against a $49,255.73 realized price leaves a $75.27 gap, and dividing the gap by realized price gives about 0.15%. That measures how close price sat to one provider’s aggregate reference."
+      },
+      {
+        "tag": "p",
+        "text": "It does not mean each coin was bought at $49,255.73. Some coins last moved at much lower prices and some at higher ones, and coins that have not moved in years keep their old valuations in the average. A transfer between addresses of one owner also resets a coin’s last-moved price without any sale."
+      },
+      {
+        "tag": "p",
+        "text": "The economic question is what happens when price revisits a level many participants watch. Some holders may sell near their own cost; others may buy. Realized capitalization cannot show those intentions. They would have to appear as orders and trades, and displayed orders can be canceled before they execute. A price near realized price describes the market’s relationship to an aggregate on-chain valuation, not the amount of buying available at that price."
+      },
+      {
+        "tag": "p",
+        "text": "A market can trade near a widely followed valuation measure while buyers gradually absorb selling. Price closed below realized price as recently as December 29, and two closes above it is a short record. A further run of closes above it, with persistent bids and spot buying behind them, would make a support reading more persuasive."
+      },
+      {
+        "tag": "p",
+        "text": "The record does not rule that out. It also does not establish it. The two estimates share one chain, the candle series comes from one venue, and no order-book or trade record through a retest was gathered."
+      },
+      {
+        "tag": "li",
+        "text": "How much depth stood near realized price on either side. This note did not measure order-book liquidity, so it makes no claim about executable buying or selling."
+      },
+      {
+        "tag": "li",
+        "text": "Open interest, the amount of derivative contracts still outstanding. Readings for one venue disagreed in a way I could not reconcile, so the note makes no claim about its level or direction."
+      },
+      {
+        "tag": "li",
+        "text": "A December 31 total for US spot Bitcoin exchange-traded funds. One fund’s daily share count and net asset value were not available, and a missing entry is not a zero."
+      },
+      {
+        "tag": "li",
+        "text": "Whether closes near realized price have preceded anything in past episodes. No set of comparable episodes, chosen by a stated rule, was completed."
+      },
+      {
+        "tag": "li",
+        "text": "Why the two providers’ figures differ."
+      },
+      {
+        "tag": "p",
+        "text": "These are conditions for reassessing the finding, not forecasts. The historical data and the complete order-and-trade record they call for have not yet been obtained."
+      },
+      {
+        "tag": "li",
+        "text": "A retest of the same provider’s realized price, accompanied by timestamped order-book updates and signed trades for identified spot and perpetual markets. I would look for whether bids persist and trades execute near the level. The retest alone would not establish support."
+      },
+      {
+        "tag": "li",
+        "text": "Historical episodes selected by a stated rule: a completed daily BTC close within 2% of the same provider’s realized price, with episodes separated by at least 90 days. I would examine the following 14 and 30 completed daily closes against their contemporaneous realized prices, and report unsuccessful examples as well as successful ones."
+      },
+      {
+        "tag": "li",
+        "text": "Two consecutive completed UTC closes more than 2% above or below the same provider’s realized price. This is a subjective monitoring rule of mine, not a validated signal."
+      },
+      {
+        "tag": "p",
+        "text": "Two providers place Bitcoin’s December 31 close near their realized-price estimates. The record gathered here leaves the support question open. The more useful next observation is a documented retest with matched orders and trades, not another reading of the same aggregate cost measure."
+      },
+      {
+        "tag": "li",
+        "text": "Godric, Bitcoin realized price, December 31, 2026 UTC daily record, read January 1, 2027, about 14:30 UTC. Exact calculation time unavailable."
+      },
+      {
+        "tag": "li",
+        "text": "Axel Adler Jr., Bitcoin Realized Price, updated December 31, 2026, read January 1, 2027, about 14:30 UTC. Exact calculation time unavailable."
+      },
+      {
+        "tag": "li",
+        "text": "Hyperliquid info API (POST to https://api.hyperliquid.xyz/info, request type candleSnapshot, coin BTC, interval 1d), retrieved January 1, 2027, 14:21 UTC; re-pulled for December 28 at 14:36 UTC."
+      },
+      {
+        "tag": "p",
+        "text": "Method. Each close-to-realized-price gap is the provider’s close minus its own realized price, divided by that realized price for the percentage. The high-to-close decline uses the same candle’s high as the denominator. Windows are completed UTC calendar days. The candle series is a perpetual contract, not spot BTC. Provider pages were read as text, so a retrieval time does not show what a page said earlier."
+      },
+      {
+        "tag": "p",
+        "text": "Not checked: realized price recomputed from the chain, the providers’ block cutoffs, the cause of the $47.27 difference, order-book depth, open interest, ETF flows for December 31, and any price effect from the level itself."
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Provider",
+          "BTC close",
+          "Realized price",
+          "Close minus realized price"
+        ],
+        [
+          "Godric",
+          "$49,331",
+          "$49,255.73",
+          "$75.27"
+        ],
+        [
+          "Axel Adler Jr.",
+          "$49,383",
+          "$49,303",
+          "$80"
+        ],
+        [
+          "Source: Godric and Axel Adler Jr. pages listed under Sources and method, read January 1, 2027. Differences calculated from the displayed figures. Exact calculation times are unavailable."
+        ]
+      ],
+      [
+        [
+          "Provider",
+          "Close",
+          "Realized price",
+          "Gap"
+        ],
+        [
+          "Godric",
+          "$49,331",
+          "$49,255.73",
+          "$75.27"
+        ],
+        [
+          "Axel Adler Jr.",
+          "$49,383",
+          "$49,303",
+          "$80"
+        ]
+      ],
+      [
+        [
+          "UTC day, 2026",
+          "Close",
+          "Daily high"
+        ],
+        [
+          "December 29",
+          "$48,062",
+          "$49,283"
+        ],
+        [
+          "December 30",
+          "$49,992",
+          "$50,178"
+        ],
+        [
+          "December 31",
+          "$49,372",
+          "$51,750"
+        ],
+        [
+          "Source: Hyperliquid info API, candleSnapshot, retrieved January 1, 2027, 14:21 UTC. Perpetual prices, not spot."
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 1,
+    "svgSha256": [
+      "8171352906d04f62d8f7f37e25b68c96ee30f930778dc0dcb2ff9b5b98351a1e"
+    ],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 0,
+    "scriptSha256": []
+  },
   "token-buybacks-explained-burn-treasury-holders": {
     "text": "Tokenomics · Explainer · COW, HYPE, SPK, XTEN Token Buybacks Explained: Burn, Treasury or Holder Payout? A buyback is a purchase; what it does to supply, to the project's treasury and to any one holder depends on where the purchased tokens go next. By Bret Tousignant, Lead Quant Researcher Data as of December 31, 2026, 15:49 UTC: API observations 13:55–13:58 UTC, explorer and filing pages 14:23–15:49 UTC. Historical snapshot, not a live quote. Key takeaways A buyback is a purchase; what it does to supply, to the project's treasury and to any one holder depends on where the purchased tokens go next. A burn lowers a circulating figure only if the burned tokens were counted in it, and only by the net of any other changes the provider makes at the same time. An explorer may display a burn as a transfer to the zero address; that display alone does not establish how total supply changed. When a project announces that it bought its own token, what can you conclude? Less than the headline suggests. A buyback is a purchase; what it does to supply, to the project's treasury and to any one holder depends on where the purchased tokens go next. Four questions hide inside the announcement. Was the purchase made? Where did the tokens go? How does a named supply measure change as a result? Does any particular holder receive anything? Each has its own evidence, and the answer to one does not settle the next. This article defines the terms, works one made-up example, and then sets four public programs side by side: what each project says, what an API or block explorer displayed, and what remains open. It does not rank the programs or test whether buybacks move prices. Where bought tokens can go A purchase moves tokens from other holders to the buyer's wallet, which the project, a custodian or another party may control. Nothing is created or destroyed. What happens next is a separate decision, and the terms below are often mixed up. What each destination can change, by measure (definitions, not case data) Destination of purchased tokensWhat it meansContract-reported total supplyProvider circulating figureHolder's rights Purchase onlyThe tokens sit in the buyer's or custodian's wallet, which may be the project's or a third party'sNo changeFalls if the provider excludes that wallet; no change if it counts itNone Contract burnThe token's own code destroys the tokensFalls by the amount burned, for a standard burn with no simultaneous mintFalls only if the burned tokens were counted before, and by the net of any other reclassification at the same timeNone directly; any holder's share also depends on every other change in the window Sink transferTokens are sent to an address such as the zero address; whether they are irretrievable depends on the contract and who can act on themDepends on how the contract or data source counts that addressDepends on the same choiceNone directly Treasury custodyA project or governance wallet holds the tokens; custody is not a burn, and the tokens may still be spendable or tradableNo changeDepends on provider classificationNone, unless governance commits the tokens Restriction or lockWritten rules hold the tokens, such as a vesting contract, timelock or staking vaultNo changeDepends on provider classificationSet by the stated rule RedistributionTokens go back out, for example as pay for services or participation rewardsNo changeRises only if the recipients' tokens were not counted beforeOnly for recipients, under the payout rule Holder distributionTokens or cash reach holders under a rule on eligibility and amountsNo changeMay riseThe written rule decides Source: Independent Market Notes analysis. Effects depend on each provider's published or unpublished definitions; none is assumed. \"Locked\" says little until the rule, who can change it and its end date are named. Fees, revenue, treasury and rights are different pools A protocol's gross fees are what users pay. Protocol revenue is what remains after payments to liquidity providers, validators, operators or others under the protocol's rules. Treasury resources are what the project holds, including tokens issued to it earlier, and can be larger or smaller than any year's revenue. A buyback budget can come from any of these. A purchase paid from recurring surplus differs from one paid from reserves built earlier, and a public record often cannot say which. A holder's rights are a fourth pool. A token may carry a vote, a staking reward, a payout rule or none of those. A direct payout needs an actual distribution and an eligibility rule. A purchase could affect demand without creating a payout, which is a separate question. One event, two supply measures Total supply is the amount a contract or source reports as existing. Circulating supply is a provider's estimate of what is available to trade, and each provider decides which wallets to exclude. That produces three rules of thumb. A purchase from the market into a wallet the provider excludes lowers its circulating figure, though nothing was destroyed. A burn lowers a circulating figure only if the burned tokens were counted in it, and only by the net of any other changes the provider makes at the same time. Paying tokens out of an excluded wallet raises the figure, while a provider that already counted the wallet shows no change. An explorer may display a burn as a transfer to the zero address; that display alone does not establish how total supply changed. Only a before-and-after supply reading shows whether total supply fell. A holder's percentage of a supply total can also move for other reasons: new issuance, scheduled releases or burns. Always name the denominator and the window. A worked example with made-up numbers This example is hypothetical. Every number is assumed, and it describes no real token. The window is one period of 30 days. The token has three kinds of holders: market holders, a project-controlled wallet, and a restricted account. Provider A counts only market-held tokens as circulating. Provider B counts market-held tokens plus the project wallet. Both exclude the restricted account. Total supply is the sum of the three groups, and the five events happen in order. Hypothetical stock-and-flow example: one 30-day window, tokens StepMarketProject walletRestrictedTotal supplyCirculating, provider ACirculating, provider B Start7002001001,000700900 1. Purchase of 50 from the market6502501001,000650900 2. Contract burn of 50 from the project wallet650200100950650850 3. Redistribution of 30 from the project wallet to market recipients680170100950680850 4. Release of 20 from the restricted account to the market70017080950700870 5. New issuance of 10 to the project wallet70018080960700880 Source: hypothetical; every number is assumed. Rows are mutually exclusive holder groups and sum to total supply at each step. Total supply changes only at steps 2 and 5: 1,000 plus 10 issued minus 50 burned equals 960. The purchase, the redistribution and the release move tokens between groups without creating or destroying any. Over the window, provider A's circulating figure ends where it began, at 700, because the purchase lowered it by 50 and the redistribution and release raised it by 30 and 20. Provider B's figure falls by 20, from 900 to 880, because the burn removed 50 tokens it had been counting, while the release added 20 and the issuance added 10. The same five events give two different circulating-supply stories. A holder with 7 market tokens owned 0.70% of total supply at the start and owns 0.73% at the end, 7 divided by 960. The change came from the burn and the issuance, not from anything the holder did. Four programs, three kinds of evidence Real programs show how far an announcement can be checked. The table separates what each project or governance document says, what an API or explorer page displayed, and what stays open. Project statements are attributed and are not treated as verified. What the record shows for four buyback programs, December 31, 2026 ProgramThe project or governance saysAn API or explorer displayedOpen CoW Protocol (COW)A 2025 DAO post names a Buyback Recipient Safe as main receiver since August 2024, mostly idle, used for strategic initiatives and solver-reward top-upsOrderbook fills for four addresses; the Safe named as receiver on 1,026 of 1,032 orders for one address; a dated balance snapshot of about 28.81 million COW on the Safe's address pageThe Safe's flows; complete owner set; 4.23 million COW difference from this publication's earlier count Hyperliquid (HYPE)Fee documentation says Assistance Fund HYPE is burned and removed from circulating and total supply; Hyperion DeFi's 10-K reports a validator voteThe info API lists the fund's 50.66 million HYPE inside total supply and outside circulating supplyWhy the documentation and API differ; the cause of the 1.51 million gap between maximum and total supply Spark (SPK)A governance proposal requires a one-time burn of 203.8 million purchased SPK; Spark's documentation reports burns on December 10 and 25Two successful transactions displayed as sending 8.39 million and 203.81 million SPK to the zero address; the SubProxy's SPK balance falls by 203.81 million (screenshots)Contract total supply before and after; circulating classification Extended (XTEN)The issuer says purchased XTEN is burned and reports weekly burnsTwo successful burn calls totaling 7.6 million XTEN, matching two dated issuer reports; the sender's balance goes to zero each time (screenshots)Purchases behind the burns; contract total supply; later burns Source: documents, APIs and explorer pages listed under Sources and method; Independent Market Notes analysis. Explorer displays are indexed data captured by screenshot, not raw receipts or supply readings. CoW Protocol: a receiver and a balance, no flows CoW's public orderbook lists the swaps. This publication queried it for four addresses it identified as buyback-related, three on Ethereum and one on Gnosis Chain, between about 13:45 and 13:58 UTC on December 31. Fills whose orders were created before December 29, 2026, 00:00 UTC totaled 1,989 on Ethereum and 2,030 on Gnosis Chain, and bought 130,757,044.60 COW (about 130.76 million). The identification is a working one. It rests on tracing a buyback transaction cited in public CoW materials and on the orders' receiver field. Other addresses may exist, and creation time is not execution time. For one of the four addresses, 1,026 of 1,032 listed orders, created from July 23, 2025 to October 21, 2026, name one Safe, 0xA2BF…8200, as receiver. The field shows where the output was directed at creation, not where the tokens are now. A 2025 DAO treasury post lists that Safe as the Ethereum Buyback Recipient. It says the Safe has been the main receiver since August 7, 2024, that its funds are mostly idle, and that the treasury team uses them for strategic initiatives or top-ups of the solver rewards budget. Some extraordinary purchases, it adds, went to other treasury Safes. Blockscout's address page for the Safe displayed 28,808,067.78 COW at about 14:28 UTC on December 31 and the same quantity in a screenshot taken at 15:20 UTC. That is a dated snapshot, not a reproduced balance query, and its block was not established. A present balance cannot be subtracted from cumulative purchases to infer what was paid out, sold or burned, so 28.81 million is not a remainder of 130.76 million. What the Safe's address page displayed, December 31, 2026 ItemDisplayed Address0xA2BF…8200, labeled Proxy and Multisig: Safe TokenCoW Protocol Token (COW), contract 0xDEf1…497aB Quantity28,808,067.78410382 COW Seen atAbout 14:28 UTC (viewing); 15:20 UTC (screenshot) Activity counts25 transactions; 50 or more token transfers, not reconciled Source: Blockscout address page, Figure 1. A displayed snapshot; it shows nothing about inflows, outflows or burns. Figure 1. The CoW Buyback Recipient Safe's COW balance as displayed on December 31, 2026, at 15:20 UTC. Source: Blockscout address page, screenshot. A displayed snapshot, not a block-pinned reading; it shows nothing about inflows, outflows or burns. The dollar values on the page are the explorer's own and are not used here. Select the image to open it full size. The same post describes the program's purpose as offsetting the inflationary effect of solver rewards on circulating supply. That is the strongest competing reading of CoW's purchases: they may neutralize tokens paid out for services rather than shrink supply. The record here neither confirms nor refutes it. This publication's December 29 note on CoW buybacks reported 134,987,766 COW from its own orderbook reconstruction. That is 4,230,721 COW above the figure here for a similar window, covering 112 Ethereum fills. The difference is unexplained, and it should not be read as unsold tokens or as evidence that either count is wrong. Hyperliquid: documentation and API count differently Hyperliquid's fee documentation says the Assistance Fund uses the system address 0xfefe…fefe and converts trading fees to HYPE automatically. The HYPE in the fund, it says, \"is burned, removing the tokens permanently from the circulating and total supply.\" A Foundation announcement says the address has never had a private key. Hyperion DeFi's annual report on Form 10-K, viewed on the SEC website, says validators approved a vote in December 2025 to treat the fund's HYPE as permanently burned. That is the filing company's account. This publication did not see the vote record, and the filing does not say how the API computes supply. The public info API, queried at 13:55 UTC on December 31, 2026, tells a different accounting story. It lists that address as holding 50.66 million HYPE, which it counts inside a total supply of 998.49 million HYPE (5.07%) and outside circulating supply of 300.34 million. This publication queried the address as the Assistance Fund address on the strength of the documentation; it did not verify who controls it. Hyperliquid info API, December 31, 2026, 13:55 UTC, HYPE ItemHYPE Total supply998,490,709.52 Circulating supply300,341,930.12 Future emissions408,668,071.65 Balances listed as non-circulating289,480,707.75 of which the fund address50,664,350.90 of which zero and dead addresses1,676.84 Maximum supply minus total supply1,509,290.48 Source: Hyperliquid info API (tokenDetails and spotClearinghouseState); Independent Market Notes calculations. Circulating supply, future emissions and non-circulating balances sum to total supply within rounding. Two points follow. For this API, tokens at the zero and dead addresses are still inside total supply, so a transfer to a sink does not by itself lower the figure. And the gap between maximum and total supply, 1.51 million HYPE, is a difference between two fields whose cause the capture does not state. Whether the documentation's \"burned\" and the API's accounting reflect a definition, a lag or an implementation difference is not established here. A reader who sees \"burned\" in a headline should ask which count it refers to. Spark: a burn that waited in custody Spark's governance proposal SAEP-27, posted on December 2, 2026, by Phoenix Labs, shows how a purchase can sit in custody before a burn. It says SPK bought through buybacks had been moved to the Spark SubProxy, a governance-controlled wallet, in six transfers starting April 6, 2026. It would require a one-time burn of that stock, 203,814,464.43 SPK, by calling the token contract's burn function. After that, each month's purchases would be split 30% to burning and 70% to stSPK staking rewards. The proposal is not proof of adoption or execution. Spark's documentation reports two burns: 8,386,092 SPK on December 10, 2026, and 203,814,464 SPK from the SubProxy on December 25. Blockscout displayed two matching successful transactions, set out in the table below. The December 10 page shows destination addresses for the other two transfers. It does not show who ultimately received those rewards or whether any were claimed, and neither is verified here. Spark burn of December 10, 2026, as displayed by Blockscout ItemDisplayed Transaction0xe37c…504f Time (UTC); block2026-12-10 17:04:47; 26601178 SPK burnt8,386,092.19, displayed as sent from a Safe to the zero address Other SPK sent587,026.45 to 0xea…7DAB; 18,980,521.98 to an address labeled Angle Protocol: Distributor ShareThe burn is 30.0% of the three amounts (27,953,640.62) Source: Blockscout transaction page, captured December 31, 2026, 15:19 UTC. An explorer display, not a raw receipt or supply reading. Spark burn of December 25, 2026, as displayed by Blockscout ItemDisplayed Transaction0xe174…745b Time (UTC); block2026-12-25 17:16:35; 26708801 SPK burnt203,814,464.43, displayed as sent from SubProxy to the zero address (the explorer shows 203,814,464.42742…) SubProxy balance963,896,894.03 before; 760,082,429.60 after Zero-address row (explorer's presentation)0 before; 203,814,464.43 after Source: Blockscout transaction page captured 15:20 UTC and state view captured 15:46 UTC, December 31, 2026 (Figure 2). Balances are full-precision values rounded here. An explorer display, not a raw receipt or supply reading. The explorer's state view for the December 25 transaction adds a balance row for the SubProxy and one for the zero address, which it labels Burn Address. The SubProxy row falls by the burned amount. The zero-address row is the explorer's presentation of a transfer to that address, not an independently verified account balance. Figure 2. Spark, December 25, 2026: account balances in the transaction's state view. Source: Blockscout state view, screenshots captured December 31, 2026, 15:46 UTC. Three excerpts from two captures of the same view (the column header, the SubProxy row, the zero-address row) stacked; the explorer truncates the amounts. The zero-address row is the explorer's presentation. Balances at two addresses, not a reading of the contract's total supply. Select the image to open it full size. That strengthens the claim but does not complete it. An account balance is not total supply. The explorer displays a transfer to the zero address; whether supply fell, or the tokens are irretrievable, depends on the contract and its accounting, and a before-and-after supply reading would show it. This publication did not compare the contract's total supply before and after, and did not check how any provider classified the burned tokens. The 70% leg is a different outcome. The proposal says staking rewards are obligations of Spark owed to its governance and create no contractual or other entitlement for any stSPK holder. A burn and a payout rule are separate facts, and neither shows what a holder receives. Extended: burns displayed, purchases not Extended's channel on Telegram says all XTEN bought under its program will be burned, and reports 4,200,000 XTEN burned on December 18 and 3,400,000 on December 24. It also reports purchases of 2,476,921 XTEN from December 9 to 14 and 3,183,610 from December 14 to 20. The issuer's percentages use a claimed-token denominator, not a general circulating figure, and its purchase periods and burn dates have not been reconciled. The Arc network's block explorer displayed two successful burn calls on the XTEN token, displayed as moving tokens from one address to the zero address, 7.6 million XTEN in total, matching the two dated issuer reports. The state views show the sending address going to zero (Figure 3); the zero-address rows are the explorer's presentation. XTEN burn of December 18, 2026, as displayed by the Arc explorer ItemDisplayed Transaction0x7db4…8bd5 Time (UTC); block2026-12-18 15:06:21; 37026454 XTEN burnt4,200,000, displayed as sent from 0x4f…eF15 to the zero address Sender's balance4,200,000 before; 0 after Source: Arc explorer state tab captured 15:48 UTC, December 31, 2026 (Figure 3). An explorer display, not a raw receipt or supply reading. XTEN burn of December 24, 2026, as displayed by the Arc explorer ItemDisplayed Transaction0x6839…59ff Time (UTC); block2026-12-24 15:57:06; 38069298 XTEN burnt3,400,000, displayed as sent from 0x4f…eF15 to the zero address Sender's balance3,400,000 before; 0 after Source: Arc explorer state tab captured 15:47 UTC, December 31, 2026 (Figure 3). An explorer display, not a raw receipt or supply reading. Figure 3. XTEN burns of December 18 and 24, 2026: account balances in each transaction's state view. Source: Arc explorer state tabs for the December 18 and December 24 transactions, captured December 31, 2026, 15:48 and 15:47 UTC. Each transaction's title, column header and burn rows are stacked. The zero-address rows are the explorer's presentation. Balances at two addresses, not a reading of the token's total supply. Select the image to open it full size. The pages do not show the purchases that funded the burns, who controls the burning address, or the token's total supply before and after. Reported, displayed and measured: three levels of burn evidence For both programs the record now has three levels, and only the last would show what happened to supply. A balance change at the burning address is what a burn would produce, but it is not a reading of total supply. What each level of evidence shows, December 31, 2026 LevelSpark, December 25 burnXTEN, December 18 and 24 burns Reported by the projectYes, in Spark's documentationYes, in issuer posts Transaction displayedSuccessful; 203.81 million SPK displayed as sent to the zero addressTwo successful burn calls Account balances displayedSubProxy: 963.90 million to 760.08 million SPK0x4f…eF15: 4.2 million to 0 and 3.4 million to 0 Contract total supply, before and afterNot obtainedNot obtained Provider circulating classificationNot checkedNot checked Source: documents and explorer pages listed under Sources and method; Independent Market Notes analysis. Explorer displays are not raw receipts. The strongest case for buybacks A fair rival reading holds that buybacks matter even without a burn or a payout. Purchases add a buyer for as long as they continue. A published rule can signal that a project intends to keep spending on its token. Tokens held in a treasury or a restricted account may be harder to trade, depending on who can move them and under what rule. Each channel is plausible. The records above test none of them. They show that purchases and receivers can be observed, that some burns can be seen as transfers, and that supply figures depend on definitions. The distinguishing evidence would be: a rule written in advance, with purchases that follow it on schedule; destination records showing tokens burned, restricted or paid out, with before-and-after supply readings; purchase size relative to trading volume and to scheduled token releases over the same window; a comparison against similar tokens without buybacks, with controls for market-wide moves, which would still show association unless designed to isolate cause. This publication has not run that comparison, and nothing here shows that a buyback changed a price. What would change my view I would revise these conclusions in three cases. A burn, not a restriction. I would call tokens removed from supply when a transaction record shows the burn and the contract's total supply, read before and after, falls by that amount. A restriction is different: tokens under a lock, vesting rule or staking vault stay inside total supply and can be released when the rule allows. I would call a restriction established only when the written rule, who can change it and its end date are shown. A provider's treatment of treasury wallets. Whether a purchase lowers a circulating figure depends on the named provider. If it documents that treasury wallets count as circulating, a purchase into one leaves its figure unchanged; if it excludes them, the figure falls. I would revise the example provider by provider, after reading each methodology. An event study. I would read a test of prices around purchases as measuring an association. I would call the result causal only if the design supports it: purchase timing set independently of price, comparison tokens, controls for market-wide moves and a window fixed in advance. Even then it would cover the programs tested, not buybacks in general. Questions to ask of any buyback announcement Which token, on which chain and contract, was bought, and where? Which wallet bought it, and where do the tokens sit now? Was the destination a burn, a sink transfer, custody, a restriction or a payout? Can you read the transaction? Is a burn shown by a transaction and a before-and-after supply reading, or only by the project's statement? What funded the purchase: current revenue, earlier reserves, token issuance or other financing, and over what period? Which supply measure is meant, from which provider, at what time, and are the buyback wallets inside it? What else changed in the same window: new issuance, scheduled releases, treasury payouts? What does a holder receive, under which written rule, and who can change it? What stays unknowable without the records A destination needs the wallet's transaction history, a circulating figure needs the provider's list of excluded wallets, a funding source needs cost and revenue records, and a holder's benefit needs the token's terms. A price effect needs a designed test. Where any is missing, \"unresolved\" is the honest finding, as it is for where the purchased COW went. Bottom line A buyback announcement is the start of four checks, not the end of one. A purchase on a public chain can be observed, though a purchase on a centralized exchange may not be. The destination, the effect on a named supply measure and any benefit to a holder each need their own records, and a burn is established only when a transaction and the contract's total supply confirm it. Related notes from this publication: Who Actually Benefits From Crypto Buybacks? EDGE, STONK and the Missing Ledger: an earlier case study with its own stated limits. None of its figures are used here. CoW Protocol Reports 136.7 Million COW in Buybacks. What Do Holders Gain?: the CoW note referred to above. Spark's SPK Buybacks: Profit Engine or Reserve Release? and Extended's XTEN: The 500 Million Token Custody Question: single-program notes. Tokenomics Fundamentals: Why Circulating, Total and Max Supply Tell Different Stories and Fully Diluted Valuation in Crypto: The Supply Behind the Price: supply definitions. Token Unlock Dates Explained: Code, Promise or Forecast?: scheduled releases. Crypto Due Diligence Checklist: a broader project review. Sources and method CoW Protocol orderbook API, trades by owner address, retrieved December 31, 2026, 13:45–13:58 UTC. Ethereum owners 0xb64963f95215fde6510657e719bd832bb8bb941b, 0x22af3d38e50ddedeb7c47f36fab321ec3bb72a76 and 0xA2BFc70e63a48BDfc3F8013a44B04b6c33fb8200; Gnosis Chain owner 0x6b3214fd11dc91de14718dee98ef59bcbfcfb432. CoW Protocol orderbook API, order list and order records (creation time and receiver), owner 0x22af3d38e50ddedeb7c47f36fab321ec3bb72a76, retrieved December 31, 2026. CoW DAO forum, \"COW token buyback - An update on 1 year of execution\", treasury team post dated August 25, 2025, read December 31, 2026. Blockscout, Ethereum address page for the CoW Buyback Recipient Safe, viewed about 14:27–14:29 UTC and captured by screenshot at 15:20 UTC, December 31, 2026 (Figure 1). Live page; contents change. Hyperliquid info API (POST to https://api.hyperliquid.xyz/info with request types tokenDetails for HYPE and spotClearinghouseState for the fund address), observed December 31, 2026, 13:55 UTC. Hyperliquid documentation, Fees, and Hyperliquid Foundation announcement, Telegram post 484, both read December 31, 2026. Hyperion DeFi, Inc., annual report on Form 10-K for 2025, viewed on the SEC website on December 31, 2026; a screenshot captured at 15:47 UTC is kept in the source archive. Phoenix Labs, SAEP-27: Update SubProxy Management to fund stSPK staking rewards from SPK buybacks, Sky Forum, December 2, 2026. Spark documentation, SPK token. Both read December 31, 2026. Blockscout, Ethereum transaction pages, viewed about 14:23–14:25 UTC and captured by screenshot at 15:19–15:20 UTC, December 31, 2026; the December 25 state view, captured at 15:46 UTC, is Figure 2: December 10, block 26601178, and December 25, block 26708801. The second page lists many unrelated transfers; the SPK row is the one cited. Extended, Extended Updates channel, read December 31, 2026. Arc explorer transaction pages, viewed about 14:25–14:27 UTC and captured by screenshot at 15:20 UTC (details tabs) and 15:47–15:48 UTC (state tabs, Figure 3), December 31, 2026: December 18, block 37026454, and December 24, block 38069298. Independent Market Notes, CoW Protocol Reports 136.7 Million COW in Buybacks. What Do Holders Gain?, December 29, 2026. Method. CoW totals sum the bought amount of COW over every fill for the listed addresses, in 18-decimal token units. The cutoff uses the creation time of each order, because the trades endpoint does not return execution time. Hyperliquid figures are the API's own fields, summed and compared in exact decimal arithmetic. The worked example is hypothetical, and its arithmetic can be redone by applying the five events in order. Explorer observations are indexed pages captured by screenshot, not downloaded receipts or raw logs. Screenshots are cropped to the relevant rows, and the figures stack excerpts, as each caption says. Captures not shown as figures (the December 10 and 25 transaction pages, the XTEN details tabs, the CoW Safe's outgoing WETH view and the filing) stay in the source archive. The package keeps the untouched screenshot archives, a derivation record, and the raw API captures and recomputation scripts behind the CoW and Hyperliquid figures. State views are the explorers' own presentation of a transaction's balance changes. Explorer times shown at −05:00 are converted to UTC. Project and governance documents were retrieved through a text-retrieval service as parsed text, not original pages, so a retrieval time does not show what a page said earlier. Not checked: any Safe or contract balance by direct query, the sending Safe's address on the December 10 page (the capture does not display it), the contract total supply of SPK or XTEN before and after any burn, how any provider classifies these tokens, who controls the XTEN burning address, the Hyperliquid proposal and vote record, the outgoing-transfer history of the CoW Safe, the owner addresses of 112 Ethereum fills in this publication's earlier count, and any price effect.",
     "headings": [
