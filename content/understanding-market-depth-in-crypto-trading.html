@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Understanding Market Depth in Crypto Trading</title>
+<meta content="Market depth shows how much traders have offered to buy or sell at prices around a market’s current quotes." name="description"/>
+<style>/* Local article geometry; publication chrome and typography are supplied by build.py. */
+body { margin: 0; background: var(--cr-bg,#f6f4fa); color: var(--cr-ink,#211b30); font: 400 18px/1.7 var(--cr-serif,"Source Serif 4",serif); }
+main.cr-article { box-sizing: border-box; width: 100%; max-width: 1140px; margin-inline: auto; padding: clamp(1rem,3vw,28px); min-width: 0; }
+main.cr-article > header { max-width: 1050px; margin-inline: auto; }
+main.cr-article h1 { font: 500 clamp(2.25rem,5vw,4rem)/1.08 var(--cr-serif,"Source Serif 4",serif); letter-spacing: -.045em; margin-block: 1rem 2rem; overflow-wrap: break-word; }
+main.cr-article h2 { font: 500 2.25rem/1.2 var(--cr-serif,"Source Serif 4",serif); letter-spacing: -.025em; margin-block: 3rem 1rem; overflow-wrap: break-word; }
+body main.cr-article > :is(p,h2,.sources,.article-summary,.cr-takeaways), body.cr-article main.cr-article > :is(p,h2,.sources,.article-summary,.cr-takeaways) { box-sizing: border-box; width: 100%; max-width: 800px; margin-inline: auto; }
+main.cr-article > p { margin-block: 0 1.25rem; overflow-wrap: anywhere; }
+main.cr-article > .cr-takeaways { margin-block: 2rem; padding: 1.5rem; background: var(--cr-surface,#eee8f6); border: 1px solid var(--cr-line,#e0d9ea); border-top: 3px solid var(--cr-accent,#6c36c9); }
+main.cr-article > .cr-takeaways h2 { margin: 0 0 1rem; font-size: 1.4rem; }
+main.cr-article ul { padding-inline-start: 1.5rem; }
+main.cr-article li { margin-block-end: .5rem; }
+main.cr-article > .table-wrap { max-width: 1050px; margin: 1.5rem auto; overflow-x: auto; overscroll-behavior-x: contain; }
+main.cr-article table { width: 100%; min-width: 30rem; border-collapse: collapse; font: 400 14px/1.5 var(--cr-sans,sans-serif); font-variant-numeric: tabular-nums; }
+main.cr-article :is(th,td) { padding: .7rem; border-bottom: 1px solid var(--cr-line,#e0d9ea); text-align: right; vertical-align: top; }
+main.cr-article :is(th,td):first-child { text-align: left; }
+main.cr-article thead th { background: var(--cr-surface,#eee8f6); }
+main.cr-article tfoot :is(th,td) { border-top: 2px solid var(--cr-line,#e0d9ea); }
+main.cr-article .sources { border-top: 1px solid var(--cr-line,#e0d9ea); margin-block: 3rem; padding-top: 1.5rem; font: 400 14px/1.65 var(--cr-sans,sans-serif); }
+main.cr-article .sources h2 { margin-block-start: 0; }
+main.cr-article a { color: var(--cr-accent,#6c36c9); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+main.cr-article a:hover { color: var(--cr-accent-hover,#5324a6); }
+main.cr-article :is(a,[tabindex="0"]):focus-visible { outline: 3px solid var(--cr-focus,#6432c2); outline-offset: 4px; }
+@media (max-width: 40rem) { main.cr-article { padding-inline: 1rem; } main.cr-article h2 { font-size: 1.75rem; } body.cr-article main.cr-article > .cr-takeaways, main.cr-article > .cr-takeaways { padding: 1rem; } }
+@media (prefers-reduced-motion: reduce) { main.cr-article, main.cr-article * { scroll-behavior: auto; transition: none; } }
+</style>
+</head>
+<body>
+<main class="cr-article">
+<header><h1>Understanding Market Depth in Crypto Trading</h1></header>
+<p>Market depth shows how much traders have offered to buy or sell at prices around a market’s current quotes. It helps explain why a small order may execute close to the displayed price while a larger one moves through several levels and receives a less favorable average.</p>
+<p>This guide explains how to read an order book and chart, distinguish depth from other measures of liquidity, and estimate the cost of a hypothetical trade. You’ll also see why a prominent “wall” can disappear and why the figures on one exchange cannot guarantee an actual fill.</p>
+<aside class="cr-takeaways" data-cr-extractive aria-labelledby="cr-takeaways-title"><h2 id="cr-takeaways-title">Key takeaways</h2><ul>
+<li>Market depth describes the quantity of resting buy and sell orders at different prices in a particular market.</li>
+<li>High past activity does not prove that enough orders are waiting now.</li>
+<li>An apparent imbalance in bids and asks is a description, not a dependable directional forecast.</li>
+</ul></aside>
+<h2>What is market depth in crypto?</h2>
+<p>Market depth describes the quantity of resting buy and sell orders at different prices in a particular market. Good depth is relative to trade size and prevailing market conditions. A book with substantial quantities close to its best quotes generally has more displayed capacity to absorb an immediate order than one with little depth, other things being equal. That capacity depends on whether you want to buy or sell and how far from the best quote you are willing to go.</p>
+<p>For example, the available quantity in bitcoin against US dollars on one venue is a separate observation from its quantity against a stablecoin on another. Check the asset, quote currency, venue and time before comparing the numbers. A stablecoin price is denominated in that token, and the token’s value is not guaranteed to equal one dollar. The screen is a snapshot of orders currently shown, not a complete inventory of everyone willing to trade.</p>
+<h2>How does an order book work?</h2>
+<p>An order book on an exchange lists outstanding orders for a specific pair on a trading platform. A bid is an offer to buy; an ask is an offer to sell. The best bid is the highest current buying quote, and the best ask is the lowest selling quote. Their price difference is the quoted spread. If the bid is $99 and the ask is $101, the spread is $2; the midpoint is $100.</p>
+<p>A limit order specifies the worst acceptable price. It may rest on the book, execute immediately against existing orders, or partly fill, depending on its price and the venue’s rules. Market orders seek immediate execution against available opposing orders, subject to exchange protections and available supply; the eventual price is not guaranteed. A market maker may post quotes on both sides, though any visible order can change or disappear. Coinbase documents how its book presents aggregated and individual orders, and its order types describe the different execution constraints. <a href="https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-book?utm_source=chatgpt.com">docs.cdp.coinbase.com</a></p>
+<h2>How do you read a depth chart?</h2>
+<p>A market depth chart is a visual representation of the book at a particular moment. The horizontal axis usually shows price, while the vertical axis shows cumulative volume: the quantities added together as you move away from the best quotes. On the buy side, that total grows as lower bids are included; on the sell side, it grows as higher asks are included. Check the chart’s units because a venue may display base units or quote value.</p>
+<p>A steep step can indicate a concentration of orders at a price. Suppose asks offer two units at $101 and three at $102: cumulative sell depth through $102 is five units, not three. The shape helps a trader see the volume of buy and sell orders across price points, but it says nothing certain about whether those orders will remain when a trade arrives. Confirm whether the display covers the full book or only a limited range.</p>
+<h2>How are market depth and liquidity different?</h2>
+<p>Market liquidity is the broader ability to transact in meaningful size promptly without a substantial price concession. Order book depth is one piece of that picture. The bid-ask spread describes the gap at the best quotes, while depth describes quantities across price levels. A narrow spread alone does not tell you how much is available beyond the first quote; equally, a large quantity far from the current market price may offer little help to an immediate buyer.</p>
+<p>Trading volume measures completed transactions over a stated period, whereas a book shows currently displayed intentions. High past activity does not prove that enough orders are waiting now. To compare trading pairs, use the same side, time and percentage range from the midpoint, and account for differences in quote currency and fees. Neither metric alone measures market stability or promises that the next order will fill cheaply.</p>
+<h2>What separates deep markets from shallow markets?</h2>
+<p>Deep markets have substantial displayed quantities across relevant prices relative to the order being considered. Shallow markets have less available near the quotes, so an order of the same size may have to reach further into the book. Shallow depth can amplify a significant price movement when orders consume available quotes. These labels are relative: a book that accommodates a $100 purchase may be inadequate for a $1 million purchase. Whether you buy or sell changes which side you consume. The side matters too; strong buying interest does not necessarily mean comparable selling interest.</p>
+<p>Look at the quantity available within a defined band, such as 0.5% above the best ask for a purchase, rather than counting every order on the screen. In thin order books, a small visible spread can conceal a gap immediately behind the best quote. Conversely, deeper markets can still become expensive during a rapid move. A practical trader compares actual order sizes with available quantities at specific price levels, not just the chart’s overall shape.</p>
+<h2>How do large trades create slippage?</h2>
+<p>Slippage is the difference between a chosen reference price and the actual execution price. For a buy, an average fill above the reference is adverse; for a sell, an average below it is adverse. State the reference: the best ask, the midpoint or the last trade can each produce a different figure. Price impact is the change in prices associated with an order or trading activity; the immediate book sweep is one component, while later effects require additional evidence.</p>
+<p id="slippage-example">Consider this hypothetical spot book in dollars per unit. Assume a market buy of 10 units, no competing orders or cancellations, all shown quantities available, and no fees. The best bid is $99.90 and the initial best ask is $100.00. This is an illustration, not a live quote.</p>
+<div aria-label="Hypothetical spot order book" class="table-wrap" role="region" tabindex="0"><table aria-describedby="slippage-example" aria-label="Hypothetical spot book: market buy of 10 units">
+<thead>
+<tr>
+<th scope="col">Ask price</th>
+<th scope="col">Available</th>
+<th scope="col">Units bought</th>
+<th scope="col">Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$100.00</td>
+<td>3</td>
+<td>3</td>
+<td>$300.00</td>
+</tr>
+<tr>
+<td>$100.50</td>
+<td>4</td>
+<td>4</td>
+<td>$402.00</td>
+</tr>
+<tr>
+<td>$101.00</td>
+<td>5</td>
+<td>3</td>
+<td>$303.00</td>
+</tr>
+</tbody>
+<tfoot><tr>
+<th scope="row"><strong>Total</strong></th>
+<td></td>
+<td><strong>10</strong></td>
+<td><strong>$1,005.00</strong></td>
+</tr></tfoot></table></div>
+<p>The volume-weighted average execution price is $1,005 ÷ 10 = <strong>$100.50</strong>. Against the initial $100.00 best ask, adverse slippage is <strong>$0.50 per unit</strong>, or <strong>0.50%</strong>; the extra cost over buying all 10 at that reference is $5. The midpoint is $99.95, so the same fill is about <strong>0.55%</strong> above it. That second comparison already includes the initial half-spread: do not add the half-spread again. Actual orders can encounter changed quotes, partial fills, venue protections and fees. <a href="https://help.coinbase.com/en-gb/coinbase/trading-and-funding/advanced-trade/order-management?utm_source=chatgpt.com">Coinbase Help</a></p>
+<h2>Why does market volatility change the picture?</h2>
+<p>Order book data changes as market participants submit, execute and cancel orders. Around news or abrupt market fluctuations, quotes can move and displayed quantities can shrink or refill. A trader looking at a still image cannot tell which changes happened between observations, whether the next update will remove a wall, or how quickly a quote will reach the matching engine.</p>
+<p>This matters most when the desired trade is large relative to nearby depth. A simulation based on a single snapshot describes what would happen if that book stayed unchanged; it cannot establish an actual execution. Research on U.S. equities has found a relationship between short-term price changes, order-flow imbalance and depth, but that result does not establish a reliable prediction for a particular venue in crypto markets or future price. <a href="https://econpapers.repec.org/article/oupjfinec/v_3a12_3ay_3a2014_3ai_3a1_3ap_3a47-88..htm?utm_source=chatgpt.com">econpapers.repec.org</a></p>
+<h2>Can order book signals predict price movements?</h2>
+<p>A cluster of buy orders below the quotes is often called a buy wall; a concentration of sell offers above them is a sell wall. Those orders may be filled, moved, canceled or supplemented. A large sell order is not proof that the asset must fall, just as a buy wall does not guarantee support. The book may reflect market sentiment at a moment, but participants can have many motives and the displayed size does not reveal them.</p>
+<p>Spoofing generally involves placing orders with intent to cancel before execution to mislead others, but a cancellation by itself does not establish that intent. Liquidity providers may cancel for ordinary risk-management reasons. Watch how a level changes over time and compare it with actual trades, while remembering that even repeated snapshots can miss events. An apparent imbalance in bids and asks is a description, not a dependable directional forecast.</p>
+<h2>Which trading strategies account for execution risk?</h2>
+<p>Before deciding to buy or sell, a trader can compare the intended quantity with the opposing side of the book and calculate a range of possible costs. Large orders can be costly: a single large order may cross several levels; dividing it into smaller pieces can reduce immediate pressure in some conditions, but it introduces time risk, extra fees or unfavorable changes before later pieces execute. There is no assurance that splitting improves the outcome.</p>
+<p>A limit order bounds the execution price but can remain unfilled or fill only partly; a marketable limit can trade immediately up to its specified limit, with the remainder handled according to the order instructions. Check maker and taker fees, minimum sizes, venue price protections and the amount you could exit under less favorable conditions. A stop order is not a promise of a specific exit price. These considerations apply to advanced trading as well as simple purchases; they are educational, not a personal recommendation.</p>
+<h2>How does futures trading differ from spot?</h2>
+<p>In spot, buying generally gives you the underlying asset, subject to the venue’s custody and settlement arrangements. In futures, you trade a contract whose size, settlement currency and rules must be checked. Perpetual contracts can also involve funding payments between position holders. A spot book and a derivatives book are separate markets: one cannot establish the available depth of the other, even when both reference the same asset.</p>
+<p>Leverage increases exposure relative to posted margin and magnifies both gains and losses. If margin falls below applicable maintenance requirements, a venue may liquidate positions under its rules; the outcome can be worse than expected when markets move quickly. Contract specifications, margin rules, fees and available order types vary by venue, so compare those details before interpreting a derivatives screen. <a href="https://help.coinbase.com/en/coinbase/derivatives/us-derivatives-risk-management-and-liquidations?utm_source=chatgpt.com">Coinbase Help</a></p>
+<h2>How can you use market depth in practice?</h2>
+<p>Start with the exchange, instrument and quote unit. Identify the best bid and ask, then inspect the side you would consume: asks for a purchase, bids for a sale. Compare the order size with displayed quantity at different price levels and estimate an average price, including fees separately. Record when you looked; a real-time screen can already be stale by the time an order reaches the venue.</p>
+<p>Repeat the check under a less favorable scenario: remove a prominent wall, widen the spread or assume only part of the displayed quantity remains. Compare alternative venues only after accounting for asset identity, quote conversion, custody and access. Some decentralized markets use automated market makers rather than a conventional book, so pool mechanics and routing matter there. Crypto tools, automated trading and trading bots may assist observation, but none converts a snapshot into guaranteed execution.</p>
+<section aria-labelledby="article-summary-title" class="article-summary"><h2 id="article-summary-title">Summary</h2><ul>
+<li>Market depth measures displayed orders across prices for a particular market and time.</li>
+<li>A depth chart accumulates quantities; the spread and completed volume answer different questions.</li>
+<li>A larger order can fill across several levels. State the reference price and include fees when estimating total cost.</li>
+<li>Displayed orders can change or disappear, and a wall does not reliably predict direction.</li>
+<li>Spot and futures have separate books; leveraged contracts add margin and liquidation risk.</li>
+</ul></section>
+<section aria-labelledby="sources-title" class="sources"><h2 id="sources-title">Sources</h2><ul>
+<li><a href="https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-book?utm_source=chatgpt.com">Coinbase Exchange: Get product book</a></li>
+<li><a href="https://help.coinbase.com/en-gb/coinbase/trading-and-funding/advanced-trade/order-types?utm_source=chatgpt.com">Coinbase: Understanding order types</a></li>
+<li><a href="https://help.coinbase.com/en-gb/coinbase/trading-and-funding/advanced-trade/order-management?utm_source=chatgpt.com">Coinbase: Order management</a></li>
+<li><a href="https://help.coinbase.com/en/coinbase/derivatives/us-derivatives-risk-management-and-liquidations?utm_source=chatgpt.com">Coinbase: Margin ratio and liquidation risk management</a></li>
+<li><a href="https://econpapers.repec.org/article/oupjfinec/v_3a12_3ay_3a2014_3ai_3a1_3ap_3a47-88..htm?utm_source=chatgpt.com">Cont, Kukanov and Stoikov: The Price Impact of Order Book Events</a></li>
+</ul></section>
+</main>
+</body>
+</html>

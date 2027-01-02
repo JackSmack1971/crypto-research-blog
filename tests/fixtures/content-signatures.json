@@ -1,4 +1,302 @@
 {
+  "understanding-market-depth-in-crypto-trading": {
+    "text": "Understanding Market Depth in Crypto Trading Market depth shows how much traders have offered to buy or sell at prices around a market’s current quotes. It helps explain why a small order may execute close to the displayed price while a larger one moves through several levels and receives a less favorable average. This guide explains how to read an order book and chart, distinguish depth from other measures of liquidity, and estimate the cost of a hypothetical trade. You’ll also see why a prominent “wall” can disappear and why the figures on one exchange cannot guarantee an actual fill. Key takeaways Market depth describes the quantity of resting buy and sell orders at different prices in a particular market. High past activity does not prove that enough orders are waiting now. An apparent imbalance in bids and asks is a description, not a dependable directional forecast. What is market depth in crypto? Market depth describes the quantity of resting buy and sell orders at different prices in a particular market. Good depth is relative to trade size and prevailing market conditions. A book with substantial quantities close to its best quotes generally has more displayed capacity to absorb an immediate order than one with little depth, other things being equal. That capacity depends on whether you want to buy or sell and how far from the best quote you are willing to go. For example, the available quantity in bitcoin against US dollars on one venue is a separate observation from its quantity against a stablecoin on another. Check the asset, quote currency, venue and time before comparing the numbers. A stablecoin price is denominated in that token, and the token’s value is not guaranteed to equal one dollar. The screen is a snapshot of orders currently shown, not a complete inventory of everyone willing to trade. How does an order book work? An order book on an exchange lists outstanding orders for a specific pair on a trading platform. A bid is an offer to buy; an ask is an offer to sell. The best bid is the highest current buying quote, and the best ask is the lowest selling quote. Their price difference is the quoted spread. If the bid is $99 and the ask is $101, the spread is $2; the midpoint is $100. A limit order specifies the worst acceptable price. It may rest on the book, execute immediately against existing orders, or partly fill, depending on its price and the venue’s rules. Market orders seek immediate execution against available opposing orders, subject to exchange protections and available supply; the eventual price is not guaranteed. A market maker may post quotes on both sides, though any visible order can change or disappear. Coinbase documents how its book presents aggregated and individual orders, and its order types describe the different execution constraints. docs.cdp.coinbase.com How do you read a depth chart? A market depth chart is a visual representation of the book at a particular moment. The horizontal axis usually shows price, while the vertical axis shows cumulative volume: the quantities added together as you move away from the best quotes. On the buy side, that total grows as lower bids are included; on the sell side, it grows as higher asks are included. Check the chart’s units because a venue may display base units or quote value. A steep step can indicate a concentration of orders at a price. Suppose asks offer two units at $101 and three at $102: cumulative sell depth through $102 is five units, not three. The shape helps a trader see the volume of buy and sell orders across price points, but it says nothing certain about whether those orders will remain when a trade arrives. Confirm whether the display covers the full book or only a limited range. How are market depth and liquidity different? Market liquidity is the broader ability to transact in meaningful size promptly without a substantial price concession. Order book depth is one piece of that picture. The bid-ask spread describes the gap at the best quotes, while depth describes quantities across price levels. A narrow spread alone does not tell you how much is available beyond the first quote; equally, a large quantity far from the current market price may offer little help to an immediate buyer. Trading volume measures completed transactions over a stated period, whereas a book shows currently displayed intentions. High past activity does not prove that enough orders are waiting now. To compare trading pairs, use the same side, time and percentage range from the midpoint, and account for differences in quote currency and fees. Neither metric alone measures market stability or promises that the next order will fill cheaply. What separates deep markets from shallow markets? Deep markets have substantial displayed quantities across relevant prices relative to the order being considered. Shallow markets have less available near the quotes, so an order of the same size may have to reach further into the book. Shallow depth can amplify a significant price movement when orders consume available quotes. These labels are relative: a book that accommodates a $100 purchase may be inadequate for a $1 million purchase. Whether you buy or sell changes which side you consume. The side matters too; strong buying interest does not necessarily mean comparable selling interest. Look at the quantity available within a defined band, such as 0.5% above the best ask for a purchase, rather than counting every order on the screen. In thin order books, a small visible spread can conceal a gap immediately behind the best quote. Conversely, deeper markets can still become expensive during a rapid move. A practical trader compares actual order sizes with available quantities at specific price levels, not just the chart’s overall shape. How do large trades create slippage? Slippage is the difference between a chosen reference price and the actual execution price. For a buy, an average fill above the reference is adverse; for a sell, an average below it is adverse. State the reference: the best ask, the midpoint or the last trade can each produce a different figure. Price impact is the change in prices associated with an order or trading activity; the immediate book sweep is one component, while later effects require additional evidence. Consider this hypothetical spot book in dollars per unit. Assume a market buy of 10 units, no competing orders or cancellations, all shown quantities available, and no fees. The best bid is $99.90 and the initial best ask is $100.00. This is an illustration, not a live quote. Ask price Available Units bought Cost $100.00 3 3 $300.00 $100.50 4 4 $402.00 $101.00 5 3 $303.00 Total 10 $1,005.00 The volume-weighted average execution price is $1,005 ÷ 10 = $100.50. Against the initial $100.00 best ask, adverse slippage is $0.50 per unit, or 0.50%; the extra cost over buying all 10 at that reference is $5. The midpoint is $99.95, so the same fill is about 0.55% above it. That second comparison already includes the initial half-spread: do not add the half-spread again. Actual orders can encounter changed quotes, partial fills, venue protections and fees. Coinbase Help Why does market volatility change the picture? Order book data changes as market participants submit, execute and cancel orders. Around news or abrupt market fluctuations, quotes can move and displayed quantities can shrink or refill. A trader looking at a still image cannot tell which changes happened between observations, whether the next update will remove a wall, or how quickly a quote will reach the matching engine. This matters most when the desired trade is large relative to nearby depth. A simulation based on a single snapshot describes what would happen if that book stayed unchanged; it cannot establish an actual execution. Research on U.S. equities has found a relationship between short-term price changes, order-flow imbalance and depth, but that result does not establish a reliable prediction for a particular venue in crypto markets or future price. econpapers.repec.org Can order book signals predict price movements? A cluster of buy orders below the quotes is often called a buy wall; a concentration of sell offers above them is a sell wall. Those orders may be filled, moved, canceled or supplemented. A large sell order is not proof that the asset must fall, just as a buy wall does not guarantee support. The book may reflect market sentiment at a moment, but participants can have many motives and the displayed size does not reveal them. Spoofing generally involves placing orders with intent to cancel before execution to mislead others, but a cancellation by itself does not establish that intent. Liquidity providers may cancel for ordinary risk-management reasons. Watch how a level changes over time and compare it with actual trades, while remembering that even repeated snapshots can miss events. An apparent imbalance in bids and asks is a description, not a dependable directional forecast. Which trading strategies account for execution risk? Before deciding to buy or sell, a trader can compare the intended quantity with the opposing side of the book and calculate a range of possible costs. Large orders can be costly: a single large order may cross several levels; dividing it into smaller pieces can reduce immediate pressure in some conditions, but it introduces time risk, extra fees or unfavorable changes before later pieces execute. There is no assurance that splitting improves the outcome. A limit order bounds the execution price but can remain unfilled or fill only partly; a marketable limit can trade immediately up to its specified limit, with the remainder handled according to the order instructions. Check maker and taker fees, minimum sizes, venue price protections and the amount you could exit under less favorable conditions. A stop order is not a promise of a specific exit price. These considerations apply to advanced trading as well as simple purchases; they are educational, not a personal recommendation. How does futures trading differ from spot? In spot, buying generally gives you the underlying asset, subject to the venue’s custody and settlement arrangements. In futures, you trade a contract whose size, settlement currency and rules must be checked. Perpetual contracts can also involve funding payments between position holders. A spot book and a derivatives book are separate markets: one cannot establish the available depth of the other, even when both reference the same asset. Leverage increases exposure relative to posted margin and magnifies both gains and losses. If margin falls below applicable maintenance requirements, a venue may liquidate positions under its rules; the outcome can be worse than expected when markets move quickly. Contract specifications, margin rules, fees and available order types vary by venue, so compare those details before interpreting a derivatives screen. Coinbase Help How can you use market depth in practice? Start with the exchange, instrument and quote unit. Identify the best bid and ask, then inspect the side you would consume: asks for a purchase, bids for a sale. Compare the order size with displayed quantity at different price levels and estimate an average price, including fees separately. Record when you looked; a real-time screen can already be stale by the time an order reaches the venue. Repeat the check under a less favorable scenario: remove a prominent wall, widen the spread or assume only part of the displayed quantity remains. Compare alternative venues only after accounting for asset identity, quote conversion, custody and access. Some decentralized markets use automated market makers rather than a conventional book, so pool mechanics and routing matter there. Crypto tools, automated trading and trading bots may assist observation, but none converts a snapshot into guaranteed execution. Summary Market depth measures displayed orders across prices for a particular market and time. A depth chart accumulates quantities; the spread and completed volume answer different questions. A larger order can fill across several levels. State the reference price and include fees when estimating total cost. Displayed orders can change or disappear, and a wall does not reliably predict direction. Spot and futures have separate books; leveraged contracts add margin and liquidation risk. Sources Coinbase Exchange: Get product book Coinbase: Understanding order types Coinbase: Order management Coinbase: Margin ratio and liquidation risk management Cont, Kukanov and Stoikov: The Price Impact of Order Book Events",
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Understanding Market Depth in Crypto Trading"
+      },
+      {
+        "tag": "h2",
+        "text": "Key takeaways"
+      },
+      {
+        "tag": "h2",
+        "text": "What is market depth in crypto?"
+      },
+      {
+        "tag": "h2",
+        "text": "How does an order book work?"
+      },
+      {
+        "tag": "h2",
+        "text": "How do you read a depth chart?"
+      },
+      {
+        "tag": "h2",
+        "text": "How are market depth and liquidity different?"
+      },
+      {
+        "tag": "h2",
+        "text": "What separates deep markets from shallow markets?"
+      },
+      {
+        "tag": "h2",
+        "text": "How do large trades create slippage?"
+      },
+      {
+        "tag": "h2",
+        "text": "Why does market volatility change the picture?"
+      },
+      {
+        "tag": "h2",
+        "text": "Can order book signals predict price movements?"
+      },
+      {
+        "tag": "h2",
+        "text": "Which trading strategies account for execution risk?"
+      },
+      {
+        "tag": "h2",
+        "text": "How does futures trading differ from spot?"
+      },
+      {
+        "tag": "h2",
+        "text": "How can you use market depth in practice?"
+      },
+      {
+        "tag": "h2",
+        "text": "Summary"
+      },
+      {
+        "tag": "h2",
+        "text": "Sources"
+      }
+    ],
+    "links": [
+      {
+        "href": "https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-book?utm_source=chatgpt.com",
+        "text": "docs.cdp.coinbase.com"
+      },
+      {
+        "href": "https://help.coinbase.com/en-gb/coinbase/trading-and-funding/advanced-trade/order-management?utm_source=chatgpt.com",
+        "text": "Coinbase Help"
+      },
+      {
+        "href": "https://econpapers.repec.org/article/oupjfinec/v_3a12_3ay_3a2014_3ai_3a1_3ap_3a47-88..htm?utm_source=chatgpt.com",
+        "text": "econpapers.repec.org"
+      },
+      {
+        "href": "https://help.coinbase.com/en/coinbase/derivatives/us-derivatives-risk-management-and-liquidations?utm_source=chatgpt.com",
+        "text": "Coinbase Help"
+      },
+      {
+        "href": "https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-book?utm_source=chatgpt.com",
+        "text": "Coinbase Exchange: Get product book"
+      },
+      {
+        "href": "https://help.coinbase.com/en-gb/coinbase/trading-and-funding/advanced-trade/order-types?utm_source=chatgpt.com",
+        "text": "Coinbase: Understanding order types"
+      },
+      {
+        "href": "https://help.coinbase.com/en-gb/coinbase/trading-and-funding/advanced-trade/order-management?utm_source=chatgpt.com",
+        "text": "Coinbase: Order management"
+      },
+      {
+        "href": "https://help.coinbase.com/en/coinbase/derivatives/us-derivatives-risk-management-and-liquidations?utm_source=chatgpt.com",
+        "text": "Coinbase: Margin ratio and liquidation risk management"
+      },
+      {
+        "href": "https://econpapers.repec.org/article/oupjfinec/v_3a12_3ay_3a2014_3ai_3a1_3ap_3a47-88..htm?utm_source=chatgpt.com",
+        "text": "Cont, Kukanov and Stoikov: The Price Impact of Order Book Events"
+      }
+    ],
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Market depth shows how much traders have offered to buy or sell at prices around a market’s current quotes. It helps explain why a small order may execute close to the displayed price while a larger one moves through several levels and receives a less favorable average."
+      },
+      {
+        "tag": "p",
+        "text": "This guide explains how to read an order book and chart, distinguish depth from other measures of liquidity, and estimate the cost of a hypothetical trade. You’ll also see why a prominent “wall” can disappear and why the figures on one exchange cannot guarantee an actual fill."
+      },
+      {
+        "tag": "li",
+        "text": "Market depth describes the quantity of resting buy and sell orders at different prices in a particular market."
+      },
+      {
+        "tag": "li",
+        "text": "High past activity does not prove that enough orders are waiting now."
+      },
+      {
+        "tag": "li",
+        "text": "An apparent imbalance in bids and asks is a description, not a dependable directional forecast."
+      },
+      {
+        "tag": "p",
+        "text": "Market depth describes the quantity of resting buy and sell orders at different prices in a particular market. Good depth is relative to trade size and prevailing market conditions. A book with substantial quantities close to its best quotes generally has more displayed capacity to absorb an immediate order than one with little depth, other things being equal. That capacity depends on whether you want to buy or sell and how far from the best quote you are willing to go."
+      },
+      {
+        "tag": "p",
+        "text": "For example, the available quantity in bitcoin against US dollars on one venue is a separate observation from its quantity against a stablecoin on another. Check the asset, quote currency, venue and time before comparing the numbers. A stablecoin price is denominated in that token, and the token’s value is not guaranteed to equal one dollar. The screen is a snapshot of orders currently shown, not a complete inventory of everyone willing to trade."
+      },
+      {
+        "tag": "p",
+        "text": "An order book on an exchange lists outstanding orders for a specific pair on a trading platform. A bid is an offer to buy; an ask is an offer to sell. The best bid is the highest current buying quote, and the best ask is the lowest selling quote. Their price difference is the quoted spread. If the bid is $99 and the ask is $101, the spread is $2; the midpoint is $100."
+      },
+      {
+        "tag": "p",
+        "text": "A limit order specifies the worst acceptable price. It may rest on the book, execute immediately against existing orders, or partly fill, depending on its price and the venue’s rules. Market orders seek immediate execution against available opposing orders, subject to exchange protections and available supply; the eventual price is not guaranteed. A market maker may post quotes on both sides, though any visible order can change or disappear. Coinbase documents how its book presents aggregated and individual orders, and its order types describe the different execution constraints. docs.cdp.coinbase.com"
+      },
+      {
+        "tag": "p",
+        "text": "A market depth chart is a visual representation of the book at a particular moment. The horizontal axis usually shows price, while the vertical axis shows cumulative volume: the quantities added together as you move away from the best quotes. On the buy side, that total grows as lower bids are included; on the sell side, it grows as higher asks are included. Check the chart’s units because a venue may display base units or quote value."
+      },
+      {
+        "tag": "p",
+        "text": "A steep step can indicate a concentration of orders at a price. Suppose asks offer two units at $101 and three at $102: cumulative sell depth through $102 is five units, not three. The shape helps a trader see the volume of buy and sell orders across price points, but it says nothing certain about whether those orders will remain when a trade arrives. Confirm whether the display covers the full book or only a limited range."
+      },
+      {
+        "tag": "p",
+        "text": "Market liquidity is the broader ability to transact in meaningful size promptly without a substantial price concession. Order book depth is one piece of that picture. The bid-ask spread describes the gap at the best quotes, while depth describes quantities across price levels. A narrow spread alone does not tell you how much is available beyond the first quote; equally, a large quantity far from the current market price may offer little help to an immediate buyer."
+      },
+      {
+        "tag": "p",
+        "text": "Trading volume measures completed transactions over a stated period, whereas a book shows currently displayed intentions. High past activity does not prove that enough orders are waiting now. To compare trading pairs, use the same side, time and percentage range from the midpoint, and account for differences in quote currency and fees. Neither metric alone measures market stability or promises that the next order will fill cheaply."
+      },
+      {
+        "tag": "p",
+        "text": "Deep markets have substantial displayed quantities across relevant prices relative to the order being considered. Shallow markets have less available near the quotes, so an order of the same size may have to reach further into the book. Shallow depth can amplify a significant price movement when orders consume available quotes. These labels are relative: a book that accommodates a $100 purchase may be inadequate for a $1 million purchase. Whether you buy or sell changes which side you consume. The side matters too; strong buying interest does not necessarily mean comparable selling interest."
+      },
+      {
+        "tag": "p",
+        "text": "Look at the quantity available within a defined band, such as 0.5% above the best ask for a purchase, rather than counting every order on the screen. In thin order books, a small visible spread can conceal a gap immediately behind the best quote. Conversely, deeper markets can still become expensive during a rapid move. A practical trader compares actual order sizes with available quantities at specific price levels, not just the chart’s overall shape."
+      },
+      {
+        "tag": "p",
+        "text": "Slippage is the difference between a chosen reference price and the actual execution price. For a buy, an average fill above the reference is adverse; for a sell, an average below it is adverse. State the reference: the best ask, the midpoint or the last trade can each produce a different figure. Price impact is the change in prices associated with an order or trading activity; the immediate book sweep is one component, while later effects require additional evidence."
+      },
+      {
+        "tag": "p",
+        "text": "Consider this hypothetical spot book in dollars per unit. Assume a market buy of 10 units, no competing orders or cancellations, all shown quantities available, and no fees. The best bid is $99.90 and the initial best ask is $100.00. This is an illustration, not a live quote."
+      },
+      {
+        "tag": "p",
+        "text": "The volume-weighted average execution price is $1,005 ÷ 10 = $100.50. Against the initial $100.00 best ask, adverse slippage is $0.50 per unit, or 0.50%; the extra cost over buying all 10 at that reference is $5. The midpoint is $99.95, so the same fill is about 0.55% above it. That second comparison already includes the initial half-spread: do not add the half-spread again. Actual orders can encounter changed quotes, partial fills, venue protections and fees. Coinbase Help"
+      },
+      {
+        "tag": "p",
+        "text": "Order book data changes as market participants submit, execute and cancel orders. Around news or abrupt market fluctuations, quotes can move and displayed quantities can shrink or refill. A trader looking at a still image cannot tell which changes happened between observations, whether the next update will remove a wall, or how quickly a quote will reach the matching engine."
+      },
+      {
+        "tag": "p",
+        "text": "This matters most when the desired trade is large relative to nearby depth. A simulation based on a single snapshot describes what would happen if that book stayed unchanged; it cannot establish an actual execution. Research on U.S. equities has found a relationship between short-term price changes, order-flow imbalance and depth, but that result does not establish a reliable prediction for a particular venue in crypto markets or future price. econpapers.repec.org"
+      },
+      {
+        "tag": "p",
+        "text": "A cluster of buy orders below the quotes is often called a buy wall; a concentration of sell offers above them is a sell wall. Those orders may be filled, moved, canceled or supplemented. A large sell order is not proof that the asset must fall, just as a buy wall does not guarantee support. The book may reflect market sentiment at a moment, but participants can have many motives and the displayed size does not reveal them."
+      },
+      {
+        "tag": "p",
+        "text": "Spoofing generally involves placing orders with intent to cancel before execution to mislead others, but a cancellation by itself does not establish that intent. Liquidity providers may cancel for ordinary risk-management reasons. Watch how a level changes over time and compare it with actual trades, while remembering that even repeated snapshots can miss events. An apparent imbalance in bids and asks is a description, not a dependable directional forecast."
+      },
+      {
+        "tag": "p",
+        "text": "Before deciding to buy or sell, a trader can compare the intended quantity with the opposing side of the book and calculate a range of possible costs. Large orders can be costly: a single large order may cross several levels; dividing it into smaller pieces can reduce immediate pressure in some conditions, but it introduces time risk, extra fees or unfavorable changes before later pieces execute. There is no assurance that splitting improves the outcome."
+      },
+      {
+        "tag": "p",
+        "text": "A limit order bounds the execution price but can remain unfilled or fill only partly; a marketable limit can trade immediately up to its specified limit, with the remainder handled according to the order instructions. Check maker and taker fees, minimum sizes, venue price protections and the amount you could exit under less favorable conditions. A stop order is not a promise of a specific exit price. These considerations apply to advanced trading as well as simple purchases; they are educational, not a personal recommendation."
+      },
+      {
+        "tag": "p",
+        "text": "In spot, buying generally gives you the underlying asset, subject to the venue’s custody and settlement arrangements. In futures, you trade a contract whose size, settlement currency and rules must be checked. Perpetual contracts can also involve funding payments between position holders. A spot book and a derivatives book are separate markets: one cannot establish the available depth of the other, even when both reference the same asset."
+      },
+      {
+        "tag": "p",
+        "text": "Leverage increases exposure relative to posted margin and magnifies both gains and losses. If margin falls below applicable maintenance requirements, a venue may liquidate positions under its rules; the outcome can be worse than expected when markets move quickly. Contract specifications, margin rules, fees and available order types vary by venue, so compare those details before interpreting a derivatives screen. Coinbase Help"
+      },
+      {
+        "tag": "p",
+        "text": "Start with the exchange, instrument and quote unit. Identify the best bid and ask, then inspect the side you would consume: asks for a purchase, bids for a sale. Compare the order size with displayed quantity at different price levels and estimate an average price, including fees separately. Record when you looked; a real-time screen can already be stale by the time an order reaches the venue."
+      },
+      {
+        "tag": "p",
+        "text": "Repeat the check under a less favorable scenario: remove a prominent wall, widen the spread or assume only part of the displayed quantity remains. Compare alternative venues only after accounting for asset identity, quote conversion, custody and access. Some decentralized markets use automated market makers rather than a conventional book, so pool mechanics and routing matter there. Crypto tools, automated trading and trading bots may assist observation, but none converts a snapshot into guaranteed execution."
+      },
+      {
+        "tag": "li",
+        "text": "Market depth measures displayed orders across prices for a particular market and time."
+      },
+      {
+        "tag": "li",
+        "text": "A depth chart accumulates quantities; the spread and completed volume answer different questions."
+      },
+      {
+        "tag": "li",
+        "text": "A larger order can fill across several levels. State the reference price and include fees when estimating total cost."
+      },
+      {
+        "tag": "li",
+        "text": "Displayed orders can change or disappear, and a wall does not reliably predict direction."
+      },
+      {
+        "tag": "li",
+        "text": "Spot and futures have separate books; leveraged contracts add margin and liquidation risk."
+      },
+      {
+        "tag": "li",
+        "text": "Coinbase Exchange: Get product book"
+      },
+      {
+        "tag": "li",
+        "text": "Coinbase: Understanding order types"
+      },
+      {
+        "tag": "li",
+        "text": "Coinbase: Order management"
+      },
+      {
+        "tag": "li",
+        "text": "Coinbase: Margin ratio and liquidation risk management"
+      },
+      {
+        "tag": "li",
+        "text": "Cont, Kukanov and Stoikov: The Price Impact of Order Book Events"
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Ask price",
+          "Available",
+          "Units bought",
+          "Cost"
+        ],
+        [
+          "$100.00",
+          "3",
+          "3",
+          "$300.00"
+        ],
+        [
+          "$100.50",
+          "4",
+          "4",
+          "$402.00"
+        ],
+        [
+          "$101.00",
+          "5",
+          "3",
+          "$303.00"
+        ],
+        [
+          "Total",
+          "",
+          "10",
+          "$1,005.00"
+        ]
+      ]
+    ],
+    "alts": [],
+    "svgCount": 0,
+    "svgSha256": [],
+    "imageCount": 0,
+    "imageSha256": [],
+    "scriptCount": 0,
+    "scriptSha256": []
+  },
   "bitcoin-near-realized-price-support": {
     "text": "Bitcoin · Market snapshot · BTC Bitcoin Near Realized Price: Is the Level Support? Bitcoin ended 2026 near two realized-price estimates, but the available trading evidence cannot establish that the level is durable support. By Bret Tousignant, Lead Quant Researcher Data as of January 1, 2027, 14:42 UTC. Historical snapshot, not a live quote. Key takeaways The two realized-price estimates are close, but they draw on the same Bitcoin transaction history. A price near realized price describes the market’s relationship to an aggregate on-chain valuation, not the amount of buying available at that price. On December 31, the Hyperliquid perpetual closed about 4.6% below its daily high, so a daily close alone says little about the path or the liquidity behind it. Bitcoin ended 2026 near two realized-price estimates, but the available trading evidence cannot establish that the level is durable support. The distinction matters because an aggregate measure of where coins last moved does not tell a reader how much buying would appear if the market fell again. Two providers put their December 31 closes within $80 of their own realized-price estimates. That proximity is observable. Whether it marks a floor is a separate question, and the record gathered here does not answer it. Earlier notes asked the same question near $50,000, when Bitcoin at the $50,000 Fault Line put the test as whether buyers could absorb the next wave of selling, and Bitcoin’s Bottom Is Not a Matter of Belief found the evidence for distress stronger than the evidence for a durable reversal. Two providers place the close near aggregate cost Realized price is an on-chain valuation measure. It values each coin at the market price when it last moved, sums those values into realized capitalization, and divides by supply. The result is the average cost basis of the coins in circulation, as the ledger records it. For December 31, Godric reports a daily close of $49,331 and a realized price of $49,255.73. The close was $75.27 higher, about 0.15% of realized price. Godric displays the realized price rounded to $49,256; the calculation here uses the unrounded figure. Axel Adler Jr. reports a December 31 close of $49,383 and a realized price of $49,303. The close was $80 higher, about 0.16% of realized price. Each provider is compared with its own close, because the two report different closes and this publication has not established that they use the same venue or sampling. Provider-reported December 31, 2026 BTC readings, US dollars ProviderBTC closeRealized priceClose minus realized price Godric$49,331$49,255.73$75.27 Axel Adler Jr.$49,383$49,303$80 Source: Godric and Axel Adler Jr. pages listed under Sources and method, read January 1, 2027. Differences calculated from the displayed figures. Exact calculation times are unavailable. Each provider’s close sat about 0.15% to 0.16% above its own realized price.BTC daily close (dark) and realized price (purple), US dollars, December 31, 2026 UTC, as each provider reported them. The price axis is truncated to $49,200–$49,450 so the gaps are visible; each gap is about 0.15% to 0.16% of price. Each provider’s December 31 close beside its own realized priceGodric: realized price $49,255.73, close $49,331, gap $75.27. Axel Adler Jr.: realized price $49,303, close $49,383, gap $80. US dollars, December 31, 2026. The price axis is truncated to $49,200 to $49,450. $49,250 $49,300 $49,350 $49,400 US dollars; axis starts at $49,200 Godric: gap $75.27 Realized $49,255.73 Close $49,331 Axel Adler Jr.: gap $80 Realized $49,303 Close $49,383 Chart valuesValues plotted, US dollarsProviderCloseRealized priceGapGodric$49,331$49,255.73$75.27Axel Adler Jr.$49,383$49,303$80 Both providers calculate from the same Bitcoin transaction history, so the two rows are not independent confirmation. Source: Godric and Axel Adler Jr. realized-price pages · IMN analysis · data as of January 1, 2027, 14:42 UTC The two realized-price estimates are close, but they draw on the same Bitcoin transaction history. They are separate calculations on a shared ledger, not two independent observations. The realized prices differ by $47.27, and the pages read do not state why. Both providers also report that the last daily close below realized price came on December 29, 2026. Axel Adler Jr. adds that price traded below it from December 4 through December 29, and that its realized price fell from $49,486 on December 24 to $49,303 on December 31. One perpetual venue shows a wider path A perpetual future is a derivatives contract with no expiry. Its price can differ from spot, where BTC itself changes hands, so it is a different series from a network-wide valuation. Hyperliquid’s own market data for its BTC perpetual shows daily closes of $48,062 on December 29 and $49,992 on December 30. On December 31, the contract reached $51,750 during the day and closed at $49,372. These are dollar-denominated prices from one venue, not a consolidated spot index. Hyperliquid BTC perpetual, completed UTC daily candles, US dollars UTC day, 2026CloseDaily high December 29$48,062$49,283 December 30$49,992$50,178 December 31$49,372$51,750 Source: Hyperliquid info API, candleSnapshot, retrieved January 1, 2027, 14:21 UTC. Perpetual prices, not spot. From the December 31 high to that day’s close, the price fell $2,378, about 4.6% of the high. On December 31, the Hyperliquid perpetual closed about 4.6% below its daily high, so a daily close alone says little about the path or the liquidity behind it. The candle does not say when the high occurred or which orders sat behind the decline. Proximity is a reference, not a queue of buyers Take Godric’s December 31 figures. A $49,331 close against a $49,255.73 realized price leaves a $75.27 gap, and dividing the gap by realized price gives about 0.15%. That measures how close price sat to one provider’s aggregate reference. It does not mean each coin was bought at $49,255.73. Some coins last moved at much lower prices and some at higher ones, and coins that have not moved in years keep their old valuations in the average. A transfer between addresses of one owner also resets a coin’s last-moved price without any sale. The economic question is what happens when price revisits a level many participants watch. Some holders may sell near their own cost; others may buy. Realized capitalization cannot show those intentions. They would have to appear as orders and trades, and displayed orders can be canceled before they execute. A price near realized price describes the market’s relationship to an aggregate on-chain valuation, not the amount of buying available at that price. The other side A market can trade near a widely followed valuation measure while buyers gradually absorb selling. Price closed below realized price as recently as December 29, and two closes above it is a short record. A further run of closes above it, with persistent bids and spot buying behind them, would make a support reading more persuasive. The record does not rule that out. It also does not establish it. The two estimates share one chain, the candle series comes from one venue, and no order-book or trade record through a retest was gathered. What the record does not show How much depth stood near realized price on either side. This note did not measure order-book liquidity, so it makes no claim about executable buying or selling. Open interest, the amount of derivative contracts still outstanding. Readings for one venue disagreed in a way I could not reconcile, so the note makes no claim about its level or direction. A December 31 total for US spot Bitcoin exchange-traded funds. One fund’s daily share count and net asset value were not available, and a missing entry is not a zero. Whether closes near realized price have preceded anything in past episodes. No set of comparable episodes, chosen by a stated rule, was completed. Why the two providers’ figures differ. What would change my view These are conditions for reassessing the finding, not forecasts. The historical data and the complete order-and-trade record they call for have not yet been obtained. A retest of the same provider’s realized price, accompanied by timestamped order-book updates and signed trades for identified spot and perpetual markets. I would look for whether bids persist and trades execute near the level. The retest alone would not establish support. Historical episodes selected by a stated rule: a completed daily BTC close within 2% of the same provider’s realized price, with episodes separated by at least 90 days. I would examine the following 14 and 30 completed daily closes against their contemporaneous realized prices, and report unsuccessful examples as well as successful ones. Two consecutive completed UTC closes more than 2% above or below the same provider’s realized price. This is a subjective monitoring rule of mine, not a validated signal. Bottom line Two providers place Bitcoin’s December 31 close near their realized-price estimates. The record gathered here leaves the support question open. The more useful next observation is a documented retest with matched orders and trades, not another reading of the same aggregate cost measure. Sources and method Godric, Bitcoin realized price, December 31, 2026 UTC daily record, read January 1, 2027, about 14:30 UTC. Exact calculation time unavailable. Axel Adler Jr., Bitcoin Realized Price, updated December 31, 2026, read January 1, 2027, about 14:30 UTC. Exact calculation time unavailable. Hyperliquid info API (POST to https://api.hyperliquid.xyz/info, request type candleSnapshot, coin BTC, interval 1d), retrieved January 1, 2027, 14:21 UTC; re-pulled for December 28 at 14:36 UTC. Method. Each close-to-realized-price gap is the provider’s close minus its own realized price, divided by that realized price for the percentage. The high-to-close decline uses the same candle’s high as the denominator. Windows are completed UTC calendar days. The candle series is a perpetual contract, not spot BTC. Provider pages were read as text, so a retrieval time does not show what a page said earlier. Not checked: realized price recomputed from the chain, the providers’ block cutoffs, the cause of the $47.27 difference, order-book depth, open interest, ETF flows for December 31, and any price effect from the level itself.",
     "headings": [
